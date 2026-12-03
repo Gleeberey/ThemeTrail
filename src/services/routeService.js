@@ -1,5 +1,13 @@
 async function apiRequest(url) {
-  const response = await fetch(url)
+  let response
+
+  try {
+    response = await fetch(url)
+  } catch {
+    const error = new Error('Network request failed')
+    error.status = 0
+    throw error
+  }
 
   if (!response.ok) {
     let message = 'Request failed'
@@ -11,10 +19,13 @@ async function apiRequest(url) {
         message = data.message
       }
     } catch {
-      // Keep default message.
+      // Keep default message when the response has no JSON body.
     }
 
-    throw new Error(message)
+    const error = new Error(message)
+    error.status = response.status
+
+    throw error
   }
 
   return response.json()

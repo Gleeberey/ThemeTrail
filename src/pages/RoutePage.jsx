@@ -1,11 +1,28 @@
+// @vitest-environment jsdom
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import '../App.css'
-
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PlaceCard from '../components/PlaceCard'
 import { getThemeById } from '../services/routeService'
+
+function getRouteErrorMessage(error) {
+  switch (error.status) {
+    case 401:
+      return 'Не удалось загрузить маршрут: требуется авторизация.'
+    case 403:
+      return 'У вас нет доступа к этому маршруту.'
+    case 404:
+      return 'Маршрут не найден.'
+    case 500:
+      return 'На сервере произошла ошибка. Попробуйте позже.'
+    case 0:
+      return 'Не удалось подключиться к серверу. Проверьте соединение.'
+    default:
+      return 'Не удалось загрузить маршрут. Попробуйте позже.'
+  }
+}
 
 function RoutePage() {
   const { themeId } = useParams()
@@ -19,11 +36,12 @@ function RoutePage() {
       try {
         setIsLoading(true)
         setError(null)
+        setTheme(null)
 
         const data = await getThemeById(themeId)
         setTheme(data)
-      } catch {
-        setError('Маршрут не найден.')
+      } catch (requestError) {
+        setError(getRouteErrorMessage(requestError))
       } finally {
         setIsLoading(false)
       }
