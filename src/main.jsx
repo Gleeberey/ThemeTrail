@@ -7,7 +7,7 @@ import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary'
 
 async function enableMocking() {
-  if (!import.meta.env.DEV) {
+  if (import.meta.env.VITE_USE_MOCK_API === 'false') {
     return
   }
 
