@@ -1,395 +1,197 @@
 # ThemeTrail
 
-ThemeTrail is a Single Page Application for discovering thematic walking routes.
+ThemeTrail is a web application for discovering thematic walking routes in different cities. The current frontend prototype focuses on Vilnius.
 
-The current prototype focuses on Vilnius and allows users to:
+## Current Status
 
-- choose a thematic walking route;
-- configure route preferences;
-- browse route points;
-- search and sort available routes;
-- navigate between route pages without reloading the application.
+- **Frontend:** React single-page application with routing, theme selection, route catalog, route details, search, sorting, route-preference form, loading and error states, and a mock HTTP API.
+- **Database:** local PostgreSQL relational schema, initial dataset, integrity rules, views, administrative procedure, restricted application role and SQL tests.
+- **Backend:** ASP.NET Core Web API and PostgreSQL integration are planned, not yet implemented.
+- **Deployment:** public deployment is pending.
 
-The frontend is designed so that route data can later be loaded from an ASP.NET Core backend and PostgreSQL database.
+Route preferences can be configured and saved in the current frontend, but they do not yet generate personalized itineraries. The current frontend reads mock data; it is not yet connected to PostgreSQL.
 
 ## Technology Stack
 
-- React
-- Vite
-- React Router
-- Zustand
-- Vitest
-- React Testing Library
-- Playwright
-- CSS
+| Area | Technologies |
+|---|---|
+| Frontend | React, JavaScript, Vite, CSS, React Router, Zustand |
+| Mock API | Mock Service Worker (MSW) |
+| Frontend testing | Vitest, React Testing Library, Playwright |
+| Code quality | ESLint, Prettier |
+| Database | PostgreSQL 17, SQL, PL/pgSQL, pgAdmin 4 |
+| Planned backend | C#, ASP.NET Core Web API, Entity Framework Core, Npgsql |
+| Version control | Git, GitHub |
 
-## Requirements
+## Documentation
 
-Before running the project, install:
+- [Frontend documentation](docs/frontend.md) — architecture, user flow, routing, state management, API contract, error handling and tests.
+- [Database documentation](docs/database.md) — ER diagram, data dictionary, normalization, constraints, indexes, views, procedure, security, testing and reproducible setup.
 
-- Node.js
-- npm
+## Frontend Setup
 
-## Installation
-
-Clone the repository:
+Install Node.js and npm before running the frontend. Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/Gleeberey/ThemeTrail.git
 cd ThemeTrail
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-On Windows PowerShell, if npm scripts are restricted, use:
+On Windows PowerShell, if npm scripts are restricted, use `npm.cmd install` instead.
 
-```bash
-npm.cmd install
-```
-
-## Run the Application
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-or on Windows PowerShell:
+The application is normally available at `http://localhost:5173/`.
 
-```bash
-npm.cmd run dev
-```
-
-The application will normally be available at:
-
-```text
-http://localhost:5173/
-```
-
-## Production Build
+### Build, Preview and Lint
 
 ```bash
 npm run build
-```
-
-Windows PowerShell:
-
-```bash
-npm.cmd run build
-```
-
-## Lint
-
-```bash
+npm run preview
 npm run lint
 ```
 
-Windows PowerShell:
+On Windows PowerShell:
 
-```bash
+```powershell
+npm.cmd run build
+npm.cmd run preview
 npm.cmd run lint
 ```
 
-## Unit and Component Tests
+The production preview normally runs at `http://localhost:4173/`. The mock API is enabled by default for development and production preview. Set `VITE_USE_MOCK_API=false` when the real backend is ready and the API configuration is updated.
 
-Run all Vitest tests:
-
-```bash
-npx vitest run
-```
-
-Windows PowerShell:
-
-```bash
-npx.cmd vitest run
-```
-
-Current component test coverage includes three key components:
-
-- `ThemeSelector`
-- `RoutePlannerForm`
-- `RouteFilters`
-
-Current result:
-
-```text
-3 test files
-5 tests passed
-```
-
-## End-to-End Tests
-
-Playwright is used for browser-level E2E testing.
-
-Run:
-
-```bash
-npx playwright test
-```
-
-Windows PowerShell:
-
-```bash
-npx.cmd playwright test
-```
-
-Current E2E scenarios:
-
-1. User changes the selected route theme.
-2. User configures walking route parameters and receives a successful result.
-
-Current result:
-
-```text
-2 tests passed
-```
-
-## Front-End Criterion Implementation
+## Frontend Architecture
 
 ### SPA and Routing
 
-The project is implemented as a React Single Page Application using React Router.
+React Router provides client-side navigation:
 
-Main routes:
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/routes` | Route catalog |
+| `/routes/:themeId` | Route details |
+| `/about` | About |
 
-```text
-/             Home page
-/routes       Route catalogue
-/routes/:id   Route details
-/about        About page
-```
+Reusable components include `Header`, `Footer`, `ThemeSelector`, `PlaceCard`, `RoutePlannerForm`, `RouteFilters` and `ErrorBoundary`.
 
-Relevant files:
+### State Management and Forms
 
-- `src/App.jsx`
-- `src/main.jsx`
-- `src/pages/HomePage.jsx`
-- `src/pages/RoutesPage.jsx`
-- `src/pages/RoutePage.jsx`
-- `src/pages/AboutPage.jsx`
+Zustand stores global route preferences in `src/store/routePreferencesStore.js`, including theme, city, duration and start point. Page-specific React state manages loading, errors, validation, search and sorting. The route form supports controlled inputs and validation; route personalization based on these inputs remains future work.
 
-### Component-Based Architecture
+### Service Layer and Mock API
 
-Reusable UI components are stored in:
-
-```text
-src/components/
-```
-
-Key components include:
-
-- `Header`
-- `Footer`
-- `ThemeSelector`
-- `PlaceCard`
-- `RoutePlannerForm`
-- `RouteFilters`
-
-### State Management
-
-Global route preferences are managed with Zustand.
-
-Relevant file:
-
-```text
-src/store/routePreferencesStore.js
-```
-
-Global state currently includes:
-
-- selected route theme;
-- city;
-- walking duration;
-- start point.
-
-Local React state is used for page-specific UI state such as:
-
-- loading;
-- errors;
-- validation;
-- search;
-- sorting.
-
-### Forms and Validation
-
-The route configuration form is implemented in:
-
-```text
-src/components/RoutePlannerForm.jsx
-```
-
-It includes:
-
-- controlled inputs;
-- start point validation;
-- route duration selection;
-- validation errors;
-- successful submission state.
-
-### Search and Sorting
-
-Route filtering is implemented through:
-
-```text
-src/components/RouteFilters.jsx
-src/pages/RoutesPage.jsx
-```
-
-The catalogue supports:
-
-- title search;
-- description search;
-- ascending sorting;
-- descending sorting;
-- empty search result state.
-
-### Service Layer
-
-Route data access is separated from page components through:
-
-```text
-src/services/routeService.js
-```
-
-The current implementation uses local prototype data behind an asynchronous service abstraction.
-
-The service layer is designed to be replaced by HTTP API calls when the ASP.NET Core backend is introduced.
-
-### Loading and Error States
-
-### Service Layer
-
-Route data access is separated from page components through:
-
-```text
-src/services/routeService.js
-```
-
-Page components do not access route data directly. Instead, they call centralized service functions such as:
-
-- `getThemes()`
-- `getThemeById(themeId)`
-
-The service layer performs HTTP requests and can later be connected to the ASP.NET Core backend without rewriting the page components.
-
-### Mock HTTP API
-
-During the current Front-End stage, ThemeTrail uses Mock Service Worker (MSW) to provide a mocked HTTP API.
-
-The frontend performs real `fetch` requests through the service layer.
-
-Current mock endpoints:
+`src/services/routeService.js` centralizes HTTP requests. MSW intercepts requests using `src/mocks/handlers.js`, `src/mocks/browser.js` and `public/mockServiceWorker.js`.
 
 ```text
 GET /api/themes
 GET /api/themes/:themeId
 ```
 
-Relevant files:
+The current mock `themeId` is a numeric index into prototype data, not a PostgreSQL identifier. The contract will be aligned with the real backend before integration.
+
+The catalog and details pages support loading, empty and request error states. The route page distinguishes HTTP 401, 403, 404, 500 and network errors. An Error Boundary provides a fallback for unexpected rendering failures.
+
+## Database
+
+The local PostgreSQL database is named `themetrail` and currently includes five tables: `cities`, `themes`, `routes`, `places` and `route_places`.
+
+The initial catalog contains one city, three themes, three routes and twelve places, with twelve route-place links. It supports multiple cities and reusable places without duplicating their descriptive records.
+
+The database includes primary and foreign keys, UNIQUE and CHECK constraints, two explicit indexes, two integrity functions, three triggers, two SQL views, one administrative stored procedure and a read-only application login (`themetrail_app`). The stored password verifier format for both local login roles was verified as SCRAM-SHA-256.
+
+### Database Setup
+
+PostgreSQL 17 and a SQL client such as pgAdmin 4 are required for database development. The frontend mock API can be used without installing PostgreSQL.
+
+For a fresh local database, create `themetrail` and run the following scripts as an administrator, in this order:
 
 ```text
-src/services/routeService.js
-src/mocks/handlers.js
-src/mocks/browser.js
-public/mockServiceWorker.js
+1. database/schema.sql
+2. database/seed.sql
+3. database/integrity.sql
+4. database/access_control.sql
+5. database/views.sql
+6. database/procedures.sql
 ```
 
-MSW intercepts the HTTP requests in development and returns the current prototype route data.
+The access-control script assumes the application role does not already exist. Configure its password separately; never commit credentials. If the role already exists, review and apply the database-specific grants as described in the [database setup instructions](docs/database.md#17-database-setup-and-reproduction). The initial schema and seed scripts are not migrations and must not be blindly repeated on a populated database.
 
-This architecture allows the mocked API to be replaced later by the ASP.NET Core backend while keeping the React pages and components largely unchanged.
+## Testing
 
-### Loading and Error States
+### Frontend
 
-The route catalogue and route details pages contain explicit:
+Run Vitest and Playwright:
 
-- loading states;
-- request error states;
-- empty states;
-- search empty states;
-- route-not-found handling.
+```bash
+npx vitest run
+npx playwright test
+```
 
-The application also includes global error handling through a React Error Boundary.
+Windows PowerShell:
 
-Relevant file:
+```powershell
+npx.cmd vitest run
+npx.cmd playwright test
+```
+
+If Playwright browser binaries are not installed, run `npx playwright install` (or `npx.cmd playwright install` on Windows PowerShell).
+
+Vitest covers theme selection, route preferences, filtering and route-page error handling. Playwright covers theme selection and successful route-form submission. The most recent confirmed frontend results (December 3, 2026) were 11/11 Vitest tests and 2/2 Playwright tests, with successful lint, production build and production preview checks.
+
+### Database
+
+After database setup, run `database/queries.sql` for demonstration queries and execute the five SQL test scripts in a development database as an administrator. The scripts use transactions and ROLLBACK to avoid persisting test row changes.
+
+| SQL test suite | Confirmed result (December 4, 2026) |
+|---|---:|
+| Integrity | 8/8 |
+| Constraints | 7/7 |
+| Access control | 5/5 |
+| Views | 4/4 |
+| Stored procedure | 10/10 |
+| **Total** | **34/34** |
+
+Additional manual checks confirmed five demonstration queries, both views, independent application-role access and the password-verifier format. These are separate from the automated test count.
+
+Across the two development stages, 13 frontend and 34 database test cases have passed in their respective last confirmed runs. This is not a single combined test run, a coverage percentage, or evidence of complete application integration. Backend, integration and production testing remain pending.
+
+## Project Structure
 
 ```text
-src/components/ErrorBoundary.jsx
+ThemeTrail/
+├── database/          PostgreSQL setup, queries and tests
+├── docs/              Technical documentation
+├── e2e/               Playwright tests
+├── public/            Static assets and mock service worker
+├── src/
+│   ├── components/    Reusable UI components
+│   ├── data/          Prototype catalog
+│   ├── mocks/         Mock HTTP API
+│   ├── pages/         Application pages
+│   ├── services/      API service layer
+│   └── store/         Global route preferences
+└── README.md
 ```
 
-If an unexpected React rendering error occurs, the Error Boundary displays a fallback interface instead of leaving the application in a broken state.
+## Planned Integration and Development
 
-The fallback interface allows the user to reload the application.
-
-### Automated Tests
-
-Component tests:
-
-```text
-src/components/ThemeSelector.test.jsx
-src/components/RoutePlannerForm.test.jsx
-src/components/RouteFilters.test.jsx
+```mermaid
+flowchart TD
+    A[React Frontend] --> B[Frontend Service Layer]
+    B --> C[ASP.NET Core Web API]
+    C --> D[EF Core / Npgsql]
+    D --> E[PostgreSQL]
 ```
 
-End-to-end tests:
+The next development stages are real backend integration, public deployment, catalog expansion, factual data and image-license verification, map integration and end-to-end testing of the full application.
 
-```text
-e2e/theme-trail.spec.js
-```
+The initial expansion target is ten cities, with further expansion depending on project scope and time. Geographic coordinates and realistic route durations are not yet populated, and some image references remain temporary. These are planned improvements rather than completed functionality.
 
-Playwright configuration:
-
-```text
-playwright.config.js
-```
-
-## Front-End Documentation
-
-Detailed Front-End documentation is available here:
-
-```text
-docs/frontend.md
-```
-
-It contains:
-
-- architecture diagram;
-- user flow diagram;
-- project structure;
-- state management explanation;
-- routing explanation;
-- technology stack justification;
-- testing approach;
-- planned backend integration.
-
-## Current Prototype Data
-
-The current prototype contains thematic routes for Vilnius.
-
-The final architecture is intended to support multiple cities dynamically through the backend and database.
-
-Planned backend entities include:
-
-- City
-- Theme
-- Route
-- Place
-- RoutePlace
-
-## Future Backend Integration
-
-The planned application flow is:
-
-```text
-React Frontend
-      ↓
-Frontend Service Layer
-      ↓
-ASP.NET Core API
-      ↓
-PostgreSQL
-```
-
-This separation allows the UI to remain largely unchanged when local prototype data is replaced by real API responses.
+Database and frontend changes are maintained through Git feature branches, `develop` and `main`. Future database migrations will be versioned and tested separately from initial setup scripts.
