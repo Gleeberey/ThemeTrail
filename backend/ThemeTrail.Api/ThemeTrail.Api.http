@@ -5,3 +5,9 @@ GET {{ThemeTrail.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
+
+### Get all cities
+GET {{ThemeTrail.Api_HostAddress}}/api/cities
+Accept: application/json
+
+###

@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace ThemeTrail.Api.Models;
+
+public partial class Place
+{
+    public int Id { get; set; }
+
+    public int CityId { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public string Address { get; set; } = null!;
+
+    public decimal? Latitude { get; set; }
+
+    public decimal? Longitude { get; set; }
+
+    public string? ImageUrl { get; set; }
+
+    public string? ImageAlt { get; set; }
+
+    public string? SourceUrl { get; set; }
+
+    public virtual City City { get; set; } = null!;
+
+    public virtual ICollection<RoutePlace> RoutePlaces { get; set; } = new List<RoutePlace>();
+}

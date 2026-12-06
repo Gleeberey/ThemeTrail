@@ -1,9 +1,23 @@
+using Microsoft.EntityFrameworkCore;
+using ThemeTrail.Api.Data;
+using ThemeTrail.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Configure the database connection.
+var connectionString = builder.Configuration
+    .GetConnectionString("ThemeTrailDatabase")
+    ?? throw new InvalidOperationException(
+        "Connection string 'ThemeTrailDatabase' was not found.");
+
+// Register the database context.
+builder.Services.AddDbContext<ThemeTrailDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+// Register application services.
+builder.Services.AddScoped<ICityService, CityService>();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
