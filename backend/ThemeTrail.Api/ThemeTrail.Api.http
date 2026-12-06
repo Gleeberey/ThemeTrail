@@ -1,85 +1,85 @@
-@ThemeTrail.Api_HostAddress = https://localhost:7025
+@hostAddress = https://localhost:7025
 
 ### OpenAPI specification
-GET {{ThemeTrail.Api_HostAddress}}/openapi/v1.json
+GET {{hostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
 ### Get all cities
-GET {{ThemeTrail.Api_HostAddress}}/api/cities
+GET {{hostAddress}}/api/cities
 Accept: application/json
 
 ###
 
 ### Get all themes
-GET {{ThemeTrail.Api_HostAddress}}/api/themes
+GET {{hostAddress}}/api/themes
 Accept: application/json
 
 ###
 
 ### Get theme by slug
-GET {{ThemeTrail.Api_HostAddress}}/api/themes/history
+GET {{hostAddress}}/api/themes/history
 Accept: application/json
 
 ###
 
 ### Get all routes
-GET {{ThemeTrail.Api_HostAddress}}/api/routes
+GET {{hostAddress}}/api/routes
 Accept: application/json
 
 ###
 
 ### Get route by ID
-GET {{ThemeTrail.Api_HostAddress}}/api/routes/1
+GET {{hostAddress}}/api/routes/1
 Accept: application/json
 
 ###
 
 ### Filter routes by city
-GET {{ThemeTrail.Api_HostAddress}}/api/routes?cityId=1
+GET {{hostAddress}}/api/routes?cityId=1
 Accept: application/json
 
 ###
 
 ### Filter routes by theme
-GET {{ThemeTrail.Api_HostAddress}}/api/routes?themeId=2
+GET {{hostAddress}}/api/routes?themeId=2
 Accept: application/json
 
 ###
 
 ### Combined filters
-GET {{ThemeTrail.Api_HostAddress}}/api/routes?cityId=1&themeId=3
+GET {{hostAddress}}/api/routes?cityId=1&themeId=3
 Accept: application/json
 
 ###
 
 ### Search routes (title/description, e.g. "собор"; slugs are not searched)
-GET {{ThemeTrail.Api_HostAddress}}/api/routes?search=%D1%81%D0%BE%D0%B1%D0%BE%D1%80
+GET {{hostAddress}}/api/routes?search=%D1%81%D0%BE%D0%B1%D0%BE%D1%80
 Accept: application/json
 
 ###
 
 ### Sort routes by title
-GET {{ThemeTrail.Api_HostAddress}}/api/routes?sort=title
+GET {{hostAddress}}/api/routes?sort=title
 Accept: application/json
 
 ###
 
 ### Get all places
-GET {{ThemeTrail.Api_HostAddress}}/api/places
+GET {{hostAddress}}/api/places
 Accept: application/json
 
 ###
 
 ### Get place by ID
-GET {{ThemeTrail.Api_HostAddress}}/api/places/1
+GET {{hostAddress}}/api/places/1
 Accept: application/json
 
 ###
 
 ### Get personalized route recommendations
-POST {{ThemeTrail.Api_HostAddress}}/api/routes/recommendations
+POST {{hostAddress}}/api/routes/recommendations
 Content-Type: application/json
 Accept: application/json
 
@@ -92,19 +92,19 @@ Accept: application/json
 ###
 
 ### Error handling - nonexistent route
-GET {{ThemeTrail.Api_HostAddress}}/api/routes/99999
+GET {{hostAddress}}/api/routes/99999
 Accept: application/json
 
 ###
 
 ### Validation - invalid route ID
-GET {{ThemeTrail.Api_HostAddress}}/api/routes/0
+GET {{hostAddress}}/api/routes/0
 Accept: application/json
 
 ###
 
 ### Validation - duplicate preferred themes
-POST {{ThemeTrail.Api_HostAddress}}/api/routes/recommendations
+POST {{hostAddress}}/api/routes/recommendations
 Content-Type: application/json
 
 {
@@ -114,29 +114,29 @@ Content-Type: application/json
 }
 
 ### Error handling - nonexistent place
-GET {{ThemeTrail.Api_HostAddress}}/api/places/99999
+GET {{hostAddress}}/api/places/99999
 Accept: application/json
 
 ###
 
 ### Error handling - nonexistent theme slug
-GET {{ThemeTrail.Api_HostAddress}}/api/themes/unknown-theme
+GET {{hostAddress}}/api/themes/unknown-theme
 Accept: application/json
 
 ###
 
 ### Liveness health check
-GET {{ThemeTrail.Api_HostAddress}}/health/live
+GET {{hostAddress}}/health/live
 
 ###
 
 ### Readiness health check
-GET {{ThemeTrail.Api_HostAddress}}/health/ready
+GET {{hostAddress}}/health/ready
 
 ###
 
 ### Request with a custom correlation ID
-GET {{ThemeTrail.Api_HostAddress}}/api/cities
+GET {{hostAddress}}/api/cities
 Accept: application/json
 X-Correlation-ID: demo-correlation-001
 

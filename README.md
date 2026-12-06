@@ -14,15 +14,15 @@ Route preferences can be configured and saved in the current frontend, but they 
 
 ## Technology Stack
 
-| Area | Technologies |
-|---|---|
-| Frontend | React, JavaScript, Vite, CSS, React Router, Zustand |
-| Mock API | Mock Service Worker (MSW) |
-| Frontend testing | Vitest, React Testing Library, Playwright |
-| Code quality | ESLint, Prettier |
-| Database | PostgreSQL 17, SQL, PL/pgSQL, pgAdmin 4 |
-| Backend | C#, ASP.NET Core Web API (.NET 10), EF Core 10, Npgsql, Scalar/OpenAPI |
-| Version control | Git, GitHub |
+| Area             | Technologies                                                           |
+| ---------------- | ---------------------------------------------------------------------- |
+| Frontend         | React, JavaScript, Vite, CSS, React Router, Zustand                    |
+| Mock API         | Mock Service Worker (MSW)                                              |
+| Frontend testing | Vitest, React Testing Library, Playwright                              |
+| Code quality     | ESLint, Prettier                                                       |
+| Database         | PostgreSQL 17, SQL, PL/pgSQL, pgAdmin 4                                |
+| Backend          | C#, ASP.NET Core Web API (.NET 10), EF Core 10, Npgsql, Scalar/OpenAPI |
+| Version control  | Git, GitHub                                                            |
 
 ## Documentation
 
@@ -98,12 +98,12 @@ See the [backend documentation](docs/backend.md) for details.
 
 React Router provides client-side navigation:
 
-| Path | Page |
-|---|---|
-| `/` | Home |
-| `/routes` | Route catalog |
+| Path               | Page          |
+| ------------------ | ------------- |
+| `/`                | Home          |
+| `/routes`          | Route catalog |
 | `/routes/:themeId` | Route details |
-| `/about` | About |
+| `/about`           | About         |
 
 Reusable components include `Header`, `Footer`, `ThemeSelector`, `PlaceCard`, `RoutePlannerForm`, `RouteFilters` and `ErrorBoundary`.
 
@@ -179,20 +179,20 @@ With the API running, the scripted HTTP regression checks can be executed:
 powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/Invoke-RegressionChecks.ps1
 ```
 
-The most recent confirmed result (December 7, 2026) was 55/55 checks passed. This is a scripted HTTP regression, not a unit or integration test suite, and it provides no coverage measurement. The dependency audit (NuGet packages including transitive dependencies, and npm with `--omit=dev`) was clean on December 7, 2026.
+The most recent confirmed result (December 7, 2026) was 56/56 checks passed. This is a scripted HTTP regression, not a unit or integration test suite, and it provides no coverage measurement. The dependency audit (NuGet packages including transitive dependencies, and npm with `--omit=dev`) was clean on December 7, 2026.
 
 ### Database
 
 After database setup, run `database/queries.sql` for demonstration queries and execute the five SQL test scripts in a development database as an administrator. The scripts use transactions and ROLLBACK to avoid persisting test row changes.
 
-| SQL test suite | Confirmed result (December 4, 2026) |
-|---|---:|
-| Integrity | 8/8 |
-| Constraints | 7/7 |
-| Access control | 5/5 |
-| Views | 4/4 |
-| Stored procedure | 10/10 |
-| **Total** | **34/34** |
+| SQL test suite   | Confirmed result (December 4, 2026) |
+| ---------------- | ----------------------------------: |
+| Integrity        |                                 8/8 |
+| Constraints      |                                 7/7 |
+| Access control   |                                 5/5 |
+| Views            |                                 4/4 |
+| Stored procedure |                               10/10 |
+| **Total**        |                           **34/34** |
 
 Additional manual checks confirmed five demonstration queries, both views, independent application-role access and the password-verifier format. These are separate from the automated test count.
 

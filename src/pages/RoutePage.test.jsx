@@ -84,8 +84,6 @@ describe('RoutePage API handling', () => {
 
     renderRoutePage()
 
-    expect(
-      await screen.findByText('Исторический Вильнюс'),
-    ).toBeTruthy()
+    expect(await screen.findByText('Исторический Вильнюс')).toBeTruthy()
   })
 })

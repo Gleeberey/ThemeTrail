@@ -231,18 +231,18 @@ Later it will be provided by the ASP.NET Core backend.
 
 ThemeTrail uses Mock Service Worker (MSW) to simulate HTTP API communication before the ASP.NET Core backend is implemented. The frontend performs real `fetch` requests through the service layer.
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | /api/themes | Returns all themes with their places |
-| GET | /api/themes/:themeId | Returns a theme by its numeric array index |
+| Method | Endpoint             | Description                                |
+| ------ | -------------------- | ------------------------------------------ |
+| GET    | /api/themes          | Returns all themes with their places       |
+| GET    | /api/themes/:themeId | Returns a theme by its numeric array index |
 
 The current endpoint uses the following numeric indices:
 
-| Index | Theme identifier | Theme |
-| --- | --- | --- |
-| 0 | history | Historical Vilnius |
-| 1 | architecture | 20th Century Architecture |
-| 2 | heritage | Jewish Heritage |
+| Index | Theme identifier | Theme                     |
+| ----- | ---------------- | ------------------------- |
+| 0     | history          | Historical Vilnius        |
+| 1     | architecture     | 20th Century Architecture |
+| 2     | heritage         | Jewish Heritage           |
 
 The numeric API index is different from the string identifier stored in the theme object.
 
@@ -271,25 +271,25 @@ The real API must also be reachable at the service layer's request URLs (or thos
 
 ### Theme
 
-| Field | Type | Description |
-| --- | --- | --- |
-| id | string | Theme identifier |
-| title | string | Display title |
-| subtitle | string | Short description |
-| icon | string | UI icon identifier |
-| image | string | Theme image URL |
-| intro | string | Detailed route introduction |
-| places | Place[] | Ordered collection of route places |
+| Field    | Type    | Description                        |
+| -------- | ------- | ---------------------------------- |
+| id       | string  | Theme identifier                   |
+| title    | string  | Display title                      |
+| subtitle | string  | Short description                  |
+| icon     | string  | UI icon identifier                 |
+| image    | string  | Theme image URL                    |
+| intro    | string  | Detailed route introduction        |
+| places   | Place[] | Ordered collection of route places |
 
 ### Place
 
-| Field | Type | Description |
-| --- | --- | --- |
-| name | string | Landmark name |
-| description | string | Landmark description |
-| address | string | Physical address |
-| image | string | Image URL |
-| alt | string | Alternative image description |
+| Field       | Type   | Description                   |
+| ----------- | ------ | ----------------------------- |
+| name        | string | Landmark name                 |
+| description | string | Landmark description          |
+| address     | string | Physical address              |
+| image       | string | Image URL                     |
+| alt         | string | Alternative image description |
 
 The visiting order is determined by the position of each place in the array. The planned PostgreSQL model will store this order explicitly through the RoutePlace entity. Planned entities are City, Theme, Route, Place and RoutePlace.
 
@@ -385,13 +385,13 @@ Content-Type: application/json
 
 The route details page distinguishes the following HTTP statuses:
 
-| Status | Meaning | Frontend behaviour |
-| --- | --- | --- |
-| 200 | OK | Display the requested data |
-| 401 | Unauthorized | Display an authentication-related error |
-| 403 | Forbidden | Display an access-related error |
-| 404 | Not Found | Display a route-not-found message |
-| 500 | Internal Server Error | Display a server-error message |
+| Status | Meaning               | Frontend behaviour                      |
+| ------ | --------------------- | --------------------------------------- |
+| 200    | OK                    | Display the requested data              |
+| 401    | Unauthorized          | Display an authentication-related error |
+| 403    | Forbidden             | Display an access-related error         |
+| 404    | Not Found             | Display a route-not-found message       |
+| 500    | Internal Server Error | Display a server-error message          |
 
 Network failures are handled separately from HTTP responses. The current mock API implements successful responses and 404 responses directly. Other HTTP error statuses are simulated in automated tests by replacing `fetch`.
 
@@ -413,9 +413,13 @@ npm run preview
 Open the application in a browser and use Developer Tools. The following commands can be executed in the browser console after MSW has initialized:
 
 ```javascript
-fetch('/api/themes').then(response => response.json()).then(console.log)
-fetch('/api/themes/0').then(response => response.json()).then(console.log)
-fetch('/api/themes/99').then(response => console.log(response.status))
+fetch('/api/themes')
+  .then((response) => response.json())
+  .then(console.log)
+fetch('/api/themes/0')
+  .then((response) => response.json())
+  .then(console.log)
+fetch('/api/themes/99').then((response) => console.log(response.status))
 ```
 
 Expected results:
