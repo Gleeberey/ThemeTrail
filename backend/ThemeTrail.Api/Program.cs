@@ -16,6 +16,10 @@ builder.Services.AddDbContext<ThemeTrailDbContext>(options =>
 
 // Register application services.
 builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddScoped<IThemeService, ThemeService>();
+builder.Services.AddScoped<IRouteService, RouteService>();
+builder.Services.AddScoped<IPlaceService, PlaceService>();
+builder.Services.AddScoped<IRecommendationService, RecommendationService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

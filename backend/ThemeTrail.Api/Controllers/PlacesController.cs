@@ -1,0 +1,58 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
+using ThemeTrail.Api.DTOs;
+using ThemeTrail.Api.Services;
+
+namespace ThemeTrail.Api.Controllers;
+
+[ApiController]
+[Route("api/places")]
+public class PlacesController : ControllerBase
+{
+    private readonly IPlaceService _placeService;
+
+    public PlacesController(IPlaceService placeService)
+    {
+        _placeService = placeService;
+    }
+
+    [HttpGet]
+    [ProducesResponseType(
+        typeof(IReadOnlyList<PlaceDto>),
+        StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<PlaceDto>>> GetPlaces(
+        CancellationToken cancellationToken)
+    {
+        var places = await _placeService.GetPlacesAsync(
+            cancellationToken);
+
+        return Ok(places);
+    }
+
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(
+        typeof(PlaceDto),
+        StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<PlaceDto>> GetPlaceById(
+        [FromRoute]
+        [Range(1, int.MaxValue)]
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var place = await _placeService.GetPlaceByIdAsync(
+            id,
+            cancellationToken);
+
+        if (place is null)
+        {
+            return NotFound(new
+            {
+                message = "Place not found"
+            });
+        }
+
+        return Ok(place);
+    }
+}
