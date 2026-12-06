@@ -12,6 +12,9 @@ var builder = WebApplication.CreateBuilder(args);
 const string CorsPolicyName = "FrontendPolicy";
 const string ReadinessTag = "ready";
 
+// The only JSON body (recommendation request) is tiny; 16 KB is a generous cap.
+const long MaxRequestBodyBytes = 16 * 1024;
+
 // Configure the database connection.
 var connectionString = builder.Configuration
     .GetConnectionString("ThemeTrailDatabase")
@@ -87,7 +90,29 @@ builder.Services.AddProblemDetails(options =>
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+// Harden the Kestrel server: hide the Server header and limit request bodies.
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+    options.Limits.MaxRequestBodySize = MaxRequestBodyBytes;
+});
+
 var app = builder.Build();
+
+// Add basic security headers to every response, including errors.
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        var headers = context.Response.Headers;
+        headers["X-Content-Type-Options"] = "nosniff";
+        headers["Referrer-Policy"] = "no-referrer";
+        headers["X-Frame-Options"] = "DENY";
+        return Task.CompletedTask;
+    });
+
+    await next(context);
+});
 
 // Resolve and propagate the correlation identifier.
 app.UseMiddleware<CorrelationIdMiddleware>();
@@ -106,6 +131,12 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+}
+
+// Tell browsers to use HTTPS only (not in Development, to avoid caching HSTS for localhost).
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
 }
 
 app.UseHttpsRedirection();

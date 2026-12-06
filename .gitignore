@@ -43,3 +43,10 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Local secrets and certificates
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.pem
+*.key
