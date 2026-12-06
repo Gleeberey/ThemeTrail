@@ -6,10 +6,11 @@ ThemeTrail is a web application for discovering thematic walking routes in diffe
 
 - **Frontend:** React single-page application with routing, theme selection, route catalog, route details, search, sorting, route-preference form, loading and error states, and a mock HTTP API.
 - **Database:** local PostgreSQL relational schema, initial dataset, integrity rules, views, administrative procedure, restricted application role and SQL tests.
-- **Backend:** ASP.NET Core Web API and PostgreSQL integration are planned, not yet implemented.
+- **Backend:** implemented on the `feature/backend` branch (not yet merged to `develop` or `main`): ASP.NET Core Web API (.NET 10) with EF Core 10 and Npgsql (Database First). It provides eight REST endpoints: `GET /api/cities`, `GET /api/themes`, `GET /api/themes/{slug}`, `GET /api/routes` (with `cityId`, `themeId`, `search` and `sort`), `GET /api/routes/{id}`, `GET /api/places`, `GET /api/places/{id}` and `POST /api/routes/recommendations`. It also includes Problem Details errors, structured JSON logging with a correlation ID, CORS, health checks (`/health/live`, `/health/ready`), OpenAPI and Scalar in Development, and security hardening.
 - **Deployment:** public deployment is pending.
+- **Pending:** automated backend tests and coverage (Stage 5), frontend integration with the backend, and deployment.
 
-Route preferences can be configured and saved in the current frontend, but they do not yet generate personalized itineraries. The current frontend reads mock data; it is not yet connected to PostgreSQL.
+Route preferences can be configured and saved in the current frontend, but they do not yet generate personalized itineraries. The frontend still uses the mock API; its integration with the backend is a later stage.
 
 ## Technology Stack
 
@@ -20,13 +21,14 @@ Route preferences can be configured and saved in the current frontend, but they 
 | Frontend testing | Vitest, React Testing Library, Playwright |
 | Code quality | ESLint, Prettier |
 | Database | PostgreSQL 17, SQL, PL/pgSQL, pgAdmin 4 |
-| Planned backend | C#, ASP.NET Core Web API, Entity Framework Core, Npgsql |
+| Backend | C#, ASP.NET Core Web API (.NET 10), EF Core 10, Npgsql, Scalar/OpenAPI |
 | Version control | Git, GitHub |
 
 ## Documentation
 
 - [Frontend documentation](docs/frontend.md) — architecture, user flow, routing, state management, API contract, error handling and tests.
 - [Database documentation](docs/database.md) — ER diagram, data dictionary, normalization, constraints, indexes, views, procedure, security, testing and reproducible setup.
+- [Backend documentation](docs/backend.md)
 
 ## Frontend Setup
 
@@ -65,6 +67,30 @@ npm.cmd run lint
 ```
 
 The production preview normally runs at `http://localhost:4173/`. The mock API is enabled by default for development and production preview. Set `VITE_USE_MOCK_API=false` when the real backend is ready and the API configuration is updated.
+
+## Backend Setup
+
+Prerequisites: .NET SDK 10 and PostgreSQL with the database set up as described in [Database Setup](#database-setup).
+
+Configure the connection string with User Secrets (placeholder shown; never commit credentials):
+
+```bash
+dotnet user-secrets set "ConnectionStrings:ThemeTrailDatabase" "<connection string for themetrail_app>" --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj
+```
+
+In production, the connection string is supplied through the environment variable `ConnectionStrings__ThemeTrailDatabase`.
+
+Restore tools and packages, then run the API:
+
+```bash
+dotnet tool restore
+dotnet restore backend/ThemeTrail.Api/ThemeTrail.Api.csproj
+dotnet run --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj --launch-profile https
+```
+
+The API is available at `https://localhost:7025` (HTTP on port 5198 redirects to HTTPS). In Development, Scalar is available at `https://localhost:7025/scalar/v1` and the OpenAPI document at `https://localhost:7025/openapi/v1.json`. If the HTTPS development certificate is not trusted, run `dotnet dev-certs https --trust`.
+
+See the [backend documentation](docs/backend.md) for details.
 
 ## Frontend Architecture
 
@@ -145,6 +171,16 @@ If Playwright browser binaries are not installed, run `npx playwright install` (
 
 Vitest covers theme selection, route preferences, filtering and route-page error handling. Playwright covers theme selection and successful route-form submission. The most recent confirmed frontend results (December 3, 2026) were 11/11 Vitest tests and 2/2 Playwright tests, with successful lint, production build and production preview checks.
 
+### Backend
+
+With the API running, the scripted HTTP regression checks can be executed:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/Invoke-RegressionChecks.ps1
+```
+
+The most recent confirmed result (December 7, 2026) was 55/55 checks passed. This is a scripted HTTP regression, not a unit or integration test suite, and it provides no coverage measurement. The dependency audit (NuGet packages including transitive dependencies, and npm with `--omit=dev`) was clean on December 7, 2026.
+
 ### Database
 
 After database setup, run `database/queries.sql` for demonstration queries and execute the five SQL test scripts in a development database as an administrator. The scripts use transactions and ROLLBACK to avoid persisting test row changes.
@@ -160,12 +196,15 @@ After database setup, run `database/queries.sql` for demonstration queries and e
 
 Additional manual checks confirmed five demonstration queries, both views, independent application-role access and the password-verifier format. These are separate from the automated test count.
 
-Across the two development stages, 13 frontend and 34 database test cases have passed in their respective last confirmed runs. This is not a single combined test run, a coverage percentage, or evidence of complete application integration. Backend, integration and production testing remain pending.
+Across the two development stages, 13 frontend and 34 database test cases have passed in their respective last confirmed runs. This is not a single combined test run, a coverage percentage, or evidence of complete application integration. Automated backend tests and coverage, integration and production testing remain pending.
 
 ## Project Structure
 
 ```text
 ThemeTrail/
+├── backend/
+│   ├── ThemeTrail.Api/    ASP.NET Core Web API
+│   └── scripts/           Regression check scripts
 ├── database/          PostgreSQL setup, queries and tests
 ├── docs/              Technical documentation
 ├── e2e/               Playwright tests
@@ -190,8 +229,8 @@ flowchart TD
     D --> E[PostgreSQL]
 ```
 
-The next development stages are real backend integration, public deployment, catalog expansion, factual data and image-license verification, map integration and end-to-end testing of the full application.
+The backend is implemented; the frontend still uses the mock API. The next development stages are automated backend tests, frontend integration with the backend, deployment, data expansion and map integration.
 
 The initial expansion target is ten cities, with further expansion depending on project scope and time. Geographic coordinates and realistic route durations are not yet populated, and some image references remain temporary. These are planned improvements rather than completed functionality.
 
-Database and frontend changes are maintained through Git feature branches, `develop` and `main`. Future database migrations will be versioned and tested separately from initial setup scripts.
+Database, backend and frontend changes are maintained through Git feature branches, `develop` and `main`. Future database migrations will be versioned and tested separately from initial setup scripts.
