@@ -1,7 +1,7 @@
 # ThemeTrail — Backend Documentation
 
-**Status:** Core business logic and REST API implemented; manual verification completed.
-**Last updated:** December 6, 2026.
+**Status:** Core business logic, REST API and Stage 4 security and error handling implemented; scripted regression checks passed. Automated unit and integration tests are the next stage.
+**Last updated:** December 7, 2026.
 
 ## 1. Overview
 
@@ -21,7 +21,8 @@ The current API is read-only with respect to the database, including the recomme
 | EF Core CLI | 10.0.15 |
 | Npgsql EF Core Provider | 10.0.4 |
 | PostgreSQL | 17 |
-| ASP.NET Core OpenAPI | 10.0.15 |
+| ASP.NET Core OpenAPI | 10.0.15 (OpenAPI 3.1.1 document) |
+| Scalar.AspNetCore | 3.4.3 (interactive API documentation, Development only) |
 | ASP.NET Core User Secrets | Local connection-string storage |
 
 ## 3. Application Architecture
@@ -81,37 +82,46 @@ The diagram represents the implemented API architecture, not a deployed microser
 ```text
 ThemeTrail/
 ├── backend/
-│   └── ThemeTrail.Api/
-│       ├── Controllers/
-│       │   ├── CitiesController.cs
-│       │   ├── ThemesController.cs
-│       │   ├── RoutesController.cs
-│       │   ├── PlacesController.cs
-│       │   └── RecommendationsController.cs
-│       ├── DTOs/
-│       │   ├── CityDto.cs
-│       │   ├── ThemeDto.cs
-│       │   ├── RouteDto.cs
-│       │   ├── PlaceDto.cs
-│       │   ├── RouteQueryParameters.cs
-│       │   └── RecommendationRequestDto.cs
-│       ├── Data/
-│       │   └── ThemeTrailDbContext.cs
-│       ├── Models/
-│       │   ├── City.cs
-│       │   ├── Theme.cs
-│       │   ├── Route.cs
-│       │   ├── Place.cs
-│       │   └── RoutePlace.cs
-│       ├── Services/
-│       │   ├── CityService.cs
-│       │   ├── ThemeService.cs
-│       │   ├── RouteService.cs
-│       │   ├── PlaceService.cs
-│       │   └── RecommendationService.cs
-│       ├── Program.cs
-│       ├── ThemeTrail.Api.csproj
-│       └── ThemeTrail.Api.http
+│   ├── ThemeTrail.Api/
+│   │   ├── Controllers/
+│   │   │   ├── CitiesController.cs
+│   │   │   ├── ThemesController.cs
+│   │   │   ├── RoutesController.cs
+│   │   │   ├── PlacesController.cs
+│   │   │   └── RecommendationsController.cs
+│   │   ├── DTOs/
+│   │   │   ├── CityDto.cs
+│   │   │   ├── ThemeDto.cs
+│   │   │   ├── RouteDto.cs
+│   │   │   ├── PlaceDto.cs
+│   │   │   ├── RouteQueryParameters.cs
+│   │   │   └── RecommendationRequestDto.cs
+│   │   ├── Data/
+│   │   │   └── ThemeTrailDbContext.cs
+│   │   ├── Exceptions/
+│   │   │   └── GlobalExceptionHandler.cs
+│   │   ├── HealthChecks/
+│   │   │   └── DatabaseHealthCheck.cs
+│   │   ├── Middleware/
+│   │   │   ├── CorrelationIdMiddleware.cs
+│   │   │   └── RequestLoggingMiddleware.cs
+│   │   ├── Models/
+│   │   │   ├── City.cs
+│   │   │   ├── Theme.cs
+│   │   │   ├── Route.cs
+│   │   │   ├── Place.cs
+│   │   │   └── RoutePlace.cs
+│   │   ├── Services/
+│   │   │   ├── CityService.cs
+│   │   │   ├── ThemeService.cs
+│   │   │   ├── RouteService.cs
+│   │   │   ├── PlaceService.cs
+│   │   │   └── RecommendationService.cs
+│   │   ├── Program.cs
+│   │   ├── ThemeTrail.Api.csproj
+│   │   └── ThemeTrail.Api.http
+│   └── scripts/
+│       └── Invoke-RegressionChecks.ps1
 ├── database/
 ├── docs/
 │   ├── backend.md
@@ -166,17 +176,17 @@ Vilnius is the initial pilot city. These identifiers and counts describe the cur
 
 ## 5. Security and Configuration
 
-The backend connects to PostgreSQL using the restricted application role `themetrail_app`, which has read-only access to the application catalog. Administrative database operations are kept separate from normal API operations.
+The backend connects to PostgreSQL using the restricted application role `themetrail_app`, which has read-only access to the application catalog (SELECT only, see `database/access_control.sql`). Administrative database operations are kept separate from normal API operations.
 
-The connection string is stored outside Git using ASP.NET Core User Secrets for local development. The configuration key is `ConnectionStrings:ThemeTrailDatabase`. User Secrets are intended for development and are not an encrypted production secret store. Production credentials will be configured through environment variables or a suitable deployment secret store (for example, `ConnectionStrings__ThemeTrailDatabase`).
+The connection string is stored outside Git using ASP.NET Core User Secrets for local development. The configuration key is `ConnectionStrings:ThemeTrailDatabase`. User Secrets are intended for development and are not an encrypted production secret store. Production credentials will be configured through environment variables or a suitable deployment secret store (for example, `ConnectionStrings__ThemeTrailDatabase`). The `.gitignore` file also excludes `appsettings.*.local.json`, `secrets.json`, `*.pfx`, `*.pem` and `*.key`.
 
 The application validates route parameters, query parameters and recommendation request bodies using ASP.NET Core model validation and Data Annotations. Recommendation requests also implement IValidatableObject for collection-level validation.
 
-The current API does not implement user accounts, authentication or persisted user preferences. Centralized exception handling and structured application logging are planned for the next backend stage. The local HTTP development configuration is not a production security configuration.
+The current API does not implement user accounts, authentication or persisted user preferences; the catalog is public and read-only by design. Stage 4 added centralized error handling, structured logging, correlation IDs, CORS, health checks and HTTP hardening, described in sections 9 and 10. Production TLS termination, reverse proxy and forwarded-header configuration remain pending deployment.
 
 ## 6. REST API Reference
 
-**Local base URL:** `http://localhost:5198`
+**Local base URL:** `https://localhost:7025` (the `http://localhost:5198` endpoint responds with a 307 redirect to HTTPS)
 
 The following eight business endpoints have been manually verified. Request and response bodies use JSON where applicable.
 
@@ -191,7 +201,7 @@ The following eight business endpoints have been manually verified. Request and 
 | GET | `/api/places/{id}` | Retrieve a place by ID |
 | POST | `/api/routes/recommendations` | Generate ranked route recommendations |
 
-The OpenAPI specification is configured at `/openapi/v1.json` in the Development environment. Initial OpenAPI generation was verified during project setup; the expanded specification should be checked again after the API changes. Interactive API documentation is not yet implemented.
+The OpenAPI specification and the interactive Scalar UI are available only in the Development environment; see section 11. Two operational endpoints, `/health/live` and `/health/ready`, are described in section 9.4.
 
 ### 6.1. Cities
 
@@ -359,22 +369,115 @@ The recommendation endpoint uses POST to accept a structured JSON request; it do
 | HTTP status | Current behavior |
 |---|---|
 | 200 OK | Successful retrieval or recommendation; collection queries may return an empty array |
-| 400 Bad Request | Invalid validated parameters or recommendation input |
+| 400 Bad Request | Invalid validated parameters, malformed JSON or invalid recommendation input |
 | 404 Not Found | Requested individual resource is absent, or no endpoint matches the URL |
+| 405 Method Not Allowed | Unsupported HTTP method on an existing route; the response includes an `Allow` header |
+| 413 Content Too Large | Request body exceeds 16 KB |
+| 415 Unsupported Media Type | Request body with a content type other than JSON |
+| 500 Internal Server Error | Unhandled exception; safe generic message only |
+| 503 Service Unavailable | Returned by `/health/ready` when the database is unreachable |
 
 Theme slug length is limited to 100 characters. Numeric route and place IDs must be positive; nonnumeric detail paths do not match the integer route constraint.
 
-Missing-resource responses currently use a simple JSON message, for example:
+All error responses use the `application/problem+json` format described in section 9.1. For example, a missing route returns:
 
 ```json
 {
-  "message": "Route not found"
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "Route not found",
+  "traceId": "00-...",
+  "message": "Route not found",
+  "correlationId": "..."
 }
 ```
 
-ASP.NET Core model validation returns a validation problem response (`application/problem+json`) containing a status, errors and a trace ID. A unified error contract for unexpected exceptions and other error responses remains planned.
+The `type`, `traceId` and `correlationId` values above are abbreviated or illustrative; the field set is the documented contract. Validation failures additionally contain an `errors` object keyed by field name.
 
-## 9. Local Development and Reproduction
+## 9. Error Handling and Observability
+
+### 9.1. Error Contract
+
+Error handling is built from three components registered in Program.cs:
+
+- `GlobalExceptionHandler` (IExceptionHandler) handles unhandled exceptions. It logs the exception type (not the message or stack trace) and returns a Problem Details response. A `BadHttpRequestException` keeps its own status code; every other exception becomes HTTP 500 with the safe message `An unexpected error occurred.` No stack trace or exception message is returned to the client.
+- `AddProblemDetails` with a customizer adds the `message` and `correlationId` extension fields to every Problem Details response.
+- `UseStatusCodePages` converts empty error responses (for example, 404 for an unknown URL or 405) into Problem Details.
+
+Every error response is `application/problem+json` and contains `status`, `title`, `detail`, `traceId`, `message` and `correlationId`. Validation errors (HTTP 400) also contain an `errors` object. Unsupported methods return 405 with an `Allow` header, a wrong content type returns 415, and a request body larger than 16 KB returns a 413 Problem Details response.
+
+### 9.2. Correlation ID
+
+`CorrelationIdMiddleware` reads the `X-Correlation-ID` request header. A client value is accepted only if exactly one header is present and the value is 1-64 characters from `[A-Za-z0-9_-]`; otherwise a new 32-character hexadecimal GUID is generated. The identifier is returned in the `X-Correlation-ID` response header on every response, included in error bodies and written to every request log entry. Rejecting other characters prevents header and log injection.
+
+The correlation ID is a diagnostic aid, not an authentication mechanism, and it does not yet provide cross-service tracing.
+
+### 9.3. Structured Logging
+
+The console logger uses the JSON formatter with UTC timestamps (`yyyy-MM-ddTHH:mm:ss.fffZ`) and single-line output. `RequestLoggingMiddleware` writes one entry per request containing Method, Route (the route template, not the raw URL), StatusCode, ElapsedMs, TraceId and CorrelationId. The log level is Information for statuses below 400, Warning for 4xx and Error for 5xx. If an exception propagates through the middleware, an Error entry with the exception type is written before the exception handler runs.
+
+The application's own middleware does not log request bodies, query strings or headers. Framework and Entity Framework Core logs (configured at Warning level in `appsettings.json`) may still contain infrastructure details, so access to logs should be restricted.
+
+### 9.4. Health Checks
+
+| Endpoint | Behavior |
+|---|---|
+| `/health/live` | Runs no checks; returns 200 while the process responds |
+| `/health/ready` | Runs the `postgresql` check (tag `ready`, 5-second timeout) using `CanConnectAsync`; returns 200 Healthy or 503 Unhealthy |
+
+The response body contains only `{"status":"Healthy"}` or `{"status":"Unhealthy"}`; no connection details are exposed. In an earlier verification with an isolated Production-environment instance and an unreachable database, `/health/live` returned 200 and `/health/ready` returned 503.
+
+## 10. Security Hardening and Audit
+
+### 13.1. CORS
+
+The `FrontendPolicy` CORS policy takes its origins from the `Cors:AllowedOrigins` configuration section. The Development configuration allows `http://localhost:5173`. The policy permits only GET and POST, the request headers `Content-Type` and `X-Correlation-ID`, exposes `X-Correlation-ID` to browsers, does not allow credentials and uses no wildcard. Production must configure the real frontend origins; with none configured, no origin is allowed. A request from an untrusted origin receives no `Access-Control-Allow-Origin` header.
+
+### 13.2. HTTP Hardening
+
+Hardening was committed as b39fb44:
+
+- The Kestrel `Server` header is removed.
+- The maximum request body size is 16 KB (the only JSON body, the recommendation request, is much smaller).
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY` are added to every response, including error responses.
+- HSTS is enabled outside the Development environment. It cannot be observed on the local HTTP-only test instance and must be verified after deployment.
+- HTTP requests are redirected to HTTPS (307).
+
+### 13.3. Security Audit (Stage 4.9)
+
+This was a bounded local review of the repository and a locally running instance. It was not a penetration test.
+
+| Area | Result |
+|---|---|
+| NuGet packages (including transitive) | No vulnerable packages: OpenApi 10.0.15, EF Core Design 10.0.15, Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4, Scalar.AspNetCore 3.4.3 |
+| npm dependencies | `npm audit --omit=dev`: 0 vulnerabilities |
+| Secrets | No secrets found in tracked files or Git history (text search for `Password=` and `Pwd=`) |
+| SQL injection | No raw SQL; queries use LINQ and `EF.Functions.ILike` with escaped `!`, `%`, `_` and a parameterized pattern. Live requests with `' OR 1=1 --`, `%` and `_` returned 200 with an empty array |
+| Input validation | 1000 theme IDs, overflowing integers and a 201-character search string returned 400; malformed JSON returned 400; `text/plain` returned 415; PUT, DELETE and PATCH returned 405 |
+| Correlation ID | Header injection attempts were rejected and replaced by a generated ID |
+| CORS | An untrusted origin received no `Access-Control-Allow-Origin` header |
+| Database privileges | The application role `themetrail_app` is SELECT-only according to `database/access_control.sql` |
+
+### 13.4. Deferred Items
+
+| Item | Reason / plan |
+|---|---|
+| `AllowedHosts` is `*` | Set the real host at deployment or in the reverse proxy |
+| Rate limiting | Data is public and read-only; add at deployment or later through AddRateLimiter |
+| Pagination | The dataset is small; add when the catalog grows |
+| Framework parser messages in 400 bodies | System.Text.Json messages can reveal framework type names; low severity, cosmetic |
+| Authentication | The catalog is public and read-only by design; a future admin or import function will need a separate mechanism |
+| 500 path | Verified earlier only through an isolated instance |
+| Production TLS, reverse proxy, forwarded headers | Pending deployment |
+
+## 11. API Documentation
+
+In the Development environment the application exposes an OpenAPI 3.1.1 document at `/openapi/v1.json` and the Scalar UI (Scalar.AspNetCore 3.4.3) at `/scalar/v1`. Neither is mapped in other environments.
+
+Known documentation gaps: the generated ProblemDetails schema does not list the extra fields `message`, `traceId` and `correlationId`, and the global 500 response and the health endpoints are not described in the generated specification.
+
+## 12. Local Development and Reproduction
 
 Prerequisites: .NET SDK 10.0, PostgreSQL 17, an initialized ThemeTrail database and the restricted application role. Use the existing database documentation and SQL scripts to prepare a new database; do not rerun initialization scripts against an already populated database without checking their behavior.
 
@@ -411,22 +514,25 @@ Build and start the backend:
 
 ```powershell
 dotnet build backend/ThemeTrail.Api/ThemeTrail.Api.csproj
-dotnet run --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj
+dotnet dev-certs https --trust
+dotnet run --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj --launch-profile https
 ```
+
+The `dotnet dev-certs https --trust` command is needed once per workstation to trust the ASP.NET Core development certificate. The main URL is `https://localhost:7025`; `http://localhost:5198` returns a 307 redirect to HTTPS.
 
 In a second terminal, send a smoke-test request:
 
 ```powershell
-curl.exe -i http://localhost:5198/api/cities
+curl.exe -i https://localhost:7025/api/cities
 ```
 
-Additional request examples are stored in [ThemeTrail.Api.http](../backend/ThemeTrail.Api/ThemeTrail.Api.http). Stop the running backend with Ctrl+C before rebuilding to avoid Windows executable-file locking errors. The local HTTP profile may emit an HTTPS redirection warning; deployment HTTPS configuration remains pending.
+Additional request examples are stored in [ThemeTrail.Api.http](../backend/ThemeTrail.Api/ThemeTrail.Api.http). Stop the running backend with Ctrl+C before rebuilding to avoid Windows executable-file locking errors. The development certificate is for local use only; deployment HTTPS configuration remains pending.
 
-## 10. Verification Results
+## 13. Verification Results
 
-**Verification date:** December 6, 2026.
+**Verification dates:** December 6, 2026 (manual functional testing); December 7, 2026 (Stage 4 regression checks).
 
-### 10.1. Infrastructure and Database Verification
+### 13.1. Infrastructure and Database Verification
 
 | Verification | Result |
 |---|---|
@@ -450,7 +556,7 @@ ORDER BY c.name;
 
 Observed database command execution time: 12 ms. This is a single observation, not a performance benchmark.
 
-### 10.2. Manual Functional Testing
+### 13.2. Manual Functional Testing
 
 | Component | Passed | Planned checks |
 |---|---:|---:|
@@ -464,7 +570,7 @@ Observed database command execution time: 12 ms. This is a single observation, n
 
 All eight business endpoints were verified with HTTP requests. The totals describe the agreed manual check plan after corrective changes; repeated requests and earlier failed attempts are not counted as separate planned checks.
 
-### 10.3. Selected Verified Scenarios
+### 13.3. Selected Verified Scenarios
 
 | Scenario | Observed result |
 |---|---|
@@ -490,7 +596,7 @@ All eight business endpoints were verified with HTTP requests. The totals descri
 
 The recommendation validation checks confirmed HTTP status codes. The individual validation error bodies were not captured in the provided recommendation test output.
 
-### 10.4. Issues Identified and Resolved
+### 13.4. Issues Identified and Resolved
 
 | Issue | Resolution |
 |---|---|
@@ -499,35 +605,63 @@ The recommendation validation checks confirmed HTTP status codes. The individual
 | Windows build error MSB3027/MSB3021 | Stop the running API process before rebuilding; subsequent build passed |
 | Garbled Cyrillic in an earlier PowerShell file display | Live API responses confirmed correct Russian text and Lithuanian characters for the verified records; no database encoding changes were needed |
 
-These verification results are manual functional checks, not automated unit or integration test results. They do not establish code coverage, load capacity or production readiness.
+### 13.5. Stage 4 Regression Checks
 
-## 11. Current Limitations
+The script `backend/scripts/Invoke-RegressionChecks.ps1` (Windows PowerShell 5.1, System.Net.Http.HttpClient) sends read-only requests to a running API and does not modify the database. Run it with the API started:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/Invoke-RegressionChecks.ps1
+```
+
+On December 7, 2026, after the security fixes, the result was **Passed 55/55**, exit code 0.
+
+| Area | Notes |
+|---|---|
+| Cities, themes, routes, places | Business endpoint responses |
+| Filters, search, sort | Query parameter behavior |
+| Validation | 8 checks |
+| Not found | 5 checks |
+| Recommendations | 11 checks |
+| Error format | Problem Details contract |
+| Correlation ID | 4 checks |
+| Health | 2 checks |
+| HTTPS redirect | HTTP to HTTPS 307 |
+| CORS | 3 checks |
+
+Security headers, the absent `Server` header and the 413 `application/problem+json` response for a 20 KB body were verified separately by hand and are not part of the script.
+
+This is scripted smoke and regression testing. It is not an automated unit or integration test suite and it does not measure code coverage; those belong to Stage 5.
+
+The manual and scripted results do not establish code coverage, load capacity or production readiness.
+
+## 14. Current Limitations
 
 - The catalog currently contains only Vilnius. Multi-city filtering has been implemented, but actual cross-city isolation requires verification with additional city data.
 - Geographic coordinates, route durations and source URLs are not populated in the current dataset.
 - Existing seed images and information sources require verification for accuracy and licensing.
 - User preferences are not persisted; the recommendation algorithm is deterministic and ranks city routes in memory.
-- Catalog pagination has not been implemented.
-- The API error contract is not yet unified; centralized exception handling and structured application logging are pending.
-- Automated backend tests, code coverage and expanded OpenAPI verification remain pending.
+- Catalog pagination and rate limiting have not been implemented (see section 10.4).
+- There is no authentication; the catalog is public and read-only.
+- The generated OpenAPI document does not describe the extended ProblemDetails fields, the 500 response or the health endpoints.
+- Automated backend unit and integration tests and code coverage remain pending (Stage 5); current verification is manual and scripted.
 - The React frontend still uses the mock API. Its existing index-based navigation and response mapping need adaptation to the real theme and route contracts.
-- Production deployment, HTTPS configuration, production secret management, CI/CD and monitoring remain pending.
+- Production deployment, production HTTPS and reverse proxy configuration, `AllowedHosts`, HSTS verification, production CORS origins, production secret management, CI/CD and monitoring remain pending.
 
-## 12. Development Roadmap
+## 15. Development Roadmap
 
 | Stage | Status |
 |---|---|
 | Backend Foundation | Completed |
 | Database Integration | Completed |
-| Business Logic & REST API | Implementation and manual verification completed; Git publication of this milestone pending at documentation time |
-| Security & Error Handling | Next stage |
-| Backend Testing | Planned: unit tests, integration tests and coverage reporting |
+| Business Logic & REST API | Completed |
+| Security & Error Handling | Completed: error contract, structured logging, correlation ID, CORS, health checks, HTTP hardening, security audit, regression script and documentation |
+| Backend Testing | Next stage: automated unit and integration tests with coverage of at least 70% |
 | Data Expansion & Enrichment | Planned: additional cities, routes, coordinates, verified images and source metadata |
 | Frontend Integration | Planned: replace mock requests with real API calls and adapt navigation and DTO mapping |
 | Interactive Map | Planned |
 | Production Deployment | Planned |
 | Advanced Backend & Microservices | Planned: independently deployable services, asynchronous communication and caching |
 | CI/CD & Monitoring | Planned: automated build, tests, deployment, observability and quality gates |
-| Documentation & Expert Review | Ongoing; final review pending |
+| Documentation & Expert Review | Ongoing; backend documentation updated for Stage 4; final review pending |
 
 The planned catalog expansion will target approximately ten European cities, subject to data availability and project scope. Automated import and enrichment should validate source information, prevent duplicates and preserve licensing metadata. The existing city-based relational model is intended to support this expansion.

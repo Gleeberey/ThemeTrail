@@ -1,4 +1,4 @@
-@ThemeTrail.Api_HostAddress = http://localhost:5198
+@ThemeTrail.Api_HostAddress = https://localhost:7025
 
 ### OpenAPI specification
 GET {{ThemeTrail.Api_HostAddress}}/openapi/v1.json
@@ -54,8 +54,8 @@ Accept: application/json
 
 ###
 
-### Search routes
-GET {{ThemeTrail.Api_HostAddress}}/api/routes?search=history
+### Search routes (title/description, e.g. "собор"; slugs are not searched)
+GET {{ThemeTrail.Api_HostAddress}}/api/routes?search=%D1%81%D0%BE%D0%B1%D0%BE%D1%80
 Accept: application/json
 
 ###
@@ -112,5 +112,32 @@ Content-Type: application/json
   "preferredThemeIds": [1, 1],
   "limit": 5
 }
+
+### Error handling - nonexistent place
+GET {{ThemeTrail.Api_HostAddress}}/api/places/99999
+Accept: application/json
+
+###
+
+### Error handling - nonexistent theme slug
+GET {{ThemeTrail.Api_HostAddress}}/api/themes/unknown-theme
+Accept: application/json
+
+###
+
+### Liveness health check
+GET {{ThemeTrail.Api_HostAddress}}/health/live
+
+###
+
+### Readiness health check
+GET {{ThemeTrail.Api_HostAddress}}/health/ready
+
+###
+
+### Request with a custom correlation ID
+GET {{ThemeTrail.Api_HostAddress}}/api/cities
+Accept: application/json
+X-Correlation-ID: demo-correlation-001
 
 ###
