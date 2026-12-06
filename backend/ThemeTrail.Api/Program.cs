@@ -1,10 +1,15 @@
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.Exceptions;
+using ThemeTrail.Api.HealthChecks;
 using ThemeTrail.Api.Middleware;
 using ThemeTrail.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+const string CorsPolicyName = "FrontendPolicy";
+const string ReadinessTag = "ready";
 
 // Configure the database connection.
 var connectionString = builder.Configuration
@@ -22,6 +27,32 @@ builder.Services.AddScoped<IThemeService, ThemeService>();
 builder.Services.AddScoped<IRouteService, RouteService>();
 builder.Services.AddScoped<IPlaceService, PlaceService>();
 builder.Services.AddScoped<IRecommendationService, RecommendationService>();
+
+// Register health checks.
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseHealthCheck>(
+        "postgresql",
+        tags: new[] { ReadinessTag },
+        timeout: TimeSpan.FromSeconds(5));
+
+// Configure allowed frontend origins.
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? Array.Empty<string>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(CorsPolicyName, policy =>
+    {
+        policy.WithOrigins(allowedOrigins)
+            .WithMethods("GET", "POST")
+            .WithHeaders(
+                "Content-Type",
+                CorrelationIdMiddleware.HeaderName)
+            .WithExposedHeaders(
+                CorrelationIdMiddleware.HeaderName);
+    });
+});
 
 // Register global exception handling.
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -77,7 +108,32 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Apply the frontend CORS policy.
+app.UseCors(CorsPolicyName);
+
 app.UseAuthorization();
+
+// Map liveness endpoint.
+app.MapHealthChecks("/health/live", new HealthCheckOptions
+{
+    Predicate = _ => false,
+    ResponseWriter = (context, report) =>
+        context.Response.WriteAsJsonAsync(new
+        {
+            status = report.Status.ToString()
+        })
+});
+
+// Map readiness endpoint.
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = check => check.Tags.Contains(ReadinessTag),
+    ResponseWriter = (context, report) =>
+        context.Response.WriteAsJsonAsync(new
+        {
+            status = report.Status.ToString()
+        })
+});
 
 app.MapControllers();
 
