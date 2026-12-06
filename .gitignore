@@ -24,3 +24,22 @@ dist-ssr
 *.sw?
 test-results/
 playwright-report/
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+
+# .NET test results and coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Visual Studio local settings
+.vs/
+*.user
+*.suo
+
+# Local environment secrets
+.env
+.env.*
+!.env.example

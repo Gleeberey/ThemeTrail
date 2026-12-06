@@ -1,0 +1,7 @@
+@ThemeTrail.Api_HostAddress = http://localhost:5198
+
+### OpenAPI specification
+GET {{ThemeTrail.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
