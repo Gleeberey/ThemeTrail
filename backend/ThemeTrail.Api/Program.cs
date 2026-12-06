@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.Exceptions;
 using ThemeTrail.Api.HealthChecks;
@@ -100,10 +101,11 @@ app.UseExceptionHandler();
 // Generate Problem Details for empty HTTP error responses.
 app.UseStatusCodePages();
 
-// Configure the HTTP request pipeline.
+// Enable interactive API documentation in development only.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
