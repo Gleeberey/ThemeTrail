@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.Exceptions;
+using ThemeTrail.Api.Middleware;
 using ThemeTrail.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,6 +38,17 @@ builder.Services.AddProblemDetails(options =>
             problem.Detail
                 ?? problem.Title
                 ?? "The request could not be processed.");
+
+        var correlationId =
+            CorrelationIdMiddleware.GetCorrelationId(
+                context.HttpContext);
+
+        if (correlationId is not null)
+        {
+            problem.Extensions.TryAdd(
+                "correlationId",
+                correlationId);
+        }
     };
 });
 
@@ -44,6 +56,12 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+// Resolve and propagate the correlation identifier.
+app.UseMiddleware<CorrelationIdMiddleware>();
+
+// Log HTTP requests and their final responses.
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 // Configure global exception handling.
 app.UseExceptionHandler();

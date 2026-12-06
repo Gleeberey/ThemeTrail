@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using ThemeTrail.Api.Middleware;
 
 namespace ThemeTrail.Api.Exceptions;
 
@@ -15,6 +16,9 @@ public sealed class GlobalExceptionHandler(
         var traceId = Activity.Current?.Id
             ?? httpContext.TraceIdentifier;
 
+        var correlationId =
+            CorrelationIdMiddleware.GetCorrelationId(httpContext);
+
         var statusCode = exception is BadHttpRequestException badRequest
             ? badRequest.StatusCode
             : StatusCodes.Status500InternalServerError;
@@ -26,10 +30,12 @@ public sealed class GlobalExceptionHandler(
         logger.Log(
             statusCode >= 500 ? LogLevel.Error : LogLevel.Warning,
             "Request failed. ExceptionType: {ExceptionType}, " +
-            "StatusCode: {StatusCode}, TraceId: {TraceId}",
+            "StatusCode: {StatusCode}, TraceId: {TraceId}, " +
+            "CorrelationId: {CorrelationId}",
             exception.GetType().Name,
             statusCode,
-            traceId);
+            traceId,
+            correlationId);
 
         var problemDetails = new ProblemDetails
         {
@@ -42,6 +48,12 @@ public sealed class GlobalExceptionHandler(
 
         problemDetails.Extensions["traceId"] = traceId;
         problemDetails.Extensions["message"] = message;
+
+        if (correlationId is not null)
+        {
+            problemDetails.Extensions["correlationId"] =
+                correlationId;
+        }
 
         httpContext.Response.StatusCode = statusCode;
 
