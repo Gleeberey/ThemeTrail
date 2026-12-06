@@ -47,10 +47,10 @@ public class PlacesController : ControllerBase
 
         if (place is null)
         {
-            return NotFound(new
-            {
-                message = "Place not found"
-            });
+            return Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Not Found",
+                detail: "Place not found");
         }
 
         return Ok(place);

@@ -47,10 +47,10 @@ public class ThemesController : ControllerBase
 
         if (theme is null)
         {
-            return NotFound(new
-            {
-                message = "Theme not found"
-            });
+            return Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Not Found",
+                detail: "Theme not found");
         }
 
         return Ok(theme);

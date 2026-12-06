@@ -50,10 +50,10 @@ public class RoutesController : ControllerBase
 
         if (route is null)
         {
-            return NotFound(new
-            {
-                message = "Route not found"
-            });
+            return Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Not Found",
+                detail: "Route not found");
         }
 
         return Ok(route);
