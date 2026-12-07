@@ -1,0 +1,144 @@
+/**
+ * Pure helpers for the route map: ordering, coordinate filtering, polyline
+ * choice and formatting. Kept free of Leaflet so they are easy to test.
+ */
+
+/** @typedef {[number, number]} LatLng */
+
+/** @param {unknown} value */
+function isFiniteNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value)
+}
+
+/** @param {unknown} lat @param {unknown} lon */
+export function isValidLatLng(lat, lon) {
+  return (
+    isFiniteNumber(lat) &&
+    isFiniteNumber(lon) &&
+    Math.abs(lat) <= 90 &&
+    Math.abs(lon) <= 180
+  )
+}
+
+/** @param {{ latitude?: unknown, longitude?: unknown }} place */
+export function hasCoordinates(place) {
+  return isValidLatLng(place?.latitude, place?.longitude)
+}
+
+/**
+ * Sorts places by visitOrder (stable, input is not mutated) and attaches the
+ * 1-based position in the route as `number`.
+ *
+ * @template {{ visitOrder: number }} T
+ * @param {T[]} places
+ * @returns {(T & { number: number })[]}
+ */
+export function orderPlaces(places) {
+  return [...(places ?? [])]
+    .sort((a, b) => a.visitOrder - b.visitOrder)
+    .map((place, index) => ({ ...place, number: index + 1 }))
+}
+
+/** Places that can be drawn on the map, in visit order. */
+export function getMappablePlaces(orderedPlaces) {
+  return orderedPlaces.filter(hasCoordinates)
+}
+
+/**
+ * Keeps only valid [lat, lon] pairs of a path.
+ * @param {unknown} coordinates
+ * @returns {LatLng[]}
+ */
+export function sanitizePathCoordinates(coordinates) {
+  if (!Array.isArray(coordinates)) return []
+  return coordinates.filter(
+    (pair) => Array.isArray(pair) && isValidLatLng(pair[0], pair[1]),
+  )
+}
+
+/**
+ * Chooses what to draw: the real walking path when the API provides at least
+ * two valid points, otherwise an approximate straight line through the stops.
+ *
+ * @returns {{ kind: 'path' | 'approximate' | 'none', positions: LatLng[] }}
+ */
+export function choosePolyline(path, mappablePlaces) {
+  const pathPositions = sanitizePathCoordinates(path?.coordinates)
+  if (pathPositions.length >= 2) {
+    return { kind: 'path', positions: pathPositions }
+  }
+
+  if (mappablePlaces.length >= 2) {
+    return {
+      kind: 'approximate',
+      positions: mappablePlaces.map((p) => [p.latitude, p.longitude]),
+    }
+  }
+
+  return { kind: 'none', positions: [] }
+}
+
+/**
+ * Bounding box of all given positions as [[south, west], [north, east]],
+ * or null when there are none.
+ *
+ * @param {LatLng[]} positions
+ * @returns {[LatLng, LatLng] | null}
+ */
+export function getBounds(positions) {
+  if (!positions.length) return null
+
+  let south = Infinity
+  let west = Infinity
+  let north = -Infinity
+  let east = -Infinity
+
+  for (const [lat, lon] of positions) {
+    south = Math.min(south, lat)
+    north = Math.max(north, lat)
+    west = Math.min(west, lon)
+    east = Math.max(east, lon)
+  }
+
+  return [
+    [south, west],
+    [north, east],
+  ]
+}
+
+/** @param {number | null | undefined} meters */
+export function formatDistance(meters) {
+  if (!isFiniteNumber(meters) || meters <= 0) return null
+  if (meters < 1000) return `${Math.round(meters)} м`
+
+  const km = Math.round(meters / 100) / 10
+  return `${String(km).replace('.', ',')} км`
+}
+
+/** @param {number | null | undefined} minutes */
+export function formatDuration(minutes) {
+  if (!isFiniteNumber(minutes) || minutes <= 0) return null
+
+  const total = Math.round(minutes)
+  if (total < 60) return `${total} мин`
+
+  const hours = Math.floor(total / 60)
+  const rest = total % 60
+  return rest === 0 ? `${hours} ч` : `${hours} ч ${rest} мин`
+}
+
+/** Prefers the values of the walking path over the route-level estimates. */
+export function getRouteStats(route, path) {
+  return {
+    distanceMeters: path?.distanceMeters ?? route?.distanceMeters ?? null,
+    durationMinutes: path?.durationMinutes ?? route?.durationMinutes ?? null,
+  }
+}
+
+/** Shortens text for popups without cutting words in the middle. */
+export function truncateText(text, max = 140) {
+  if (!text || text.length <= max) return text ?? ''
+  const cut = text.slice(0, max)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${cut.slice(0, lastSpace > max * 0.6 ? lastSpace : max).trimEnd()}…`
+}

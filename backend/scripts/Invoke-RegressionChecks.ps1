@@ -157,7 +157,8 @@ $v = @(
     @('/api/routes?cityId=abc', 'cityId=abc'),
     @('/api/routes/0', 'route id 0'),
     @('/api/places/-1', 'place id -1'),
-    @(('/api/themes/' + ('a' * 101)), 'theme slug of 101 chars')
+    @(('/api/themes/' + ('a' * 101)), 'theme slug of 101 chars'),
+    @('/api/routes?search=a%00b', 'search containing NUL')
 )
 foreach ($x in $v) { Assert-Problem 'Validation' ('400 for ' + $x[1]) (Get-Api $x[0]) 400 }
 

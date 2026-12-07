@@ -6,7 +6,7 @@
   --border: #e3e5de;
   --primary: #426653;
   --muted: #efeee8;
-  --muted-foreground: #777d75;
+  --muted-foreground: #636961; /* >= 4.5:1 on every surface (WCAG 1.4.3) */
   --card: #ffffff;
 }
 
@@ -182,7 +182,7 @@ svg {
 .hero-content > p {
   max-width: 380px;
   margin: 20px 0 0;
-  color: #73796d;
+  color: var(--muted-foreground);
   font-size: 13px;
   line-height: 1.85;
 }
@@ -443,7 +443,7 @@ svg {
   flex: 0 0 auto;
   border-radius: 999px;
   background: #eeeee7;
-  color: #63715f;
+  color: #56634f;
   font-size: 11px;
 }
 
@@ -917,6 +917,44 @@ svg {
   outline-offset: 2px;
 }
 
+.planner-themes {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  border: 0;
+  padding: 0;
+}
+
+.planner-themes legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.planner-field label.planner-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.planner-field .planner-checkbox input {
+  width: auto;
+  min-height: 0;
+}
+
+.planner-results {
+  margin-top: 18px;
+}
+
+.planner-results ol {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
 .form-error {
   color: #a33a3a;
   font-size: 11px;
@@ -1008,4 +1046,317 @@ svg {
   margin-bottom: 24px;
   color: var(--muted-foreground);
   line-height: 1.6;
+}
+
+/* API INTEGRATION */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+.header-right > a:focus-visible,
+.logo:focus-visible,
+.theme-card:focus-visible,
+.hero-button:focus-visible,
+.place-card-clickable:focus-visible,
+.city-select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.city-select {
+  max-width: 150px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.city-pill-retry {
+  background: transparent;
+  color: #a33a3a;
+  cursor: pointer;
+}
+
+.page-title,
+.route-header h1 {
+  margin: 8px 0 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.route-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.route-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-list > li {
+  display: flex;
+}
+
+.route-list .theme-card {
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.route-filters:has(#routeTheme) {
+  grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) minmax(160px, 1fr);
+}
+
+.error-state p {
+  margin: 0 0 12px;
+}
+
+.error-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.route-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.place-image-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 166px;
+  flex: 0 0 auto;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.place-image-placeholder svg {
+  width: 40px;
+  height: 40px;
+}
+
+.place-modal-image.place-image-placeholder {
+  height: 520px;
+}
+
+.recommendations {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.recommendation-card {
+  position: relative;
+  height: 100%;
+}
+
+.rank-badge {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .route-filters:has(#routeTheme) {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendations {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .place-modal-image.place-image-placeholder {
+    height: 300px;
+  }
+}
+
+@media (max-width: 620px) {
+  .city-select {
+    max-width: 110px;
+  }
+}
+
+/* ROUTE MAP */
+
+.route-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.route-map-column {
+  min-width: 0;
+}
+
+.route-map-note {
+  margin: 8px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.route-stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.route-stop {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card, #fff);
+  cursor: pointer;
+}
+
+.route-stop.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.route-stop-number {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.route-stop-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.route-stop-body h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.route-stop-body p {
+  margin: 8px 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.route-stop-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.route-stop-button:hover {
+  text-decoration: underline;
+}
+
+.route-stop-button:focus-visible,
+.route-stop-source:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.route-stop-image {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.image-attribution {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.image-attribution a {
+  color: inherit;
+}
+
+.route-stop-note {
+  font-style: italic;
+}
+
+.route-stop-source {
+  font-size: 12px;
+}
+
+@media (min-width: 900px) {
+  .route-layout {
+    grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .route-map-column {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 16px;
+  }
+
+  .route-stops {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }

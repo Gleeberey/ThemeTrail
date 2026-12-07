@@ -1,0 +1,12 @@
+node_modules/
+dist/
+backend/
+database/
+e2e/
+test-results/
+playwright-report/
+coverage/
+.git/
+.env
+.env.*
+!.env.example

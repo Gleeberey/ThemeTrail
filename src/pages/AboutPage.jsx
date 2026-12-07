@@ -3,7 +3,7 @@ import '../App.css'
 function AboutPage() {
   return (
     <div className="app">
-      <main className="container">
+      <main className="container" id="main" tabIndex={-1}>
         <section className="hero">
           <div className="hero-content">
             <span className="eyebrow">

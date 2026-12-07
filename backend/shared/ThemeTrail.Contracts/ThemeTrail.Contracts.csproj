@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Message contracts shared by the services. Data shapes and names only: no business logic. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ThemeTrail.Contracts</RootNamespace>
+  </PropertyGroup>
+
+</Project>

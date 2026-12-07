@@ -10,6 +10,11 @@ export default defineConfig([
     'public/mockServiceWorker.js',
     'playwright-report',
     'test-results',
+    'coverage',
+    'backend/TestResults',
+    'backend/**/TestResults',
+    'backend/**/bin',
+    'backend/**/obj',
   ]),
   {
     files: ['**/*.{js,jsx}'],

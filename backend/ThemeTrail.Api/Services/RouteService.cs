@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.DTOs;
@@ -41,6 +42,14 @@ public class RouteService : IRouteService
             route.Theme.Icon,
             route.ImageUrl,
             route.DurationMinutes,
+            route.DistanceMeters,
+            route.ImageLicense == null || route.ImageSourceUrl == null
+                ? null
+                : new ImageAttributionDto(
+                    route.ImageAuthor,
+                    route.ImageLicense,
+                    route.ImageLicenseUrl,
+                    route.ImageSourceUrl),
             route.RoutePlaces
                 .OrderBy(routePlace => routePlace.VisitOrder)
                 .Select(routePlace => new RoutePlaceDto(
@@ -52,7 +61,16 @@ public class RouteService : IRouteService
                     routePlace.Place.ImageAlt,
                     routePlace.Place.Latitude,
                     routePlace.Place.Longitude,
-                    routePlace.VisitOrder))
+                    routePlace.VisitOrder,
+                    routePlace.Place.SourceUrl,
+                    routePlace.Place.WikidataId,
+                    routePlace.Place.ImageLicense == null || routePlace.Place.ImageSourceUrl == null
+                        ? null
+                        : new ImageAttributionDto(
+                            routePlace.Place.ImageAuthor,
+                            routePlace.Place.ImageLicense,
+                            routePlace.Place.ImageLicenseUrl,
+                            routePlace.Place.ImageSourceUrl)))
                 .ToList()));
     }
 
@@ -125,7 +143,50 @@ public class RouteService : IRouteService
             .AsNoTracking()
             .Where(route => route.Id == id);
 
-        return await ProjectRoutes(query)
+        var route = await ProjectRoutes(query)
             .SingleOrDefaultAsync(cancellationToken);
+        if (route is null) return null;
+
+        // The path is large: it is loaded for the detail view only, never for the list.
+        var stored = await query
+            .Select(r => new { r.WalkingPath, r.WalkingPathSource, r.WalkingPathAttribution })
+            .SingleAsync(cancellationToken);
+
+        return route with
+        {
+            Path = ToPathDto(
+                stored.WalkingPath,
+                stored.WalkingPathSource,
+                stored.WalkingPathAttribution,
+                route.DistanceMeters,
+                route.DurationMinutes)
+        };
+    }
+
+    /// <summary>Maps the stored jsonb polyline to the API contract; null when the route has no path.</summary>
+    public static RoutePathDto? ToPathDto(
+        string? walkingPath,
+        string? source,
+        string? attribution,
+        int? distanceMeters,
+        int? durationMinutes)
+    {
+        if (string.IsNullOrWhiteSpace(walkingPath) || source is null || attribution is null)
+        {
+            return null;
+        }
+
+        var coordinates = JsonSerializer.Deserialize<double[][]>(walkingPath);
+        if (coordinates is null || coordinates.Length < 2)
+        {
+            return null;
+        }
+
+        return new RoutePathDto(
+            coordinates,
+            distanceMeters ?? 0,
+            durationMinutes ?? 0,
+            source,
+            attribution);
     }
 }

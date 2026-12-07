@@ -11,13 +11,13 @@ public sealed class RequestLoggingMiddleware(
     {
         var startTimestamp = Stopwatch.GetTimestamp();
 
-        var traceId = Activity.Current?.Id
-            ?? context.TraceIdentifier;
+        var traceId = ForLog(Activity.Current?.Id
+            ?? context.TraceIdentifier);
 
-        var correlationId =
-            CorrelationIdMiddleware.GetCorrelationId(context);
+        var correlationId = ForLog(
+            CorrelationIdMiddleware.GetCorrelationId(context));
 
-        var method = context.Request.Method;
+        var method = ForLog(context.Request.Method);
 
         var route = (context.GetEndpoint() as RouteEndpoint)
             ?.RoutePattern.RawText ?? "Unmatched";
@@ -77,4 +77,12 @@ public sealed class RequestLoggingMiddleware(
             traceId,
             correlationId);
     }
+
+    /// <summary>
+    /// Values that may originate from the request (method, trace and correlation ids) are validated upstream;
+    /// line breaks are removed here as well so that no request can forge additional log entries.
+    /// </summary>
+    internal static string? ForLog(string? value)
+        => value?.Replace("\r", string.Empty, StringComparison.Ordinal)
+            .Replace("\n", string.Empty, StringComparison.Ordinal);
 }

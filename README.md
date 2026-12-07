@@ -1,236 +1,307 @@
 # ThemeTrail
 
-ThemeTrail is a web application for discovering thematic walking routes in different cities. The current frontend prototype focuses on Vilnius.
+ThemeTrail is a web application for discovering thematic walking routes in European cities. A user picks a
+city and a theme (history, architecture, heritage, …) and gets a route with places in visiting order,
+descriptions, licensed photographs, an interactive map and a real pedestrian path along the streets.
+
+The project is the diploma project of Hleb Hramiaka at the European Humanities University (EHU).
 
 ## Current Status
 
-- **Frontend:** React single-page application with routing, theme selection, route catalog, route details, search, sorting, route-preference form, loading and error states, and a mock HTTP API.
-- **Database:** local PostgreSQL relational schema, initial dataset, integrity rules, views, administrative procedure, restricted application role and SQL tests.
-- **Backend:** implemented on the `feature/backend` branch (not yet merged to `develop` or `main`): ASP.NET Core Web API (.NET 10) with EF Core 10 and Npgsql (Database First). It provides eight REST endpoints: `GET /api/cities`, `GET /api/themes`, `GET /api/themes/{slug}`, `GET /api/routes` (with `cityId`, `themeId`, `search` and `sort`), `GET /api/routes/{id}`, `GET /api/places`, `GET /api/places/{id}` and `POST /api/routes/recommendations`. It also includes Problem Details errors, structured JSON logging with a correlation ID, CORS, health checks (`/health/live`, `/health/ready`), OpenAPI and Scalar in Development, and security hardening.
-- **Deployment:** public deployment is pending.
-- **Pending:** automated backend tests and coverage (Stage 5), frontend integration with the backend, and deployment.
+| Area | Status |
+| --- | --- |
+| Catalogue | 10 cities, 30 thematic routes (3 per city), 144 curated places, 87.6 km of precomputed walking paths |
+| Frontend | React SPA connected to the real REST API (the mock API is opt-in for development and tests only) |
+| Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
+| Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
+| Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
+| Automated tests | 496 backend tests (unit + Testcontainers integration), 94 Vitest tests, 18 Playwright tests, Postman suite, k6 load test |
+| Code coverage | Backend: 93.7 % lines, 87.6 % branches · Frontend: 95.8 % lines, 89.2 % branches (CI gate: 80 %) |
+| CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
+| Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
 
-Route preferences can be configured and saved in the current frontend, but they do not yet generate personalized itineraries. The frontend still uses the mock API; its integration with the backend is a later stage.
+Figures were measured on December 7, 2026 (see [Software Testing](#software-testing)).
+
+## Implemented Features
+
+- City and theme selection, route catalogue with search and sorting, route details page.
+- Interactive map (Leaflet + OpenStreetMap) with numbered markers in visiting order, popups, list ↔ map
+  synchronisation and real walking paths.
+- Route recommendations ranked by the selected themes, available time and walking preference.
+- Place cards with photographs from Wikimedia Commons, each with author, licence and source link.
+- Loading, empty and error states; a global error boundary; accessible markup (WCAG 2.1 AA checks with axe-core).
+- Responsive layout for phone, tablet and desktop.
+- Operator endpoint that refreshes a city's catalogue asynchronously through the enrichment service.
 
 ## Technology Stack
 
 | Area | Technologies |
-|---|---|
-| Frontend | React, JavaScript, Vite, CSS, React Router, Zustand |
-| Mock API | Mock Service Worker (MSW) |
-| Frontend testing | Vitest, React Testing Library, Playwright |
-| Code quality | ESLint, Prettier |
-| Database | PostgreSQL 17, SQL, PL/pgSQL, pgAdmin 4 |
-| Backend | C#, ASP.NET Core Web API (.NET 10), EF Core 10, Npgsql, Scalar/OpenAPI |
-| Version control | Git, GitHub |
+| --- | --- |
+| Frontend | React 19, Vite, React Router, Zustand, Leaflet / react-leaflet, CSS |
+| Backend | C#, ASP.NET Core Web API (.NET 10), EF Core 10 (Database First), Npgsql, OpenAPI + Scalar |
+| Data | PostgreSQL 17, SQL / PL/pgSQL; Wikidata, Wikimedia Commons, OpenStreetMap, FOSSGIS OSRM (import time only) |
+| Messaging and caching | RabbitMQ 4.4, Redis 7.4 |
+| Observability | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Alertmanager, node-exporter |
+| Containers | Docker, Docker Compose, Caddy (web server and reverse proxy) |
+| Testing | xUnit, NSubstitute, Testcontainers, Coverlet, ReportGenerator, Vitest, React Testing Library, Playwright, axe-core, Postman/Newman, k6 |
+| CI/CD and quality | GitHub Actions, GitHub Container Registry, CodeQL, ESLint, Prettier, `dotnet format` |
 
-## Documentation
+## System Architecture
 
-- [Frontend documentation](docs/frontend.md) — architecture, user flow, routing, state management, API contract, error handling and tests.
-- [Database documentation](docs/database.md) — ER diagram, data dictionary, normalization, constraints, indexes, views, procedure, security, testing and reproducible setup.
-- [Backend documentation](docs/backend.md)
-
-## Frontend Setup
-
-Install Node.js and npm before running the frontend. Clone the repository and install dependencies:
-
-```bash
-git clone https://github.com/Gleeberey/ThemeTrail.git
-cd ThemeTrail
-npm install
+```mermaid
+flowchart LR
+    B[Browser] -->|HTTP/HTTPS| C[Caddy<br/>SPA + reverse proxy]
+    C -->|/api| A[ThemeTrail API<br/>ASP.NET Core]
+    A -->|EF Core| P[(PostgreSQL)]
+    A <-->|read-through cache| R[(Redis)]
+    A -->|CatalogRefreshRequested| Q[[RabbitMQ]]
+    Q --> E[Enrichment Service]
+    E -->|CatalogUpdated| Q
+    Q -->|invalidate city cache| A
+    E -->|import, importer role| P
+    E -.->|fetch| X[Wikidata · Commons · OSRM]
+    A & E -.->|OTLP| O[OpenTelemetry Collector]
+    O --> M[Prometheus · Tempo · Loki] --> G[Grafana]
+    M --> AM[Alertmanager]
 ```
 
-On Windows PowerShell, if npm scripts are restricted, use `npm.cmd install` instead.
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-The application is normally available at `http://localhost:5173/`.
-
-### Build, Preview and Lint
-
-```bash
-npm run build
-npm run preview
-npm run lint
-```
-
-On Windows PowerShell:
-
-```powershell
-npm.cmd run build
-npm.cmd run preview
-npm.cmd run lint
-```
-
-The production preview normally runs at `http://localhost:4173/`. The mock API is enabled by default for development and production preview. Set `VITE_USE_MOCK_API=false` when the real backend is ready and the API configuration is updated.
-
-## Backend Setup
-
-Prerequisites: .NET SDK 10 and PostgreSQL with the database set up as described in [Database Setup](#database-setup).
-
-Configure the connection string with User Secrets (placeholder shown; never commit credentials):
-
-```bash
-dotnet user-secrets set "ConnectionStrings:ThemeTrailDatabase" "<connection string for themetrail_app>" --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj
-```
-
-In production, the connection string is supplied through the environment variable `ConnectionStrings__ThemeTrailDatabase`.
-
-Restore tools and packages, then run the API:
-
-```bash
-dotnet tool restore
-dotnet restore backend/ThemeTrail.Api/ThemeTrail.Api.csproj
-dotnet run --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj --launch-profile https
-```
-
-The API is available at `https://localhost:7025` (HTTP on port 5198 redirects to HTTPS). In Development, Scalar is available at `https://localhost:7025/scalar/v1` and the OpenAPI document at `https://localhost:7025/openapi/v1.json`. If the HTTPS development certificate is not trusted, run `dotnet dev-certs https --trust`.
-
-See the [backend documentation](docs/backend.md) for details.
-
-## Frontend Architecture
-
-### SPA and Routing
-
-React Router provides client-side navigation:
-
-| Path | Page |
-|---|---|
-| `/` | Home |
-| `/routes` | Route catalog |
-| `/routes/:themeId` | Route details |
-| `/about` | About |
-
-Reusable components include `Header`, `Footer`, `ThemeSelector`, `PlaceCard`, `RoutePlannerForm`, `RouteFilters` and `ErrorBoundary`.
-
-### State Management and Forms
-
-Zustand stores global route preferences in `src/store/routePreferencesStore.js`, including theme, city, duration and start point. Page-specific React state manages loading, errors, validation, search and sorting. The route form supports controlled inputs and validation; route personalization based on these inputs remains future work.
-
-### Service Layer and Mock API
-
-`src/services/routeService.js` centralizes HTTP requests. MSW intercepts requests using `src/mocks/handlers.js`, `src/mocks/browser.js` and `public/mockServiceWorker.js`.
-
-```text
-GET /api/themes
-GET /api/themes/:themeId
-```
-
-The current mock `themeId` is a numeric index into prototype data, not a PostgreSQL identifier. The contract will be aligned with the real backend before integration.
-
-The catalog and details pages support loading, empty and request error states. The route page distinguishes HTTP 401, 403, 404, 500 and network errors. An Error Boundary provides a fallback for unexpected rendering failures.
+Only the web container is published. PostgreSQL, Redis, RabbitMQ and the API stay on internal Docker networks.
 
 ## Database
 
-The local PostgreSQL database is named `themetrail` and currently includes five tables: `cities`, `themes`, `routes`, `places` and `route_places`.
+PostgreSQL 17 schema in third normal form: `cities`, `themes`, `routes`, `places` (including image licence and source
+columns), `route_places`, and `processed_message` for idempotent message handling. The database has primary and foreign
+keys, UNIQUE and CHECK constraints, indexes, integrity triggers, views and an administrative procedure.
 
-The initial catalog contains one city, three themes, three routes and twelve places, with twelve route-place links. It supports multiple cities and reusable places without duplicating their descriptive records.
+Two least-privilege roles are used: `themetrail_app` for the API (read access) and `themetrail_importer` for
+imports (no DELETE and no DDL). The initial scripts are in [`database/`](database). Versioned migrations with
+their own SQL tests are in [`database/migrations/`](database/migrations).
 
-The database includes primary and foreign keys, UNIQUE and CHECK constraints, two explicit indexes, two integrity functions, three triggers, two SQL views, one administrative stored procedure and a read-only application login (`themetrail_app`). The stored password verifier format for both local login roles was verified as SCRAM-SHA-256.
+Details: [database documentation](docs/database.md).
 
-### Database Setup
+## Backend
 
-PostgreSQL 17 and a SQL client such as pgAdmin 4 are required for database development. The frontend mock API can be used without installing PostgreSQL.
+Layered ASP.NET Core API (controllers → services → EF Core) in [`backend/ThemeTrail.Api`](backend/ThemeTrail.Api).
 
-For a fresh local database, create `themetrail` and run the following scripts as an administrator, in this order:
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/cities` | Cities in the catalogue |
+| `GET /api/themes`, `GET /api/themes/{slug}` | Themes |
+| `GET /api/routes`, `GET /api/routes/{id}` | Routes (filter by `cityId`, `themeId`, `search`, `sort`); route details with places and walking path |
+| `GET /api/places`, `GET /api/places/{id}` | Places |
+| `POST /api/routes/recommendations` | Ranked route recommendations |
+| `POST /api/admin/catalog/{cityId}/refresh` | Asynchronous catalogue refresh (requires `X-Admin-Key`, rate-limited) |
+| `GET /health/live`, `GET /health/ready` | Liveness and readiness |
 
-```text
-1. database/schema.sql
-2. database/seed.sql
-3. database/integrity.sql
-4. database/access_control.sql
-5. database/views.sql
-6. database/procedures.sql
-```
+Cross-cutting concerns:
 
-The access-control script assumes the application role does not already exist. Configure its password separately; never commit credentials. If the role already exists, review and apply the database-specific grants as described in the [database setup instructions](docs/database.md#17-database-setup-and-reproduction). The initial schema and seed scripts are not migrations and must not be blindly repeated on a populated database.
+- RFC 9457 Problem Details for every error, including a correlation id.
+- Validation of all inputs.
+- JSON structured logs with `X-Correlation-Id`.
+- Security headers, a request body size limit and HSTS.
+- Admin access through ASP.NET Core authentication and authorization.
+- CORS.
+- OpenAPI with the Scalar UI (Development).
 
-## Testing
+Details: [backend documentation](docs/backend.md).
 
-### Frontend
+## Frontend
 
-Run Vitest and Playwright:
+React SPA in [`src/`](src) with the pages `/`, `/routes`, `/routes/:routeId` and `/about`.
+
+- [`src/services/apiClient.js`](src/services/apiClient.js) talks to the real API. It is configured with
+  `VITE_API_BASE_URL`; an empty value means the same origin, for example behind Caddy.
+- Mock Service Worker is loaded only when `VITE_USE_MOCK_API=true`. Production builds do not include it.
+
+Details: [frontend documentation](docs/frontend.md).
+
+## Interactive Maps
+
+The route page shows a Leaflet map with OpenStreetMap tiles:
+
+- Numbered, labelled markers in visiting order.
+- Popups with place details, kept in sync with the place list.
+- The walking path of the route.
+
+Walking paths are computed once during import with the FOSSGIS OSRM foot profile and stored in the database,
+so the running site does not depend on a routing service. A route without a computed path is drawn as a dashed
+line labelled as approximate.
+
+Map data © OpenStreetMap contributors (ODbL). Photographs are from Wikimedia Commons, with individual licences
+shown in the UI. Place data comes from Wikidata (CC0).
+
+## Microservices
+
+| Service | Responsibility |
+| --- | --- |
+| ThemeTrail API ([`backend/ThemeTrail.Api`](backend/ThemeTrail.Api)) | Public REST API, caching, publishing refresh commands, invalidating the cache on `CatalogUpdated` |
+| Catalog Enrichment Service ([`backend/services/ThemeTrail.EnrichmentService`](backend/services/ThemeTrail.EnrichmentService)) | Consumes refresh commands. It re-fetches one city from Wikidata, Commons and OSRM, validates it, imports it in one transaction and publishes `CatalogUpdated` |
+| Data Importer CLI ([`backend/tools/ThemeTrail.DataImporter`](backend/tools/ThemeTrail.DataImporter)) | `fetch` → `paths` → `validate` → `import` pipeline that builds the catalogue reproducibly |
+
+The services share only message contracts ([`backend/shared/ThemeTrail.Contracts`](backend/shared/ThemeTrail.Contracts)).
+They are built, configured and deployed independently.
+
+## RabbitMQ
+
+- **Exchanges:** `themetrail.commands` (direct), `themetrail.events` (topic) and `themetrail.dlx` (dead letters).
+- **Delivery:**
+  - Persistent messages with publisher confirms.
+  - Manual acknowledgements with prefetch 1.
+  - Retry with an attempt counter (up to 3 attempts).
+- **Dead-letter queues:** a poison message goes to its dead-letter queue immediately.
+- **Idempotency:** the message id is stored in `processed_message` in the same transaction as the import, so a
+  redelivered command does not import twice. It only re-announces `CatalogUpdated`.
+- **Tracing:** `traceparent` and `x-correlation-id` are propagated in message headers, so one request can be
+  followed across both services.
+
+## Redis
+
+Read-through caching decorators wrap the catalogue services. They are enabled only when Redis is configured.
+
+- **Keys** are versioned per city (`tt:v1:{scope}:g{generation}:{name}`). `CatalogUpdated` increments the
+  city's generation counter, which invalidates its cached entries without scanning keys.
+- **Limits:** a 10-minute TTL and a 250 ms command timeout.
+- **Failure handling:** if Redis is unavailable, the API serves data from PostgreSQL and readiness reports
+  `Degraded` with HTTP 200.
+- **Metrics:** hits, misses, errors and invalidations.
+
+## Docker Compose
 
 ```bash
-npx vitest run
-npx playwright test
+cp compose.env.example .env        # set every password and the admin key
+docker compose up -d --build --wait
+# optional monitoring stack
+docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d --build --wait
 ```
 
-Windows PowerShell:
+- **Services:** `db`, `importer` (one-shot catalogue import), `api`, `web` (Caddy), `redis`, `rabbitmq` and
+  `enrichment`.
+- **Runtime settings:** every service has health checks, CPU and memory limits and restart policies. Data is
+  kept on named volumes.
+- **Secrets:** they come only from `.env`, which is git-ignored. The template is
+  [`compose.env.example`](compose.env.example).
+- **Production overlay:** [`deploy/docker-compose.prod.yml`](deploy/docker-compose.prod.yml) uses GHCR images
+  with an immutable `IMAGE_TAG` (`sha-<commit>`). It never uses `latest`.
+- **Local addresses:**
 
-```powershell
-npx.cmd vitest run
-npx.cmd playwright test
+  | Tool | Address |
+  | --- | --- |
+  | Website | `http://localhost` (`HTTP_PORT`) |
+  | Grafana | `http://127.0.0.1:3000` |
+  | Prometheus | `http://127.0.0.1:9090` |
+  | Alertmanager | `http://127.0.0.1:9093` |
+  | RabbitMQ management | `http://127.0.0.1:15672` |
+
+## Monitoring and Observability
+
+- **Telemetry:** OpenTelemetry SDKs in both services export traces, metrics and logs to the
+  [OpenTelemetry Collector](deploy/observability/otel-collector/config.yaml).
+- **Storage:** Prometheus stores the metrics, Tempo the distributed traces and Loki the logs.
+- **Grafana:** datasources and the "ThemeTrail overview" dashboard are provisioned automatically. The
+  dashboard shows request rate, latency percentiles, error ratio, CPU and memory, cache hit ratio, RabbitMQ
+  queue depth and service readiness.
+- **Alerting:** [alert rules](deploy/observability/prometheus/alerts.yml) cover service readiness, error rate,
+  latency, cache errors, dead-lettered messages, queue backlog, scrape targets and host resources. Alertmanager
+  routes the alerts. Notification delivery, for example to Telegram, still has to be configured with a token.
+
+## Software Testing
+
+| Suite | Tool | Location | Last result (Dec 7, 2026) |
+| --- | --- | --- | --- |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 153 passed |
+| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 129 passed |
+| Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
+| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 159 passed |
+| SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 94 passed |
+| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 12 desktop + 6 mobile/tablet passed |
+| API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 20 requests, 87 assertions passed |
+| Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis |
+
+Run locally:
+
+```bash
+# Backend: build with warnings as errors, format check, vulnerable packages, all tests, coverage ≥ 80 %
+pwsh backend/scripts/Invoke-QualityGate.ps1 -MinimumLineCoverage 80 -MinimumBranchCoverage 80
+# Frontend
+npm ci && npm run lint && npx vitest run --coverage && npm run build && npx playwright test
+# API suite against a running stack
+docker run --rm -v "$PWD/tests/api:/etc/newman" postman/newman:6-alpine run ThemeTrail.postman_collection.json \
+  -e local.postman_environment.json --env-var baseUrl=http://host.docker.internal
 ```
 
-If Playwright browser binaries are not installed, run `npx playwright install` (or `npx.cmd playwright install` on Windows PowerShell).
+Docker must be running for the backend integration tests (Testcontainers).
 
-Vitest covers theme selection, route preferences, filtering and route-page error handling. Playwright covers theme selection and successful route-form submission. The most recent confirmed frontend results (December 3, 2026) were 11/11 Vitest tests and 2/2 Playwright tests, with successful lint, production build and production preview checks.
+## Code Coverage
 
-### Backend
+| Component | Lines | Branches | Tool |
+| --- | --- | --- | --- |
+| Backend (all projects, merged) | 93.7 % | 87.6 % | Coverlet + ReportGenerator |
+| Frontend | 95.8 % | 89.2 % | Vitest (v8) |
 
-With the API running, the scripted HTTP regression checks can be executed:
+CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
+`backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/Invoke-RegressionChecks.ps1
+## CI/CD
+
+Pipeline: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ·
+runs: [GitHub Actions](https://github.com/Gleeberey/ThemeTrail/actions)
+
+1. **Backend quality gate:**
+   - Release build with warnings as errors, `dotnet format` and a vulnerable-package check.
+   - All tests, with Testcontainers.
+   - Coverage gate.
+2. **Frontend quality gate:**
+   - ESLint, Prettier and Vitest with a coverage gate.
+   - Production build, `npm audit` and Playwright.
+3. **CodeQL** static analysis for C# and JavaScript/TypeScript.
+4. **Container images:**
+   - Builds the API, web, importer and enrichment images.
+   - Runs a Compose smoke test of the whole stack: health, catalogue, admin endpoint and the Postman suite.
+   - Pushes to GHCR from `main` and `develop`.
+5. **Deploy to production:** deploys over SSH with an immutable image tag, followed by a health check.
+   This job is disabled until a server exists.
+
+## Local Installation and Running
+
+**Full stack:** Docker Desktop is required. See [Docker Compose](#docker-compose).
+
+**Development mode:** requires Node.js 22+, the .NET SDK 10 and PostgreSQL 17.
+
+```bash
+git clone https://github.com/Gleeberey/ThemeTrail.git && cd ThemeTrail
+npm install
+npm run dev                         # http://localhost:5173
+# API (connection string via User Secrets, never committed)
+dotnet user-secrets set "ConnectionStrings:ThemeTrailDatabase" "<connection string>" --project backend/ThemeTrail.Api
+dotnet run --project backend/ThemeTrail.Api --launch-profile https   # Scalar: https://localhost:7025/scalar/v1
 ```
 
-The most recent confirmed result (December 7, 2026) was 55/55 checks passed. This is a scripted HTTP regression, not a unit or integration test suite, and it provides no coverage measurement. The dependency audit (NuGet packages including transitive dependencies, and npm with `--omit=dev`) was clean on December 7, 2026.
+To develop the frontend without a backend, set `VITE_USE_MOCK_API=true`.
 
-### Database
+## Documentation
 
-After database setup, run `database/queries.sql` for demonstration queries and execute the five SQL test scripts in a development database as an administrator. The scripts use transactions and ROLLBACK to avoid persisting test row changes.
+- [Backend documentation](docs/backend.md): architecture, endpoints, error handling, security, logging.
+- [Database documentation](docs/database.md): ER diagram, data dictionary, constraints, roles, setup.
+- [Frontend documentation](docs/frontend.md): architecture, routing, state, API client, tests.
+- API reference: the OpenAPI document and the Scalar UI at `/scalar/v1` (Development).
 
-| SQL test suite | Confirmed result (December 4, 2026) |
-|---|---:|
-| Integrity | 8/8 |
-| Constraints | 7/7 |
-| Access control | 5/5 |
-| Views | 4/4 |
-| Stored procedure | 10/10 |
-| **Total** | **34/34** |
+## Known Limitations
 
-Additional manual checks confirmed five demonstration queries, both views, independent application-role access and the password-verifier format. These are separate from the automated test count.
+- **Home page:** its hero section still shows static prototype content for Vilnius.
+- **Catalogue data:** some place addresses and Russian descriptions are still being verified against sources.
+- **Microservices:** two services only (API and enrichment); there is no dedicated API gateway.
+- **Static analysis:** CodeQL is used instead of SonarQube.
+- **Alerts:** notifications are not connected to a channel yet.
 
-Across the two development stages, 13 frontend and 34 database test cases have passed in their respective last confirmed runs. This is not a single combined test run, a coverage percentage, or evidence of complete application integration. Automated backend tests and coverage, integration and production testing remain pending.
+## Production Deployment Status
 
-## Project Structure
+ThemeTrail is **not publicly deployed yet**. Already prepared:
 
-```text
-ThemeTrail/
-├── backend/
-│   ├── ThemeTrail.Api/    ASP.NET Core Web API
-│   └── scripts/           Regression check scripts
-├── database/          PostgreSQL setup, queries and tests
-├── docs/              Technical documentation
-├── e2e/               Playwright tests
-├── public/            Static assets and mock service worker
-├── src/
-│   ├── components/    Reusable UI components
-│   ├── data/          Prototype catalog
-│   ├── mocks/         Mock HTTP API
-│   ├── pages/         Application pages
-│   ├── services/      API service layer
-│   └── store/         Global route preferences
-└── README.md
-```
+- The production Compose overlay.
+- Automatic HTTPS through Caddy, enabled by setting a domain in `SITE_ADDRESS`.
+- GHCR image publishing.
+- The SSH deployment job.
 
-## Planned Integration and Development
-
-```mermaid
-flowchart TD
-    A[React Frontend] --> B[Frontend Service Layer]
-    B --> C[ASP.NET Core Web API]
-    C --> D[EF Core / Npgsql]
-    D --> E[PostgreSQL]
-```
-
-The backend is implemented; the frontend still uses the mock API. The next development stages are automated backend tests, frontend integration with the backend, deployment, data expansion and map integration.
-
-The initial expansion target is ten cities, with further expansion depending on project scope and time. Geographic coordinates and realistic route durations are not yet populated, and some image references remain temporary. These are planned improvements rather than completed functionality.
-
-Database, backend and frontend changes are maintained through Git feature branches, `develop` and `main`. Future database migrations will be versioned and tested separately from initial setup scripts.
+Still to be done once a server is available: the public URL, HTTPS, the first continuous-deployment run and
+production monitoring.
