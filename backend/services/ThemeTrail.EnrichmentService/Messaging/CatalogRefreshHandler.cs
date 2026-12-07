@@ -63,13 +63,16 @@ public sealed class CatalogRefreshHandler(
             timeout.CancelAfter(options.Value.ProcessingTimeout);
 
             var result = await processor.ProcessAsync(command, timeout.Token);
-            if (result is ProcessingResult.Updated updated)
+            var announced = result switch
             {
-                await PublishUpdatedAsync(updated.Event, correlationId, headers, stopping);
-                logger.LogInformation(
-                    "City {CityId} refreshed: {Routes} routes and {Places} places changed.",
-                    updated.Event.CityId, updated.Event.RoutesChanged, updated.Event.PlacesChanged);
-            }
+                ProcessingResult.Updated u => u.Event,
+                ProcessingResult.Duplicate d => d.Event,
+                _ => throw new InvalidOperationException("Unknown processing result."),
+            };
+            await PublishUpdatedAsync(announced, correlationId, headers, stopping);
+            logger.LogInformation(
+                "City {CityId} announced: {Routes} routes and {Places} places changed.",
+                announced.CityId, announced.RoutesChanged, announced.PlacesChanged);
             return HandlingOutcome.Ack;
         }
         catch (OperationCanceledException) when (stopping.IsCancellationRequested)

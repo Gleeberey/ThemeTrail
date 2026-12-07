@@ -6,8 +6,11 @@ namespace ThemeTrail.EnrichmentService.Processing;
 
 public abstract record ProcessingResult
 {
-    /// <summary>The message id was handled before: acknowledge without doing any work.</summary>
-    public sealed record Duplicate : ProcessingResult;
+    /// <summary>
+    /// The message id was handled before: nothing is imported again, but <see cref="Event"/> is re-announced
+    /// so that a crash between commit and publish is repaired by redelivery. The event carries zero changes.
+    /// </summary>
+    public sealed record Duplicate(CatalogUpdated Event) : ProcessingResult;
 
     /// <summary>The city was refreshed; <see cref="Event"/> must be published.</summary>
     public sealed record Updated(CatalogUpdated Event) : ProcessingResult;
@@ -25,8 +28,8 @@ public sealed class CatalogRefreshProcessor(
     {
         if (await store.IsProcessedAsync(command.MessageId, ct))
         {
-            logger.LogInformation("Message {MessageId} was already processed; skipping.", command.MessageId);
-            return new ProcessingResult.Duplicate();
+            logger.LogInformation("Message {MessageId} was already processed; re-announcing.", command.MessageId);
+            return new ProcessingResult.Duplicate(Reannounce(command));
         }
 
         var city = await store.FindCityAsync(command.CityId, ct)
@@ -57,7 +60,12 @@ public sealed class CatalogRefreshProcessor(
         catch (DuplicateMessageException)
         {
             logger.LogInformation("Message {MessageId} was processed concurrently; rolled back.", command.MessageId);
-            return new ProcessingResult.Duplicate();
+            return new ProcessingResult.Duplicate(Reannounce(command));
         }
     }
+
+    // RoutesChanged = PlacesChanged = 0 means "already applied, re-announced". Subscribers only invalidate
+    // their cache for the city, which is idempotent.
+    private CatalogUpdated Reannounce(CatalogRefreshRequested command) =>
+        new(Guid.NewGuid(), command.MessageId, command.CityId, 0, 0, time.GetUtcNow());
 }

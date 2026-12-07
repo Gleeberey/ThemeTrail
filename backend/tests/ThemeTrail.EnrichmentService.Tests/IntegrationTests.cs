@@ -73,7 +73,7 @@ public sealed class CatalogRefreshIntegrationTests(IntegrationEnvironment env) :
     }
 
     [Fact]
-    public async Task A_duplicate_message_id_is_acknowledged_without_a_second_import()
+    public async Task A_duplicate_message_id_is_re_announced_without_a_second_import()
     {
         var source = new ScriptedCatalogSource(_ => NewCatalog());
         Start(source);
@@ -84,20 +84,26 @@ public sealed class CatalogRefreshIntegrationTests(IntegrationEnvironment env) :
         var sentinel = Guid.NewGuid();
         await env.PublishCommandAsync(sentinel);
 
-        // Messages are handled in order (prefetch 1), so two events mean the duplicate was already consumed.
+        // Messages are handled in order (prefetch 1): the original, the duplicate, then the sentinel.
         var first = ReadEvent(await env.WaitForMessageAsync(IntegrationEnvironment.EventsTestQueue));
-        var second = ReadEvent(await env.WaitForMessageAsync(IntegrationEnvironment.EventsTestQueue));
+        var again = ReadEvent(await env.WaitForMessageAsync(IntegrationEnvironment.EventsTestQueue));
+        var last = ReadEvent(await env.WaitForMessageAsync(IntegrationEnvironment.EventsTestQueue));
 
         Assert.Equal(duplicate, first.CausationId);
-        Assert.Equal(sentinel, second.CausationId);
-        Assert.Equal(2, source.Calls);
+        Assert.Equal(3, first.PlacesChanged);
+        Assert.Equal(duplicate, again.CausationId);
+        Assert.NotEqual(first.MessageId, again.MessageId);
+        Assert.Equal(0, again.RoutesChanged);
+        Assert.Equal(0, again.PlacesChanged);
+        Assert.Equal(sentinel, last.CausationId);
+        Assert.Equal(2, source.Calls); // the duplicate did not fetch or import again
         Assert.Equal(1, await env.CountProcessedAsync(duplicate));
         Assert.Null(await env.Channel.BasicGetAsync(IntegrationEnvironment.EventsTestQueue, autoAck: true));
         Assert.Null(await env.Channel.BasicGetAsync(MessagingTopology.CatalogRefreshDeadLetterQueue, autoAck: true));
     }
 
     [Fact]
-    public async Task An_already_recorded_message_id_does_no_work()
+    public async Task An_already_recorded_message_id_is_only_re_announced()
     {
         var source = new ScriptedCatalogSource(_ => NewCatalog());
         Start(source);
@@ -108,6 +114,9 @@ public sealed class CatalogRefreshIntegrationTests(IntegrationEnvironment env) :
         var sentinel = Guid.NewGuid();
         await env.PublishCommandAsync(sentinel);
 
+        var announced = ReadEvent(await env.WaitForMessageAsync(IntegrationEnvironment.EventsTestQueue));
+        Assert.Equal(recorded, announced.CausationId);
+        Assert.Equal(0, announced.PlacesChanged);
         Assert.Equal(sentinel, ReadEvent(await env.WaitForMessageAsync(IntegrationEnvironment.EventsTestQueue)).CausationId);
         Assert.Equal(1, source.Calls);
     }

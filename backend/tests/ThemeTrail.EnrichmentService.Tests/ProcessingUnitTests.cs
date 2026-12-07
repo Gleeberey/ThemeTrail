@@ -31,13 +31,18 @@ public class CatalogRefreshProcessorTests
     }
 
     [Fact]
-    public async Task A_processed_message_is_skipped_without_any_work()
+    public async Task A_processed_message_is_re_announced_without_importing_again()
     {
         _store.IsProcessedAsync(_command.MessageId, Arg.Any<CancellationToken>()).Returns(true);
 
         var result = await Create().ProcessAsync(_command, CancellationToken.None);
 
-        Assert.IsType<ProcessingResult.Duplicate>(result);
+        var duplicate = Assert.IsType<ProcessingResult.Duplicate>(result);
+        Assert.Equal(_command.MessageId, duplicate.Event.CausationId);
+        Assert.NotEqual(_command.MessageId, duplicate.Event.MessageId);
+        Assert.Equal(5, duplicate.Event.CityId);
+        Assert.Equal(0, duplicate.Event.RoutesChanged);
+        Assert.Equal(0, duplicate.Event.PlacesChanged);
         await _source.DidNotReceiveWithAnyArgs().BuildAsync(default!, default);
         await _store.DidNotReceiveWithAnyArgs().ImportAsync(default!, default, default);
     }
@@ -101,7 +106,8 @@ public class CatalogRefreshProcessorTests
         _store.ImportAsync(catalog, _command.MessageId, Arg.Any<CancellationToken>())
             .ThrowsAsync(new DuplicateMessageException(_command.MessageId));
 
-        Assert.IsType<ProcessingResult.Duplicate>(await Create().ProcessAsync(_command, CancellationToken.None));
+        var result = Assert.IsType<ProcessingResult.Duplicate>(await Create().ProcessAsync(_command, CancellationToken.None));
+        Assert.Equal(0, result.Event.PlacesChanged);
     }
 }
 
@@ -156,12 +162,32 @@ public class CatalogRefreshHandlerTests
     }
 
     [Fact]
-    public async Task A_duplicate_is_acked_without_publishing()
+    public async Task A_duplicate_re_publishes_the_event_without_importing_and_acks()
     {
         _store.IsProcessedAsync(_command.MessageId, Arg.Any<CancellationToken>()).Returns(true);
 
         Assert.Equal(HandlingOutcome.Ack, await Create().HandleAsync(Body(), Properties(), CancellationToken.None));
-        await _publisher.DidNotReceiveWithAnyArgs().PublishAsync(default!, default!, default!, default, default!, default);
+        await _publisher.Received(1).PublishAsync(
+            MessagingTopology.EventsExchange, MessagingTopology.CatalogUpdatedRoutingKey, Arg.Any<byte[]>(),
+            Arg.Any<Guid>(), Arg.Any<IDictionary<string, object?>>(), Arg.Any<CancellationToken>());
+        await _store.DidNotReceiveWithAnyArgs().ImportAsync(default!, default, default);
+        await _source.DidNotReceiveWithAnyArgs().BuildAsync(default!, default);
+    }
+
+    [Fact]
+    public async Task A_failed_re_announcement_follows_the_retry_path()
+    {
+        _store.IsProcessedAsync(_command.MessageId, Arg.Any<CancellationToken>()).Returns(true);
+        _publisher.PublishAsync(
+                MessagingTopology.EventsExchange, Arg.Any<string>(), Arg.Any<byte[]>(), Arg.Any<Guid>(),
+                Arg.Any<IDictionary<string, object?>>(), Arg.Any<CancellationToken>())
+            .Returns(Task.FromException(new InvalidOperationException("broker nack")));
+
+        Assert.Equal(HandlingOutcome.Ack, await Create().HandleAsync(Body(), Properties(attempt: 1), CancellationToken.None));
+        await _publisher.Received(1).PublishAsync(
+            MessagingTopology.CommandsExchange, MessagingTopology.CatalogRefreshRequestedRoutingKey, Arg.Any<byte[]>(),
+            _command.MessageId, Arg.Is<IDictionary<string, object?>>(h => (int)h[MessagingTopology.AttemptHeader]! == 2),
+            Arg.Any<CancellationToken>());
     }
 
     [Fact]
