@@ -1,7 +1,9 @@
 # Data Expansion — Research Notes (work in progress)
 
-Status as of December 7, 2026. These notes record Wikidata items checked so far (label and coordinates were
-fetched from Wikidata). They are candidates for `routes.json`, not yet a validated dataset.
+Status as of December 7, 2026: **Stage 6 implemented on `feature/data-expansion`.** The candidates below were turned
+into `data/curation/routes.json` (10 cities, 30 routes, 144 places) and validated against Wikidata and Commons by
+`ThemeTrail.DataImporter` (`data/enriched/catalog.json`, 0 errors). See `docs/data-pipeline.md`. The remaining
+deliverables list at the end is kept for history; the sections below record the research that led to the dataset.
 
 ## Verified candidate QIDs
 
@@ -50,7 +52,24 @@ Not started: Rome, Paris, Vienna, Budapest, Riga.
   heritage → «Наследие и память». Route titles carry the city name.
 - `views.sql`: new columns can be appended to `v_route_details` / `v_route_catalog` keeping `security_invoker`.
 
-## Remaining deliverables
+## Status of the deliverables
+
+| Deliverable                                                   | Status                                                                  |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `docs/data-pipeline.md`                                       | Done                                                                    |
+| `database/migrations/001_*.sql` + tests, `002_importer_role`  | Done, applied and tested in Testcontainers and Docker (not on the real DB) |
+| `data/curation/routes.json`                                   | Done: Vilnius, Warsaw, Kraków, Prague, Berlin, Vienna, Budapest, Riga, Rome, Paris |
+| `backend/tools/ThemeTrail.DataImporter` + tests               | Done                                                                    |
+| Real `fetch` / `validate` runs, `data/enriched/catalog.json`  | Done on December 7, 2026: 144 places, all with coordinates and free images |
+| Applying migrations and import to the author's database       | Pending: needs backup and the author's approval (data-pipeline.md section 9) |
+
+Resolved findings: Q117604261 (ICE Kraków) has no coordinates, replaced by MOCAK (Q11787222) and Corpus Christi
+Basilica (Q2084317); Q12118147 has no P18, a CC BY 2.0 Commons file is set through `imageFile`; five places had only
+Free Art License images and use other free Commons files; Riga Ghetto (Q698342) has only approximate coordinates and
+was left out; Vilnius Wedding Palace stays a legacy, unmatched row. Items added beyond the original candidates were
+found with `wbgetentities` by Wikipedia title and `wbsearchentities`, then verified by `fetch`.
+
+## Remaining deliverables (original list)
 
 `docs/data-pipeline.md`; `database/migrations/001_multi_city_enrichment.sql` + tests; `002_importer_role.sql`;
 `data/curation/routes.json`; `backend/tools/ThemeTrail.DataImporter` + unit tests; real `fetch`/`validate` runs;

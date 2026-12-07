@@ -4,7 +4,7 @@
 
 ThemeTrail is a web application for discovering thematic walking routes in different cities. Its relational database stores cities, themes, routes, places of interest, and the recommended visiting order of places within each route.
 
-The database is an operational (OLTP) catalog, not an analytical warehouse. The initial dataset contains three routes in Vilnius. The model supports additional cities and routes without changing its core relationships.
+The database is an operational (OLTP) catalog, not an analytical warehouse. The initial dataset contained three routes in Vilnius. Stage 6 (migration 001 and the data importer, see [data-pipeline.md](data-pipeline.md)) grew the catalog to ten cities and 30 routes with verified, attributed data. The model supports additional cities and routes without changing its core relationships.
 
 **Implementation status (December 4, 2026):** the local PostgreSQL database, integrity rules, views, administrative procedure, access permissions and SQL tests have been implemented and verified. The frontend still uses a mock API; integration with the real backend and public deployment are pending.
 
@@ -135,11 +135,18 @@ All four entity identifiers are `INTEGER GENERATED ALWAYS AS IDENTITY` primary k
 | description      | TEXT         | NOT NULL        | Route description              |
 | image_url        | TEXT         | Nullable        | Route cover image reference    |
 | duration_minutes | INTEGER      | Nullable, CHECK | Estimated duration in minutes  |
+| distance_meters  | INTEGER      | Nullable, CHECK | Estimated walking distance (migration 001) |
+| image_author     | TEXT         | Nullable        | Cover image author (migration 001) |
+| image_license    | VARCHAR(100) | Nullable        | Cover image license short name (migration 001) |
+| image_license_url | TEXT        | Nullable        | Link to the license text (migration 001) |
+| image_source_url | TEXT         | Nullable        | Commons page of the cover image (migration 001) |
 
 - `fk_route_city`: references `cities(id)`, ON DELETE RESTRICT.
 - `fk_route_theme`: references `themes(id)`, ON DELETE RESTRICT.
 - `uq_route_slug`: UNIQUE (`city_id`, `slug`).
 - `chk_route_duration`: duration must be greater than zero when provided.
+- `chk_route_distance` (migration 001): distance must be greater than zero when provided.
+- `chk_route_image_attribution` (migration 001): a licensed image must have an image URL and a source page.
 
 ### 5.4. `places`
 
@@ -154,13 +161,20 @@ All four entity identifiers are `INTEGER GENERATED ALWAYS AS IDENTITY` primary k
 | longitude   | NUMERIC(9,6) | Nullable, CHECK | Longitude in decimal degrees           |
 | image_url   | TEXT         | Nullable        | Image reference                        |
 | image_alt   | VARCHAR(250) | Nullable        | Alternative image text                 |
-| source_url  | TEXT         | Nullable        | Reference source                       |
+| source_url  | TEXT         | Nullable        | Reference source (Wikipedia article or Wikidata page) |
+| wikidata_id | VARCHAR(20)  | Nullable, UNIQUE, CHECK | Wikidata QID, identity used by the importer (migration 001) |
+| image_author | TEXT        | Nullable        | Image author as stated on Commons (migration 001) |
+| image_license | VARCHAR(100) | Nullable      | License short name, for example CC BY-SA 4.0 (migration 001) |
+| image_license_url | TEXT   | Nullable        | Link to the license text (migration 001) |
+| image_source_url | TEXT    | Nullable        | Commons description page of the image (migration 001) |
 
 - `fk_place_city`: references `cities(id)`, ON DELETE RESTRICT.
 - `uq_place`: UNIQUE (`city_id`, `name`, `address`).
 - `chk_latitude`: latitude between -90 and 90.
 - `chk_longitude`: longitude between -180 and 180.
 - `chk_coordinates_pair`: both coordinates must be present or both NULL.
+- `chk_place_wikidata_id` (migration 001): QID has the form `Q` followed by digits; `uq_place_wikidata_id`: UNIQUE (`wikidata_id`), several NULLs are allowed for legacy rows.
+- `chk_place_image_attribution` (migration 001): a licensed image must have an image URL and a source page.
 
 ### 5.5. `route_places`
 
@@ -233,6 +247,8 @@ Database constraints enforce structural rules, not the factual accuracy of touri
 | --------------------------- | --------------------- | ----------------------------------------------- |
 | `idx_routes_theme_id`       | routes.theme_id       | Filtering and joining routes by theme           |
 | `idx_route_places_place_id` | route_places.place_id | Reverse lookup and reference checks for a place |
+| `idx_routes_city_id`        | routes.city_id        | Filtering routes by city (migration 001)        |
+| `idx_places_city_id`        | places.city_id        | Filtering places by city (migration 001)        |
 
 PostgreSQL creates supporting unique indexes for primary keys and UNIQUE constraints. The `(city_id, slug)` key supports city-specific route lookup. The `(route_id, visit_order)` key can support ordered retrieval of route members. The `(city_id, name, address)` key can support city-based place lookup.
 
@@ -254,7 +270,7 @@ SELECT * FROM public.v_route_catalog ORDER BY route_id;
 SELECT * FROM public.v_route_details ORDER BY route_id, visit_order;
 ```
 
-Views simplify reusable catalog queries and do not physically store duplicate query results. Explicit ordering is required when displaying ordered route details. Both views use `security_invoker = true`, so the calling role must have access to their underlying tables. The script grants SELECT on both views to `themetrail_app`.
+Views simplify reusable catalog queries and do not physically store duplicate query results. Explicit ordering is required when displaying ordered route details. Migration 001 appends the new columns to both views (`wikidata_id` and the image attribution columns to `v_route_details`; `distance_meters` and the image attribution columns to `v_route_catalog`) without changing existing columns. Both views use `security_invoker = true`, so the calling role must have access to their underlying tables. The script grants SELECT on both views to `themetrail_app`.
 
 Ordinary views are sufficient for the present catalog. Materialized views would introduce additional storage and refresh requirements without a demonstrated need. Backend use of these views is planned, not yet integrated.
 
@@ -292,8 +308,19 @@ The automated SQL test scripts use BEGIN and ROLLBACK. Expected exceptions are h
 | ---------------- | -------------------------------------------------- |
 | `postgres`       | Local database administrator and maintenance       |
 | `themetrail_app` | Restricted login for the planned read-only backend |
+| `themetrail_importer` | Least-privilege role of the data importer (migration 002) |
 
-The roles are adapted to the current catalog: there is no separate application writer because the application does not currently require write operations. Administrative writes are performed separately. A limited writer role should be introduced if an application feature needs it.
+The API role stays read-only. Catalog writes are performed only by the importer role or by an administrator.
+
+| Permission (importer role `themetrail_importer`)           | Importer role |
+| ---------------------------------------------------------- | ------------- |
+| SELECT on the five catalog tables                          | Allowed       |
+| INSERT, UPDATE on cities, routes, places, route_places     | Allowed       |
+| INSERT, UPDATE on themes                                   | Denied (themes are managed by migrations) |
+| DELETE, TRUNCATE on any table                              | Denied        |
+| CREATE objects in public schema, superuser attributes      | Denied        |
+
+The role is created without a password; the administrator sets it separately (`ALTER ROLE themetrail_importer PASSWORD '...'`) and the password is never committed. Migration 002 is covered by `database/migrations/002_importer_role_tests.sql`.
 
 | Permission                                              | Application role                           |
 | ------------------------------------------------------- | ------------------------------------------ |
@@ -317,20 +344,21 @@ Passwords are configured outside committed SQL scripts. No passwords or real con
 
 ## 13. Initial Dataset and Data Sources
 
-| Table        | Initial record count |
-| ------------ | -------------------: |
-| cities       |                    1 |
-| themes       |                    3 |
-| routes       |                    3 |
-| places       |                   12 |
-| route_places |                   12 |
-| **Total**    |               **31** |
+| Table        | Initial record count (`seed.sql`) | After the Stage 6 import |
+| ------------ | --------------------------------: | -----------------------: |
+| cities       |                                 1 |                       10 |
+| themes       |                                 3 |                        3 |
+| routes       |                                 3 |                       30 |
+| places       |                                12 |                      145 |
+| route_places |                                12 |                      145 |
+
+The Stage 6 counts were measured in a Testcontainers database (schema, seed, migrations, then `import` of `data/enriched/catalog.json`): 144 catalog places plus the legacy Vilnius Wedding Palace that has no Wikidata item. See [data-pipeline.md](data-pipeline.md) for sources, licenses and the pipeline.
 
 The initial dataset was transferred from the frontend prototype and includes Historical Vilnius, 20th-century Architecture and Jewish Heritage, each with four places. `seed.sql` reproducibly loads reference and catalog data.
 
 The current records are sufficient for the demonstrated local database scenarios, including temporary edge-case fixtures. The sufficiency of the dataset for the final academic assessment remains subject to expert review. Expansion to ten cities is the initial project target; further expansion is optional. No fixed city count is assumed to be a Database rubric requirement.
 
-Some prototype image references are repeated or temporary. Descriptions and addresses require further factual review. Coordinates and route durations are not yet populated. Source URLs are supported by the schema; verified sources and image licenses are not yet comprehensively recorded. Wikimedia Commons and Wikidata are planned candidate sources for enrichment. Image attribution fields and automated discovery are future work. Images are referenced by URL rather than stored as binary files in PostgreSQL.
+The prototype's Unsplash image references are replaced by Wikimedia Commons thumbnails with recorded author, license, license URL and source page for all 144 catalog places and all 30 routes; coordinates, Wikidata QIDs, source URLs, route distances and durations are populated by the importer. The legacy Wedding Palace keeps its original Unsplash reference. Descriptions and the hand-written addresses still require a human fact check. Images are referenced by URL rather than stored as binary files in PostgreSQL.
 
 ## 14. Demonstration Queries
 
@@ -371,6 +399,11 @@ ThemeTrail/
 │   ├── constraint_tests.sql
 │   ├── integrity.sql
 │   ├── integrity_tests.sql
+│   ├── migrations/
+│   │   ├── 001_multi_city_enrichment.sql
+│   │   ├── 001_multi_city_enrichment_tests.sql
+│   │   ├── 002_importer_role.sql
+│   │   └── 002_importer_role_tests.sql
 │   ├── procedures.sql
 │   ├── procedure_tests.sql
 │   ├── queries.sql
@@ -391,6 +424,7 @@ ThemeTrail/
 | `access_control.sql` | Application login and base-table permissions        |
 | `views.sql`          | Catalog views and corresponding grants              |
 | `procedures.sql`     | Administrative procedure and execution restrictions |
+| `migrations/*.sql`   | Ordered, idempotent schema migrations after the base scripts (001 enrichment, 002 importer role) and their tests |
 | `queries.sql`        | Demonstration and verification queries              |
 | `*_tests.sql`        | Reproducible SQL test suites                        |
 
@@ -440,7 +474,7 @@ ORDER BY rolname;
 
 SQL definitions, seed data, permission scripts and tests are maintained in the Git repository. The initial schema and seed commit is `39a2bc3`. The current development workflow is `feature/database` → `develop` → `main`, with reviewed pull requests before integration. Git commit history records changes to the scripts; Git does not automatically synchronize or migrate independently running databases.
 
-Future schema evolution will use ordered, version-controlled migration scripts or EF Core migrations after establishing a baseline compatible with the existing schema. The migration mechanism and applied-version tracking have not yet been implemented. Existing data must be preserved through tested migrations rather than repeatedly running the initial schema or seed scripts. New objects must also receive a permission review and regression tests.
+Schema evolution uses ordered, version-controlled SQL migrations in `database/migrations/` (`001_multi_city_enrichment.sql`, `002_importer_role.sql`), applied after the base scripts and written to be idempotent (`IF NOT EXISTS`, guarded constraints, `CREATE OR REPLACE VIEW`). Each migration has a SQL test script; the integration tests apply them twice. Applied-version tracking is not implemented: the order is documented and the scripts can be re-run safely. The EF model is re-scaffolded after each migration (against a disposable database only). Existing data must be preserved through tested migrations rather than repeatedly running the initial schema or seed scripts. New objects must also receive a permission review and regression tests.
 
 ## 19. Academic Requirements Alignment
 
