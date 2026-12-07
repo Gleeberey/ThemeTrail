@@ -3,18 +3,18 @@ import { Link } from 'react-router-dom'
 
 import ErrorState from './ErrorState'
 import LoadingState from './LoadingState'
-import { themes as prototypeThemes } from '../data/places'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { isAbortError } from '../services/apiClient'
 import { getRecommendations, getThemes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
+import { getCityNameForms, pluralizePlaces } from '../utils/cityNames'
 
 function RoutePlannerForm() {
   const duration = useRoutePreferencesStore((state) => state.duration)
   const startPoint = useRoutePreferencesStore((state) => state.startPoint)
   const cityId = useRoutePreferencesStore((state) => state.cityId)
-  const selectedThemeIndex = useRoutePreferencesStore(
-    (state) => state.selectedThemeIndex,
+  const selectedThemeSlug = useRoutePreferencesStore(
+    (state) => state.selectedThemeSlug,
   )
   const setDuration = useRoutePreferencesStore((state) => state.setDuration)
   const setStartPoint = useRoutePreferencesStore((state) => state.setStartPoint)
@@ -35,7 +35,8 @@ function RoutePlannerForm() {
   )
   const apiThemes = themesQuery.data ?? []
   const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
-  const primarySlug = prototypeThemes[selectedThemeIndex]?.id
+  // The theme chosen on the home page leads the recommendation request.
+  const primarySlug = selectedThemeSlug
 
   // Wait for the reference data, unless loading it already failed.
   const isPreparing =
@@ -152,7 +153,7 @@ function RoutePlannerForm() {
             id="startPoint"
             type="text"
             value={startPoint}
-            placeholder="Например, Hotel Vilnia"
+            placeholder="Например, главная площадь"
             onChange={(event) => {
               setStartPoint(event.target.value)
               resetResult()
@@ -248,7 +249,8 @@ function RoutePlannerForm() {
                 </Link>
                 <span>
                   {' '}
-                  — {route.cityName}, {route.places.length} мест
+                  — {getCityNameForms(route.cityName)?.nominative},{' '}
+                  {pluralizePlaces(route.places.length)}
                 </span>
               </li>
             ))}
