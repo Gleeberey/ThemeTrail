@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/ThemeTrail.Api.IntegrationTests/ThemeTrail.Api.IntegrationTests.csproj" />
+    <Project Path="tests/ThemeTrail.Api.UnitTests/ThemeTrail.Api.UnitTests.csproj" />
+  </Folder>
+  <Project Path="ThemeTrail.Api/ThemeTrail.Api.csproj" />
+</Solution>

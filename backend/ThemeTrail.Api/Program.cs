@@ -171,3 +171,5 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 app.MapControllers();
 
 app.Run();
+// Exposes the implicit Program class to WebApplicationFactory in integration tests.
+public partial class Program;

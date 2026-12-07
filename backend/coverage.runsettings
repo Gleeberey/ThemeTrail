@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Code coverage settings for ThemeTrail backend tests (coverlet collector).
+  Scope: the ThemeTrail.Api assembly. Scaffolded EF Core code (Models, Data)
+  is generated from the database schema and is excluded from the measurement.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Include>[ThemeTrail.Api]*</Include>
+          <Exclude>[ThemeTrail.Api]ThemeTrail.Api.Models.*,[ThemeTrail.Api]ThemeTrail.Api.Data.*</Exclude>
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
