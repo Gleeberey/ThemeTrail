@@ -120,6 +120,12 @@ test.describe('ThemeTrail route map (mock API)', () => {
     await expect(map.locator('path.route-line-path')).toHaveCount(1)
     await expect(page.getByText(/FOSSGIS \/ OSRM/)).toBeVisible()
     await expect(map.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible()
+    // OSM blocks tile requests without a Referer; the production site sends
+    // Referrer-Policy: no-referrer, so tiles must override it.
+    await expect(map.locator('img.leaflet-tile').first()).toHaveAttribute(
+      'referrerpolicy',
+      'strict-origin-when-cross-origin',
+    )
   })
 
   test('clicking a list item opens the popup; clicking a marker highlights the item', async ({

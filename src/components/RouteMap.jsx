@@ -161,7 +161,14 @@ function RouteMap({ places, line, selectedId, onSelect }) {
         fadeAnimation={!reducedMotion}
         className="route-map-canvas"
       >
-        <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} maxZoom={19} />
+        {/* The OSM tile usage policy requires a Referer; the site sends
+            Referrer-Policy: no-referrer, so tiles opt in to sending the origin only. */}
+        <TileLayer
+          url={TILE_URL}
+          attribution={TILE_ATTRIBUTION}
+          maxZoom={19}
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
         <FitBounds positions={boundsPositions} />
 
         {line.kind !== 'none' && (
