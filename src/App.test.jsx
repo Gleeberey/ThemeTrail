@@ -19,11 +19,14 @@ function renderAt(path) {
 }
 
 describe('App routing', () => {
-  it('renders the home page at /', () => {
+  it('renders the home page at /', async () => {
     renderAt('/')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /Откройте Вильнюс/ }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Откройте Вильнюс/,
+      }),
     ).toBeInTheDocument()
   })
 

@@ -34,4 +34,38 @@ describe('ThemeSelector', () => {
     expect(onSelectTheme).toHaveBeenCalledTimes(1)
     expect(onSelectTheme).toHaveBeenCalledWith(themes[1])
   })
+
+  test('shows the number of places of each unselected route', () => {
+    const cards = [
+      {
+        id: 'history',
+        title: 'История',
+        subtitle: '',
+        icon: 'history',
+        placeCount: 5,
+      },
+      {
+        id: 'heritage',
+        title: 'Наследие',
+        subtitle: '',
+        icon: 'heritage',
+        placeCount: 2,
+      },
+    ]
+
+    render(
+      <ThemeSelector
+        themes={cards}
+        selectedTheme={cards[0]}
+        onSelectTheme={() => {}}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: /Наследие/ })).toHaveTextContent(
+      '2 места · Пеший маршрут',
+    )
+    expect(screen.getByRole('button', { name: /История/ })).toHaveTextContent(
+      'Выбранный маршрут',
+    )
+  })
 })

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
@@ -111,5 +111,37 @@ describe('PlaceCard', () => {
 
     await user.click(document.querySelector('.place-modal-backdrop'))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+})
+
+describe('PlaceCard photo licence', () => {
+  const attributed = {
+    ...place,
+    imageAttribution: {
+      author: 'Jane Doe',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+    },
+  }
+
+  it('shows the licence outside the clickable card and in the dialog', async () => {
+    const user = userEvent.setup()
+    render(
+      <ol>
+        <PlaceCard place={attributed} index={0} />
+      </ol>,
+    )
+
+    const card = screen.getByRole('button', { name: /Кафедральный собор/ })
+    expect(within(card).queryByRole('link')).toBeNull()
+    expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute(
+      'href',
+      attributed.imageAttribution.licenseUrl,
+    )
+
+    await user.click(card)
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByText(/Jane Doe/)).toBeInTheDocument()
   })
 })
