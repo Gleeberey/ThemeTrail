@@ -23,6 +23,12 @@ test.describe('Responsive layout', () => {
   }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('.places-grid h3').first()).toBeVisible()
+    await expectNoHorizontalOverflow(page)
+
+    await page.getByLabel('Город').selectOption({ label: 'Riga' })
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Ригу')
+    await expect(page.locator('.places-grid h3')).toHaveCount(2)
     await expectNoHorizontalOverflow(page)
 
     await page.getByLabel('Стартовая точка').fill('Hotel Vilnia')

@@ -53,7 +53,7 @@ beforeEach(() => {
     cityId: 1,
     cities: [{ id: 1, name: 'Vilnius', countryCode: 'LT' }],
     citiesStatus: 'loaded',
-    selectedThemeIndex: 0,
+    selectedThemeSlug: 'history',
     duration: 120,
     startPoint: '',
   })
@@ -106,7 +106,7 @@ describe('RoutePlannerForm', () => {
 
   test('puts the selected theme first and appends ticked extra themes', async () => {
     const user = userEvent.setup()
-    useRoutePreferencesStore.setState({ selectedThemeIndex: 1 }) // architecture
+    useRoutePreferencesStore.setState({ selectedThemeSlug: 'architecture' })
     const bodies = captureRecommendationBodies()
 
     renderForm()

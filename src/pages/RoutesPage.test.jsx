@@ -4,9 +4,12 @@ import { HttpResponse, http } from 'msw'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
-import { routes } from '../mocks/fixtures'
+import { routes as allRoutes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
 import RoutesPage from './RoutesPage'
+
+// The catalogue opens with the first city (Vilnius) selected.
+const routes = allRoutes.filter((route) => route.cityId === 1)
 
 function LocationProbe() {
   const { search } = useLocation()

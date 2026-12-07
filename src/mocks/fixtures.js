@@ -1,11 +1,15 @@
 import { themes as prototypeThemes } from '../data/places'
+import { rigaRoutes } from './rigaRoutes'
 
 /**
  * Fixtures shaped like the real ASP.NET Core API responses. They are built
  * from the prototype content so that mocks and the seeded database agree.
  */
 
-export const cities = [{ id: 1, name: 'Vilnius', countryCode: 'LT' }]
+export const cities = [
+  { id: 1, name: 'Vilnius', countryCode: 'LT' },
+  { id: 2, name: 'Riga', countryCode: 'LV' },
+]
 
 export const themes = prototypeThemes.map((theme, index) => ({
   id: index + 1,
@@ -82,6 +86,24 @@ export const routes = prototypeThemes.map((theme, index) => ({
         : null,
   })),
 }))
+
+// Second city (real catalogue snapshot) so the city switch works in mock mode.
+const themeIdBySlug = Object.fromEntries(themes.map((t) => [t.slug, t.id]))
+
+routes.push(
+  ...rigaRoutes.map((route, index) => ({
+    id: prototypeThemes.length + index + 1,
+    cityId: 2,
+    cityName: 'Riga',
+    themeId: themeIdBySlug[route.themeSlug],
+    slug: route.themeSlug,
+    durationMinutes: null,
+    distanceMeters: null,
+    path: null,
+    ...route,
+    places: route.places.map((place) => ({ id: nextPlaceId++, ...place })),
+  })),
+)
 
 /**
  * Sample walking path for the first route, served only by the detail endpoint
