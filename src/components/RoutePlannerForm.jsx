@@ -1,14 +1,103 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+
+import ErrorState from './ErrorState'
+import LoadingState from './LoadingState'
+import { themes as prototypeThemes } from '../data/places'
+import { useApiQuery } from '../hooks/useApiQuery'
+import { isAbortError } from '../services/apiClient'
+import { getRecommendations, getThemes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
 
 function RoutePlannerForm() {
   const duration = useRoutePreferencesStore((state) => state.duration)
   const startPoint = useRoutePreferencesStore((state) => state.startPoint)
+  const cityId = useRoutePreferencesStore((state) => state.cityId)
+  const selectedThemeIndex = useRoutePreferencesStore(
+    (state) => state.selectedThemeIndex,
+  )
   const setDuration = useRoutePreferencesStore((state) => state.setDuration)
   const setStartPoint = useRoutePreferencesStore((state) => state.setStartPoint)
+  const loadCities = useRoutePreferencesStore((state) => state.loadCities)
 
   const [errors, setErrors] = useState({})
   const [isSubmitted, setIsSubmitted] = useState(false)
+  // Slugs of additional themes the user ticked besides the selected one.
+  const [extraSlugs, setExtraSlugs] = useState([])
+  // idle | loading | success | error
+  const [status, setStatus] = useState('idle')
+  const [recommendations, setRecommendations] = useState([])
+  const [requestError, setRequestError] = useState(null)
+  const controllerRef = useRef(null)
+
+  const themesQuery = useApiQuery('planner-themes', (signal) =>
+    getThemes({ signal }),
+  )
+  const apiThemes = themesQuery.data ?? []
+  const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
+  const primarySlug = prototypeThemes[selectedThemeIndex]?.id
+
+  // Wait for the reference data, unless loading it already failed.
+  const isPreparing =
+    themesQuery.isLoading ||
+    (cityId === null && citiesStatus !== 'error' && citiesStatus !== 'loaded')
+
+  useEffect(() => {
+    loadCities()
+  }, [loadCities])
+
+  // Abort a pending request when the form unmounts.
+  useEffect(() => () => controllerRef.current?.abort(), [])
+
+  function resetResult() {
+    setIsSubmitted(false)
+    setStatus('idle')
+  }
+
+  async function requestRecommendations() {
+    const primary = apiThemes.find((theme) => theme.slug === primarySlug)
+    const preferredThemeIds = [
+      ...(primary ? [primary.id] : []),
+      ...apiThemes
+        .filter(
+          (theme) =>
+            theme.slug !== primarySlug && extraSlugs.includes(theme.slug),
+        )
+        .map((theme) => theme.id),
+    ]
+
+    controllerRef.current?.abort()
+
+    if (cityId === null || !primary) {
+      // Cities or themes failed to load, so there is nothing to ask about.
+      setRequestError({ status: 0 })
+      setStatus('error')
+      return
+    }
+
+    const controller = new AbortController()
+    controllerRef.current = controller
+
+    setStatus('loading')
+    setRequestError(null)
+
+    try {
+      const result = await getRecommendations(
+        { cityId, preferredThemeIds },
+        { signal: controller.signal },
+      )
+
+      setRecommendations(result)
+      setStatus('success')
+    } catch (error) {
+      if (isAbortError(error) || controller.signal.aborted) {
+        return
+      }
+
+      setRequestError(error)
+      setStatus('error')
+    }
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -29,9 +118,19 @@ function RoutePlannerForm() {
 
     if (Object.keys(newErrors).length === 0) {
       setIsSubmitted(true)
+      requestRecommendations()
     } else {
       setIsSubmitted(false)
     }
+  }
+
+  function toggleExtraTheme(slug) {
+    setExtraSlugs((current) =>
+      current.includes(slug)
+        ? current.filter((item) => item !== slug)
+        : [...current, slug],
+    )
+    resetResult()
   }
 
   return (
@@ -56,7 +155,7 @@ function RoutePlannerForm() {
             placeholder="Например, Hotel Vilnia"
             onChange={(event) => {
               setStartPoint(event.target.value)
-              setIsSubmitted(false)
+              resetResult()
             }}
           />
 
@@ -73,7 +172,7 @@ function RoutePlannerForm() {
             value={duration}
             onChange={(event) => {
               setDuration(Number(event.target.value))
-              setIsSubmitted(false)
+              resetResult()
             }}
           >
             <option value={60}>1 час</option>
@@ -88,7 +187,30 @@ function RoutePlannerForm() {
           )}
         </div>
 
-        <button type="submit" className="hero-button">
+        {apiThemes.length > 1 && (
+          <fieldset className="planner-field planner-themes">
+            <legend>Дополнительные темы</legend>
+
+            {apiThemes
+              .filter((theme) => theme.slug !== primarySlug)
+              .map((theme) => (
+                <label key={theme.id} className="planner-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={extraSlugs.includes(theme.slug)}
+                    onChange={() => toggleExtraTheme(theme.slug)}
+                  />
+                  {theme.name}
+                </label>
+              ))}
+          </fieldset>
+        )}
+
+        <button
+          type="submit"
+          className="hero-button"
+          disabled={status === 'loading' || isPreparing}
+        >
           Применить параметры
         </button>
       </form>
@@ -97,6 +219,40 @@ function RoutePlannerForm() {
         <div className="form-success" aria-live="polite">
           Параметры сохранены. Маршрут будет рассчитан от точки «{startPoint}»
           примерно на {duration} минут.
+        </div>
+      )}
+
+      {status === 'loading' && (
+        <LoadingState>Подбираем маршруты...</LoadingState>
+      )}
+
+      {status === 'error' && requestError && (
+        <ErrorState error={requestError} onRetry={requestRecommendations} />
+      )}
+
+      {status === 'success' && recommendations.length === 0 && (
+        <div className="empty-state" role="status">
+          Подходящих маршрутов не найдено. Попробуйте выбрать другие темы.
+        </div>
+      )}
+
+      {status === 'success' && recommendations.length > 0 && (
+        <div className="planner-results">
+          <h3>Рекомендуемые маршруты</h3>
+
+          <ol aria-label="Рекомендации">
+            {recommendations.map(({ preferenceRank, route }) => (
+              <li key={route.id}>
+                <Link to={`/routes/${route.id}`}>
+                  {preferenceRank}. {route.title}
+                </Link>
+                <span>
+                  {' '}
+                  — {route.cityName}, {route.places.length} мест
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       )}
     </section>

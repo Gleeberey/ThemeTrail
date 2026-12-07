@@ -24,7 +24,7 @@ function HomePage() {
     <div className="app">
       <Header />
 
-      <main className="container">
+      <main className="container" id="main" tabIndex={-1}>
         <section className="hero">
           <div className="hero-content">
             <span className="eyebrow">
@@ -90,7 +90,15 @@ function HomePage() {
           {selectedTheme.places.length > 0 ? (
             <ol className="places-grid">
               {selectedTheme.places.map((place, index) => (
-                <PlaceCard key={place.name} place={place} index={index} />
+                <PlaceCard
+                  key={place.name}
+                  place={{
+                    ...place,
+                    imageUrl: place.image,
+                    imageAlt: place.alt,
+                  }}
+                  index={index}
+                />
               ))}
             </ol>
           ) : (
