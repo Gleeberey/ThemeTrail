@@ -8,6 +8,7 @@ namespace ThemeTrail.Api.Services;
 public interface IPlaceService
 {
     Task<IReadOnlyList<PlaceDto>> GetPlacesAsync(
+        int? cityId,
         CancellationToken cancellationToken);
 
     Task<PlaceDto?> GetPlaceByIdAsync(
@@ -38,15 +39,30 @@ public class PlaceService : IPlaceService
             place.Longitude,
             place.ImageUrl,
             place.ImageAlt,
-            place.SourceUrl));
+            place.SourceUrl,
+            place.WikidataId,
+            place.ImageLicense == null || place.ImageSourceUrl == null
+                ? null
+                : new ImageAttributionDto(
+                    place.ImageAuthor,
+                    place.ImageLicense,
+                    place.ImageLicenseUrl,
+                    place.ImageSourceUrl)));
     }
 
     public async Task<IReadOnlyList<PlaceDto>> GetPlacesAsync(
+        int? cityId,
         CancellationToken cancellationToken)
     {
-        var query = _context.Places
-            .AsNoTracking()
-            .OrderBy(place => place.Id);
+        var places = _context.Places.AsNoTracking();
+
+        // Filter by city.
+        if (cityId.HasValue)
+        {
+            places = places.Where(place => place.CityId == cityId.Value);
+        }
+
+        var query = places.OrderBy(place => place.Id);
 
         return await ProjectPlaces(query)
             .ToListAsync(cancellationToken);

@@ -94,6 +94,7 @@ ThemeTrail/
 │   │   │   ├── ThemeDto.cs
 │   │   │   ├── RouteDto.cs
 │   │   │   ├── PlaceDto.cs
+│   │   │   ├── ImageAttributionDto.cs
 │   │   │   ├── RouteQueryParameters.cs
 │   │   │   └── RecommendationRequestDto.cs
 │   │   ├── Data/
@@ -157,22 +158,23 @@ Route responses include associated places ordered by visit_order. The applicatio
 
 ### 4.3. Current Dataset
 
+Stage 6 expanded the catalog from the original Vilnius seed to ten cities. The numbers below were measured in the
+integration test database (schema, seed, migrations 001 and 002, then the importer run on `data/enriched/catalog.json`);
+see [data-pipeline.md](data-pipeline.md).
+
 | Entity                   | Records |
 | ------------------------ | ------: |
-| Cities                   |       1 |
+| Cities                   |      10 |
 | Themes                   |       3 |
-| Routes                   |       3 |
-| Places                   |      12 |
-| Route-place associations |      12 |
-| **Total**                |  **31** |
+| Routes                   |      30 |
+| Places                   |     145 |
+| Route-place associations |     145 |
 
-| Route ID | Theme slug   | Number of places | Visiting order |
-| -------: | ------------ | ---------------: | -------------- |
-|        1 | history      |                4 | 1, 2, 3, 4     |
-|        2 | architecture |                4 | 1, 2, 3, 4     |
-|        3 | heritage     |                4 | 1, 2, 3, 4     |
-
-Vilnius is the initial pilot city. These identifiers and counts describe the current seed dataset, not permanent limits or assumptions of the API.
+Every city has one route per theme (`history`, `architecture`, `heritage`) with 3 to 6 places in walking order. Route ids
+1 to 3 are the original Vilnius routes (adopted by the importer, slugs unchanged); the other cities follow in import order
+(Warsaw, Kraków, Prague, Berlin, Vienna, Budapest, Riga, Rome, Paris, three routes each). The 145th place is the legacy
+Vilnius Wedding Palace, which has no Wikidata item and is left untouched. These identifiers and counts describe the
+current dataset, not permanent limits or assumptions of the API.
 
 ## 5. Security and Configuration
 
@@ -197,7 +199,7 @@ The following eight business endpoints have been manually verified. Request and 
 | GET    | `/api/themes/{slug}`          | Retrieve a theme by slug                 |
 | GET    | `/api/routes`                 | Retrieve, search, filter and sort routes |
 | GET    | `/api/routes/{id}`            | Retrieve a route and its ordered places  |
-| GET    | `/api/places`                 | Retrieve all places                      |
+| GET    | `/api/places`                 | Retrieve places; optional `cityId` filter |
 | GET    | `/api/places/{id}`            | Retrieve a place by ID                   |
 | POST   | `/api/routes/recommendations` | Generate ranked route recommendations    |
 
@@ -259,10 +261,18 @@ Route responses contain the following fields:
 | themeId, themeSlug           | Associated theme                        |
 | title, subtitle, description | Route content                           |
 | icon, imageUrl               | Presentation metadata                   |
-| durationMinutes              | Optional route duration                 |
+| durationMinutes              | Optional route duration (estimate)      |
+| distanceMeters               | Optional walking distance (estimate)    |
+| imageAttribution             | Author, license and source of `imageUrl`, or `null` |
 | places                       | Ordered collection of associated places |
 
-Each nested place contains `id`, `name`, `description`, `address`, `imageUrl`, `imageAlt`, `latitude`, `longitude` and `visitOrder`.
+Each nested place contains `id`, `name`, `description`, `address`, `imageUrl`, `imageAlt`, `latitude`, `longitude`,
+`visitOrder`, `sourceUrl`, `wikidataId` and `imageAttribution`.
+
+`imageAttribution` is `{ "author", "license", "licenseUrl", "sourceUrl" }` for Wikimedia Commons images and `null` for
+images without a recorded license. Clients must display it next to the image (CC BY and CC BY-SA require attribution);
+see the attribution requirement in [data-pipeline.md](data-pipeline.md). `GET /api/routes?cityId=N` returns only routes
+of city N and only places of that city.
 
 ### 6.4. Places
 
@@ -271,25 +281,34 @@ GET /api/places/1
 Accept: application/json
 ```
 
-Verified response:
+`GET /api/places` accepts an optional positive `cityId` (invalid values return 400; an unknown city returns an empty
+list). Place fields: `id`, `cityId`, `cityName`, `name`, `description`, `address`, `latitude`, `longitude`, `imageUrl`,
+`imageAlt`, `sourceUrl`, `wikidataId` and `imageAttribution`. Structure of a Stage 6 response (shape and the Wikidata
+and Commons facts are checked by the integration tests; the exact values come from `data/enriched/catalog.json`):
 
 ```json
 {
   "id": 1,
   "cityId": 1,
   "cityName": "Vilnius",
-  "name": "Кафедральный собор",
-  "description": "Сердце Вильнюса. Белоснежный собор у подножия Замковой горы хранит историю великих князей Литвы.",
-  "address": "Katedros aikštė 1",
-  "latitude": null,
-  "longitude": null,
-  "imageUrl": "https://images.unsplash.com/photo-1667743350028-e0a17093d7e4?auto=format&fit=crop&w=700&q=85",
-  "imageAlt": "Кафедральная площадь и колокольня Вильнюса",
-  "sourceUrl": null
+  "name": "Кафедральный собор Вильнюса",
+  "address": "Katedros aikštė 1, Vilnius",
+  "latitude": 54.685…,
+  "longitude": 25.287…,
+  "imageUrl": "https://upload.wikimedia.org/…/960px-….jpg",
+  "sourceUrl": "https://ru.wikipedia.org/wiki/…",
+  "wikidataId": "Q1281237",
+  "imageAttribution": {
+    "author": "…",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:…"
+  }
 }
 ```
 
-Image URLs are current seed data and have not yet been verified for subject accuracy or licensing.
+Image URLs are Wikimedia Commons thumbnails with license data; verification status and exceptions are documented in
+[data-pipeline.md](data-pipeline.md).
 
 ## 7. Business Logic
 
@@ -674,11 +693,33 @@ Defects found by the first integration run and fixed:
 
 High coverage shows that every line runs under a test; it does not prove the absence of defects, load capacity or production readiness.
 
+### 13.7. Data Expansion (Stage 6)
+
+The catalog was expanded to ten cities by `backend/tools/ThemeTrail.DataImporter` (commands `fetch`, `validate`,
+`import`; see [data-pipeline.md](data-pipeline.md)). API changes: places gained `wikidataId` and `imageAttribution`
+(`author`, `license`, `licenseUrl`, `sourceUrl`); nested route places gained `sourceUrl`, `wikidataId` and
+`imageAttribution`; routes gained `distanceMeters` and `imageAttribution`; `GET /api/places` accepts `cityId`.
+The EF model was re-scaffolded from a disposable PostgreSQL 17 container after migration 001 (the author's database
+was not used); the only manual change to the scaffold output is the `Route` alias in `ThemeTrailDbContext`.
+
+| Suite (December 7, 2026)                         | Result                       |
+| ------------------------------------------------ | ---------------------------- |
+| `ThemeTrail.Api.UnitTests`                       | 75/75 passed                 |
+| `ThemeTrail.DataImporter.Tests` (unit + DB)      | 128/128 passed               |
+| `ThemeTrail.Api.IntegrationTests` (multi-city)   | 113/113 passed               |
+
+The API integration fixture applies the base scripts and both migrations, then runs the real importer on
+`data/enriched/catalog.json` in a Testcontainers database, so every API test runs on ten cities. Added tests cover
+cross-city filtering (each of the ten cities returns exactly its three routes; no place leaks into another city;
+city + theme + search combinations), the new response fields and `cityId` filtering of places. Quality gate result with
+the importer included in the coverage scope: merged line coverage 94.2% (1385 of 1470 lines), branch coverage 84.2%
+(652 of 774), 2 assemblies, gate PASSED.
+
 ## 14. Current Limitations
 
-- The catalog currently contains only Vilnius. Multi-city filtering has been implemented, but actual cross-city isolation requires verification with additional city data.
-- Geographic coordinates, route durations and source URLs are not populated in the current dataset.
-- Existing seed images and information sources require verification for accuracy and licensing.
+- The catalog contains ten cities (Stage 6); cross-city isolation of the filters is covered by integration tests on the imported data. The real author database has not been migrated yet: it still holds the original Vilnius seed until the procedure in [data-pipeline.md](data-pipeline.md) section 9 is applied with a backup.
+- Route distance and duration are straight-line estimates; 85 of 144 addresses are hand-written and need a spot check; descriptions need a human fact check.
+- The legacy Vilnius Wedding Palace has no Wikidata item and keeps its unattributed Unsplash image and missing coordinates.
 - User preferences are not persisted; the recommendation algorithm is deterministic and ranks city routes in memory.
 - Catalog pagination and rate limiting have not been implemented (see section 10.4).
 - There is no authentication; the catalog is public and read-only.
@@ -694,8 +735,8 @@ High coverage shows that every line runs under a test; it does not prove the abs
 | Database Integration             | Completed                                                                                                                                               |
 | Business Logic & REST API        | Completed                                                                                                                                               |
 | Security & Error Handling        | Completed: error contract, structured logging, correlation ID, CORS, health checks, HTTP hardening, security audit, regression script and documentation |
-| Backend Testing                  | Completed: 74 unit + 89 integration tests (Testcontainers), 100% line / 93.9% branch coverage, quality gate script                                      |
-| Data Expansion & Enrichment      | Planned: additional cities, routes, coordinates, verified images and source metadata                                                                    |
+| Backend Testing                  | Completed: unit + integration tests (Testcontainers), quality gate script (Stage 5 baseline: 74 unit + 89 integration, 100% line / 93.9% branch on the API; see 13.7 for Stage 6) |
+| Data Expansion & Enrichment      | Implemented on the feature branch (Stage 6): 10 cities, 30 routes, 144 places, importer, migrations; not yet applied to the author's local database     |
 | Frontend Integration             | Planned: replace mock requests with real API calls and adapt navigation and DTO mapping                                                                 |
 | Interactive Map                  | Planned                                                                                                                                                 |
 | Production Deployment            | Planned                                                                                                                                                 |

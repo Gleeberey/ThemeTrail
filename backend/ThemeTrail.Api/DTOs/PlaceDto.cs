@@ -11,5 +11,7 @@ public record PlaceDto(
     decimal? Longitude,
     string? ImageUrl,
     string? ImageAlt,
-    string? SourceUrl
+    string? SourceUrl,
+    string? WikidataId,
+    ImageAttributionDto? ImageAttribution
 );

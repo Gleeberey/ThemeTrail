@@ -20,10 +20,15 @@ public class PlacesController : ControllerBase
     [ProducesResponseType(
         typeof(IReadOnlyList<PlaceDto>),
         StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IReadOnlyList<PlaceDto>>> GetPlaces(
+        [FromQuery]
+        [Range(1, int.MaxValue)]
+        int? cityId,
         CancellationToken cancellationToken)
     {
         var places = await _placeService.GetPlacesAsync(
+            cityId,
             cancellationToken);
 
         return Ok(places);

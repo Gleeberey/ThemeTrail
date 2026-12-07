@@ -9,7 +9,10 @@ public record RoutePlaceDto(
     string? ImageAlt,
     decimal? Latitude,
     decimal? Longitude,
-    int VisitOrder
+    int VisitOrder,
+    string? SourceUrl,
+    string? WikidataId,
+    ImageAttributionDto? ImageAttribution
 );
 
 public record RouteDto(
@@ -25,5 +28,7 @@ public record RouteDto(
     string? Icon,
     string? ImageUrl,
     int? DurationMinutes,
+    int? DistanceMeters,
+    ImageAttributionDto? ImageAttribution,
     IReadOnlyList<RoutePlaceDto> Places
 );
