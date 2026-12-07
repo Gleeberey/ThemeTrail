@@ -1,0 +1,9 @@
+# Production override: run the images built and pushed by CI instead of building locally.
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
+services:
+  api:
+    image: ghcr.io/gleeberey/themetrail-api:${IMAGE_TAG:-latest}
+    build: !reset null
+  web:
+    image: ghcr.io/gleeberey/themetrail-web:${IMAGE_TAG:-latest}
+    build: !reset null

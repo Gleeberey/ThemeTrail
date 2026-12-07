@@ -1,0 +1,206 @@
+# ThemeTrail CI/CD pipeline.
+# Quality gates (backend + frontend) -> container images (GHCR) -> compose smoke test -> deploy.
+# Images are pushed and deployed only when every gate passes.
+name: CI/CD
+
+on:
+  push:
+    branches: [main, develop, 'feature/**', 'fix/**']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  backend:
+    name: Backend quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # Release build (warnings as errors), dotnet format, vulnerable packages,
+      # unit + integration tests (Testcontainers uses the runner's Docker),
+      # line and branch coverage >= 80%.
+      - name: Quality gate
+        shell: pwsh
+        run: ./backend/scripts/Invoke-QualityGate.ps1 -MinimumLineCoverage 80 -MinimumBranchCoverage 80
+      - name: Coverage summary
+        if: always()
+        shell: bash
+        run: |
+          f=backend/TestResults/coverage-report/SummaryGithub.md
+          [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/TestResults/coverage-report
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npx eslint .
+      - name: Formatting
+        run: npx prettier --check .
+      - name: Unit and component tests
+        run: npx vitest run
+      - name: Production build
+        run: npm run build
+      - name: Dependency audit (runtime dependencies)
+        run: npm audit --omit=dev --audit-level=high
+      - name: End-to-end tests (mock API)
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          if-no-files-found: ignore
+
+  images:
+    name: Container images
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PUSH: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') }}
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        name: Image names
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "api=ghcr.io/$owner/themetrail-api" >> "$GITHUB_OUTPUT"
+          echo "web=ghcr.io/$owner/themetrail-web" >> "$GITHUB_OUTPUT"
+          echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        if: env.PUSH == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: API image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: backend/Dockerfile
+          load: true
+          push: ${{ env.PUSH == 'true' }}
+          tags: |
+            ${{ steps.meta.outputs.api }}:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.api }}:${{ github.ref_name == 'main' && 'latest' || 'develop' }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/web/Dockerfile
+          load: true
+          push: ${{ env.PUSH == 'true' }}
+          tags: |
+            ${{ steps.meta.outputs.web }}:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.web }}:${{ github.ref_name == 'main' && 'latest' || 'develop' }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+      - name: Compose smoke test
+        env:
+          API_IMAGE: ${{ steps.meta.outputs.api }}:${{ steps.meta.outputs.tag }}
+          WEB_IMAGE: ${{ steps.meta.outputs.web }}:${{ steps.meta.outputs.tag }}
+        run: |
+          export POSTGRES_PASSWORD=$(openssl rand -hex 16) APP_DB_PASSWORD=$(openssl rand -hex 16) HTTP_PORT=8088 HTTPS_PORT=8443
+          docker compose up -d --no-build --wait --wait-timeout 180
+          curl -fsS http://localhost:8088/health/ready
+          curl -fsS http://localhost:8088/api/cities | grep -q '"name"'
+          curl -fsS -o /dev/null http://localhost:8088/
+          docker compose down -v
+
+  codeql:
+    name: CodeQL static analysis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [csharp, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        if: matrix.language == 'csharp'
+        with:
+          dotnet-version: 10.0.x
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.language == 'csharp' && 'manual' || 'none' }}
+          queries: security-and-quality
+      - name: Build
+        if: matrix.language == 'csharp'
+        run: dotnet build backend/ThemeTrail.Api/ThemeTrail.Api.csproj -c Release
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:${{ matrix.language }}
+
+  deploy:
+    name: Deploy to production
+    # Enabled once a server exists: set repository variable DEPLOY_ENABLED=true and the
+    # secrets DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY (see docs/deployment.md).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    needs: [images, codeql]
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PUBLIC_URL }}
+    steps:
+      - name: Pull new images and restart over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: TAG
+          script: |
+            set -e
+            cd /opt/themetrail
+            git fetch --quiet origin main && git reset --quiet --hard origin/main
+            sed -i "s|^IMAGE_TAG=.*|IMAGE_TAG=$TAG|" .env
+            docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml pull
+            docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --wait
+        env:
+          TAG: ${{ needs.images.outputs.tag }}
+      - name: Verify public URL
+        run: |
+          for i in $(seq 1 20); do curl -fsS "${{ vars.PUBLIC_URL }}/health/ready" && exit 0; sleep 6; done; exit 1
