@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\ThemeTrail.Api\ThemeTrail.Api.csproj" />
+    <ProjectReference Include="..\..\tools\ThemeTrail.DataImporter\ThemeTrail.DataImporter.csproj" />
   </ItemGroup>
 
 </Project>

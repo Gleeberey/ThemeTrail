@@ -11,16 +11,22 @@ namespace ThemeTrail.Api.IntegrationTests;
 public class CitiesAndThemesTests(TestEnvironment env) : ApiTestBase(env)
 {
     [Fact]
-    public async Task Cities_ReturnsVilnius()
+    public async Task Cities_ReturnsAllTenCities()
     {
         var r = await Client.GetAsync("/api/cities");
         Assert.Equal(HttpStatusCode.OK, r.StatusCode);
         Assert.StartsWith("application/json", r.Content.Headers.ContentType?.ToString());
         var j = await Json(r);
-        Assert.Equal(1, j.GetArrayLength());
-        Assert.Equal(1, j[0].GetProperty("id").GetInt32());
-        Assert.Equal("Vilnius", j[0].GetProperty("name").GetString());
-        Assert.Equal("LT", j[0].GetProperty("countryCode").GetString());
+        Assert.Equal(TestEnvironment.CityCount, j.GetArrayLength());
+        // Cities are listed alphabetically; ids follow the import order (Vilnius first, it pre-existed).
+        var byName = j.EnumerateArray().ToDictionary(e => e.GetProperty("name").GetString() ?? string.Empty);
+        Assert.Equal(
+            ["Berlin", "Budapest", "Kraków", "Paris", "Prague", "Riga", "Rome", "Vienna", "Vilnius", "Warsaw"],
+            byName.Keys.Order(StringComparer.Ordinal).ToArray());
+        Assert.Equal(1, byName["Vilnius"].GetProperty("id").GetInt32());
+        Assert.Equal("LT", byName["Vilnius"].GetProperty("countryCode").GetString());
+        Assert.Equal("PL", byName["Kraków"].GetProperty("countryCode").GetString());
+        Assert.Equal("FR", byName["Paris"].GetProperty("countryCode").GetString());
     }
 
     [Fact]
@@ -30,6 +36,9 @@ public class CitiesAndThemesTests(TestEnvironment env) : ApiTestBase(env)
         Assert.Equal(new[] { 1, 2, 3 }, Ids(j));
         Assert.Equal(["history", "architecture", "heritage"],
             j.EnumerateArray().Select(e => e.GetProperty("slug").GetString() ?? string.Empty).ToArray());
+        // Theme names are city independent since migration 001.
+        Assert.Equal(["История", "Архитектура", "Наследие и память"],
+            j.EnumerateArray().Select(e => e.GetProperty("name").GetString() ?? string.Empty).ToArray());
     }
 
     [Theory]
@@ -65,16 +74,66 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
     }
 
     [Fact]
-    public async Task Routes_ReturnsThreeRoutesWithOrderedPlaces()
+    public async Task Routes_ReturnsAllRoutesWithContiguouslyOrderedPlaces()
     {
         var j = await Json(await Client.GetAsync("/api/routes"));
-        Assert.Equal(new[] { 1, 2, 3 }, Ids(j));
+        Assert.Equal(Enumerable.Range(1, TestEnvironment.RouteCount).ToArray(), Ids(j));
         foreach (var route in j.EnumerateArray())
         {
             var orders = route.GetProperty("places").EnumerateArray()
                 .Select(p => p.GetProperty("visitOrder").GetInt32()).ToArray();
-            Assert.Equal(new[] { 1, 2, 3, 4 }, orders);
+            Assert.True(orders.Length >= 3);
+            Assert.Equal(Enumerable.Range(1, orders.Length).ToArray(), orders);
         }
+    }
+
+    [Fact]
+    public async Task Routes_EveryCityHasOneRoutePerTheme()
+    {
+        var j = await Json(await Client.GetAsync("/api/routes"));
+        var byCity = j.EnumerateArray().GroupBy(r => r.GetProperty("cityId").GetInt32()).ToList();
+        Assert.Equal(TestEnvironment.CityCount, byCity.Count);
+        Assert.All(byCity, g => Assert.Equal(new[] { 1, 2, 3 }, g.Select(r => r.GetProperty("themeId").GetInt32()).Order().ToArray()));
+        // Route titles carry the (Russian) city name.
+        Assert.Contains("Вильнюс", j[0].GetProperty("title").GetString());
+        Assert.Contains("Париж", j[TestEnvironment.RouteCount - 3].GetProperty("title").GetString());
+    }
+
+    [Fact]
+    public async Task Routes_ExposeEnrichedPlaceAndRouteFields()
+    {
+        var j = await Json(await Client.GetAsync("/api/routes/4")); // Warsaw, history
+        Assert.Equal("Warsaw", j.GetProperty("cityName").GetString());
+        Assert.True(j.GetProperty("distanceMeters").GetInt32() > 0);
+        Assert.True(j.GetProperty("durationMinutes").GetInt32() > 0);
+        var routeImage = j.GetProperty("imageAttribution");
+        Assert.False(string.IsNullOrEmpty(routeImage.GetProperty("license").GetString()));
+        Assert.StartsWith("https://commons.wikimedia.org/", routeImage.GetProperty("sourceUrl").GetString());
+        Assert.StartsWith("https://", j.GetProperty("imageUrl").GetString());
+
+        foreach (var place in j.GetProperty("places").EnumerateArray())
+        {
+            Assert.Matches("^Q[1-9][0-9]*$", place.GetProperty("wikidataId").GetString());
+            Assert.InRange(place.GetProperty("latitude").GetDecimal(), 52.0m, 52.5m);   // all stops are in Warsaw
+            Assert.InRange(place.GetProperty("longitude").GetDecimal(), 20.8m, 21.3m);
+            Assert.StartsWith("https://", place.GetProperty("sourceUrl").GetString());
+            var attribution = place.GetProperty("imageAttribution");
+            Assert.False(string.IsNullOrEmpty(attribution.GetProperty("license").GetString()));
+            Assert.StartsWith("https://commons.wikimedia.org/wiki/File:", attribution.GetProperty("sourceUrl").GetString());
+        }
+    }
+
+    [Fact]
+    public async Task Routes_WithoutLicensedImage_HaveNullAttribution()
+    {
+        // The legacy wedding palace (no Wikidata item, Unsplash photo) is the last stop of Vilnius/architecture.
+        var j = await Json(await Client.GetAsync("/api/routes/2"));
+        var places = j.GetProperty("places").EnumerateArray().ToList();
+        Assert.Equal(6, places.Count);
+        var palace = places[^1];
+        Assert.Equal("Дворец бракосочетаний", palace.GetProperty("name").GetString());
+        Assert.Equal(JsonValueKind.Null, palace.GetProperty("imageAttribution").ValueKind);
+        Assert.Equal(JsonValueKind.Null, palace.GetProperty("wikidataId").ValueKind);
     }
 
     [Fact]
@@ -88,7 +147,7 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
         Assert.Equal(1, j.GetProperty("cityId").GetInt32());
         Assert.Equal("Vilnius", j.GetProperty("cityName").GetString());
         Assert.Equal("history", j.GetProperty("themeSlug").GetString());
-        Assert.Equal(4, j.GetProperty("places").GetArrayLength());
+        Assert.Equal(6, j.GetProperty("places").GetArrayLength());
     }
 
     [Fact]
@@ -107,27 +166,90 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
 
     [Fact] public async Task Filter_City() => Assert.Equal(new[] { 1, 2, 3 }, await RouteIds("?cityId=1"));
     [Fact] public async Task Filter_UnknownCity() => Assert.Empty(await RouteIds("?cityId=99999"));
-    [Fact] public async Task Filter_Theme() => Assert.Equal(new[] { 2 }, await RouteIds("?themeId=2"));
+    [Fact] public async Task Filter_Theme() => Assert.Equal(new[] { 2, 5, 8, 11, 14, 17, 20, 23, 26, 29 }, await RouteIds("?themeId=2"));
+
+    // Cross-city isolation: every city returns exactly its own three routes and nothing else.
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(2, 4)]
+    [InlineData(3, 7)]
+    [InlineData(4, 10)]
+    [InlineData(5, 13)]
+    [InlineData(6, 16)]
+    [InlineData(7, 19)]
+    [InlineData(8, 22)]
+    [InlineData(9, 25)]
+    [InlineData(10, 28)]
+    public async Task Filter_City_ReturnsOnlyThatCity(int cityId, int firstRouteId)
+    {
+        var j = await Json(await Client.GetAsync($"/api/routes?cityId={cityId}"));
+        Assert.Equal(new[] { firstRouteId, firstRouteId + 1, firstRouteId + 2 }, Ids(j));
+        foreach (var route in j.EnumerateArray())
+        {
+            Assert.Equal(cityId, route.GetProperty("cityId").GetInt32());
+            Assert.All(route.GetProperty("places").EnumerateArray(), p => Assert.True(p.GetProperty("id").GetInt32() > 0));
+        }
+    }
+
+    [Fact]
+    public async Task Filter_City_PlacesNeverLeakIntoAnotherCity()
+    {
+        var all = await Json(await Client.GetAsync("/api/routes"));
+        var placeCity = new Dictionary<int, int>();
+        foreach (var route in all.EnumerateArray())
+        {
+            var city = route.GetProperty("cityId").GetInt32();
+            foreach (var place in route.GetProperty("places").EnumerateArray())
+                Assert.Equal(city, placeCity.TryAdd(place.GetProperty("id").GetInt32(), city)
+                    ? city : placeCity[place.GetProperty("id").GetInt32()]);
+        }
+        Assert.Equal(Env.PlaceCount, placeCity.Count);
+    }
+
+    [Fact]
+    public async Task Filter_ThemeAndCity_ReturnsExactlyOneRoute()
+    {
+        var j = await Json(await Client.GetAsync("/api/routes?cityId=6&themeId=3"));
+        Assert.Equal(new[] { 18 }, Ids(j));
+        Assert.Equal("Vienna", j[0].GetProperty("cityName").GetString());
+    }
     [Fact] public async Task Filter_Combined() => Assert.Equal(new[] { 3 }, await RouteIds("?cityId=1&themeId=3"));
     [Fact] public async Task Filter_CombinedMismatch() => Assert.Empty(await RouteIds("?cityId=99999&themeId=3"));
 
-    [Fact] public async Task Search_Cathedral() => Assert.Equal(new[] { 1 }, await RouteIds("?search=" + Uri.EscapeDataString("собор")));
-    [Fact] public async Task Search_CaseInsensitive() => Assert.Equal(new[] { 1 }, await RouteIds("?search=" + Uri.EscapeDataString("СОБОР")));
-    [Fact] public async Task Search_Synagogue() => Assert.Equal(new[] { 3 }, await RouteIds("?search=" + Uri.EscapeDataString("синагога")));
+    [Fact] public async Task Search_Cathedral() => Assert.Equal(new[] { 1 }, await RouteIds("?cityId=1&search=" + Uri.EscapeDataString("собор")));
+    [Fact] public async Task Search_CaseInsensitive() => Assert.Equal(new[] { 1 }, await RouteIds("?cityId=1&search=" + Uri.EscapeDataString("СОБОР")));
+    [Fact] public async Task Search_Synagogue() => Assert.Equal(new[] { 3 }, await RouteIds("?cityId=1&search=" + Uri.EscapeDataString("синагога")));
+    [Fact]
+    public async Task Search_AcrossCities_FindsRoutesOfSeveralCities()
+    {
+        var ids = await RouteIds("?search=" + Uri.EscapeDataString("синагога"));
+        var j = await Json(await Client.GetAsync("/api/routes?search=" + Uri.EscapeDataString("синагога")));
+        Assert.True(j.EnumerateArray().Select(r => r.GetProperty("cityId").GetInt32()).Distinct().Count() >= 5);
+        Assert.Contains(3, ids);
+    }
     [Fact] public async Task Search_PercentIsLiteral() => Assert.Empty(await RouteIds("?search=%25"));
     [Fact] public async Task Search_UnderscoreIsLiteral() => Assert.Empty(await RouteIds("?search=_"));
     [Fact] public async Task Search_ExclamationIsLiteral() => Assert.Empty(await RouteIds("?search=!"));
     [Fact] public async Task Search_NoMatch() => Assert.Empty(await RouteIds("?search=xyz123"));
-    [Fact] public async Task Search_WhitespaceOnly_IgnoredReturnsAll() => Assert.Equal(new[] { 1, 2, 3 }, await RouteIds("?search=%20%20"));
-    [Fact] public async Task Search_CombinedWithTheme() => Assert.Empty(await RouteIds("?themeId=2&search=" + Uri.EscapeDataString("собор")));
+    [Fact] public async Task Search_WhitespaceOnly_IgnoredReturnsAll() => Assert.Equal(Enumerable.Range(1, TestEnvironment.RouteCount).ToArray(), await RouteIds("?search=%20%20"));
+    [Fact] public async Task Search_CombinedWithCityAndTheme() => Assert.Empty(await RouteIds("?cityId=1&themeId=2&search=" + Uri.EscapeDataString("собор")));
 
-    [Fact] public async Task Sort_Id() => Assert.Equal(new[] { 1, 2, 3 }, await RouteIds("?sort=id"));
+    [Fact] public async Task Sort_Id() => Assert.Equal(Enumerable.Range(1, TestEnvironment.RouteCount).ToArray(), await RouteIds("?sort=id"));
 
-    // Seeded titles are Russian: Архитектура / Еврейское / Исторический.
+    // Vilnius titles are Russian: Архитектура / Еврейское / Исторический.
     // Order was verified with the postgres:17-alpine container's default collation
     // and matches the documented expectation (2,3,1 and 1,3,2).
-    [Fact] public async Task Sort_Title() => Assert.Equal(new[] { 2, 3, 1 }, await RouteIds("?sort=title"));
-    [Fact] public async Task Sort_TitleDesc() => Assert.Equal(new[] { 1, 3, 2 }, await RouteIds("?sort=title-desc"));
+    [Fact] public async Task Sort_Title() => Assert.Equal(new[] { 2, 3, 1 }, await RouteIds("?cityId=1&sort=title"));
+    [Fact] public async Task Sort_TitleDesc() => Assert.Equal(new[] { 1, 3, 2 }, await RouteIds("?cityId=1&sort=title-desc"));
+    [Fact]
+    public async Task Sort_TitleDesc_IsTheReverseOfTitle_ForAllCities()
+    {
+        var asc = await RouteIds("?sort=title");
+        var desc = await RouteIds("?sort=title-desc");
+        Assert.Equal(TestEnvironment.RouteCount, asc.Length);
+        Assert.Equal(asc.Order().ToArray(), desc.Order().ToArray());
+        Assert.NotEqual(asc, desc);
+    }
 
     [Theory]
     [InlineData("?cityId=0")]
@@ -152,10 +274,45 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
 public class PlacesTests(TestEnvironment env) : ApiTestBase(env)
 {
     [Fact]
-    public async Task Places_ReturnsTwelve()
+    public async Task Places_ReturnsAllPlaces()
     {
         var j = await Json(await Client.GetAsync("/api/places"));
-        Assert.Equal(Enumerable.Range(1, 12).ToArray(), Ids(j));
+        Assert.Equal(Enumerable.Range(1, Env.PlaceCount).ToArray(), Ids(j));
+    }
+
+    [Fact]
+    public async Task Places_FilterByCity_ReturnsOnlyThatCity()
+    {
+        var j = await Json(await Client.GetAsync("/api/places?cityId=2"));
+        Assert.Equal(13, j.GetArrayLength());   // Warsaw: 5 + 4 + 4 places
+        Assert.All(j.EnumerateArray(), p => Assert.Equal("Warsaw", p.GetProperty("cityName").GetString()));
+        Assert.All(j.EnumerateArray(), p => Assert.Equal(2, p.GetProperty("cityId").GetInt32()));
+
+        var vilnius = await Json(await Client.GetAsync("/api/places?cityId=1"));
+        Assert.Equal(16, vilnius.GetArrayLength());  // 15 catalog places + the legacy wedding palace
+        Assert.Empty(Ids(j).Intersect(Ids(vilnius)));
+    }
+
+    [Fact]
+    public async Task Places_FilterByUnknownCity_ReturnsEmpty()
+        => Assert.Equal(0, (await Json(await Client.GetAsync("/api/places?cityId=99999"))).GetArrayLength());
+
+    [Theory]
+    [InlineData("?cityId=0")]
+    [InlineData("?cityId=-5")]
+    [InlineData("?cityId=abc")]
+    public async Task Places_InvalidCityId_Returns400(string query)
+        => await AssertProblem(await Client.GetAsync("/api/places" + query), 400, hasErrors: true);
+
+    [Fact]
+    public async Task Places_AreInTheirCitiesBoundingBox()
+    {
+        var j = await Json(await Client.GetAsync("/api/places?cityId=10"));   // Paris
+        Assert.All(j.EnumerateArray(), p =>
+        {
+            Assert.InRange(p.GetProperty("latitude").GetDecimal(), 48.7m, 49.0m);
+            Assert.InRange(p.GetProperty("longitude").GetDecimal(), 2.2m, 2.5m);
+        });
     }
 
     [Fact]
@@ -169,6 +326,14 @@ public class PlacesTests(TestEnvironment env) : ApiTestBase(env)
         Assert.Equal("Vilnius", j.GetProperty("cityName").GetString());
         Assert.False(string.IsNullOrEmpty(j.GetProperty("name").GetString()));
         Assert.False(string.IsNullOrEmpty(j.GetProperty("address").GetString()));
+        // Enriched fields of an adopted legacy row (Vilnius Cathedral).
+        Assert.Equal("Q1281237", j.GetProperty("wikidataId").GetString());
+        Assert.InRange(j.GetProperty("latitude").GetDecimal(), 54.6m, 54.8m);
+        Assert.StartsWith("https://", j.GetProperty("sourceUrl").GetString());
+        var attribution = j.GetProperty("imageAttribution");
+        Assert.False(string.IsNullOrEmpty(attribution.GetProperty("author").GetString()));
+        Assert.False(string.IsNullOrEmpty(attribution.GetProperty("license").GetString()));
+        Assert.StartsWith("https://commons.wikimedia.org/", attribution.GetProperty("sourceUrl").GetString());
     }
 
     [Fact]
@@ -208,6 +373,14 @@ public class RecommendationsTests(TestEnvironment env) : ApiTestBase(env)
         var j = await Json(await Post("""{"cityId":1,"preferredThemeIds":[3,2,1],"limit":1}"""));
         Assert.Equal(1, j.GetArrayLength());
         Assert.Equal(3, j[0].GetProperty("route").GetProperty("id").GetInt32());
+    }
+
+    [Fact]
+    public async Task Recommend_IsIsolatedToTheRequestedCity()
+    {
+        var j = await Json(await Post("""{"cityId":5,"preferredThemeIds":[3,1]}"""));   // Berlin
+        Assert.Equal(new[] { 15, 13 }, j.EnumerateArray().Select(e => e.GetProperty("route").GetProperty("id").GetInt32()).ToArray());
+        Assert.All(j.EnumerateArray(), e => Assert.Equal("Berlin", e.GetProperty("route").GetProperty("cityName").GetString()));
     }
 
     [Fact]
@@ -422,9 +595,9 @@ public class DevelopmentEnvironmentTests(TestEnvironment env)
     [Fact]
     public async Task ConnectionStringOverride_WinsOverUserSecrets()
     {
-        // Data comes from the container (3 seeded routes) -> override was used.
+        // Data comes from the container (imported catalog) -> override was used.
         var j = await _client.GetFromJsonAsync<JsonElement>("/api/routes");
-        Assert.Equal(3, j.GetArrayLength());
+        Assert.Equal(TestEnvironment.RouteCount, j.GetArrayLength());
     }
 }
 
@@ -471,7 +644,7 @@ public class DatabaseRoleTests(TestEnvironment env)
         await using var c = new NpgsqlConnection(env.AppConnectionString);
         await c.OpenAsync();
         await using var cmd = new NpgsqlCommand("SELECT count(*) FROM routes", c);
-        Assert.Equal(3L, (long)(await cmd.ExecuteScalarAsync())!);
+        Assert.Equal((long)TestEnvironment.RouteCount, (long)(await cmd.ExecuteScalarAsync())!);
     }
 
     [Theory]
