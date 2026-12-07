@@ -13,6 +13,8 @@ receivers:
     targets:
       - endpoint: http://api:8080/health/ready
         method: GET
+      - endpoint: http://enrichment:8080/health/ready
+        method: GET
 
 processors:
   memory_limiter:

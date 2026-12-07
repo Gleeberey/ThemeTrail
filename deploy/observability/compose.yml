@@ -10,6 +10,9 @@ services:
       OTEL_SERVICE_NAME: themetrail-api
     networks: [observability]
 
+  rabbitmq:
+    networks: [observability]
+
   enrichment:
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317

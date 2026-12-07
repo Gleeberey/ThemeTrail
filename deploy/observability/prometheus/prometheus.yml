@@ -25,3 +25,10 @@ scrape_configs:
   - job_name: alertmanager
     static_configs:
       - targets: ['alertmanager:9093']
+  # RabbitMQ built-in Prometheus plugin: per-queue depth (including DLQs).
+  - job_name: rabbitmq
+    metrics_path: /metrics/detailed
+    params:
+      family: [queue_coarse_metrics]
+    static_configs:
+      - targets: ['rabbitmq:15692']

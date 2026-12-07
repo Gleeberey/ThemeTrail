@@ -23,8 +23,9 @@ groups:
         annotations:
           summary: '{{ $labels.job }}: p95 latency above 1 s'
 
-      - alert: ApiDown
-        # The collector probes /health/ready every 15 s (http_check receiver).
+      - alert: ServiceNotReady
+        # The collector probes /health/ready of the API and the enrichment service
+        # every 15 s (http_check receiver); fires per service URL.
         expr: max by (http_url) (httpcheck_status{http_status_class="2xx"}) < 1
         for: 1m
         labels:
@@ -40,6 +41,33 @@ groups:
           severity: warning
         annotations:
           summary: 'No API health probe results for 5 minutes'
+
+      - alert: CacheErrors
+        # Redis unreachable: the API keeps serving from PostgreSQL but slower.
+        expr: sum(rate(themetrail_cache_errors_total[5m])) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Redis cache errors for 5 minutes (API degraded to database reads)'
+
+  - name: themetrail-messaging
+    rules:
+      - alert: DeadLetteredMessages
+        # A command or event exhausted its retries or was malformed.
+        expr: max by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~".+[.]dlq"}) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.queue }} holds {{ $value }} dead-lettered message(s)'
+
+      - alert: RefreshQueueBacklog
+        expr: max(rabbitmq_detailed_queue_messages_ready{queue="enrichment.catalog-refresh"}) > 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Catalog refresh commands are piling up (enrichment service slow or down)'
 
   - name: infrastructure
     rules:
