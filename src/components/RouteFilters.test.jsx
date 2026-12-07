@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import '@testing-library/jest-dom/vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -20,7 +20,7 @@ describe('RouteFilters', () => {
       <RouteFilters
         searchQuery=""
         onSearchChange={onSearchChange}
-        sortOrder="default"
+        sortOrder="id"
         onSortChange={vi.fn()}
       />,
     )
@@ -41,7 +41,7 @@ describe('RouteFilters', () => {
       <RouteFilters
         searchQuery=""
         onSearchChange={vi.fn()}
-        sortOrder="default"
+        sortOrder="id"
         onSortChange={onSortChange}
       />,
     )
@@ -51,5 +51,23 @@ describe('RouteFilters', () => {
     await user.selectOptions(sortSelect, 'title-desc')
 
     expect(onSortChange).toHaveBeenCalledWith('title-desc')
+  })
+
+  test('offers exactly the sort values supported by the API', () => {
+    render(
+      <RouteFilters
+        searchQuery=""
+        onSearchChange={vi.fn()}
+        sortOrder="id"
+        onSortChange={vi.fn()}
+      />,
+    )
+
+    const values = within(screen.getByLabelText(/Сортировка/i))
+      .getAllByRole('option')
+      .map((option) => option.value)
+
+    expect(values).toEqual(['id', 'title', 'title-desc'])
+    expect(screen.getByLabelText(/Сортировка/i)).toHaveValue('id')
   })
 })
