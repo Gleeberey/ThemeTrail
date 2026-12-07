@@ -5,6 +5,7 @@ using ThemeTrail.Api.Data;
 using ThemeTrail.Api.Exceptions;
 using ThemeTrail.Api.HealthChecks;
 using ThemeTrail.Api.Middleware;
+using ThemeTrail.Api.Observability;
 using ThemeTrail.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +25,9 @@ var connectionString = builder.Configuration
 // Register the database context.
 builder.Services.AddDbContext<ThemeTrailDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+// Traces, metrics and logs over OTLP (only when OTEL_EXPORTER_OTLP_ENDPOINT is set).
+builder.AddThemeTrailTelemetry();
 
 // Register application services.
 builder.Services.AddScoped<ICityService, CityService>();
