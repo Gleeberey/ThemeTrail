@@ -4,9 +4,9 @@
 
 ThemeTrail is a Single Page Application for discovering thematic walking routes.
 
-The current prototype focuses on Vilnius. The frontend architecture is designed so that additional cities, themes, routes and places can later be loaded dynamically from a backend API.
+The pilot data set covers Vilnius, but cities, themes, routes and places are loaded dynamically from the ASP.NET Core API (`/api/cities`, `/api/themes`, `/api/routes`, `/api/routes/{id}`, `POST /api/routes/recommendations`).
 
-The frontend is separated from the data source through a service layer. During the Front-End expertise stage, Mock Service Worker (MSW) provides prototype API responses. The same service layer can later communicate with the ASP.NET Core backend without major changes to React pages and components.
+The frontend is separated from the data source through an API layer (client, service functions, query hook). By default the app talks to the real backend; Mock Service Worker (MSW) is an opt-in replacement used for backend-free demos, unit tests and the default Playwright run.
 
 ## Architecture
 
@@ -24,8 +24,8 @@ flowchart TD
     Store[Zustand Global Store]
     Service[Route Service]
     MockAPI[MSW Mock API]
-    Backend[Future ASP.NET Core API]
-    Database[Future PostgreSQL Database]
+    Backend[ASP.NET Core API]
+    Database[PostgreSQL Database]
 
     User --> Router
 
@@ -45,10 +45,9 @@ flowchart TD
     Routes --> Service
     Route --> Service
 
-    Service --> MockAPI
-
-    Service -. future .-> Backend
-    Backend -. future .-> Database
+    Service --> Backend
+    Service -. VITE_USE_MOCK_API=true .-> MockAPI
+    Backend --> Database
 ```
 
 ## User Flow
@@ -96,7 +95,7 @@ Main routes:
 ```text
 /             Home page
 /routes       Route catalogue
-/routes/:id   Route details
+/routes/:routeId   Route details (numeric API route id)
 /about        About page
 ```
 
@@ -203,228 +202,56 @@ Playwright is used for browser-level end-to-end testing.
 
 It verifies complete user flows in a real browser environment.
 
-## Service Layer
-
-Route data access is separated from React pages through:
+## API Layer
 
 ```text
-src/services/routeService.js
-```
-
-The route catalogue and route details pages call service functions that perform asynchronous HTTP requests. The current home page is a prototype view; the service-layer boundary applies to the catalogue and route details.
-
-This creates a clear boundary between:
-
-```text
-React UI
+React pages/components
+    ↓  useApiQuery(key, fetcher)        src/hooks/useApiQuery.js
+Service functions                        src/services/routeService.js
     ↓
-Service Layer
-    ↓
-HTTP API
+apiRequest / ApiError                    src/services/apiClient.js
+    ↓  fetch
+ASP.NET Core API   (or MSW handlers in mock mode)
 ```
 
-During the prototype stage the HTTP API is provided by MSW.
+- `apiClient.js` performs JSON requests against `VITE_API_BASE_URL` (empty = same origin). Every failure becomes an `ApiError` with `status` (`0` for network failures), `message`, `errors` (validation errors by field), `traceId` and `correlationId`, parsed from the `application/problem+json` body described in `docs/backend.md` section 9. Aborted requests reject with the native `AbortError`, which is never reported as an error. Unknown extra fields in responses are ignored, so new API fields (coordinates, image attribution, source URL, more cities) do not break the UI.
+- `routeService.js` exposes `getCities`, `getThemes`, `getRoutes({ cityId, themeId, search, sort })`, `getRoute(id)` and `getRecommendations({ cityId, preferredThemeIds, limit })`; each accepts an `AbortSignal`.
+- `useApiQuery` runs a request per key, aborts the stale request when the key changes or the component unmounts, ignores stale results and offers `reload()`.
+- `src/utils/errorMessages.js` maps statuses and 400 validation fields to Russian messages (`ErrorState` shows them; raw English API messages are not shown). 404 uses a page-specific message, 5xx and network failures offer a retry button.
+- The selected city (`cityId`) and the city list live in the Zustand store (`routePreferencesStore.js`); the header `CitySelect` loads them.
 
-Later it will be provided by the ASP.NET Core backend.
+Pages:
 
-## Mock API
+- `RoutesPage` (`/routes`): theme filter, debounced (300 ms) title search and sort (`id`, `title`, `title-desc`) are synced to the URL (`?theme=&q=&sort=`) and sent to `GET /api/routes`.
+- `RoutePage` (`/routes/:routeId`): `GET /api/routes/{id}`, places ordered by `visitOrder`, loading / error / not-found states, accessible place dialog.
+- `RoutePlannerForm` (home page): after validating the start point and duration it sends `POST /api/routes/recommendations` with `{ cityId, preferredThemeIds, limit: 5 }`. The theme chosen in the theme selector goes first, extra ticked themes follow in list order. The result list (rank, title, link to the route), loading, empty and error states are shown. Start point and duration are saved to the store but are not part of the API request yet.
 
-ThemeTrail uses Mock Service Worker (MSW) to simulate HTTP API communication before the ASP.NET Core backend is implemented. The frontend performs real `fetch` requests through the service layer.
+## API Data and Error Handling
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | /api/themes | Returns all themes with their places |
-| GET | /api/themes/:themeId | Returns a theme by its numeric array index |
+Response shapes (City, Theme, Route with ordered `places`, Recommendation `{ preferenceRank, route }`) are the DTOs of `docs/backend.md` section 6 and are documented as JSDoc typedefs in `routeService.js`. Fields are read tolerantly: missing optional fields (`imageUrl`, `latitude`, ...) are handled and unknown fields are ignored.
 
-The current endpoint uses the following numeric indices:
+| Status / failure | Frontend behaviour                                         |
+| ---------------- | ---------------------------------------------------------- |
+| 400              | "Проверьте введённые данные." plus Russian per-field hints |
+| 401 / 403        | Authorization / access message                             |
+| 404              | Page-specific not-found message and a link back            |
+| 5xx              | Server-error message with a retry button                   |
+| Network (0)      | Connection message with a retry button                     |
 
-| Index | Theme identifier | Theme |
-| --- | --- | --- |
-| 0 | history | Historical Vilnius |
-| 1 | architecture | 20th Century Architecture |
-| 2 | heritage | Jewish Heritage |
+## Environment Variables and Run Modes
 
-The numeric API index is different from the string identifier stored in the theme object.
+| Variable            | Default                  | Purpose                                                                 |
+| ------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| `VITE_API_BASE_URL` | empty (same origin)      | API origin for a deployed frontend                                      |
+| `VITE_USE_MOCK_API` | `false`                  | `true` starts MSW in the browser (no backend needed)                    |
+| `API_PROXY_TARGET`  | `https://localhost:7025` | Target of the Vite dev proxy for `/api` and `/health` (build-time tool) |
+| `E2E_REAL_API`      | unset                    | `1` adds the `real-api` Playwright project                              |
 
-Relevant files:
+See `.env.example`. In development the Vite server proxies `/api` and `/health` to the backend; certificate verification is disabled for this dev proxy only because the local ASP.NET Core development certificate is self-signed.
 
-```text
-src/services/routeService.js
-src/mocks/handlers.js
-src/mocks/browser.js
-src/data/places.js
-src/main.jsx
-public/mockServiceWorker.js
-```
+**Real mode** (default): start the API (`dotnet run --project backend/ThemeTrail.Api/ThemeTrail.Api.csproj --launch-profile https`), then `npm run dev`.
 
-The mock API introduces a simulated response delay of 400 milliseconds. MSW is enabled by default in both development and production preview environments. The current production preview is a mocked frontend, not a deployed backend.
-
-When the real backend becomes available, mocking can be disabled by setting the following environment variable before building the application:
-
-```text
-VITE_USE_MOCK_API=false
-```
-
-The real API must also be reachable at the service layer's request URLs (or those URLs must be configured for the backend).
-
-## API Data Schema
-
-### Theme
-
-| Field | Type | Description |
-| --- | --- | --- |
-| id | string | Theme identifier |
-| title | string | Display title |
-| subtitle | string | Short description |
-| icon | string | UI icon identifier |
-| image | string | Theme image URL |
-| intro | string | Detailed route introduction |
-| places | Place[] | Ordered collection of route places |
-
-### Place
-
-| Field | Type | Description |
-| --- | --- | --- |
-| name | string | Landmark name |
-| description | string | Landmark description |
-| address | string | Physical address |
-| image | string | Image URL |
-| alt | string | Alternative image description |
-
-The visiting order is determined by the position of each place in the array. The planned PostgreSQL model will store this order explicitly through the RoutePlace entity. Planned entities are City, Theme, Route, Place and RoutePlace.
-
-## API Request and Response Examples
-
-### Get all themes
-
-Request:
-
-```http
-GET /api/themes
-```
-
-Successful response:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
-Abbreviated JSON example showing the first theme and its first place:
-
-```json
-[
-  {
-    "id": "history",
-    "title": "Исторический Вильнюс",
-    "subtitle": "Сквозь века и улочки Старого города",
-    "icon": "history",
-    "image": "https://images.unsplash.com/photo-1667743350028-e0a17093d7e4?auto=format&fit=crop&w=700&q=85",
-    "intro": "От Кафедральной площади до готических шпилей — познакомьтесь с местами, с которых начиналась история города.",
-    "places": [
-      {
-        "name": "Кафедральный собор",
-        "description": "Сердце Вильнюса. Белоснежный собор у подножия Замковой горы хранит историю великих князей Литвы.",
-        "address": "Katedros aikštė 1",
-        "image": "https://images.unsplash.com/photo-1667743350028-e0a17093d7e4?auto=format&fit=crop&w=700&q=85",
-        "alt": "Кафедральная площадь и колокольня Вильнюса"
-      }
-    ]
-  }
-]
-```
-
-The actual response contains all three themes and all twelve places.
-
-### Get a specific theme
-
-Request:
-
-```http
-GET /api/themes/0
-```
-
-Response:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
-Returns a single Theme object with the identifier `history` and its four places. Its structure corresponds to the Theme object shown in the previous example, without the surrounding array.
-
-Other valid requests:
-
-```http
-GET /api/themes/1
-GET /api/themes/2
-```
-
-### Route not found
-
-Request:
-
-```http
-GET /api/themes/99
-```
-
-Response:
-
-```http
-HTTP/1.1 404 Not Found
-Content-Type: application/json
-```
-
-```json
-{
-  "message": "Route not found"
-}
-```
-
-### HTTP Error Handling
-
-The route details page distinguishes the following HTTP statuses:
-
-| Status | Meaning | Frontend behaviour |
-| --- | --- | --- |
-| 200 | OK | Display the requested data |
-| 401 | Unauthorized | Display an authentication-related error |
-| 403 | Forbidden | Display an access-related error |
-| 404 | Not Found | Display a route-not-found message |
-| 500 | Internal Server Error | Display a server-error message |
-
-Network failures are handled separately from HTTP responses. The current mock API implements successful responses and 404 responses directly. Other HTTP error statuses are simulated in automated tests by replacing `fetch`.
-
-### Manual API Verification
-
-Start the application using:
-
-```bash
-npm run dev
-```
-
-Alternatively, verify the production build using:
-
-```bash
-npm run build
-npm run preview
-```
-
-Open the application in a browser and use Developer Tools. The following commands can be executed in the browser console after MSW has initialized:
-
-```javascript
-fetch('/api/themes').then(response => response.json()).then(console.log)
-fetch('/api/themes/0').then(response => response.json()).then(console.log)
-fetch('/api/themes/99').then(response => console.log(response.status))
-```
-
-Expected results:
-
-- The first request returns all themes.
-- The second request returns Historical Vilnius.
-- The third request returns HTTP status 404.
-
-MSW runs inside the browser environment. Direct requests from external HTTP clients do not use the browser's mock service worker.
+**Mock mode**: `VITE_USE_MOCK_API=true npm run dev` (PowerShell: `$env:VITE_USE_MOCK_API='true'; npm run dev`). Handlers and fixtures in `src/mocks/` follow the real contract (DTO shapes, Problem Details, `POST /api/routes/recommendations`, sort values) and are built from the prototype content. The mock code is a dynamically imported chunk that is only emitted when `VITE_USE_MOCK_API=true`; `vite build` without it contains no MSW code and the build removes `mockServiceWorker.js` from `dist/` (verified by searching `dist/` for `setupWorker` and `mockServiceWorker`).
 
 ## Loading and Error States
 
@@ -469,84 +296,52 @@ The walking route configuration form is implemented in:
 src/components/RoutePlannerForm.jsx
 ```
 
-It contains:
-
-- controlled form inputs;
-- route duration selection;
-- start point input;
-- validation;
-- validation error messages;
-- successful submission state.
-
-The route preferences are saved to the global Zustand store.
-
-At the current prototype stage these preferences demonstrate the application state flow. Dynamic route generation based on these parameters is planned for later backend integration.
+It contains controlled inputs (start point, duration, extra themes), client-side validation with error messages, a saved-parameters message, and the recommendations request with loading, empty, error and result states. A 400 Problem Details response is shown as Russian messages per field (for example `PreferredThemeIds` → "Выберите от 1 до 10 разных тем для рекомендаций."). The submit button is disabled until cities and themes are loaded. Preferences are stored in the Zustand store.
 
 ## Search and Sorting
 
-Route catalogue filtering is implemented through:
-
-```text
-src/components/RouteFilters.jsx
-src/pages/RoutesPage.jsx
-```
-
-The catalogue supports:
-
-- title search;
-- description search;
-- ascending sorting;
-- descending sorting;
-- empty search result state.
+Catalogue filtering is implemented through `src/components/RouteFilters.jsx` and `src/pages/RoutesPage.jsx`. Search, theme and sort are executed by the API (search covers title, subtitle, description and place names; sort is `id`, `title` or `title-desc`), kept in the URL, and an empty result shows a search-empty state.
 
 ## Automated Tests
 
-Component tests:
+### Vitest (unit and component)
+
+`vitest.config.js` uses jsdom and `src/test/setup.js`, which starts the MSW Node server (`src/mocks/server.js`, real-contract handlers) with `onUnhandledRequest: 'error'`, resets handlers and the Zustand store after each test.
 
 ```text
-src/components/ThemeSelector.test.jsx
-src/components/RoutePlannerForm.test.jsx
-src/components/RouteFilters.test.jsx
-src/pages/RoutePage.test.jsx
+src/services/apiClient.test.js            Problem Details parsing, network error, abort, extra fields
+src/hooks/useApiQuery.test.jsx            loading, error + reload, stale-request abort, unmount abort
+src/pages/RoutesPage.test.jsx             filter / debounced search / sort -> request and URL, 400 and 500 states
+src/pages/RoutePage.test.jsx              route by routeId, visit order, 401/403/404/500, retry, network error
+src/components/RoutePlannerForm.test.jsx  validation, POST body, results, empty, loading, 400, 500 + retry, network
+src/components/RouteFilters.test.jsx      search and the API sort values
+src/components/ThemeSelector.test.jsx     theme selection
 ```
 
-The six route details tests exercise the real service layer with mocked `fetch` responses: HTTP 200, 401, 403, 404, 500 and a network failure.
-
-Run the frontend tests using `npx vitest run`.
-
-Verified locally on 3 December 2026:
+Run: `npx vitest run`. Verified locally on 7 December 2026:
 
 ```text
-4 test files passed
-11 tests passed
+Test Files  7 passed (7)
+     Tests  41 passed (41)
 ```
 
-End-to-end tests:
+### Playwright (end to end)
 
-```text
-e2e/theme-trail.spec.js
+`playwright.config.js` defines two projects:
+
+- `chromium` (default): starts the dev server on port 5173 with `VITE_USE_MOCK_API=true`, so it needs no backend and runs in CI. Specs: `e2e/theme-trail.spec.js` (theme switch, planner parameters, catalogue search/sort in the URL, route by id and not-found, planner recommendations request and result).
+- `real-api` (opt-in, `E2E_REAL_API=1`): starts a second dev server on port 5174 proxying to the running API and runs `e2e/*.real.spec.js` (cities, catalogue, search, route page, not-found, recommendations).
+
+```powershell
+npx playwright test                          # mock mode, 5 tests
+$env:E2E_REAL_API='1'; npx playwright test   # mock + real API (API must be running), 9 tests
 ```
 
-Current Playwright scenarios:
+Verified locally on 7 December 2026: default run `5 passed`; with `E2E_REAL_API=1` and the API running on https://localhost:7025, `9 passed`. On CI (`CI` set) existing servers are not reused and failed tests are retried once.
 
-1. User changes the selected route theme.
-2. User configures walking route parameters.
+### Static checks
 
-Current result:
-
-```text
-2 tests passed
-```
-
-Run the browser tests using `npx playwright test`.
-
-ESLint (`npm run lint`) and the production build (`npm run build`) also passed locally on 3 December 2026. The production preview catalogue at `/routes` was manually verified to display all three themes.
-
-Playwright configuration:
-
-```text
-playwright.config.js
-```
+`npx eslint .` and `npx prettier --check .` are clean (generated output such as `dist/`, `coverage/`, `test-results/`, `playwright-report/` and `backend/**/TestResults` is ignored); `npx vite build` succeeds; `npm audit --omit=dev` reports 0 vulnerabilities.
 
 ## Future Backend Integration
 
@@ -564,11 +359,7 @@ Entity Framework Core
 PostgreSQL
 ```
 
-The existing service layer isolates React components from the source of the data.
-
-When the backend is introduced, the main change will be replacing mocked API responses with real API requests.
-
-Additional cities, routes and places will then be stored in PostgreSQL instead of being hardcoded in the React application.
+The backend is integrated: catalogue, route details, cities, themes and recommendations come from the API. The home page theme selector still uses the static prototype content in `src/data/places.js`; it is only used to choose the preferred theme for recommendations (matched to API themes by slug).
 
 ## Planned Route Map Integration
 

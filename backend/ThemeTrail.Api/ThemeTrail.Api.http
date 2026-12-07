@@ -1,0 +1,143 @@
+@hostAddress = https://localhost:7025
+
+### OpenAPI specification
+GET {{hostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+### Get all cities
+GET {{hostAddress}}/api/cities
+Accept: application/json
+
+###
+
+### Get all themes
+GET {{hostAddress}}/api/themes
+Accept: application/json
+
+###
+
+### Get theme by slug
+GET {{hostAddress}}/api/themes/history
+Accept: application/json
+
+###
+
+### Get all routes
+GET {{hostAddress}}/api/routes
+Accept: application/json
+
+###
+
+### Get route by ID
+GET {{hostAddress}}/api/routes/1
+Accept: application/json
+
+###
+
+### Filter routes by city
+GET {{hostAddress}}/api/routes?cityId=1
+Accept: application/json
+
+###
+
+### Filter routes by theme
+GET {{hostAddress}}/api/routes?themeId=2
+Accept: application/json
+
+###
+
+### Combined filters
+GET {{hostAddress}}/api/routes?cityId=1&themeId=3
+Accept: application/json
+
+###
+
+### Search routes (title/description, e.g. "собор"; slugs are not searched)
+GET {{hostAddress}}/api/routes?search=%D1%81%D0%BE%D0%B1%D0%BE%D1%80
+Accept: application/json
+
+###
+
+### Sort routes by title
+GET {{hostAddress}}/api/routes?sort=title
+Accept: application/json
+
+###
+
+### Get all places
+GET {{hostAddress}}/api/places
+Accept: application/json
+
+###
+
+### Get place by ID
+GET {{hostAddress}}/api/places/1
+Accept: application/json
+
+###
+
+### Get personalized route recommendations
+POST {{hostAddress}}/api/routes/recommendations
+Content-Type: application/json
+Accept: application/json
+
+{
+  "cityId": 1,
+  "preferredThemeIds": [2, 1],
+  "limit": 5
+}
+
+###
+
+### Error handling - nonexistent route
+GET {{hostAddress}}/api/routes/99999
+Accept: application/json
+
+###
+
+### Validation - invalid route ID
+GET {{hostAddress}}/api/routes/0
+Accept: application/json
+
+###
+
+### Validation - duplicate preferred themes
+POST {{hostAddress}}/api/routes/recommendations
+Content-Type: application/json
+
+{
+  "cityId": 1,
+  "preferredThemeIds": [1, 1],
+  "limit": 5
+}
+
+### Error handling - nonexistent place
+GET {{hostAddress}}/api/places/99999
+Accept: application/json
+
+###
+
+### Error handling - nonexistent theme slug
+GET {{hostAddress}}/api/themes/unknown-theme
+Accept: application/json
+
+###
+
+### Liveness health check
+GET {{hostAddress}}/health/live
+
+###
+
+### Readiness health check
+GET {{hostAddress}}/health/ready
+
+###
+
+### Request with a custom correlation ID
+GET {{hostAddress}}/api/cities
+Accept: application/json
+X-Correlation-ID: demo-correlation-001
+
+###

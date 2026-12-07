@@ -35,3 +35,132 @@ test.describe('ThemeTrail user flows', () => {
     await expect(successMessage).toContainText('90 минут')
   })
 })
+
+test.describe('ThemeTrail catalogue and recommendations (mock API)', () => {
+  test('catalogue search and sorting are reflected in the URL and the list', async ({
+    page,
+  }) => {
+    await page.goto('/routes')
+
+    const cards = page.getByRole('list', { name: 'Маршруты' }).getByRole('link')
+    await expect(cards).toHaveCount(3)
+
+    await page.getByLabel('Сортировка').selectOption('title-desc')
+    await expect(page).toHaveURL(/sort=title-desc/)
+    await expect(cards.first()).toContainText('Исторический Вильнюс')
+
+    await page.getByLabel('Поиск маршрута').fill('собор')
+    await expect(page).toHaveURL(/q=/)
+    await expect(cards).toHaveCount(1)
+    await expect(cards.first()).toContainText('Исторический Вильнюс')
+  })
+
+  test('user opens a route by id and sees ordered places; unknown id shows not-found', async ({
+    page,
+  }) => {
+    await page.goto('/routes')
+    await page.getByRole('link', { name: /Исторический Вильнюс/ }).click()
+
+    await expect(page).toHaveURL(/\/routes\/1$/)
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Исторический Вильнюс' }),
+    ).toBeVisible()
+    await expect(page.getByRole('heading', { level: 3 }).first()).toHaveText(
+      'Кафедральный собор',
+    )
+
+    await page.goto('/routes/9999')
+    await expect(page.getByText('Маршрут не найден.')).toBeVisible()
+  })
+
+  test('planner submits to the recommendations endpoint and lists results', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    await page.getByLabel('Стартовая точка').fill('Hotel Vilnia')
+    const request = page.waitForRequest(
+      (r) =>
+        r.url().endsWith('/api/routes/recommendations') &&
+        r.method() === 'POST',
+    )
+    await page.getByRole('button', { name: /Применить параметры/i }).click()
+
+    expect((await request).postDataJSON()).toEqual({
+      cityId: 1,
+      preferredThemeIds: [1],
+      limit: 5,
+    })
+    await expect(
+      page.getByRole('list', { name: 'Рекомендации' }).getByRole('link'),
+    ).toHaveText(/1\. Исторический Вильнюс/)
+  })
+})
+
+test.describe('ThemeTrail route map (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    // Keep the test hermetic: never request real OpenStreetMap tiles.
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('route page renders the map, numbered markers and the walking path', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+
+    const map = page.getByRole('region', {
+      name: 'Интерактивная карта маршрута',
+    })
+    await expect(map.locator('.leaflet-container')).toBeVisible()
+    await expect(map.locator('.route-marker')).toHaveCount(4)
+    await expect(map.locator('.route-marker').first()).toHaveText('1')
+    await expect(map.locator('.route-marker').last()).toHaveText('4')
+    // Regression (DEF-07): markers were unlabelled until the first re-render.
+    await expect(map.locator('.route-marker').first()).toHaveAttribute(
+      'aria-label',
+      /^Точка 1: /,
+    )
+    await expect(map.locator('path.route-line-path')).toHaveCount(1)
+    await expect(page.getByText(/FOSSGIS \/ OSRM/)).toBeVisible()
+    await expect(map.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible()
+    // OSM blocks tile requests without a Referer; the production site sends
+    // Referrer-Policy: no-referrer, so tiles must override it.
+    await expect(map.locator('img.leaflet-tile').first()).toHaveAttribute(
+      'referrerpolicy',
+      'strict-origin-when-cross-origin',
+    )
+  })
+
+  test('clicking a list item opens the popup; clicking a marker highlights the item', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+
+    await page.getByRole('button', { name: '2. Башня Гедимина' }).click()
+    const popup = page.locator('.leaflet-popup')
+    await expect(popup).toBeVisible()
+    await expect(popup).toContainText('Башня Гедимина')
+    await expect(popup).toContainText('Mock Author 2')
+
+    await page.locator('.route-marker').nth(2).click()
+    await expect(
+      page.locator('.leaflet-popup', { hasText: 'Вильнюсский университет' }),
+    ).toBeVisible()
+    await expect(page.locator('#stop-3')).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+  })
+
+  test('route without a path shows a dashed approximate line', async ({
+    page,
+  }) => {
+    await page.goto('/routes/2')
+
+    await expect(page.locator('path.route-line-approximate')).toHaveCount(1)
+    await expect(page.getByText(/приблизительная прямая/)).toBeVisible()
+  })
+})

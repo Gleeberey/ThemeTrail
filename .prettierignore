@@ -3,3 +3,12 @@ dist/
 public/mockServiceWorker.js
 playwright-report/
 test-results/
+coverage/
+backend/TestResults/
+backend/**/TestResults/
+backend/**/bin/
+backend/**/obj/
+# Data written by the importer (its own serializer is the source of truth).
+data/
+# Prose documents are not formatted by Prettier.
+**/*.md

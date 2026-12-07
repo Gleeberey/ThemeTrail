@@ -1,0 +1,196 @@
+# ThemeTrail production-like stack.
+#   cp compose.env.example .env   # then set real passwords
+#   docker compose up -d --build
+# Only the web container (Caddy) is published; PostgreSQL and the API stay on
+# the internal network.
+
+name: themetrail
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: themetrail
+      POSTGRES_USER: themetrail_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+      IMPORTER_DB_PASSWORD: ${IMPORTER_DB_PASSWORD:?set IMPORTER_DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Applied in the documented order on first start only (empty volume).
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./database/integrity.sql:/docker-entrypoint-initdb.d/03-integrity.sql:ro
+      - ./database/access_control.sql:/docker-entrypoint-initdb.d/04-access_control.sql:ro
+      - ./database/views.sql:/docker-entrypoint-initdb.d/05-views.sql:ro
+      - ./database/procedures.sql:/docker-entrypoint-initdb.d/06-procedures.sql:ro
+      - ./database/migrations/001_multi_city_enrichment.sql:/docker-entrypoint-initdb.d/07-migration-001.sql:ro
+      - ./database/migrations/002_importer_role.sql:/docker-entrypoint-initdb.d/08-migration-002.sql:ro
+      - ./database/migrations/003_route_walking_path.sql:/docker-entrypoint-initdb.d/09-migration-003.sql:ro
+      - ./database/migrations/004_processed_message.sql:/docker-entrypoint-initdb.d/10-migration-004.sql:ro
+      - ./deploy/postgres/90-app-role-password.sh:/docker-entrypoint-initdb.d/90-app-role-password.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U themetrail_admin -d themetrail']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 512M }
+    networks: [backend]
+
+  # One-shot job: upserts the curated catalog (idempotent, never deletes) with the
+  # least-privilege importer role, then exits. The API starts after it succeeds.
+  importer:
+    image: ${IMPORTER_IMAGE:-themetrail-importer:local}
+    build:
+      context: ./backend
+      dockerfile: tools/ThemeTrail.DataImporter/Dockerfile
+    restart: 'no'
+    environment:
+      THEMETRAIL_IMPORT_CONNECTION: 'Host=db;Port=5432;Database=themetrail;Username=themetrail_importer;Password=${IMPORTER_DB_PASSWORD}'
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 256M }
+    networks: [backend]
+
+  api:
+    image: ${API_IMAGE:-themetrail-api:local}
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__ThemeTrailDatabase: 'Host=db;Port=5432;Database=themetrail;Username=themetrail_app;Password=${APP_DB_PASSWORD}'
+      AllowedHosts: ${ALLOWED_HOSTS:-*}
+      # Read-through catalogue cache; the API falls back to PostgreSQL if Redis is down.
+      Redis__ConnectionString: 'redis:6379,abortConnect=false'
+      RabbitMq__Host: rabbitmq
+      RabbitMq__UserName: themetrail
+      RabbitMq__Password: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD}
+      # Empty = admin refresh endpoint disabled (404).
+      Admin__ApiKey: ${ADMIN_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      importer:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 384M }
+    networks: [backend, frontend]
+
+  web:
+    image: ${WEB_IMAGE:-themetrail-web:local}
+    build:
+      context: .
+      dockerfile: deploy/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - '${HTTP_PORT:-80}:80'
+      - '${HTTPS_PORT:-443}:443'
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 128M }
+    networks: [frontend]
+
+  # Catalogue cache (ephemeral by design: no persistence, bounded memory, LRU).
+  redis:
+    image: redis:7.4.12-alpine
+    restart: unless-stopped
+    command:
+      [
+        'redis-server',
+        '--save',
+        '',
+        '--appendonly',
+        'no',
+        '--maxmemory',
+        '64mb',
+        '--maxmemory-policy',
+        'allkeys-lru',
+      ]
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    deploy:
+      resources:
+        limits: { cpus: '0.25', memory: 96M }
+    networks: [backend]
+
+  # Message broker between the API and the enrichment service.
+  rabbitmq:
+    image: rabbitmq:4.4.1-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: themetrail
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    # Management UI on the loopback interface only (SSH tunnel on a server).
+    ports: ['127.0.0.1:15672:15672']
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 384M }
+    networks: [backend]
+
+  # Catalogue enrichment worker: consumes refresh commands, re-fetches Wikidata,
+  # Commons and OSRM, imports with the importer role, publishes CatalogUpdated.
+  enrichment:
+    image: ${ENRICHMENT_IMAGE:-themetrail-enrichment:local}
+    build:
+      context: ./backend
+      dockerfile: services/ThemeTrail.EnrichmentService/Dockerfile
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__Importer: 'Host=db;Port=5432;Database=themetrail;Username=themetrail_importer;Password=${IMPORTER_DB_PASSWORD}'
+      RabbitMq__Host: rabbitmq
+      RabbitMq__UserName: themetrail
+      RabbitMq__Password: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD}
+    volumes:
+      - ./data/curation/routes.json:/app/data/routes.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 256M }
+    networks: [backend]
+
+volumes:
+  rabbitmq-data:
+  db-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  backend:
+  frontend:

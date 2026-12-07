@@ -7,7 +7,9 @@ import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary'
 
 async function enableMocking() {
-  if (import.meta.env.VITE_USE_MOCK_API === 'false') {
+  // Mocks are opt-in. The flag is a build-time constant, so production builds
+  // without VITE_USE_MOCK_API=true drop the mock code entirely.
+  if (import.meta.env.VITE_USE_MOCK_API !== 'true') {
     return
   }
 
