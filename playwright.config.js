@@ -22,12 +22,21 @@ const webServers = [
 const projects = [
   {
     name: 'chromium',
-    testIgnore: /\.real\.spec\.js$/,
+    testIgnore: /(\.real|responsive)\.spec\.js$/,
     use: {
       ...devices['Desktop Chrome'],
       baseURL: `http://127.0.0.1:${MOCK_PORT}`,
     },
   },
+  // Responsive checks on emulated phone and tablet (Chromium engine).
+  ...[
+    ['mobile-pixel-7', devices['Pixel 7']],
+    ['tablet-galaxy-tab-s4', devices['Galaxy Tab S4']],
+  ].map(([name, device]) => ({
+    name,
+    testMatch: /responsive\.spec\.js$/,
+    use: { ...device, baseURL: `http://127.0.0.1:${MOCK_PORT}` },
+  })),
 ]
 
 if (useRealApi) {
