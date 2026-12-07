@@ -430,11 +430,11 @@ The response body contains only `{"status":"Healthy"}` or `{"status":"Unhealthy"
 
 ## 10. Security Hardening and Audit
 
-### 13.1. CORS
+### 10.1. CORS
 
 The `FrontendPolicy` CORS policy takes its origins from the `Cors:AllowedOrigins` configuration section. The Development configuration allows `http://localhost:5173`. The policy permits only GET and POST, the request headers `Content-Type` and `X-Correlation-ID`, exposes `X-Correlation-ID` to browsers, does not allow credentials and uses no wildcard. Production must configure the real frontend origins; with none configured, no origin is allowed. A request from an untrusted origin receives no `Access-Control-Allow-Origin` header.
 
-### 13.2. HTTP Hardening
+### 10.2. HTTP Hardening
 
 Hardening was committed as b39fb44:
 
@@ -444,7 +444,7 @@ Hardening was committed as b39fb44:
 - HSTS is enabled outside the Development environment. It cannot be observed on the local HTTP-only test instance and must be verified after deployment.
 - HTTP requests are redirected to HTTPS (307).
 
-### 13.3. Security Audit (Stage 4.9)
+### 10.3. Security Audit (Stage 4.9)
 
 This was a bounded local review of the repository and a locally running instance. It was not a penetration test.
 
@@ -459,7 +459,7 @@ This was a bounded local review of the repository and a locally running instance
 | CORS                                  | An untrusted origin received no `Access-Control-Allow-Origin` header                                                                                                                         |
 | Database privileges                   | The application role `themetrail_app` is SELECT-only according to `database/access_control.sql`                                                                                              |
 
-### 13.4. Deferred Items
+### 10.4. Deferred Items
 
 | Item                                             | Reason / plan                                                                                                   |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
