@@ -30,5 +30,15 @@ public record RouteDto(
     int? DurationMinutes,
     int? DistanceMeters,
     ImageAttributionDto? ImageAttribution,
-    IReadOnlyList<RoutePlaceDto> Places
+    IReadOnlyList<RoutePlaceDto> Places,
+    RoutePathDto? Path = null
+);
+
+/// <summary>Real walking path through the stops; each coordinate is [latitude, longitude].</summary>
+public record RoutePathDto(
+    IReadOnlyList<double[]> Coordinates,
+    int DistanceMeters,
+    int DurationMinutes,
+    string Source,
+    string Attribution
 );

@@ -124,6 +124,51 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
     }
 
     [Fact]
+    public async Task RouteDetail_ContainsTheWalkingPath()
+    {
+        var expected = Env.Catalog.Cities[0].Routes[0];   // Vilnius, history: route id 1
+        var j = await Json(await Client.GetAsync("/api/routes/1"));
+
+        var path = j.GetProperty("path");
+        var coordinates = path.GetProperty("coordinates");
+        Assert.Equal(expected.Path!.Coordinates.Count, coordinates.GetArrayLength());
+        Assert.Equal(2, coordinates[0].GetArrayLength());
+        Assert.Equal(expected.Path.Coordinates[0][0], coordinates[0][0].GetDouble(), 6);   // [latitude, longitude]
+        Assert.Equal(expected.Path.Coordinates[0][1], coordinates[0][1].GetDouble(), 6);
+        Assert.InRange(coordinates[0][0].GetDouble(), 54.5, 54.9);
+        Assert.InRange(coordinates[0][1].GetDouble(), 25.0, 25.6);
+        Assert.Equal(expected.Path.DistanceMeters, path.GetProperty("distanceMeters").GetInt32());
+        Assert.Equal(expected.Path.DurationMinutes, path.GetProperty("durationMinutes").GetInt32());
+        Assert.Equal(path.GetProperty("distanceMeters").GetInt32(), j.GetProperty("distanceMeters").GetInt32());
+        Assert.Equal(path.GetProperty("durationMinutes").GetInt32(), j.GetProperty("durationMinutes").GetInt32());
+        Assert.Equal("osrm-foot", path.GetProperty("source").GetString());
+        Assert.Contains("OpenStreetMap", path.GetProperty("attribution").GetString());
+    }
+
+    [Fact]
+    public async Task RouteList_DoesNotIncludeThePath()
+    {
+        var j = await Json(await Client.GetAsync("/api/routes"));
+
+        Assert.Equal(TestEnvironment.RouteCount, j.GetArrayLength());
+        foreach (var route in j.EnumerateArray())
+        {
+            Assert.True(route.TryGetProperty("path", out var path));
+            Assert.Equal(System.Text.Json.JsonValueKind.Null, path.ValueKind);
+        }
+    }
+
+    [Fact]
+    public async Task EveryRouteDetail_HasAPath()
+    {
+        for (var id = 1; id <= TestEnvironment.RouteCount; id++)
+        {
+            var j = await Json(await Client.GetAsync($"/api/routes/{id}"));
+            Assert.True(j.GetProperty("path").GetProperty("coordinates").GetArrayLength() >= 2, $"route {id}");
+        }
+    }
+
+    [Fact]
     public async Task Routes_WithoutLicensedImage_HaveNullAttribution()
     {
         // The legacy wedding palace (no Wikidata item, Unsplash photo) is the last stop of Vilnius/architecture.

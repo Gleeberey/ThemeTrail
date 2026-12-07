@@ -130,6 +130,13 @@ public partial class ThemeTrailDbContext : DbContext
             entity.Property(e => e.Title)
                 .HasMaxLength(200)
                 .HasColumnName("title");
+            entity.Property(e => e.WalkingPath)
+                .HasColumnType("jsonb")
+                .HasColumnName("walking_path");
+            entity.Property(e => e.WalkingPathAttribution).HasColumnName("walking_path_attribution");
+            entity.Property(e => e.WalkingPathSource)
+                .HasMaxLength(50)
+                .HasColumnName("walking_path_source");
 
             entity.HasOne(d => d.City).WithMany(p => p.Routes)
                 .HasForeignKey(d => d.CityId)
