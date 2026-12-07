@@ -192,7 +192,8 @@ jobs:
   deploy:
     name: Deploy to production
     # Enabled once a server exists: set repository variable DEPLOY_ENABLED=true and the
-    # secrets DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY (see docs/deployment.md).
+    # secrets DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY; the server keeps the application
+    # secrets in /opt/themetrail/.env (template: compose.env.example).
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
     needs: [images, codeql]
     runs-on: ubuntu-latest
