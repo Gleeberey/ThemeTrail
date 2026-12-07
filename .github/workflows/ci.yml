@@ -190,8 +190,17 @@ jobs:
           # enrichment queue (the API answers 503 when a command is unroutable).
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8088/api/admin/catalog/1/refresh)" -eq 401
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "X-Admin-Key: $ADMIN_API_KEY" http://localhost:8088/api/admin/catalog/1/refresh)" -eq 202
+          # Black-box API regression suite (Postman collection, official Newman image).
+          docker run --rm --network host -v "$PWD/tests/api:/etc/newman" postman/newman:6-alpine             run ThemeTrail.postman_collection.json --env-var baseUrl=http://localhost:8088             --reporters cli,junit --reporter-junit-export /etc/newman/newman-report.xml
           docker compose ps
           docker compose down -v
+      - name: Upload API test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: tests/api/newman-report.xml
+          if-no-files-found: ignore
 
   codeql:
     name: CodeQL static analysis

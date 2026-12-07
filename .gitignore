@@ -50,3 +50,6 @@ secrets.json
 *.pfx
 *.pem
 *.key
+
+# Newman JUnit output
+tests/api/newman-report.xml
