@@ -1,0 +1,183 @@
+import { describe, expect, it } from 'vitest'
+
+import {
+  choosePolyline,
+  formatDistance,
+  formatDuration,
+  getBounds,
+  getMappablePlaces,
+  getRouteStats,
+  hasCoordinates,
+  orderPlaces,
+  sanitizePathCoordinates,
+  truncateText,
+} from './routeMap'
+
+const place = (id, visitOrder, latitude = null, longitude = null) => ({
+  id,
+  visitOrder,
+  latitude,
+  longitude,
+})
+
+describe('orderPlaces', () => {
+  it('sorts by visitOrder, numbers from 1 and does not mutate the input', () => {
+    const input = [place(1, 3), place(2, 1), place(3, 2)]
+    const ordered = orderPlaces(input)
+
+    expect(ordered.map((p) => [p.id, p.number])).toEqual([
+      [2, 1],
+      [3, 2],
+      [1, 3],
+    ])
+    expect(input.map((p) => p.id)).toEqual([1, 2, 3])
+  })
+
+  it('returns an empty list for missing places', () => {
+    expect(orderPlaces(undefined)).toEqual([])
+  })
+})
+
+describe('coordinates', () => {
+  it('accepts valid numbers and rejects null, NaN, strings and out-of-range values', () => {
+    expect(hasCoordinates({ latitude: 54.68, longitude: 25.28 })).toBe(true)
+    expect(hasCoordinates({ latitude: 0, longitude: 0 })).toBe(true)
+    expect(hasCoordinates({ latitude: null, longitude: 25 })).toBe(false)
+    expect(hasCoordinates({ latitude: 54, longitude: undefined })).toBe(false)
+    expect(hasCoordinates({ latitude: NaN, longitude: 25 })).toBe(false)
+    expect(hasCoordinates({ latitude: '54.6', longitude: 25 })).toBe(false)
+    expect(hasCoordinates({ latitude: 91, longitude: 25 })).toBe(false)
+    expect(hasCoordinates({ latitude: 54, longitude: 181 })).toBe(false)
+  })
+
+  it('skips places without coordinates but keeps the order and numbers', () => {
+    const ordered = orderPlaces([
+      place(1, 1, 54.6, 25.2),
+      place(2, 2),
+      place(3, 3, 54.7, 25.3),
+    ])
+
+    expect(getMappablePlaces(ordered).map((p) => [p.id, p.number])).toEqual([
+      [1, 1],
+      [3, 3],
+    ])
+  })
+
+  it('drops malformed path points', () => {
+    expect(
+      sanitizePathCoordinates([
+        [54.6, 25.2],
+        [1],
+        'x',
+        [null, 2],
+        [54.7, 25.3],
+      ]),
+    ).toEqual([
+      [54.6, 25.2],
+      [54.7, 25.3],
+    ])
+    expect(sanitizePathCoordinates(null)).toEqual([])
+  })
+})
+
+describe('choosePolyline', () => {
+  const stops = [place(1, 1, 54.6, 25.2), place(2, 2, 54.7, 25.3)]
+
+  it('prefers the walking path when it has at least two points', () => {
+    const coordinates = [
+      [54.6, 25.2],
+      [54.65, 25.25],
+      [54.7, 25.3],
+    ]
+    expect(choosePolyline({ coordinates }, stops)).toEqual({
+      kind: 'path',
+      positions: coordinates,
+    })
+  })
+
+  it('falls back to a straight line through the stops when the path is null or too short', () => {
+    const expected = {
+      kind: 'approximate',
+      positions: [
+        [54.6, 25.2],
+        [54.7, 25.3],
+      ],
+    }
+    expect(choosePolyline(null, stops)).toEqual(expected)
+    expect(choosePolyline({ coordinates: [[54.6, 25.2]] }, stops)).toEqual(
+      expected,
+    )
+    expect(choosePolyline(undefined, stops)).toEqual(expected)
+  })
+
+  it('draws nothing for fewer than two stops without a path', () => {
+    expect(choosePolyline(null, stops.slice(0, 1))).toEqual({
+      kind: 'none',
+      positions: [],
+    })
+  })
+})
+
+describe('getBounds', () => {
+  it('returns the bounding box of all positions', () => {
+    expect(
+      getBounds([
+        [54.6, 25.3],
+        [54.8, 25.1],
+        [54.7, 25.2],
+      ]),
+    ).toEqual([
+      [54.6, 25.1],
+      [54.8, 25.3],
+    ])
+  })
+
+  it('returns null for no positions and a degenerate box for one', () => {
+    expect(getBounds([])).toBeNull()
+    expect(getBounds([[54.6, 25.2]])).toEqual([
+      [54.6, 25.2],
+      [54.6, 25.2],
+    ])
+  })
+})
+
+describe('formatting', () => {
+  it('formats distance in metres and kilometres with a decimal comma', () => {
+    expect(formatDistance(850)).toBe('850 м')
+    expect(formatDistance(2140)).toBe('2,1 км')
+    expect(formatDistance(3000)).toBe('3 км')
+    expect(formatDistance(null)).toBeNull()
+    expect(formatDistance(0)).toBeNull()
+  })
+
+  it('formats duration in minutes and hours', () => {
+    expect(formatDuration(31)).toBe('31 мин')
+    expect(formatDuration(60)).toBe('1 ч')
+    expect(formatDuration(65)).toBe('1 ч 5 мин')
+    expect(formatDuration(undefined)).toBeNull()
+  })
+
+  it('prefers path values over route values', () => {
+    const route = { distanceMeters: 5000, durationMinutes: 60 }
+    expect(
+      getRouteStats(route, { distanceMeters: 2140, durationMinutes: 31 }),
+    ).toEqual({
+      distanceMeters: 2140,
+      durationMinutes: 31,
+    })
+    expect(getRouteStats(route, null)).toEqual({
+      distanceMeters: 5000,
+      durationMinutes: 60,
+    })
+    expect(getRouteStats({}, undefined)).toEqual({
+      distanceMeters: null,
+      durationMinutes: null,
+    })
+  })
+
+  it('truncates long text at a word boundary', () => {
+    expect(truncateText('short', 10)).toBe('short')
+    expect(truncateText('one two three four five', 14)).toBe('one two three…')
+    expect(truncateText(null)).toBe('')
+  })
+})

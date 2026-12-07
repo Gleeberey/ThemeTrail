@@ -1220,3 +1220,143 @@ main:focus {
     max-width: 110px;
   }
 }
+
+/* ROUTE MAP */
+
+.route-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.route-map-column {
+  min-width: 0;
+}
+
+.route-map-note {
+  margin: 8px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.route-stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.route-stop {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card, #fff);
+  cursor: pointer;
+}
+
+.route-stop.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.route-stop-number {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.route-stop-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.route-stop-body h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.route-stop-body p {
+  margin: 8px 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.route-stop-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.route-stop-button:hover {
+  text-decoration: underline;
+}
+
+.route-stop-button:focus-visible,
+.route-stop-source:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.route-stop-image {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.image-attribution {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.image-attribution a {
+  color: inherit;
+}
+
+.route-stop-note {
+  font-style: italic;
+}
+
+.route-stop-source {
+  font-size: 12px;
+}
+
+@media (min-width: 900px) {
+  .route-layout {
+    grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .route-map-column {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 16px;
+  }
+
+  .route-stops {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

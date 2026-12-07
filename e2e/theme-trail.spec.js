@@ -96,3 +96,60 @@ test.describe('ThemeTrail catalogue and recommendations (mock API)', () => {
     ).toHaveText(/1\. Исторический Вильнюс/)
   })
 })
+
+test.describe('ThemeTrail route map (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    // Keep the test hermetic: never request real OpenStreetMap tiles.
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('route page renders the map, numbered markers and the walking path', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+
+    const map = page.getByRole('region', {
+      name: 'Интерактивная карта маршрута',
+    })
+    await expect(map.locator('.leaflet-container')).toBeVisible()
+    await expect(map.locator('.route-marker')).toHaveCount(4)
+    await expect(map.locator('.route-marker').first()).toHaveText('1')
+    await expect(map.locator('.route-marker').last()).toHaveText('4')
+    await expect(map.locator('path.route-line-path')).toHaveCount(1)
+    await expect(page.getByText(/FOSSGIS \/ OSRM/)).toBeVisible()
+    await expect(map.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible()
+  })
+
+  test('clicking a list item opens the popup; clicking a marker highlights the item', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+
+    await page.getByRole('button', { name: '2. Башня Гедимина' }).click()
+    const popup = page.locator('.leaflet-popup')
+    await expect(popup).toBeVisible()
+    await expect(popup).toContainText('Башня Гедимина')
+    await expect(popup).toContainText('Mock Author 2')
+
+    await page.locator('.route-marker').nth(2).click()
+    await expect(
+      page.locator('.leaflet-popup', { hasText: 'Вильнюсский университет' }),
+    ).toBeVisible()
+    await expect(page.locator('#stop-3')).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+  })
+
+  test('route without a path shows a dashed approximate line', async ({
+    page,
+  }) => {
+    await page.goto('/routes/2')
+
+    await expect(page.locator('path.route-line-approximate')).toHaveCount(1)
+    await expect(page.getByText(/приблизительная прямая/)).toBeVisible()
+  })
+})

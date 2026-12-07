@@ -1,0 +1,217 @@
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import L from 'leaflet'
+import {
+  MapContainer,
+  Marker,
+  Polyline,
+  Popup,
+  TileLayer,
+  useMap,
+} from 'react-leaflet'
+// Imported only here so Leaflet and its CSS stay in the lazy map chunk.
+import 'leaflet/dist/leaflet.css'
+import './RouteMap.css'
+
+import { getBounds, truncateText } from '../utils/routeMap'
+import ImageAttribution from './ImageAttribution'
+
+const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+const TILE_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+  )
+}
+
+const iconCache = new Map()
+
+// Cached so that react-leaflet only swaps the icon of markers whose state changed.
+function createNumberIcon(number, selected) {
+  const key = `${number}:${selected}`
+  if (iconCache.has(key)) return iconCache.get(key)
+
+  const icon = L.divIcon({
+    className: `route-marker${selected ? ' is-selected' : ''}`,
+    html: `<span>${number}</span>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -18],
+  })
+  iconCache.set(key, icon)
+  return icon
+}
+
+/** Fits the map to all stops and the drawn line whenever they change. */
+function FitBounds({ positions }) {
+  const map = useMap()
+  const key = JSON.stringify(positions)
+
+  useEffect(() => {
+    const bounds = getBounds(JSON.parse(key))
+    if (bounds) {
+      map.fitBounds(bounds, { padding: [32, 32], maxZoom: 16, animate: false })
+    }
+  }, [map, key])
+
+  return null
+}
+
+/** Opens the popup of the selected place and moves the view to it. */
+function SelectionSync({ places, selectedId, markerRefs }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (selectedId == null) return
+    const place = places.find((p) => p.id === selectedId)
+    const marker = markerRefs.current.get(selectedId)
+    if (!place || !marker) return
+
+    const target = [place.latitude, place.longitude]
+    const zoom = Math.max(map.getZoom(), 15)
+    if (prefersReducedMotion()) {
+      map.setView(target, zoom, { animate: false })
+    } else {
+      map.flyTo(target, zoom, { duration: 0.6 })
+    }
+    marker.openPopup()
+  }, [map, places, selectedId, markerRefs])
+
+  return null
+}
+
+function PlacePopup({ place }) {
+  return (
+    <div className="route-popup">
+      <strong className="route-popup-title">
+        {place.number}. {place.name}
+      </strong>
+      {place.address && (
+        <div className="route-popup-address">{place.address}</div>
+      )}
+      {place.imageUrl && (
+        <img
+          className="route-popup-image"
+          src={place.imageUrl}
+          alt={place.imageAlt || place.name}
+          loading="lazy"
+        />
+      )}
+      <ImageAttribution attribution={place.imageAttribution} />
+      <p>{truncateText(place.description)}</p>
+      {place.sourceUrl && (
+        <a href={place.sourceUrl} target="_blank" rel="noopener noreferrer">
+          Источник
+        </a>
+      )}
+    </div>
+  )
+}
+
+/**
+ * @param {Object} props
+ * @param {Array} props.places Mappable places (with `number`) in visit order.
+ * @param {{ kind: string, positions: number[][] }} props.line
+ * @param {number | null} props.selectedId
+ * @param {(id: number | null) => void} props.onSelect
+ */
+function RouteMap({ places, line, selectedId, onSelect }) {
+  const markerRefs = useRef(new Map())
+  const selectedRef = useRef(selectedId)
+  const reducedMotion = prefersReducedMotion()
+
+  // Layout effect: must be current before SelectionSync opens a popup, whose
+  // popupclose handler of the previous marker reads this ref.
+  useLayoutEffect(() => {
+    selectedRef.current = selectedId
+  }, [selectedId])
+
+  // Leaflet creates marker elements itself; give them an accessible name.
+  useEffect(() => {
+    for (const place of places) {
+      markerRefs.current
+        .get(place.id)
+        ?.getElement()
+        ?.setAttribute('aria-label', `Точка ${place.number}: ${place.name}`)
+    }
+  })
+
+  const boundsPositions = useMemo(
+    () => [
+      ...places.map((p) => [p.latitude, p.longitude]),
+      ...(line.kind === 'path' ? line.positions : []),
+    ],
+    [places, line],
+  )
+
+  return (
+    <div
+      className="route-map"
+      role="region"
+      aria-label="Интерактивная карта маршрута"
+    >
+      <MapContainer
+        center={[places[0].latitude, places[0].longitude]}
+        zoom={14}
+        scrollWheelZoom={false}
+        zoomAnimation={!reducedMotion}
+        markerZoomAnimation={!reducedMotion}
+        fadeAnimation={!reducedMotion}
+        className="route-map-canvas"
+      >
+        <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} maxZoom={19} />
+        <FitBounds positions={boundsPositions} />
+
+        {line.kind !== 'none' && (
+          <Polyline
+            positions={line.positions}
+            pathOptions={
+              line.kind === 'path'
+                ? { color: '#2f6f4f', weight: 5, opacity: 0.85 }
+                : {
+                    color: '#6b7a6f',
+                    weight: 3,
+                    opacity: 0.8,
+                    dashArray: '8 8',
+                  }
+            }
+            className={`route-line-${line.kind}`}
+          />
+        )}
+
+        {places.map((place) => (
+          <Marker
+            key={place.id}
+            position={[place.latitude, place.longitude]}
+            icon={createNumberIcon(place.number, place.id === selectedId)}
+            title={`${place.number}. ${place.name}`}
+            ref={(marker) => {
+              if (marker) markerRefs.current.set(place.id, marker)
+              else markerRefs.current.delete(place.id)
+            }}
+            eventHandlers={{
+              click: () => onSelect(place.id),
+              popupclose: () => {
+                if (selectedRef.current === place.id) onSelect(null)
+              },
+            }}
+          >
+            <Popup maxWidth={260} minWidth={200}>
+              <PlacePopup place={place} />
+            </Popup>
+          </Marker>
+        ))}
+
+        <SelectionSync
+          places={places}
+          selectedId={selectedId}
+          markerRefs={markerRefs}
+        />
+      </MapContainer>
+    </div>
+  )
+}
+
+export default RouteMap
