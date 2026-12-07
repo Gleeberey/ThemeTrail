@@ -7,3 +7,6 @@ services:
   web:
     image: ghcr.io/gleeberey/themetrail-web:${IMAGE_TAG:-latest}
     build: !reset null
+  importer:
+    image: ghcr.io/gleeberey/themetrail-importer:${IMAGE_TAG:-latest}
+    build: !reset null
