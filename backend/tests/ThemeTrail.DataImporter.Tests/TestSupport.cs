@@ -35,8 +35,23 @@ public static class Samples
         new(qid, name + qid, "wikidata-label-ru", "Описание", address, "wikidata-P6375", lat, lon,
             "https://ru.wikipedia.org/wiki/X", $"https://www.wikidata.org/wiki/{qid}", image ?? Image(), null);
 
+    /// <summary>A straight polyline through the located places with a plausible walking distance and duration.</summary>
+    public static CatalogPath? PathFor(IEnumerable<CatalogPlace> places)
+    {
+        var points = places.Where(p => p.Latitude is not null && p.Longitude is not null)
+            .Select(p => new[] { (double)p.Latitude!.Value, (double)p.Longitude!.Value }).ToList();
+        if (points.Count < 2) return null;
+        double straight = 0;
+        for (var i = 1; i < points.Count; i++)
+            straight += ThemeTrail.DataImporter.Fetching.RouteMetrics.HaversineMeters(
+                (decimal)points[i - 1][0], (decimal)points[i - 1][1], (decimal)points[i][0], (decimal)points[i][1]);
+        var distance = Math.Max(1500, (int)Math.Round(straight * 1.2));
+        return new CatalogPath(points, distance, (int)Math.Ceiling(distance / 75.0), "osrm-foot",
+            "Routing © FOSSGIS / OSRM, data © OpenStreetMap contributors");
+    }
+
     public static CatalogRoute Route(string slug, params CatalogPlace[] places) =>
-        new(slug, "history", "Исторический Вильнюс", "Подзаголовок", "Описание маршрута", 1500, 60, Image(), places);
+        new(slug, "history", "Исторический Вильнюс", "Подзаголовок", "Описание маршрута", PathFor(places)?.DistanceMeters ?? 1500, PathFor(places)?.DurationMinutes ?? 20, Image(), places, PathFor(places));
 
     public static Catalog Catalog(params CatalogRoute[] routes) =>
         new(1, DateTimeOffset.Parse("2026-12-07T00:00:00Z"), "test",

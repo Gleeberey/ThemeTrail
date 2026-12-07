@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+using ThemeTrail.DataImporter.Routing;
+
 namespace ThemeTrail.DataImporter.Models;
 
 /// <summary>Enriched output (data/enriched/catalog.json), the only input of the import step.</summary>
@@ -25,7 +28,19 @@ public sealed record CatalogRoute(
     int? DistanceMeters,
     int? DurationMinutes,
     CatalogImage? Image,
-    IReadOnlyList<CatalogPlace> Places);
+    IReadOnlyList<CatalogPlace> Places,
+    CatalogPath? Path = null);
+
+/// <summary>
+/// Real pedestrian path through the ordered stops of a route, computed once at catalog build time.
+/// Coordinates are [latitude, longitude] pairs rounded to six decimals.
+/// </summary>
+public sealed record CatalogPath(
+    [property: JsonConverter(typeof(CoordinateListConverter))] IReadOnlyList<double[]> Coordinates,
+    int DistanceMeters,
+    int DurationMinutes,
+    string Source,
+    string Attribution);
 
 public sealed record CatalogPlace(
     string WikidataId,

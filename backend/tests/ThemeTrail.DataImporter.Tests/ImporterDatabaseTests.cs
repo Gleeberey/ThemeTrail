@@ -17,10 +17,13 @@ public sealed class ImporterDatabase : IAsyncLifetime
         ["schema.sql", "seed.sql", "integrity.sql", "access_control.sql", "views.sql", "procedures.sql"];
 
     private static readonly string[] Migrations =
-        ["migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql"];
+        ["migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql", "migrations/003_route_walking_path.sql"];
 
     private static readonly string[] MigrationTests =
-        ["migrations/001_multi_city_enrichment_tests.sql", "migrations/002_importer_role_tests.sql"];
+        [
+            "migrations/001_multi_city_enrichment_tests.sql", "migrations/002_importer_role_tests.sql",
+            "migrations/003_route_walking_path_tests.sql",
+        ];
 
     private readonly PostgreSqlContainer _container =
         new PostgreSqlBuilder("postgres:17-alpine").WithDatabase("themetrail").Build();
@@ -117,6 +120,7 @@ public class ImporterDatabaseTests(ImporterDatabase db)
     {
         Assert.Contains(db.Notices, n => n.Contains("All 11 migration 001 tests passed"));
         Assert.Contains(db.Notices, n => n.Contains("All 6 importer role tests passed"));
+        Assert.Contains(db.Notices, n => n.Contains("All 8 walking path tests passed"));
     }
 
     [Fact]
@@ -149,6 +153,67 @@ public class ImporterDatabaseTests(ImporterDatabase db)
               AND distance_meters > 0 AND duration_minutes > 0"));
         Assert.Equal(0, await db.Count(
             "SELECT COUNT(*) FROM route_places rp JOIN routes r ON r.id = rp.route_id JOIN places p ON p.id = rp.place_id WHERE r.city_id <> p.city_id"));
+    }
+
+    [Fact]
+    public async Task FirstImport_StoresTheWalkingPathOfEveryRoute()
+    {
+        Assert.Equal(30, await db.Count(
+            @"SELECT COUNT(*) FROM routes WHERE jsonb_typeof(walking_path) = 'array' AND jsonb_array_length(walking_path) >= 2
+              AND walking_path_source = 'osrm-foot' AND walking_path_attribution LIKE '%OpenStreetMap%'"));
+
+        var route = db.Catalog.Cities[0].Routes[0];
+        var first = route.Path!.Coordinates[0];
+        Assert.Equal(route.Path.Coordinates.Count, await db.Count(
+            "SELECT jsonb_array_length(walking_path) FROM routes WHERE city_id = 1 AND slug = 'history'"));
+        Assert.Equal(first[0], double.Parse(
+            (await db.Text("SELECT (walking_path -> 0 ->> 0) FROM routes WHERE city_id = 1 AND slug = 'history'"))!,
+            System.Globalization.CultureInfo.InvariantCulture));
+        Assert.Equal(route.DistanceMeters, (int)await db.Count("SELECT distance_meters FROM routes WHERE city_id = 1 AND slug = 'history'"));
+        Assert.Equal(route.DurationMinutes, (int)await db.Count("SELECT duration_minutes FROM routes WHERE city_id = 1 AND slug = 'history'"));
+    }
+
+    [Fact]
+    public async Task Import_UpdatesAChangedPath_KeepsAMissingOne_AndIsIdempotent()
+    {
+        var original = db.Catalog;
+        var route = original.Cities[2].Routes[1];
+        var coordinates = route.Path!.Coordinates.Select(c => c.ToArray()).ToList();
+        coordinates[1] = [coordinates[1][0] + 0.0001, coordinates[1][1]];
+        Catalog With(Func<CatalogRoute, CatalogRoute> change) => original with
+        {
+            Cities = original.Cities.Select(c => c.WikidataId != original.Cities[2].WikidataId ? c : c with
+            { Routes = c.Routes.Select(r => r.Slug == route.Slug ? change(r) : r).ToList() }).ToList(),
+        };
+
+        var changed = With(r => r with { Path = r.Path! with { Coordinates = coordinates } });
+        Assert.Equal(1, (await db.Import(changed, new ImportOptions { DryRun = true })).RoutesUpdated);
+        Assert.Equal(1, (await db.Import(changed)).RoutesUpdated);
+        Assert.Equal(0, (await db.Import(changed)).TotalChanges);
+
+        // A catalog without a path never wipes the stored one.
+        var withoutPath = With(r => r with { Path = null });
+        Assert.Equal(0, (await db.Import(withoutPath)).TotalChanges);
+        Assert.Equal(coordinates.Count, await db.Count(
+            $@"SELECT jsonb_array_length(r.walking_path) FROM routes r JOIN cities c ON c.id = r.city_id
+              WHERE c.name = '{original.Cities[2].Name}' AND r.slug = '{route.Slug}'"));
+
+        Assert.Equal(1, (await db.Import(original)).RoutesUpdated);   // restore
+        Assert.Equal(0, (await db.Import(original)).TotalChanges);
+    }
+
+    [Fact]
+    public async Task WalkingPath_IsWritableByTheImporterOnly_AndConstrained()
+    {
+        var app = await Assert.ThrowsAsync<PostgresException>(() =>
+            db.Run("UPDATE routes SET walking_path = NULL", db.AppConnectionString));
+        Assert.Equal("42501", app.SqlState);
+
+        var bad = await Assert.ThrowsAsync<PostgresException>(() =>
+            db.Run("UPDATE routes SET walking_path = '{}'::jsonb WHERE id = 1", db.ImporterConnectionString));
+        Assert.Equal("23514", bad.SqlState);
+
+        Assert.Equal(30, await db.Count("SELECT COUNT(*) FROM v_route_catalog", db.AppConnectionString));
     }
 
     [Fact]

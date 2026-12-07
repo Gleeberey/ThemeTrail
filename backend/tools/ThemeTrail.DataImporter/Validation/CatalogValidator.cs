@@ -1,6 +1,7 @@
 using ThemeTrail.DataImporter.Commons;
 using ThemeTrail.DataImporter.Fetching;
 using ThemeTrail.DataImporter.Models;
+using ThemeTrail.DataImporter.Routing;
 using ThemeTrail.DataImporter.Wikidata;
 
 namespace ThemeTrail.DataImporter.Validation;
@@ -21,6 +22,15 @@ public sealed class ValidationOptions
 
     /// <summary>A place farther than this from the city centre is almost certainly a wrong Wikidata item.</summary>
     public double MaxDistanceFromCityMeters { get; init; } = 20_000;
+
+    /// <summary>The path must start and end this close to the first and last located stop (stops are snapped to streets).</summary>
+    public double MaxPathEndpointOffsetMeters { get; init; } = 150;
+
+    /// <summary>A walking path cannot be much shorter than the straight line through the stops.</summary>
+    public double MinPathToStraightRatio { get; init; } = 0.9;
+
+    public double MinWalkingKmPerHour { get; init; } = 3;
+    public double MaxWalkingKmPerHour { get; init; } = 6;
 }
 
 public static class CatalogValidator
@@ -86,6 +96,7 @@ public static class CatalogValidator
         if (route.DistanceMeters is null or <= 0) errors.Add($"{routeLabel}: route distance is missing.");
         if (route.DurationMinutes is null or <= 0) errors.Add($"{routeLabel}: route duration is missing.");
         ValidateImage(routeLabel + " (route image)", route.Image, errors);
+        ValidatePath(routeLabel, route, options, errors);
 
         CatalogPlace? previous = null;
         foreach (var place in route.Places)
@@ -107,6 +118,52 @@ public static class CatalogValidator
                     warnings.Add($"{label}: leg from '{previous.Name}' is {leg:F0} m (long walk).");
             }
             previous = place;
+        }
+    }
+
+    private static void ValidatePath(string label, CatalogRoute route, ValidationOptions options, List<string> errors)
+    {
+        var stops = PathBuilder.Stops(route);
+        var path = route.Path;
+        if (path is null)
+        {
+            if (stops.Count >= 2) errors.Add($"{label}: walking path is missing (run 'paths').");
+            return;
+        }
+
+        if (path.Coordinates.Count < 2) { errors.Add($"{label}: walking path has fewer than two points."); return; }
+        if (path.Coordinates.Any(c => c is not { Length: 2 }
+            || c[0] is < -90 or > 90 || c[1] is < -180 or > 180 || (c[0] == 0 && c[1] == 0)))
+        {
+            errors.Add($"{label}: walking path has a malformed or out-of-range coordinate.");
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(path.Source) || string.IsNullOrWhiteSpace(path.Attribution))
+            errors.Add($"{label}: walking path has no source or attribution.");
+        if (path.DistanceMeters <= 0 || path.DurationMinutes <= 0)
+            errors.Add($"{label}: walking path distance or duration is not positive.");
+        if (route.DistanceMeters != path.DistanceMeters || route.DurationMinutes != path.DurationMinutes)
+            errors.Add($"{label}: route distance/duration differ from the walking path values.");
+        if (stops.Count < 2) return;
+
+        static double Offset(double[] c, (decimal Lat, decimal Lon) s) =>
+            RouteMetrics.HaversineMeters((decimal)c[0], (decimal)c[1], s.Lat, s.Lon);
+        if (Offset(path.Coordinates[0], stops[0]) > options.MaxPathEndpointOffsetMeters)
+            errors.Add($"{label}: walking path starts more than {options.MaxPathEndpointOffsetMeters:F0} m from the first stop.");
+        if (Offset(path.Coordinates[^1], stops[^1]) > options.MaxPathEndpointOffsetMeters)
+            errors.Add($"{label}: walking path ends more than {options.MaxPathEndpointOffsetMeters:F0} m from the last stop.");
+
+        double straight = 0;
+        for (var i = 1; i < stops.Count; i++)
+            straight += RouteMetrics.HaversineMeters(stops[i - 1].Lat, stops[i - 1].Lon, stops[i].Lat, stops[i].Lon);
+        if (path.DistanceMeters < straight * options.MinPathToStraightRatio)
+            errors.Add($"{label}: walking path ({path.DistanceMeters} m) is shorter than the straight line through the stops ({straight:F0} m).");
+
+        if (path.DistanceMeters > 0 && path.DurationMinutes > 0)
+        {
+            var speed = path.DistanceMeters / 1000.0 / (path.DurationMinutes / 60.0);
+            if (speed < options.MinWalkingKmPerHour || speed > options.MaxWalkingKmPerHour)
+                errors.Add($"{label}: walking speed {speed:F1} km/h is implausible.");
         }
     }
 

@@ -3,6 +3,7 @@ using ThemeTrail.DataImporter.Fetching;
 using ThemeTrail.DataImporter.Http;
 using ThemeTrail.DataImporter.Importing;
 using ThemeTrail.DataImporter.Models;
+using ThemeTrail.DataImporter.Routing;
 using ThemeTrail.DataImporter.Validation;
 using ThemeTrail.DataImporter.Wikidata;
 
@@ -16,8 +17,12 @@ public static class Cli
         ThemeTrail data importer
 
         Commands:
-          fetch     [--routes <routes.json>] [--output <catalog.json>]
+          fetch     [--routes <routes.json>] [--output <catalog.json>] [--skip-paths]
                     Reads curated routes, queries Wikidata and Wikimedia Commons, writes the enriched catalog.
+                    Then computes the walking paths (see 'paths') unless --skip-paths is given.
+          paths     [--catalog <catalog.json>]
+                    Computes the real pedestrian path of every route with the FOSSGIS OSRM foot router
+                    (one request per route, at least one second apart) and updates the catalog in place.
           validate  [--catalog <catalog.json>] [--routes <routes.json>]
                     Checks coordinates, free licenses, duplicates, route sizes and walking distances.
           import    [--catalog <catalog.json>] [--dry-run] [--allow-any-role]
@@ -40,6 +45,7 @@ public static class Cli
             return args[0] switch
             {
                 "fetch" => await FetchAsync(options, output, ct),
+                "paths" => await PathsAsync(options, output, ct),
                 "validate" => await ValidateAsync(options, output, error),
                 "import" => await ImportAsync(options, output, ct),
                 _ => await Unknown(args[0], output, error),
@@ -87,10 +93,35 @@ public static class Cli
         using var http = ImporterHttpClient.Create();
         var fetcher = new CatalogFetcher(new WikidataClient(http), new CommonsClient(http));
         var catalog = await fetcher.FetchAsync(definitions, output, ct);
+        if (!options.ContainsKey("skip-paths")) catalog = await ComputePathsAsync(http, catalog, output, ct);
 
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
         await File.WriteAllTextAsync(outputPath, Json.Write(catalog) + "\n", ct);
         await output.WriteLineAsync($"Wrote {outputPath}");
+        return 0;
+    }
+
+    private static async Task<Catalog> ComputePathsAsync(HttpClient http, Catalog catalog, TextWriter output, CancellationToken ct)
+    {
+        await output.WriteLineAsync("Computing walking paths (OSRM foot, one request per route)...");
+        var updated = await new PathBuilder(new OsrmClient(http)).ApplyAsync(catalog, output, ct);
+        var paths = updated.Cities.SelectMany(c => c.Routes).Where(r => r.Path is not null).ToList();
+        await output.WriteLineAsync(
+            string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                $"Paths: {paths.Count} routes, {paths.Sum(r => r.Path!.DistanceMeters) / 1000.0:F1} km in total."));
+        return updated;
+    }
+
+    private static async Task<int> PathsAsync(Dictionary<string, string?> options, TextWriter output, CancellationToken ct)
+    {
+        var catalogPath = PathOption(options, "catalog", RepoPaths.CatalogRelative);
+        var catalog = Json.Read<Catalog>(await File.ReadAllTextAsync(catalogPath, ct));
+
+        using var http = ImporterHttpClient.Create();
+        catalog = await ComputePathsAsync(http, catalog, output, ct);
+
+        await File.WriteAllTextAsync(catalogPath, Json.Write(catalog) + "\n", ct);
+        await output.WriteLineAsync($"Wrote {catalogPath}");
         return 0;
     }
 

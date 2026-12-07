@@ -25,7 +25,7 @@ public sealed class CatalogImporter
     private sealed record RouteRow(
         int ThemeId, string Title, string? Subtitle, string Description, string? ImageUrl,
         int? DurationMinutes, int? DistanceMeters, string? ImageAuthor, string? ImageLicense,
-        string? ImageLicenseUrl, string? ImageSourceUrl);
+        string? ImageLicenseUrl, string? ImageSourceUrl, string? PathSource, string? PathAttribution);
 
     private sealed record PlaceRow(
         string Name, string Description, string Address, decimal? Latitude, decimal? Longitude,
@@ -105,18 +105,23 @@ public sealed class CatalogImporter
     {
         int? routeId = null;
         RouteRow? existing = null;
+        var pathDiffers = false;
+        var pathJson = route.Path is { } p ? Json.Write(p.Coordinates) : null;
 
         await using (var cmd = Command(c, tx,
             @"SELECT id, theme_id, title, subtitle, description, image_url, duration_minutes, distance_meters,
-                     image_author, image_license, image_license_url, image_source_url
-              FROM routes WHERE city_id = @c AND slug = @s", ("c", cityId), ("s", route.Slug)))
+                     image_author, image_license, image_license_url, image_source_url,
+                     walking_path_source, walking_path_attribution,
+                     walking_path IS DISTINCT FROM @wp::jsonb
+              FROM routes WHERE city_id = @c AND slug = @s", ("c", cityId), ("s", route.Slug), ("wp", pathJson)))
         await using (var r = await cmd.ExecuteReaderAsync(ct))
         {
             if (await r.ReadAsync(ct))
             {
                 routeId = r.GetInt32(0);
                 existing = new RouteRow(r.GetInt32(1), r.GetString(2), Str(r, 3), r.GetString(4), Str(r, 5),
-                    Int(r, 6), Int(r, 7), Str(r, 8), Str(r, 9), Str(r, 10), Str(r, 11));
+                    Int(r, 6), Int(r, 7), Str(r, 8), Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), Str(r, 13));
+                pathDiffers = pathJson is not null && !r.IsDBNull(14) && r.GetBoolean(14);
             }
         }
 
@@ -129,7 +134,9 @@ public sealed class CatalogImporter
             image is null ? existing?.ImageAuthor : image.Author,
             image is null ? existing?.ImageLicense : image.License,
             image is null ? existing?.ImageLicenseUrl : image.LicenseUrl,
-            image is null ? existing?.ImageSourceUrl : image.SourcePageUrl);
+            image is null ? existing?.ImageSourceUrl : image.SourcePageUrl,
+            route.Path is null ? existing?.PathSource : route.Path.Source,
+            route.Path is null ? existing?.PathAttribution : route.Path.Attribution);
 
         var parameters = new (string, object?)[]
         {
@@ -137,6 +144,7 @@ public sealed class CatalogImporter
             ("sub", desired.Subtitle), ("desc", desired.Description), ("img", desired.ImageUrl),
             ("dur", desired.DurationMinutes), ("dist", desired.DistanceMeters), ("auth", desired.ImageAuthor),
             ("lic", desired.ImageLicense), ("licurl", desired.ImageLicenseUrl), ("src", desired.ImageSourceUrl),
+            ("wp", pathJson), ("wpsrc", desired.PathSource), ("wpattr", desired.PathAttribution),
         };
 
         if (routeId is null)
@@ -145,12 +153,14 @@ public sealed class CatalogImporter
             return (int)(await Scalar(c, tx,
                 @"INSERT INTO routes (city_id, theme_id, slug, title, subtitle, description, image_url,
                                       duration_minutes, distance_meters, image_author, image_license,
-                                      image_license_url, image_source_url)
-                  VALUES (@city, @theme, @slug, @title, @sub, @desc, @img, @dur, @dist, @auth, @lic, @licurl, @src)
+                                      image_license_url, image_source_url, walking_path,
+                                      walking_path_source, walking_path_attribution)
+                  VALUES (@city, @theme, @slug, @title, @sub, @desc, @img, @dur, @dist, @auth, @lic, @licurl, @src,
+                          @wp::jsonb, @wpsrc, @wpattr)
                   RETURNING id", ct, parameters))!;
         }
 
-        if (existing == desired)
+        if (existing == desired && !pathDiffers)
         {
             report.RoutesUnchanged++;
             return routeId.Value;
@@ -160,7 +170,9 @@ public sealed class CatalogImporter
         await Exec(c, tx,
             @"UPDATE routes SET theme_id = @theme, title = @title, subtitle = @sub, description = @desc,
                      image_url = @img, duration_minutes = @dur, distance_meters = @dist, image_author = @auth,
-                     image_license = @lic, image_license_url = @licurl, image_source_url = @src
+                     image_license = @lic, image_license_url = @licurl, image_source_url = @src,
+                     walking_path = COALESCE(@wp::jsonb, walking_path), walking_path_source = @wpsrc,
+                     walking_path_attribution = @wpattr
               WHERE id = @id", ct, parameters.Append(("id", routeId.Value)).ToArray());
         return routeId.Value;
     }
