@@ -10,6 +10,12 @@ services:
       OTEL_SERVICE_NAME: themetrail-api
     networks: [observability]
 
+  enrichment:
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_SERVICE_NAME: themetrail-enrichment
+    networks: [observability]
+
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.166.0
     restart: unless-stopped

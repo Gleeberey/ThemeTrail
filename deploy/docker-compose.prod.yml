@@ -11,3 +11,6 @@ services:
   importer:
     image: ghcr.io/gleeberey/themetrail-importer:${IMAGE_TAG:?set IMAGE_TAG to an immutable tag such as sha-<commit>}
     build: !reset null
+  enrichment:
+    image: ghcr.io/gleeberey/themetrail-enrichment:${IMAGE_TAG:?set IMAGE_TAG to an immutable tag such as sha-<commit>}
+    build: !reset null
