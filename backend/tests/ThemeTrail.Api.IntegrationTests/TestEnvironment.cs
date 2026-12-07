@@ -35,6 +35,12 @@ public sealed class TestEnvironment : IAsyncLifetime
     public ApiFactory Development { get; private set; } = null!;
     public ApiFactory Unreachable { get; private set; } = null!;
 
+    /// <summary>
+    /// Runs the API on a real Kestrel server (random port) for behaviour that TestServer does not
+    /// reproduce, such as Kestrel's MaxRequestBodySize.
+    /// </summary>
+    public ApiFactory Kestrel { get; private set; } = null!;
+
 
     public async Task InitializeAsync()
     {
@@ -67,6 +73,10 @@ public sealed class TestEnvironment : IAsyncLifetime
         Testing = new ApiFactory("Testing", AppConnectionString);
         Development = new ApiFactory("Development", AppConnectionString);
         Unreachable = new ApiFactory("Testing", UnreachableConnectionString);
+
+        Kestrel = new ApiFactory("Testing", AppConnectionString);
+        Kestrel.UseKestrel(0);
+        Kestrel.StartServer();
     }
 
 
@@ -75,6 +85,7 @@ public sealed class TestEnvironment : IAsyncLifetime
         if (Testing is not null) await Testing.DisposeAsync();
         if (Development is not null) await Development.DisposeAsync();
         if (Unreachable is not null) await Unreachable.DisposeAsync();
+        if (Kestrel is not null) await Kestrel.DisposeAsync();
         await _container.DisposeAsync();
     }
 
