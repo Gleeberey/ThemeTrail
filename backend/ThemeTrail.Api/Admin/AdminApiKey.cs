@@ -8,6 +8,7 @@ public static class AdminApiKey
     public const string HeaderName = "X-Admin-Key";
     public const string SchemeName = "AdminApiKey";
     public const string RateLimitPolicy = "admin-refresh";
+    public const string AuthorizationPolicy = "catalog-operator";
 
     /// <summary>
     /// Constant-time comparison. Both values are hashed first so that neither the content nor the

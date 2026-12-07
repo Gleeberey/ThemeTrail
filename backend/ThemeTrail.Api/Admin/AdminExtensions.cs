@@ -16,6 +16,15 @@ public static class AdminExtensions
             options.WindowSeconds = configuration.GetValue("Admin:RateLimit:WindowSeconds", options.WindowSeconds);
         });
 
+        // X-Admin-Key authentication scheme + policy, enforced by [Authorize] on the admin controller.
+        services.AddAuthentication()
+            .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, AdminApiKeyAuthenticationHandler>(
+                AdminApiKey.SchemeName, configureOptions: null);
+        services.AddAuthorizationBuilder()
+            .AddPolicy(AdminApiKey.AuthorizationPolicy, policy => policy
+                .AddAuthenticationSchemes(AdminApiKey.SchemeName)
+                .RequireRole(AdminApiKeyAuthenticationHandler.OperatorRole));
+
         // A small fixed window per client address; applied before the key check so that guessing is throttled.
         services.AddRateLimiter(limiter =>
         {

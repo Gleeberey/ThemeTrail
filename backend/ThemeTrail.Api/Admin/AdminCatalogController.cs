@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.Messaging;
 using ThemeTrail.Api.Middleware;
@@ -17,10 +17,10 @@ public sealed record RefreshAcceptedDto(Guid MessageId, int CityId);
 [ApiController]
 [Route("api/admin/catalog")]
 [EnableRateLimiting(AdminApiKey.RateLimitPolicy)]
+[Authorize(Policy = AdminApiKey.AuthorizationPolicy)]
 public class AdminCatalogController(
     ThemeTrailDbContext context,
-    ICatalogRefreshPublisher publisher,
-    IOptions<AdminOptions> options) : ControllerBase
+    ICatalogRefreshPublisher publisher) : ControllerBase
 {
     [HttpPost("{cityId:int}/refresh")]
     [EndpointSummary("Request an asynchronous refresh of a city's catalog.")]
@@ -41,28 +41,6 @@ public class AdminCatalogController(
         [FromRoute][Range(1, int.MaxValue)] int cityId,
         CancellationToken cancellationToken)
     {
-        var configuredKey = options.Value.ApiKey;
-        if (string.IsNullOrWhiteSpace(configuredKey))
-        {
-            return Problem(statusCode: StatusCodes.Status404NotFound, title: "Not Found", detail: "Resource not found");
-        }
-
-        if (!Request.Headers.TryGetValue(AdminApiKey.HeaderName, out var provided) || provided.Count != 1)
-        {
-            return Problem(
-                statusCode: StatusCodes.Status401Unauthorized,
-                title: "Unauthorized",
-                detail: $"The {AdminApiKey.HeaderName} header is required.");
-        }
-
-        if (!AdminApiKey.IsValid(provided[0], configuredKey))
-        {
-            return Problem(
-                statusCode: StatusCodes.Status403Forbidden,
-                title: "Forbidden",
-                detail: "The admin key is not valid.");
-        }
-
         if (!publisher.IsEnabled)
         {
             return Problem(

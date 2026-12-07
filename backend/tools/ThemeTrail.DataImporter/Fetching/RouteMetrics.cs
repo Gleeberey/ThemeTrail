@@ -32,7 +32,7 @@ public static class RouteMetrics
     /// <summary>Walking time plus ten minutes per stop, rounded to 5 minutes.</summary>
     public static int EstimateDurationMinutes(int distanceMeters, int stopCount)
     {
-        var minutes = distanceMeters / WalkingMetersPerMinute + stopCount * MinutesPerStop;
+        var minutes = distanceMeters / WalkingMetersPerMinute + stopCount * (double)MinutesPerStop;
         return Math.Max(5, (int)(Math.Round(minutes / 5) * 5));
     }
 }
