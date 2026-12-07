@@ -34,6 +34,9 @@ services:
       interval: 10s
       timeout: 3s
       retries: 10
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 512M }
     networks: [backend]
 
   # One-shot job: upserts the curated catalog (idempotent, never deletes) with the
@@ -51,6 +54,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 256M }
     networks: [backend]
 
   api:
@@ -67,6 +73,9 @@ services:
         condition: service_healthy
       importer:
         condition: service_completed_successfully
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 384M }
     networks: [backend, frontend]
 
   web:
@@ -86,6 +95,9 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 128M }
     networks: [frontend]
 
 volumes:

@@ -6,7 +6,7 @@
   --border: #e3e5de;
   --primary: #426653;
   --muted: #efeee8;
-  --muted-foreground: #777d75;
+  --muted-foreground: #636961; /* >= 4.5:1 on every surface (WCAG 1.4.3) */
   --card: #ffffff;
 }
 
@@ -182,7 +182,7 @@ svg {
 .hero-content > p {
   max-width: 380px;
   margin: 20px 0 0;
-  color: #73796d;
+  color: var(--muted-foreground);
   font-size: 13px;
   line-height: 1.85;
 }
@@ -443,7 +443,7 @@ svg {
   flex: 0 0 auto;
   border-radius: 999px;
   background: #eeeee7;
-  color: #63715f;
+  color: #56634f;
   font-size: 11px;
 }
 

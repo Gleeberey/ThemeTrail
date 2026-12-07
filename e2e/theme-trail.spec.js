@@ -117,6 +117,11 @@ test.describe('ThemeTrail route map (mock API)', () => {
     await expect(map.locator('.route-marker')).toHaveCount(4)
     await expect(map.locator('.route-marker').first()).toHaveText('1')
     await expect(map.locator('.route-marker').last()).toHaveText('4')
+    // Regression (DEF-07): markers were unlabelled until the first re-render.
+    await expect(map.locator('.route-marker').first()).toHaveAttribute(
+      'aria-label',
+      /^Точка 1: /,
+    )
     await expect(map.locator('path.route-line-path')).toHaveCount(1)
     await expect(page.getByText(/FOSSGIS \/ OSRM/)).toBeVisible()
     await expect(map.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible()
