@@ -17,6 +17,37 @@ export const themes = prototypeThemes.map((theme, index) => ({
 
 let nextPlaceId = 1
 
+// Approximate WGS84 coordinates [lat, lon] of the prototype places, in the
+// same order as src/data/places.js (mock data only, not survey-grade).
+const placeCoordinates = {
+  history: [
+    [54.6857, 25.2879],
+    [54.6868, 25.2907],
+    [54.6823, 25.2874],
+    [54.6812, 25.2937],
+  ],
+  architecture: [
+    [54.6813, 25.2778],
+    [54.6828, 25.2706],
+    [54.6815, 25.2681],
+    [54.7098, 25.2967],
+  ],
+  heritage: [
+    [54.6788, 25.276],
+    [54.677, 25.2762],
+    [54.6783, 25.2851],
+    [54.6781, 25.2862],
+  ],
+}
+
+// Sample attribution in the shape of the real API (fake authors, mock data).
+const sampleAttribution = (author) => ({
+  author,
+  license: 'CC BY-SA 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  sourceUrl: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+})
+
 export const routes = prototypeThemes.map((theme, index) => ({
   id: index + 1,
   cityId: 1,
@@ -30,6 +61,9 @@ export const routes = prototypeThemes.map((theme, index) => ({
   icon: theme.icon,
   imageUrl: theme.image,
   durationMinutes: null,
+  distanceMeters: null,
+  imageAttribution: null,
+  path: null,
   places: theme.places.map((place, placeIndex) => ({
     id: nextPlaceId++,
     name: place.name,
@@ -37,11 +71,42 @@ export const routes = prototypeThemes.map((theme, index) => ({
     address: place.address,
     imageUrl: place.image,
     imageAlt: place.alt,
-    latitude: null,
-    longitude: null,
+    latitude: placeCoordinates[theme.id]?.[placeIndex]?.[0] ?? null,
+    longitude: placeCoordinates[theme.id]?.[placeIndex]?.[1] ?? null,
     visitOrder: placeIndex + 1,
+    sourceUrl: 'https://www.openstreetmap.org/',
+    wikidataId: null,
+    imageAttribution:
+      placeIndex < 2
+        ? sampleAttribution(`Mock Author ${placeIndex + 1}`)
+        : null,
   })),
 }))
+
+/**
+ * Sample walking path for the first route, served only by the detail endpoint
+ * (list responses carry `path: null`, like the real API). The other routes
+ * have no path so the approximate-line fallback stays visible in mock mode.
+ */
+export const routePaths = {
+  1: {
+    coordinates: [
+      [54.6857, 25.2879],
+      [54.6862, 25.2893],
+      [54.6868, 25.2907],
+      [54.6853, 25.2898],
+      [54.6836, 25.2884],
+      [54.6823, 25.2874],
+      [54.6819, 25.2905],
+      [54.6815, 25.2922],
+      [54.6812, 25.2937],
+    ],
+    distanceMeters: 1480,
+    durationMinutes: 22,
+    source: 'osrm-foot',
+    attribution: 'Routing © FOSSGIS / OSRM, data © OpenStreetMap contributors',
+  },
+}
 
 /** Builds an RFC 9457 problem details body like the real API does. */
 export function problemDetails(status, message, errors) {

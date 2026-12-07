@@ -1,11 +1,31 @@
 import { render, screen, within } from '@testing-library/react'
 import { HttpResponse, http } from 'msw'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import { problemDetails, routes } from '../mocks/fixtures'
+import { problemDetails, routePaths, routes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
 import RoutePage from './RoutePage'
+
+// Leaflet needs real layout, so the map is replaced by a stub that exposes the
+// props contract; the real map is covered by the Playwright test.
+vi.mock('../components/RouteMap', () => ({
+  default: ({ places, line, selectedId, onSelect }) => (
+    <div role="region" aria-label="Карта (заглушка)" data-line={line.kind}>
+      {places.map((place) => (
+        <button
+          key={place.id}
+          type="button"
+          data-testid={`marker-${place.number}`}
+          data-selected={place.id === selectedId}
+          onClick={() => onSelect(place.id)}
+        >
+          marker {place.number}
+        </button>
+      ))}
+    </div>
+  ),
+}))
 
 function renderRoutePage(path) {
   render(
@@ -137,5 +157,114 @@ describe('RoutePage', () => {
         'Не удалось подключиться к серверу. Проверьте соединение.',
       ),
     ).toBeInTheDocument()
+  })
+
+  describe('map', () => {
+    it('renders a marker per place with coordinates, the path and its attribution', async () => {
+      renderRoutePage('/routes/1')
+
+      const map = await screen.findByRole('region', {
+        name: 'Карта (заглушка)',
+      })
+      expect(within(map).getAllByRole('button')).toHaveLength(4)
+      expect(map).toHaveAttribute('data-line', 'path')
+      expect(screen.getByText(/Routing © FOSSGIS \/ OSRM/)).toBeInTheDocument()
+      // Path values win over route values.
+      expect(screen.getByText('1,5 км')).toBeInTheDocument()
+      expect(screen.getByText('22 мин')).toBeInTheDocument()
+      expect(routePaths[1].distanceMeters).toBe(1480)
+    })
+
+    it('draws an approximate line and labels it when the path is null', async () => {
+      renderRoutePage('/routes/2')
+
+      const map = await screen.findByRole('region', {
+        name: 'Карта (заглушка)',
+      })
+      expect(map).toHaveAttribute('data-line', 'approximate')
+      expect(screen.getByText(/приблизительная прямая/)).toBeInTheDocument()
+      expect(screen.queryByText(/FOSSGIS/)).not.toBeInTheDocument()
+    })
+
+    it('syncs the list and the markers in both directions', async () => {
+      const user = (await import('@testing-library/user-event')).default.setup()
+      renderRoutePage('/routes/1')
+      await screen.findByRole('region', { name: 'Карта (заглушка)' })
+
+      const items = within(
+        screen.getByRole('list', { name: 'Места маршрута' }),
+      ).getAllByRole('listitem')
+
+      await user.click(
+        within(items[1]).getByRole('button', { name: /Башня Гедимина/ }),
+      )
+      expect(screen.getByTestId('marker-2')).toHaveAttribute(
+        'data-selected',
+        'true',
+      )
+      expect(items[1]).toHaveAttribute('aria-current', 'true')
+
+      await user.click(screen.getByTestId('marker-3'))
+      expect(items[2]).toHaveAttribute('aria-current', 'true')
+      expect(items[1]).not.toHaveAttribute('aria-current')
+    })
+
+    it('shows image attribution with author, license link and source link', async () => {
+      renderRoutePage('/routes/1')
+      await screen.findByRole('region', { name: 'Карта (заглушка)' })
+
+      expect(screen.getByText(/Mock Author 1/)).toBeInTheDocument()
+      const license = screen.getAllByRole('link', { name: 'CC BY-SA 4.0' })[0]
+      expect(license).toHaveAttribute(
+        'href',
+        'https://creativecommons.org/licenses/by-sa/4.0/',
+      )
+      expect(
+        screen.getAllByRole('link', { name: 'источник фото' })[0],
+      ).toHaveAttribute(
+        'href',
+        expect.stringContaining('commons.wikimedia.org'),
+      )
+    })
+
+    it('keeps places without coordinates in the list with a note and skips them on the map', async () => {
+      const route = {
+        ...routes[0],
+        path: null,
+        places: routes[0].places.map((place, index) =>
+          index === 1 ? { ...place, latitude: null, longitude: null } : place,
+        ),
+      }
+      server.use(http.get('*/api/routes/:id', () => HttpResponse.json(route)))
+
+      renderRoutePage('/routes/1')
+
+      const map = await screen.findByRole('region', {
+        name: 'Карта (заглушка)',
+      })
+      expect(within(map).getAllByRole('button')).toHaveLength(3)
+      expect(screen.queryByTestId('marker-2')).not.toBeInTheDocument()
+      expect(screen.getByText('нет координат')).toBeInTheDocument()
+      expect(screen.getByText('Башня Гедимина')).toBeInTheDocument()
+    })
+
+    it('shows a message instead of a map when no place has coordinates', async () => {
+      const route = {
+        ...routes[0],
+        places: routes[0].places.map((place) => ({
+          ...place,
+          latitude: null,
+          longitude: null,
+        })),
+      }
+      server.use(http.get('*/api/routes/:id', () => HttpResponse.json(route)))
+
+      renderRoutePage('/routes/1')
+
+      expect(await screen.findByText(/карта недоступна/)).toBeInTheDocument()
+      expect(
+        screen.queryByRole('region', { name: 'Карта (заглушка)' }),
+      ).not.toBeInTheDocument()
+    })
   })
 })

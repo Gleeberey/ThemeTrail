@@ -1,6 +1,6 @@
 import { HttpResponse, http, delay } from 'msw'
 
-import { cities, problemDetails, routes, themes } from './fixtures'
+import { cities, problemDetails, routePaths, routes, themes } from './fixtures'
 
 // Delay only matters for the browser demo; tests run with no delay.
 const MOCK_DELAY = import.meta.env.MODE === 'test' ? 0 : 400
@@ -116,6 +116,8 @@ export const handlers = [
     await delay(MOCK_DELAY)
 
     const route = routes.find((item) => String(item.id) === params.id)
-    return route ? HttpResponse.json(route) : problem(404, 'Route not found')
+    return route
+      ? HttpResponse.json({ ...route, path: routePaths[route.id] ?? null })
+      : problem(404, 'Route not found')
   }),
 ]
