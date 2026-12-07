@@ -10,7 +10,7 @@
       <DataCollector friendlyName="XPlat code coverage">
         <Configuration>
           <Format>cobertura</Format>
-          <Include>[ThemeTrail.Api]*,[ThemeTrail.DataImporter]*</Include>
+          <Include>[ThemeTrail.Api]*,[ThemeTrail.DataImporter]*,[ThemeTrail.EnrichmentService]*</Include>
           <Exclude>[ThemeTrail.Api]ThemeTrail.Api.Models.*,[ThemeTrail.Api]ThemeTrail.Api.Data.*</Exclude>
           <ExcludeByAttribute>GeneratedCodeAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
           <SkipAutoProps>true</SkipAutoProps>
