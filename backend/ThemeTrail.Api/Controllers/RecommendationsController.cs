@@ -21,6 +21,7 @@ public class RecommendationsController : ControllerBase
         typeof(IReadOnlyList<RecommendedRouteDto>),
         StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status413PayloadTooLarge)]
     public async Task<ActionResult<IReadOnlyList<RecommendedRouteDto>>>
         Recommend(
             [FromBody] RecommendationRequestDto request,

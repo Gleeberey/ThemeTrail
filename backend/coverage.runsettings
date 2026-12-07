@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
   Code coverage settings for ThemeTrail backend tests (coverlet collector).
   Scope: the ThemeTrail.Api assembly. Scaffolded EF Core code (Models, Data)
@@ -12,7 +12,7 @@
           <Format>cobertura</Format>
           <Include>[ThemeTrail.Api]*</Include>
           <Exclude>[ThemeTrail.Api]ThemeTrail.Api.Models.*,[ThemeTrail.Api]ThemeTrail.Api.Data.*</Exclude>
-          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <ExcludeByAttribute>GeneratedCodeAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
           <SkipAutoProps>true</SkipAutoProps>
         </Configuration>
       </DataCollector>

@@ -17,12 +17,13 @@ public abstract class ApiTestBase(TestEnvironment env)
     protected static StringContent JsonBody(string json)
         => new(json, System.Text.Encoding.UTF8, "application/json");
 
-    protected static async Task AssertProblem(HttpResponseMessage r, int status, bool hasErrors = false)
+    protected static async Task<JsonElement> AssertProblem(HttpResponseMessage r, int status, bool hasErrors = false)
     {
         Assert.Equal(status, (int)r.StatusCode);
         Assert.StartsWith("application/problem+json", r.Content.Headers.ContentType?.ToString());
         var body = await Json(r);
         Assert.False(string.IsNullOrEmpty(body.GetProperty("message").GetString()));
         if (hasErrors) Assert.True(body.TryGetProperty("errors", out _));
+        return body;
     }
 }
