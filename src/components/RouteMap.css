@@ -1,0 +1,70 @@
+.route-map {
+  width: 100%;
+  height: clamp(280px, 50vh, 620px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.route-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.route-marker span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+}
+
+.route-marker.is-selected span {
+  background: #a33a3a;
+  transform: scale(1.2);
+}
+
+.route-marker:focus-visible span {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.route-popup {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.route-popup p {
+  margin: 6px 0;
+}
+
+.route-popup-title {
+  display: block;
+  font-size: 14px;
+}
+
+.route-popup-address {
+  color: #5c6b60;
+}
+
+.route-popup-image {
+  display: block;
+  width: 100%;
+  max-height: 120px;
+  margin-top: 8px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-marker.is-selected span {
+    transform: none;
+  }
+}

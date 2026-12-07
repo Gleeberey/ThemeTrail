@@ -1,13 +1,29 @@
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import '../App.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import PlaceCard from '../components/PlaceCard'
+import RoutePlaceItem from '../components/RoutePlaceItem'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import Icon from '../components/Icon'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getRoute } from '../services/routeService'
+import {
+  choosePolyline,
+  formatDistance,
+  formatDuration,
+  getMappablePlaces,
+  getRouteStats,
+  orderPlaces,
+} from '../utils/routeMap'
+
+// Leaflet and its CSS are loaded only when a route with coordinates is opened.
+const RouteMap = lazy(() => import('../components/RouteMap'))
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+}
 
 function RoutePage() {
   const { routeId } = useParams()
@@ -19,9 +35,30 @@ function RoutePage() {
     reload,
   } = useApiQuery(`route:${routeId}`, (signal) => getRoute(routeId, { signal }))
 
-  const places = route
-    ? [...route.places].sort((a, b) => a.visitOrder - b.visitOrder)
-    : []
+  const [selectedId, setSelectedId] = useState(null)
+  const itemRefs = useRef(new Map())
+
+  const places = useMemo(() => orderPlaces(route?.places), [route])
+  const mappablePlaces = useMemo(() => getMappablePlaces(places), [places])
+  const path = route?.path ?? null
+  const line = useMemo(
+    () => choosePolyline(path, mappablePlaces),
+    [path, mappablePlaces],
+  )
+  const { distanceMeters, durationMinutes } = getRouteStats(route, path)
+  const distance = formatDistance(distanceMeters)
+  const duration = formatDuration(durationMinutes)
+
+  // A marker was clicked: highlight its list item and bring it into view.
+  const handleMapSelect = (id) => {
+    setSelectedId(id)
+    if (id != null) {
+      itemRefs.current.get(id)?.scrollIntoView?.({
+        block: 'nearest',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      })
+    }
+  }
 
   return (
     <div className="app">
@@ -53,9 +90,8 @@ function RoutePage() {
                   <div className="route-meta">
                     <span>{route.cityName}</span>
                     <span>{places.length} мест</span>
-                    {route.durationMinutes && (
-                      <span>{route.durationMinutes} мин</span>
-                    )}
+                    {distance && <span>{distance}</span>}
+                    {duration && <span>{duration}</span>}
                   </div>
                 </div>
 
@@ -66,11 +102,60 @@ function RoutePage() {
               </div>
 
               {places.length > 0 ? (
-                <ol className="places-grid">
-                  {places.map((place, index) => (
-                    <PlaceCard key={place.id} place={place} index={index} />
-                  ))}
-                </ol>
+                <div className="route-layout">
+                  <div className="route-map-column">
+                    {mappablePlaces.length > 0 ? (
+                      <>
+                        <Suspense
+                          fallback={
+                            <LoadingState>Загрузка карты...</LoadingState>
+                          }
+                        >
+                          <RouteMap
+                            places={mappablePlaces}
+                            line={line}
+                            selectedId={selectedId}
+                            onSelect={handleMapSelect}
+                          />
+                        </Suspense>
+
+                        {line.kind === 'path' && (
+                          <p className="route-map-note">
+                            Пешеходный маршрут.{' '}
+                            {path.attribution ||
+                              'Маршрут: OSRM, данные © OpenStreetMap contributors'}
+                          </p>
+                        )}
+                        {line.kind === 'approximate' && (
+                          <p className="route-map-note">
+                            Пунктир — приблизительная прямая между точками, а не
+                            реальный пешеходный путь.
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <div className="empty-state">
+                        У мест этого маршрута нет координат, поэтому карта
+                        недоступна.
+                      </div>
+                    )}
+                  </div>
+
+                  <ol className="route-stops" aria-label="Места маршрута">
+                    {places.map((place) => (
+                      <RoutePlaceItem
+                        key={place.id}
+                        ref={(element) => {
+                          if (element) itemRefs.current.set(place.id, element)
+                          else itemRefs.current.delete(place.id)
+                        }}
+                        place={place}
+                        selected={place.id === selectedId}
+                        onSelect={setSelectedId}
+                      />
+                    ))}
+                  </ol>
+                </div>
               ) : (
                 <div className="empty-state">
                   В этом маршруте пока нет мест.
