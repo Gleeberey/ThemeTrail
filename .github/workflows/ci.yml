@@ -212,7 +212,7 @@ jobs:
             set -e
             cd /opt/themetrail
             git fetch --quiet origin main && git reset --quiet --hard origin/main
-            sed -i "s|^IMAGE_TAG=.*|IMAGE_TAG=$TAG|" .env
+            grep -q "^IMAGE_TAG=" .env && sed -i "s|^IMAGE_TAG=.*|IMAGE_TAG=$TAG|" .env || echo "IMAGE_TAG=$TAG" >> .env
             docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml pull
             docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --wait
         env:

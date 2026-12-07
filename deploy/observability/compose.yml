@@ -17,6 +17,9 @@ services:
     volumes:
       - ./deploy/observability/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
     depends_on: [loki, tempo]
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 256M }
     networks: [observability]
 
   prometheus:
@@ -29,6 +32,9 @@ services:
       - ./deploy/observability/prometheus:/etc/prometheus:ro
       - prometheus-data:/prometheus
     ports: ['127.0.0.1:9090:9090']
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 512M }
     networks: [observability]
 
   alertmanager:
@@ -38,11 +44,17 @@ services:
     volumes:
       - ./deploy/observability/alertmanager:/etc/alertmanager:ro
     ports: ['127.0.0.1:9093:9093']
+    deploy:
+      resources:
+        limits: { cpus: '0.2', memory: 64M }
     networks: [observability]
 
   node-exporter:
     image: prom/node-exporter:v1.13.1
     restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: '0.2', memory: 64M }
     networks: [observability]
 
   loki:
@@ -52,6 +64,9 @@ services:
     volumes:
       - ./deploy/observability/loki/config.yaml:/etc/loki/config.yaml:ro
       - loki-data:/loki
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 384M }
     networks: [observability]
 
   tempo:
@@ -61,6 +76,9 @@ services:
     volumes:
       - ./deploy/observability/tempo/config.yaml:/etc/tempo/config.yaml:ro
       - tempo-data:/var/tempo
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 384M }
     networks: [observability]
 
   grafana:
@@ -76,6 +94,9 @@ services:
       - grafana-data:/var/lib/grafana
     ports: ['127.0.0.1:3000:3000']
     depends_on: [prometheus, loki, tempo]
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 256M }
     networks: [observability]
 
 volumes:
