@@ -1,8 +1,33 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+
+function PlaceImage({ place, className, lazy = false }) {
+  if (!place.imageUrl) {
+    return (
+      <div
+        className={`${className} place-image-placeholder`}
+        role="img"
+        aria-label={place.imageAlt || `Фото: ${place.name} (нет изображения)`}
+      >
+        <Icon name="pin" />
+      </div>
+    )
+  }
+
+  return (
+    <img
+      className={className}
+      src={place.imageUrl}
+      alt={place.imageAlt || place.name}
+      loading={lazy ? 'lazy' : undefined}
+    />
+  )
+}
 
 function PlaceCard({ place, index }) {
   const [isOpen, setIsOpen] = useState(false)
+  const closeButtonRef = useRef(null)
+  const cardRef = useRef(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -15,10 +40,14 @@ function PlaceCard({ place, index }) {
 
     document.addEventListener('keydown', handleEscape)
     document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+
+    const card = cardRef.current
 
     return () => {
       document.removeEventListener('keydown', handleEscape)
       document.body.style.overflow = ''
+      card?.focus()
     }
   }, [isOpen])
 
@@ -36,16 +65,20 @@ function PlaceCard({ place, index }) {
         </div>
 
         <article
+          ref={cardRef}
           className="place-card place-card-clickable"
           onClick={() => setIsOpen(true)}
           onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
               setIsOpen(true)
             }
           }}
-          tabIndex="0"
+          role="button"
+          aria-haspopup="dialog"
+          tabIndex={0}
         >
-          <img src={place.image} alt={place.alt} loading="lazy" />
+          <PlaceImage place={place} className="place-image" lazy />
 
           <div className="place-content">
             <h3>{place.name}</h3>
@@ -64,9 +97,14 @@ function PlaceCard({ place, index }) {
         <div className="place-modal-backdrop" onClick={() => setIsOpen(false)}>
           <div
             className="place-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={place.name}
             onClick={(event) => event.stopPropagation()}
           >
             <button
+              ref={closeButtonRef}
+              type="button"
               className="place-modal-close"
               onClick={() => setIsOpen(false)}
               aria-label="Закрыть"
@@ -74,11 +112,7 @@ function PlaceCard({ place, index }) {
               ×
             </button>
 
-            <img
-              className="place-modal-image"
-              src={place.image}
-              alt={place.alt}
-            />
+            <PlaceImage place={place} className="place-modal-image" />
 
             <div className="place-modal-content">
               <span className="place-modal-number">

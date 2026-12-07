@@ -1,131 +1,165 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useEffectEvent, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import '../App.css'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RouteFilters from '../components/RouteFilters'
-import { getThemes } from '../services/routeService'
+import ErrorState from '../components/ErrorState'
+import LoadingState from '../components/LoadingState'
+import { useApiQuery } from '../hooks/useApiQuery'
+import { getRoutes, getThemes } from '../services/routeService'
+import { useRoutePreferencesStore } from '../store/routePreferencesStore'
+
+const SEARCH_DEBOUNCE_MS = 300
+const SORT_VALUES = ['id', 'title', 'title-desc']
 
 function RoutesPage() {
-  const [routes, setRoutes] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [searchParams, setSearchParams] = useSearchParams()
 
-  const [searchQuery, setSearchQuery] = useState('')
-  const [sortOrder, setSortOrder] = useState('default')
+  const cityId = useRoutePreferencesStore((state) => state.cityId)
+  const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
+
+  const urlSearch = searchParams.get('q') ?? ''
+  const themeId = searchParams.get('theme') ?? ''
+  const sortParam = searchParams.get('sort')
+  const sortOrder = SORT_VALUES.includes(sortParam) ? sortParam : 'id'
+
+  // The input updates immediately; the URL (and the request) follows later.
+  const [searchInput, setSearchInput] = useState(urlSearch)
+
+  function updateParams(changes) {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+
+        for (const [key, value] of Object.entries(changes)) {
+          if (value) {
+            next.set(key, value)
+          } else {
+            next.delete(key)
+          }
+        }
+
+        return next
+      },
+      { replace: true },
+    )
+  }
+
+  const commitSearch = useEffectEvent((value) => updateParams({ q: value }))
 
   useEffect(() => {
-    async function loadRoutes() {
-      try {
-        setIsLoading(true)
-        setError(null)
-
-        const data = await getThemes()
-        setRoutes(data)
-      } catch {
-        setError('Не удалось загрузить маршруты.')
-      } finally {
-        setIsLoading(false)
-      }
+    if (searchInput.trim() === urlSearch.trim()) {
+      return
     }
 
-    loadRoutes()
-  }, [])
+    const timer = setTimeout(() => {
+      commitSearch(searchInput.trim())
+    }, SEARCH_DEBOUNCE_MS)
 
-  const filteredRoutes = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase()
+    return () => clearTimeout(timer)
+  }, [searchInput, urlSearch])
 
-    let result = routes.filter((route) => {
-      if (!normalizedQuery) {
-        return true
-      }
+  const themesQuery = useApiQuery('themes', (signal) => getThemes({ signal }))
 
-      return (
-        route.title.toLowerCase().includes(normalizedQuery) ||
-        route.intro.toLowerCase().includes(normalizedQuery)
-      )
-    })
+  const routesKey = JSON.stringify([cityId, themeId, urlSearch, sortOrder])
+  const routesQuery = useApiQuery(routesKey, (signal) =>
+    cityId === null
+      ? Promise.resolve(null)
+      : getRoutes(
+          {
+            cityId,
+            themeId: themeId ? Number(themeId) : undefined,
+            search: urlSearch,
+            sort: sortOrder,
+          },
+          { signal },
+        ),
+  )
 
-    if (sortOrder === 'title-asc') {
-      result = [...result].sort((a, b) => a.title.localeCompare(b.title, 'ru'))
-    }
-
-    if (sortOrder === 'title-desc') {
-      result = [...result].sort((a, b) => b.title.localeCompare(a.title, 'ru'))
-    }
-
-    return result
-  }, [routes, searchQuery, sortOrder])
+  const routes = routesQuery.data
+  const hasFilters = Boolean(urlSearch || themeId)
+  const isLoading =
+    routesQuery.isLoading ||
+    (cityId === null && citiesStatus !== 'error' && citiesStatus !== 'loaded')
 
   return (
     <div className="app">
       <Header />
 
-      <main className="container">
+      <main className="container" id="main" tabIndex={-1}>
         <section className="route-section">
           <div className="route-header">
             <div>
               <span className="route-label">THEMETRAIL ROUTES</span>
 
-              <h2>Тематические маршруты</h2>
+              <h1 className="page-title">Тематические маршруты</h1>
 
               <p>Найдите маршрут по интересующей теме и откройте его точки.</p>
             </div>
           </div>
 
-          {!isLoading && !error && (
-            <RouteFilters
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              sortOrder={sortOrder}
-              onSortChange={setSortOrder}
+          <RouteFilters
+            searchQuery={searchInput}
+            onSearchChange={setSearchInput}
+            sortOrder={sortOrder}
+            onSortChange={(value) =>
+              updateParams({ sort: value === 'id' ? '' : value })
+            }
+            themes={themesQuery.data ?? []}
+            themeId={themeId}
+            onThemeChange={(value) => updateParams({ theme: value })}
+          />
+
+          {isLoading && <LoadingState>Загрузка маршрутов...</LoadingState>}
+
+          {!isLoading && routesQuery.error && (
+            <ErrorState
+              error={routesQuery.error}
+              notFoundMessage="Маршруты не найдены."
+              onRetry={routesQuery.reload}
             />
           )}
 
-          {isLoading && (
-            <div className="empty-state">Загрузка маршрутов...</div>
+          {!isLoading && !routesQuery.error && cityId === null && (
+            <ErrorState
+              error={{ status: 0 }}
+              onRetry={() =>
+                useRoutePreferencesStore.getState().loadCities({ force: true })
+              }
+            />
           )}
 
-          {!isLoading && error && <div className="empty-state">{error}</div>}
-
-          {!isLoading && !error && routes.length === 0 && (
-            <div className="empty-state">Маршруты пока не найдены.</div>
+          {!isLoading && !routesQuery.error && routes?.length === 0 && (
+            <div className="empty-state" role="status">
+              {hasFilters
+                ? 'По вашему запросу маршруты не найдены.'
+                : 'Маршруты пока не найдены.'}
+            </div>
           )}
 
-          {!isLoading &&
-            !error &&
-            routes.length > 0 &&
-            filteredRoutes.length === 0 && (
-              <div className="empty-state">
-                По вашему запросу маршруты не найдены.
-              </div>
-            )}
-
-          {!isLoading && !error && filteredRoutes.length > 0 && (
-            <div className="themes-grid">
-              {filteredRoutes.map((theme) => {
-                const originalIndex = routes.indexOf(theme)
-
-                return (
-                  <Link
-                    key={theme.title}
-                    to={`/routes/${originalIndex}`}
-                    className="theme-card"
-                  >
+          {!isLoading && !routesQuery.error && routes?.length > 0 && (
+            <ul className="themes-grid route-list" aria-label="Маршруты">
+              {routes.map((route) => (
+                <li key={route.id}>
+                  <Link to={`/routes/${route.id}`} className="theme-card">
                     <div className="theme-content">
-                      <h3>{theme.title}</h3>
+                      <h2 className="route-card-title">{route.title}</h2>
 
-                      <p>{theme.intro}</p>
+                      <p>{route.description}</p>
 
                       <div className="theme-status">
-                        {theme.places.length} мест
+                        {route.places.length} мест
+                        {route.durationMinutes
+                          ? ` · ${route.durationMinutes} мин`
+                          : ''}
                       </div>
                     </div>
                   </Link>
-                )
-              })}
-            </div>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       </main>
