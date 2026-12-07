@@ -1,6 +1,6 @@
 # ThemeTrail — Backend Documentation
 
-**Status:** Core business logic, REST API and Stage 4 security and error handling implemented; scripted regression checks passed. Automated unit and integration tests are the next stage.
+**Status:** Core business logic, REST API, Stage 4 security and error handling and Stage 5 automated testing implemented. 74 unit and 89 integration tests pass; merged line coverage 100%, branch coverage 93.9%; the backend quality gate passes.
 **Last updated:** December 7, 2026.
 
 ## 1. Overview
@@ -430,11 +430,11 @@ The response body contains only `{"status":"Healthy"}` or `{"status":"Unhealthy"
 
 ## 10. Security Hardening and Audit
 
-### 13.1. CORS
+### 10.1. CORS
 
 The `FrontendPolicy` CORS policy takes its origins from the `Cors:AllowedOrigins` configuration section. The Development configuration allows `http://localhost:5173`. The policy permits only GET and POST, the request headers `Content-Type` and `X-Correlation-ID`, exposes `X-Correlation-ID` to browsers, does not allow credentials and uses no wildcard. Production must configure the real frontend origins; with none configured, no origin is allowed. A request from an untrusted origin receives no `Access-Control-Allow-Origin` header.
 
-### 13.2. HTTP Hardening
+### 10.2. HTTP Hardening
 
 Hardening was committed as b39fb44:
 
@@ -444,7 +444,7 @@ Hardening was committed as b39fb44:
 - HSTS is enabled outside the Development environment. It cannot be observed on the local HTTP-only test instance and must be verified after deployment.
 - HTTP requests are redirected to HTTPS (307).
 
-### 13.3. Security Audit (Stage 4.9)
+### 10.3. Security Audit (Stage 4.9)
 
 This was a bounded local review of the repository and a locally running instance. It was not a penetration test.
 
@@ -459,7 +459,7 @@ This was a bounded local review of the repository and a locally running instance
 | CORS                                  | An untrusted origin received no `Access-Control-Allow-Origin` header                                                                                                                         |
 | Database privileges                   | The application role `themetrail_app` is SELECT-only according to `database/access_control.sql`                                                                                              |
 
-### 13.4. Deferred Items
+### 10.4. Deferred Items
 
 | Item                                             | Reason / plan                                                                                                   |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
@@ -630,9 +630,49 @@ On December 7, 2026, after the security fixes, the result was **Passed 55/55**, 
 
 Security headers, the absent `Server` header and the 413 `application/problem+json` response for a 20 KB body were verified separately by hand and are not part of the script.
 
-This is scripted smoke and regression testing. It is not an automated unit or integration test suite and it does not measure code coverage; those belong to Stage 5.
+This is scripted smoke and regression testing against a running API; the automated suites are described in section 13.6.
 
 The manual and scripted results do not establish code coverage, load capacity or production readiness.
+
+### 13.6. Automated Tests and Coverage (Stage 5)
+
+| Suite       | Project                                         | Scope                                                                                                                                                                                          | Result (December 7, 2026) |
+| ----------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Unit        | `backend/tests/ThemeTrail.Api.UnitTests`        | Services (EF Core InMemory), controllers, DTO validation, middleware, exception handler, health check (NSubstitute)                                                                            | 74/74 passed              |
+| Integration | `backend/tests/ThemeTrail.Api.IntegrationTests` | Full HTTP pipeline through `WebApplicationFactory` against a disposable PostgreSQL 17 container (Testcontainers) built from the repository SQL scripts and the read-only `themetrail_app` role | 89/89 passed, 0 skipped   |
+
+The integration suite runs one container per test run; the author's local `themetrail` database is never used.
+The 413 limit (Kestrel `MaxRequestBodySize`, 16 KB) is not applied by the in-memory TestServer, so those two tests start
+the API on a real Kestrel server on a random port (`WebApplicationFactory.UseKestrel`, .NET 10).
+
+Merged coverage of the `ThemeTrail.Api` assembly (unit + integration, coverlet + ReportGenerator), scaffolded EF Core
+`Models` and `Data` excluded:
+
+| Metric          | Value                                         |
+| --------------- | --------------------------------------------- |
+| Line coverage   | 100% (547 of 547 coverable lines, 16 classes) |
+| Branch coverage | 93.9% (77 of 82)                              |
+| Method coverage | 100% (39 of 39)                               |
+
+Measurement correction: the first coverage configuration excluded `CompilerGeneratedAttribute`, which silently removed
+every `async` method body and iterator (compiled into generated state-machine classes) from the measurement, so
+`GlobalExceptionHandler`, `DatabaseHealthCheck` and `RequestLoggingMiddleware` were missing from the report. The
+exclusion was removed; the numbers above include all of them.
+
+Defects found by the first integration run and fixed:
+
+- `ErrorBody_HasMessageTraceIdAndCorrelationId` read the response stream twice (test defect); `AssertProblem` now returns the parsed body.
+- The 413 test was skipped because TestServer does not enforce Kestrel limits; it now runs against real Kestrel, with a matching under-limit test.
+
+**Quality gate** — `backend/scripts/Invoke-QualityGate.ps1` fails when any check fails:
+
+1. Release build with warnings as errors (0 warnings).
+2. `dotnet format --verify-no-changes`.
+3. No known vulnerable NuGet packages, including transitive ones.
+4. All unit and integration tests pass.
+5. Merged line coverage ≥ 80% and branch coverage ≥ 80% (the EHU minimum is 70%).
+
+High coverage shows that every line runs under a test; it does not prove the absence of defects, load capacity or production readiness.
 
 ## 14. Current Limitations
 
@@ -643,7 +683,6 @@ The manual and scripted results do not establish code coverage, load capacity or
 - Catalog pagination and rate limiting have not been implemented (see section 10.4).
 - There is no authentication; the catalog is public and read-only.
 - The generated OpenAPI document does not describe the extended ProblemDetails fields, the 500 response or the health endpoints.
-- Automated backend unit and integration tests and code coverage remain pending (Stage 5); current verification is manual and scripted.
 - The React frontend still uses the mock API. Its existing index-based navigation and response mapping need adaptation to the real theme and route contracts.
 - Production deployment, production HTTPS and reverse proxy configuration, `AllowedHosts`, HSTS verification, production CORS origins, production secret management, CI/CD and monitoring remain pending.
 
@@ -655,13 +694,13 @@ The manual and scripted results do not establish code coverage, load capacity or
 | Database Integration             | Completed                                                                                                                                               |
 | Business Logic & REST API        | Completed                                                                                                                                               |
 | Security & Error Handling        | Completed: error contract, structured logging, correlation ID, CORS, health checks, HTTP hardening, security audit, regression script and documentation |
-| Backend Testing                  | Next stage: automated unit and integration tests with coverage of at least 70%                                                                          |
+| Backend Testing                  | Completed: 74 unit + 89 integration tests (Testcontainers), 100% line / 93.9% branch coverage, quality gate script                                      |
 | Data Expansion & Enrichment      | Planned: additional cities, routes, coordinates, verified images and source metadata                                                                    |
 | Frontend Integration             | Planned: replace mock requests with real API calls and adapt navigation and DTO mapping                                                                 |
 | Interactive Map                  | Planned                                                                                                                                                 |
 | Production Deployment            | Planned                                                                                                                                                 |
 | Advanced Backend & Microservices | Planned: independently deployable services, asynchronous communication and caching                                                                      |
 | CI/CD & Monitoring               | Planned: automated build, tests, deployment, observability and quality gates                                                                            |
-| Documentation & Expert Review    | Ongoing; backend documentation updated for Stage 4; final review pending                                                                                |
+| Documentation & Expert Review    | Ongoing; backend documentation updated for Stage 5; final review pending                                                                                |
 
 The planned catalog expansion will target approximately ten European cities, subject to data availability and project scope. Automated import and enrichment should validate source information, prevent duplicates and preserve licensing metadata. The existing city-based relational model is intended to support this expansion.

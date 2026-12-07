@@ -252,8 +252,24 @@ public class RecommendationsTests(TestEnvironment env) : ApiTestBase(env)
         Assert.Equal(HttpStatusCode.UnsupportedMediaType, r.StatusCode);
     }
 
-    [Fact(Skip = "Kestrel MaxRequestBodySize (16 KB, configured in Program.cs) is not enforced by TestServer, so the 413 path cannot be exercised in-process.")]
-    public Task Recommend_BodyOver16Kb_Returns413() => Task.CompletedTask;
+    // TestServer ignores Kestrel limits, so this runs against a real Kestrel instance.
+    [Fact]
+    public async Task Recommend_BodyOver16Kb_Returns413()
+    {
+        using var kestrel = Env.Kestrel.CreateClient();
+        var padding = new string(' ', 17 * 1024);
+        var r = await kestrel.PostAsync(Url, JsonBody("{\"cityId\":1,\"preferredThemeIds\":[1]" + padding + "}"));
+        await AssertProblem(r, 413);
+    }
+
+    [Fact]
+    public async Task Recommend_BodyUnder16Kb_IsAcceptedByKestrel()
+    {
+        using var kestrel = Env.Kestrel.CreateClient();
+        var padding = new string(' ', 15 * 1024);
+        var r = await kestrel.PostAsync(Url, JsonBody("{\"cityId\":1,\"preferredThemeIds\":[1]" + padding + "}"));
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+    }
 
     [Fact]
     public async Task Recommendations_Get_Returns405()
@@ -275,8 +291,7 @@ public class HttpBehaviourTests(TestEnvironment env) : ApiTestBase(env)
     public async Task ErrorBody_HasMessageTraceIdAndCorrelationId()
     {
         var r = await Client.GetAsync("/api/routes/99999");
-        await AssertProblem(r, 404);
-        var j = await Json(r);
+        var j = await AssertProblem(r, 404);
         Assert.False(string.IsNullOrEmpty(j.GetProperty("traceId").GetString()));
         Assert.False(string.IsNullOrEmpty(j.GetProperty("correlationId").GetString()));
     }
