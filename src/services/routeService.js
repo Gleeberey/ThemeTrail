@@ -1,40 +1,113 @@
-async function apiRequest(url) {
-  let response
+import { apiRequest, buildQuery } from './apiClient'
 
-  try {
-    response = await fetch(url)
-  } catch {
-    const error = new Error('Network request failed')
-    error.status = 0
-    throw error
-  }
+/**
+ * @typedef {Object} City
+ * @property {number} id
+ * @property {string} name
+ * @property {string} countryCode
+ */
 
-  if (!response.ok) {
-    let message = 'Request failed'
+/**
+ * @typedef {Object} Theme
+ * @property {number} id
+ * @property {string} slug
+ * @property {string} name
+ * @property {string} description
+ * @property {string} icon
+ */
 
-    try {
-      const data = await response.json()
+/**
+ * @typedef {Object} Place
+ * @property {number} id
+ * @property {string} name
+ * @property {string} description
+ * @property {string} address
+ * @property {string | null} imageUrl
+ * @property {string | null} imageAlt
+ * @property {number | null} latitude
+ * @property {number | null} longitude
+ * @property {number} visitOrder
+ */
 
-      if (data.message) {
-        message = data.message
-      }
-    } catch {
-      // Keep default message when the response has no JSON body.
-    }
+/**
+ * @typedef {Object} Route
+ * @property {number} id
+ * @property {number} cityId
+ * @property {string} cityName
+ * @property {number} themeId
+ * @property {string} themeSlug
+ * @property {string} slug
+ * @property {string} title
+ * @property {string} subtitle
+ * @property {string} description
+ * @property {string} icon
+ * @property {string | null} imageUrl
+ * @property {number | null} durationMinutes
+ * @property {Place[]} places
+ */
 
-    const error = new Error(message)
-    error.status = response.status
+/**
+ * @typedef {Object} Recommendation
+ * @property {number} preferenceRank
+ * @property {Route} route
+ */
 
-    throw error
-  }
+/**
+ * @typedef {Object} RequestOptions
+ * @property {AbortSignal} [signal] Cancels the request when aborted.
+ */
 
-  return response.json()
+/**
+ * @param {RequestOptions} [options]
+ * @returns {Promise<City[]>}
+ */
+export function getCities({ signal } = {}) {
+  return apiRequest('/api/cities', { signal })
 }
 
-export function getThemes() {
-  return apiRequest('/api/themes')
+/**
+ * @param {RequestOptions} [options]
+ * @returns {Promise<Theme[]>}
+ */
+export function getThemes({ signal } = {}) {
+  return apiRequest('/api/themes', { signal })
 }
 
-export function getThemeById(themeId) {
-  return apiRequest(`/api/themes/${themeId}`)
+/**
+ * @param {{ cityId?: number, themeId?: number, search?: string,
+ *   sort?: 'id' | 'title' | 'title-desc' }} [filters]
+ * @param {RequestOptions} [options]
+ * @returns {Promise<Route[]>}
+ */
+export function getRoutes(
+  { cityId, themeId, search, sort } = {},
+  { signal } = {},
+) {
+  const query = buildQuery({ cityId, themeId, search: search?.trim(), sort })
+  return apiRequest(`/api/routes${query}`, { signal })
+}
+
+/**
+ * @param {number | string} id
+ * @param {RequestOptions} [options]
+ * @returns {Promise<Route>}
+ */
+export function getRoute(id, { signal } = {}) {
+  return apiRequest(`/api/routes/${encodeURIComponent(id)}`, { signal })
+}
+
+/**
+ * @param {{ cityId: number, preferredThemeIds: number[], limit?: number }} request
+ * @param {RequestOptions} [options]
+ * @returns {Promise<Recommendation[]>}
+ */
+export function getRecommendations(
+  { cityId, preferredThemeIds, limit = 5 },
+  { signal } = {},
+) {
+  return apiRequest('/api/routes/recommendations', {
+    method: 'POST',
+    body: { cityId, preferredThemeIds, limit },
+    signal,
+  })
 }
