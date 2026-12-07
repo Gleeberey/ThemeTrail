@@ -2,7 +2,24 @@
 
 Newest entries first. Each entry records what was done, the evidence, and what is blocked.
 
-## December 7, 2026
+## December 7, 2026 (after the restart)
+
+### Stage 5 — Backend Testing: done
+
+- Docker engine available (29.10.1). First integration run: 86 passed, 1 failed, 1 skipped.
+  - Failed `ErrorBody_HasMessageTraceIdAndCorrelationId`: test read the response stream twice (test defect) — fixed.
+  - Skipped 413 test: TestServer ignores Kestrel `MaxRequestBodySize`; now runs against real Kestrel
+    (`WebApplicationFactory.UseKestrel`), plus an under-limit test.
+- Coverage measurement defect found and fixed: excluding `CompilerGeneratedAttribute` removed all async method
+  bodies and iterators, so three classes were missing from the report.
+- Final: unit 74/74, integration 89/89 (0 skipped); merged coverage 100% line (547/547), 93.9% branch (77/82),
+  100% method (39/39) over 16 classes.
+- `backend/scripts/Invoke-QualityGate.ps1` (Release build with warnings as errors, `dotnet format`, vulnerable
+  packages, tests, line and branch coverage ≥ 80%) — PASSED.
+- Commits `d70e8f9`, `fdc88c6` on `feature/backend` (pushed) and merged into `feature/frontend-integration`.
+- Official EHU Backend requirements page re-read through the browser; requirements matrix updated.
+
+## December 7, 2026 (before the restart)
 
 ### Done
 
