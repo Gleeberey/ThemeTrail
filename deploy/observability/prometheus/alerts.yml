@@ -1,0 +1,76 @@
+groups:
+  - name: themetrail-api
+    rules:
+      - alert: ApiHighErrorRate
+        expr: |
+          sum by (job) (rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m]))
+            /
+          sum by (job) (rate(http_server_request_duration_seconds_count[5m]))
+            > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: '{{ $labels.job }}: more than 5% of requests fail with 5xx'
+
+      - alert: ApiHighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum by (job, le) (rate(http_server_request_duration_seconds_bucket{http_route!~"/health.*"}[5m]))) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.job }}: p95 latency above 1 s'
+
+      - alert: ApiDown
+        # The collector probes /health/ready every 15 s (http_check receiver).
+        expr: max by (http_url) (httpcheck_status{http_status_class="2xx"}) < 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: '{{ $labels.http_url }} is not ready (down or database unreachable)'
+
+      - alert: ApiHealthProbeMissing
+        # Guards the guard: no probe results means the collector or the scrape is broken.
+        expr: absent(httpcheck_status{http_status_class="2xx"})
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'No API health probe results for 5 minutes'
+
+  - name: infrastructure
+    rules:
+      - alert: ScrapeTargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: '{{ $labels.job }} target {{ $labels.instance }} is down'
+
+      - alert: HostHighCpu
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'CPU usage above 90% for 10 minutes'
+
+      - alert: HostLowMemory
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Less than 10% memory available'
+
+      - alert: HostLowDisk
+        expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"} < 0.10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Less than 10% disk space left on {{ $labels.mountpoint }}'

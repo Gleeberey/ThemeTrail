@@ -1,0 +1,54 @@
+# OpenTelemetry Collector: receives OTLP from the services and fans out
+# metrics -> Prometheus (scrape endpoint), traces -> Tempo, logs -> Loki.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+  # Active health probe: detects a down API immediately, unlike missing telemetry.
+  http_check:
+    collection_interval: 15s
+    targets:
+      - endpoint: http://api:8080/health/ready
+        method: GET
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+  batch: {}
+
+exporters:
+  # service.name becomes the "job" label (Prometheus scrapes with honor_labels).
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    # Drop series of a stopped service quickly instead of serving stale values.
+    metric_expiration: 2m
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/tempo]
+    metrics:
+      receivers: [otlp, http_check]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/loki]
