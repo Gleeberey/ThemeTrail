@@ -50,7 +50,11 @@ public partial class ThemeTrailDbContext : DbContext
 
             entity.ToTable("places");
 
+            entity.HasIndex(e => e.CityId, "idx_places_city_id");
+
             entity.HasIndex(e => new { e.CityId, e.Name, e.Address }, "uq_place").IsUnique();
+
+            entity.HasIndex(e => e.WikidataId, "uq_place_wikidata_id").IsUnique();
 
             entity.Property(e => e.Id)
                 .UseIdentityAlwaysColumn()
@@ -63,6 +67,12 @@ public partial class ThemeTrailDbContext : DbContext
             entity.Property(e => e.ImageAlt)
                 .HasMaxLength(250)
                 .HasColumnName("image_alt");
+            entity.Property(e => e.ImageAuthor).HasColumnName("image_author");
+            entity.Property(e => e.ImageLicense)
+                .HasMaxLength(100)
+                .HasColumnName("image_license");
+            entity.Property(e => e.ImageLicenseUrl).HasColumnName("image_license_url");
+            entity.Property(e => e.ImageSourceUrl).HasColumnName("image_source_url");
             entity.Property(e => e.ImageUrl).HasColumnName("image_url");
             entity.Property(e => e.Latitude)
                 .HasPrecision(9, 6)
@@ -74,6 +84,9 @@ public partial class ThemeTrailDbContext : DbContext
                 .HasMaxLength(200)
                 .HasColumnName("name");
             entity.Property(e => e.SourceUrl).HasColumnName("source_url");
+            entity.Property(e => e.WikidataId)
+                .HasMaxLength(20)
+                .HasColumnName("wikidata_id");
 
             entity.HasOne(d => d.City).WithMany(p => p.Places)
                 .HasForeignKey(d => d.CityId)
@@ -87,6 +100,8 @@ public partial class ThemeTrailDbContext : DbContext
 
             entity.ToTable("routes");
 
+            entity.HasIndex(e => e.CityId, "idx_routes_city_id");
+
             entity.HasIndex(e => e.ThemeId, "idx_routes_theme_id");
 
             entity.HasIndex(e => new { e.CityId, e.Slug }, "uq_route_slug").IsUnique();
@@ -96,7 +111,14 @@ public partial class ThemeTrailDbContext : DbContext
                 .HasColumnName("id");
             entity.Property(e => e.CityId).HasColumnName("city_id");
             entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.DistanceMeters).HasColumnName("distance_meters");
             entity.Property(e => e.DurationMinutes).HasColumnName("duration_minutes");
+            entity.Property(e => e.ImageAuthor).HasColumnName("image_author");
+            entity.Property(e => e.ImageLicense)
+                .HasMaxLength(100)
+                .HasColumnName("image_license");
+            entity.Property(e => e.ImageLicenseUrl).HasColumnName("image_license_url");
+            entity.Property(e => e.ImageSourceUrl).HasColumnName("image_source_url");
             entity.Property(e => e.ImageUrl).HasColumnName("image_url");
             entity.Property(e => e.Slug)
                 .HasMaxLength(100)

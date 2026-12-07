@@ -41,6 +41,14 @@ public class RouteService : IRouteService
             route.Theme.Icon,
             route.ImageUrl,
             route.DurationMinutes,
+            route.DistanceMeters,
+            route.ImageLicense == null || route.ImageSourceUrl == null
+                ? null
+                : new ImageAttributionDto(
+                    route.ImageAuthor,
+                    route.ImageLicense,
+                    route.ImageLicenseUrl,
+                    route.ImageSourceUrl),
             route.RoutePlaces
                 .OrderBy(routePlace => routePlace.VisitOrder)
                 .Select(routePlace => new RoutePlaceDto(
@@ -52,7 +60,16 @@ public class RouteService : IRouteService
                     routePlace.Place.ImageAlt,
                     routePlace.Place.Latitude,
                     routePlace.Place.Longitude,
-                    routePlace.VisitOrder))
+                    routePlace.VisitOrder,
+                    routePlace.Place.SourceUrl,
+                    routePlace.Place.WikidataId,
+                    routePlace.Place.ImageLicense == null || routePlace.Place.ImageSourceUrl == null
+                        ? null
+                        : new ImageAttributionDto(
+                            routePlace.Place.ImageAuthor,
+                            routePlace.Place.ImageLicense,
+                            routePlace.Place.ImageLicenseUrl,
+                            routePlace.Place.ImageSourceUrl)))
                 .ToList()));
     }
 

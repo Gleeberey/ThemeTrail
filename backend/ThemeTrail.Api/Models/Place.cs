@@ -25,6 +25,16 @@ public partial class Place
 
     public string? SourceUrl { get; set; }
 
+    public string? WikidataId { get; set; }
+
+    public string? ImageAuthor { get; set; }
+
+    public string? ImageLicense { get; set; }
+
+    public string? ImageLicenseUrl { get; set; }
+
+    public string? ImageSourceUrl { get; set; }
+
     public virtual City City { get; set; } = null!;
 
     public virtual ICollection<RoutePlace> RoutePlaces { get; set; } = new List<RoutePlace>();
