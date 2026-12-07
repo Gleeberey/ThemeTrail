@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+import ImageAttribution from './ImageAttribution'
 
 function PlaceImage({ place, className, lazy = false }) {
   if (!place.imageUrl) {
@@ -91,6 +92,9 @@ function PlaceCard({ place, index }) {
             </div>
           </div>
         </article>
+
+        {/* Outside the clickable card: links must not nest in a button. */}
+        <ImageAttribution attribution={place.imageAttribution} />
       </li>
 
       {isOpen && (
@@ -127,6 +131,8 @@ function PlaceCard({ place, index }) {
                 <Icon name="pin" />
                 {place.address}
               </div>
+
+              <ImageAttribution attribution={place.imageAttribution} />
             </div>
           </div>
         </div>

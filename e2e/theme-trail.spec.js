@@ -164,3 +164,64 @@ test.describe('ThemeTrail route map (mock API)', () => {
     await expect(page.getByText(/приблизительная прямая/)).toBeVisible()
   })
 })
+
+test.describe('Home page follows the city selected in the header (mock API)', () => {
+  test('switching the city replaces hero, themes, route and places', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    const h1 = page.getByRole('heading', { level: 1 })
+    const themeTitles = page.locator('.themes-grid .theme-card h3')
+    const placeTitles = page.locator('.places-grid h3')
+
+    await expect(h1).toContainText('Откройте Вильнюс')
+    await expect(themeTitles.first()).toHaveText('Исторический Вильнюс')
+    await expect(placeTitles.first()).toHaveText('Кафедральный собор')
+
+    await page.getByLabel('Город').selectOption({ label: 'Riga' })
+
+    await expect(h1).toContainText('Откройте Ригу')
+    await expect(page.locator('.hero-badge')).toContainText('Рига')
+    await expect(page.locator('.hero-attribution')).toContainText('CC')
+    await expect(themeTitles).toHaveCount(3)
+    await expect(themeTitles.first()).toContainText('Риг')
+    await expect(page.locator('.route-header h2')).toContainText('Риг')
+    await expect(placeTitles).toHaveCount(2)
+    await expect(page.locator('main')).not.toContainText('Вильнюс')
+  })
+
+  test('the selected route opens its full page with the map', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await page.getByLabel('Город').selectOption({ label: 'Riga' })
+
+    const title = page.locator('.route-header h2')
+    await expect(title).toContainText('Риг')
+    const routeTitle = await title.textContent()
+
+    await page.getByRole('link', { name: /Открыть маршрут на карте/ }).click()
+
+    await expect(page).toHaveURL(/\/routes\/\d+$/)
+    await expect(
+      page.getByRole('heading', { level: 1, name: routeTitle }),
+    ).toBeVisible()
+    await expect(page.locator('.route-marker')).toHaveCount(2)
+  })
+
+  test('recommendations use the selected city', async ({ page }) => {
+    await page.goto('/')
+    await page.getByLabel('Город').selectOption({ label: 'Riga' })
+    await expect(page.locator('.route-header h2')).toContainText('Риг')
+
+    await page.getByLabel('Стартовая точка').fill('Ратушная площадь')
+    await page.getByRole('button', { name: /Применить параметры/i }).click()
+
+    const first = page
+      .getByRole('list', { name: 'Рекомендации' })
+      .getByRole('listitem')
+      .first()
+    await expect(first).toContainText('Рига')
+  })
+})

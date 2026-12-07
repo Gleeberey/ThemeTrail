@@ -245,6 +245,44 @@ svg {
   height: 12px;
 }
 
+.hero-image > .place-image-placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+/* Licence of the hero photo (CC BY / CC BY-SA require it next to the image). */
+.hero-attribution {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  max-width: max-content;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #4e5c4d;
+  display: block;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.hero-attribution a {
+  color: inherit;
+}
+
+.route-place > .image-attribution {
+  margin-top: 8px;
+}
+
+.route-open-link {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
 /* THEMES */
 
 .themes-section {

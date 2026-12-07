@@ -25,6 +25,13 @@ test.describe('Accessibility (axe-core, WCAG 2.1 AA)', () => {
   test('home page', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    // The home page loads the routes of the selected city asynchronously.
+    await expect(page.locator('.places-grid h3').first()).toBeVisible()
+    await expectNoViolations(page)
+
+    // Same checks after the content is replaced by another city.
+    await page.getByLabel('Город').selectOption({ label: 'Riga' })
+    await expect(page.locator('.places-grid h3')).toHaveCount(2)
     await expectNoViolations(page)
   })
 

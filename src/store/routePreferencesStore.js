@@ -3,7 +3,8 @@ import { create } from 'zustand'
 import { getCities } from '../services/routeService'
 
 const defaultPreferences = {
-  selectedThemeIndex: 0,
+  // Theme slug of the route shown on the home page (history | architecture | heritage).
+  selectedThemeSlug: 'history',
   duration: 120,
   startPoint: '',
 }
@@ -43,7 +44,7 @@ export const useRoutePreferencesStore = create((set, get) => ({
     }
   },
 
-  setSelectedThemeIndex: (selectedThemeIndex) => set({ selectedThemeIndex }),
+  setSelectedThemeSlug: (selectedThemeSlug) => set({ selectedThemeSlug }),
 
   setDuration: (duration) => set({ duration }),
 

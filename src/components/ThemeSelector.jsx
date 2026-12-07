@@ -1,4 +1,5 @@
 import Icon from './Icon'
+import { pluralizePlaces } from '../utils/cityNames'
 
 function ThemeSelector({ themes, selectedTheme, onSelectTheme }) {
   return (
@@ -24,7 +25,11 @@ function ThemeSelector({ themes, selectedTheme, onSelectTheme }) {
               aria-pressed={selected}
             >
               <div className="theme-image">
-                <img src={theme.image} alt="" />
+                {theme.image ? (
+                  <img src={theme.image} alt="" loading="lazy" />
+                ) : (
+                  <div className="place-image-placeholder" aria-hidden="true" />
+                )}
 
                 <span className="theme-icon">
                   <Icon name={theme.icon} />
@@ -41,8 +46,10 @@ function ThemeSelector({ themes, selectedTheme, onSelectTheme }) {
                       <Icon name="check" />
                       Выбранный маршрут
                     </>
+                  ) : theme.placeCount != null ? (
+                    `${pluralizePlaces(theme.placeCount)} · Пеший маршрут`
                   ) : (
-                    '4 места · Пеший маршрут'
+                    'Пеший маршрут'
                   )}
                 </span>
               </div>

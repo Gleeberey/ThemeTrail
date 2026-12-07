@@ -1,117 +1,239 @@
+import { useEffect, useMemo } from 'react'
+import { Link } from 'react-router-dom'
+
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RoutePlannerForm from '../components/RoutePlannerForm'
-import { useRoutePreferencesStore } from '../store/routePreferencesStore'
-import '../App.css'
-
-import { images, themes } from '../data/places'
 import ThemeSelector from '../components/ThemeSelector'
 import PlaceCard from '../components/PlaceCard'
+import ImageAttribution from '../components/ImageAttribution'
+import ErrorState from '../components/ErrorState'
+import LoadingState from '../components/LoadingState'
 import Icon from '../components/Icon'
+import { useApiQuery } from '../hooks/useApiQuery'
+import { getRoutes } from '../services/routeService'
+import { useRoutePreferencesStore } from '../store/routePreferencesStore'
+import { getCityNameForms, pluralizePlaces } from '../utils/cityNames'
+import {
+  formatDistance,
+  formatDuration,
+  getRouteStats,
+  orderPlaces,
+} from '../utils/routeMap'
+import '../App.css'
+
+/** Theme card model built from a route of the selected city. */
+function toThemeCard(route) {
+  return {
+    id: route.themeSlug,
+    title: route.title,
+    subtitle: route.subtitle,
+    image: route.imageUrl,
+    icon: route.icon,
+    placeCount: route.places.length,
+  }
+}
+
+function HomeHero({ city, heroRoute }) {
+  const names = getCityNameForms(city?.name)
+
+  return (
+    <section className="hero">
+      <div className="hero-content">
+        <span className="eyebrow">
+          <i />
+          ГОРОД · ТЕМА · ПРОГУЛКА
+        </span>
+
+        <h1>
+          {names ? `Откройте ${names.accusative}` : 'Откройте город'}
+          <br />
+          по-новому
+        </h1>
+
+        <p>
+          У каждого города — много историй. Выберите тему и познакомьтесь{' '}
+          {names ? `с ${names.instrumental}` : 'с городом'} через места, которые
+          её рассказывают.
+        </p>
+
+        <a href="#themes" className="hero-button">
+          Найти свой маршрут
+          <Icon name="arrow" />
+        </a>
+      </div>
+
+      <div className="hero-image">
+        {heroRoute?.imageUrl ? (
+          <img
+            src={heroRoute.imageUrl}
+            alt={names ? `${names.nominative}: ${heroRoute.title}` : ''}
+          />
+        ) : (
+          <div className="place-image-placeholder" aria-hidden="true">
+            <Icon name="pin" />
+          </div>
+        )}
+
+        {heroRoute?.imageUrl && (
+          <ImageAttribution
+            attribution={heroRoute.imageAttribution}
+            className="hero-attribution"
+          />
+        )}
+
+        {names && (
+          <div className="hero-badge">
+            <Icon name="pin" />
+            {names.nominative} — город, который хочется узнать
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function SelectedRoute({ route }) {
+  const places = useMemo(() => orderPlaces(route.places), [route])
+  const { distanceMeters, durationMinutes } = getRouteStats(route, null)
+  const distance = formatDistance(distanceMeters)
+  const duration = formatDuration(durationMinutes)
+
+  return (
+    <>
+      <div className="route-header">
+        <div>
+          <span className="route-label">ВАШ МАРШРУТ</span>
+
+          <h2>{route.title}</h2>
+
+          <p>{route.description}</p>
+        </div>
+
+        <span className="walking-pill">
+          <Icon name="walk" />
+          Пешком
+          <span>·</span>
+          {pluralizePlaces(places.length)}
+          {distance && (
+            <>
+              <span>·</span>
+              {distance}
+            </>
+          )}
+          {duration && (
+            <>
+              <span>·</span>
+              {duration}
+            </>
+          )}
+        </span>
+      </div>
+
+      {places.length > 0 ? (
+        <ol className="places-grid">
+          {places.map((place, index) => (
+            <PlaceCard key={place.id} place={place} index={index} />
+          ))}
+        </ol>
+      ) : (
+        <div className="empty-state">В этом маршруте пока нет мест.</div>
+      )}
+
+      <div className="route-open-link">
+        <Link to={`/routes/${route.id}`} className="hero-button">
+          Открыть маршрут на карте
+          <Icon name="arrow" />
+        </Link>
+
+        <p className="route-hint">
+          <Icon name="walk" />
+          Следуйте по порядку — от первого места к последнему
+        </p>
+      </div>
+    </>
+  )
+}
 
 function HomePage() {
-  const selectedThemeIndex = useRoutePreferencesStore(
-    (state) => state.selectedThemeIndex,
+  const cityId = useRoutePreferencesStore((state) => state.cityId)
+  const cities = useRoutePreferencesStore((state) => state.cities)
+  const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
+  const loadCities = useRoutePreferencesStore((state) => state.loadCities)
+  const selectedThemeSlug = useRoutePreferencesStore(
+    (state) => state.selectedThemeSlug,
+  )
+  const setSelectedThemeSlug = useRoutePreferencesStore(
+    (state) => state.setSelectedThemeSlug,
   )
 
-  const setSelectedThemeIndex = useRoutePreferencesStore(
-    (state) => state.setSelectedThemeIndex,
-  )
+  useEffect(() => {
+    loadCities()
+  }, [loadCities])
 
-  const selectedTheme = themes[selectedThemeIndex]
+  const city = cities.find((item) => item.id === cityId)
+
+  // Routes of the city chosen in the header; refetched when the city changes.
+  const routesQuery = useApiQuery(`home-routes:${cityId}`, (signal) =>
+    cityId === null
+      ? Promise.resolve(null)
+      : getRoutes({ cityId, sort: 'id' }, { signal }),
+  )
+  const routes = routesQuery.data ?? []
+
+  // The selected theme survives a city change; a city without that theme
+  // falls back to its first route.
+  const selectedRoute =
+    routes.find((route) => route.themeSlug === selectedThemeSlug) ?? routes[0]
+  const heroRoute =
+    routes.find((route) => route.themeSlug === 'history') ?? routes[0]
+
+  const citiesFailed = citiesStatus === 'error'
+  const isLoading =
+    !citiesFailed &&
+    (cityId === null ? citiesStatus !== 'loaded' : routesQuery.isLoading)
+  const showContent = !isLoading && !citiesFailed && !routesQuery.error
 
   return (
     <div className="app">
       <Header />
 
       <main className="container" id="main" tabIndex={-1}>
-        <section className="hero">
-          <div className="hero-content">
-            <span className="eyebrow">
-              <i />
-              ГОРОД · ТЕМА · ПРОГУЛКА
-            </span>
+        <HomeHero city={city} heroRoute={showContent ? heroRoute : null} />
 
-            <h1>
-              Откройте Вильнюс
-              <br />
-              по-новому
-            </h1>
+        {citiesFailed && (
+          <ErrorState
+            error={{ status: 0 }}
+            onRetry={() => loadCities({ force: true })}
+          />
+        )}
 
-            <p>
-              У каждого города — много историй. Выберите тему и познакомьтесь с
-              Вильнюсом через места, которые её рассказывают.
-            </p>
+        {isLoading && <LoadingState>Загрузка маршрутов города...</LoadingState>}
 
-            <a href="#themes" className="hero-button">
-              Найти свой маршрут
-              <Icon name="arrow" />
-            </a>
-          </div>
+        {!isLoading && routesQuery.error && (
+          <ErrorState error={routesQuery.error} onRetry={routesQuery.reload} />
+        )}
 
-          <div className="hero-image">
-            <img src={images.panorama} alt="Панорама Вильнюса" />
-
-            <div className="hero-badge">
-              <Icon name="pin" />
-              Вильнюс — город, который хочется узнать
+        {showContent &&
+          (routes.length > 0 ? (
+            <ThemeSelector
+              themes={routes.map(toThemeCard)}
+              selectedTheme={{ id: selectedRoute.themeSlug }}
+              onSelectTheme={(theme) => setSelectedThemeSlug(theme.id)}
+            />
+          ) : (
+            <div className="empty-state" role="status">
+              Для этого города пока нет маршрутов.
             </div>
-          </div>
-        </section>
-
-        <ThemeSelector
-          themes={themes}
-          selectedTheme={selectedTheme}
-          onSelectTheme={(theme) =>
-            setSelectedThemeIndex(themes.indexOf(theme))
-          }
-        />
+          ))}
 
         <RoutePlannerForm />
 
-        <section className="route-section" aria-live="polite">
-          <div className="route-header">
-            <div>
-              <span className="route-label">ВАШ МАРШРУТ</span>
-
-              <h2>{selectedTheme.title}</h2>
-
-              <p>{selectedTheme.intro}</p>
-            </div>
-
-            <span className="walking-pill">
-              <Icon name="walk" />
-              Пешком
-              <span>·</span>
-              {selectedTheme.places.length} мест
-            </span>
-          </div>
-
-          {selectedTheme.places.length > 0 ? (
-            <ol className="places-grid">
-              {selectedTheme.places.map((place, index) => (
-                <PlaceCard
-                  key={place.name}
-                  place={{
-                    ...place,
-                    imageUrl: place.image,
-                    imageAlt: place.alt,
-                  }}
-                  index={index}
-                />
-              ))}
-            </ol>
-          ) : (
-            <div className="empty-state">
-              Объекты по выбранной теме не найдены.
-            </div>
-          )}
-
-          <p className="route-hint">
-            <Icon name="walk" />
-            Следуйте по порядку — от первого места к последнему
-          </p>
-        </section>
+        {showContent && selectedRoute && (
+          <section className="route-section" aria-live="polite">
+            <SelectedRoute route={selectedRoute} />
+          </section>
+        )}
       </main>
 
       <Footer />

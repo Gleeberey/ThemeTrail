@@ -1,10 +1,18 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { HttpResponse, http } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
-import { themes } from '../data/places'
+import { problemDetails, routes } from '../mocks/fixtures'
+import { server } from '../mocks/server'
 import HomePage from './HomePage'
+
+const vilniusRoutes = routes.filter((route) => route.cityId === 1)
+const rigaRoutes = routes.filter((route) => route.cityId === 2)
+const byOrder = (route) =>
+  [...route.places].sort((a, b) => a.visitOrder - b.visitOrder)
+const bySlug = (list, slug) => list.find((route) => route.themeSlug === slug)
 
 function renderHome() {
   return render(
@@ -14,42 +22,136 @@ function renderHome() {
   )
 }
 
+const heading1 = () => screen.getByRole('heading', { level: 1 })
+const themeTitles = () =>
+  [...document.querySelectorAll('.themes-grid .theme-card h3')].map(
+    (h) => h.textContent,
+  )
+const placeNames = () =>
+  within(document.querySelector('.places-grid'))
+    .getAllByRole('heading', { level: 3 })
+    .map((h) => h.textContent)
+
+async function waitForRoute(route) {
+  await screen.findByRole('heading', { level: 2, name: route.title })
+}
+
 describe('HomePage', () => {
-  it('shows the first theme with its places in visiting order', () => {
+  it('shows the routes, themes and places of the default city from the API', async () => {
     renderHome()
-    const [first] = themes
+    const [first] = vilniusRoutes
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: first.title }),
-    ).toBeInTheDocument()
+    await waitForRoute(first)
+
+    expect(heading1()).toHaveTextContent('Откройте Вильнюс')
+    expect(themeTitles()).toEqual(vilniusRoutes.map((route) => route.title))
+    expect(placeNames()).toEqual(byOrder(first).map((place) => place.name))
     expect(document.querySelector('.walking-pill')).toHaveTextContent(
-      `${first.places.length} мест`,
-    )
-
-    const cards = within(document.querySelector('.places-grid')).getAllByRole(
-      'heading',
-      { level: 3 },
-    )
-    expect(cards.map((card) => card.textContent)).toEqual(
-      first.places.map((place) => place.name),
+      `${first.places.length} места`,
     )
   })
 
-  it('switches the displayed route when another theme is chosen', async () => {
+  it('updates hero, themes, route and places when another city is selected', async () => {
     const user = userEvent.setup()
     renderHome()
-    const second = themes[1]
+    await waitForRoute(vilniusRoutes[0])
 
-    await user.click(
-      screen.getByRole('button', { name: new RegExp(second.title) }),
+    await user.selectOptions(screen.getByLabelText('Город'), 'Riga')
+
+    const rigaHistory = bySlug(rigaRoutes, 'history')
+    await waitForRoute(rigaHistory)
+
+    expect(heading1()).toHaveTextContent('Откройте Ригу')
+    expect(screen.getByText(/познакомьтесь с Ригой/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Рига — город, который хочется узнать/),
+    ).toBeInTheDocument()
+
+    expect(document.querySelector('.hero-image img')).toHaveAttribute(
+      'src',
+      rigaHistory.imageUrl,
+    )
+    expect(document.querySelector('.hero-attribution')).toHaveTextContent(
+      rigaHistory.imageAttribution.license,
     )
 
+    expect(themeTitles()).toEqual(rigaRoutes.map((route) => route.title))
+    expect(placeNames()).toEqual(byOrder(rigaHistory).map((p) => p.name))
+    expect(document.querySelector('main')).not.toHaveTextContent('Вильнюс')
+  })
+
+  it('keeps the chosen theme when the city changes', async () => {
+    const user = userEvent.setup()
+    renderHome()
+    await waitForRoute(vilniusRoutes[0])
+
+    const vilniusHeritage = bySlug(vilniusRoutes, 'heritage')
+    await user.click(
+      screen.getByRole('button', { name: new RegExp(vilniusHeritage.title) }),
+    )
+    await waitForRoute(vilniusHeritage)
+
+    await user.selectOptions(screen.getByLabelText('Город'), 'Riga')
+
+    const rigaHeritage = bySlug(rigaRoutes, 'heritage')
+    await waitForRoute(rigaHeritage)
     expect(
-      screen.getByRole('heading', { level: 2, name: second.title }),
+      screen.getByRole('button', { name: new RegExp(rigaHeritage.title) }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    expect(placeNames()).toEqual(byOrder(rigaHeritage).map((p) => p.name))
+  })
+
+  it('links the selected route to its full page with the map', async () => {
+    renderHome()
+    const [first] = vilniusRoutes
+    await waitForRoute(first)
+
+    expect(
+      screen.getByRole('link', { name: /Открыть маршрут на карте/ }),
+    ).toHaveAttribute('href', `/routes/${first.id}`)
+  })
+
+  it('shows the photo licences of the places', async () => {
+    renderHome()
+    await waitForRoute(vilniusRoutes[0])
+
+    const attributed = byOrder(vilniusRoutes[0]).filter(
+      (place) => place.imageAttribution,
+    )
+    expect(attributed.length).toBeGreaterThan(0)
+
+    const grid = document.querySelector('.places-grid')
+    for (const place of attributed) {
+      expect(grid).toHaveTextContent(place.imageAttribution.author)
+    }
+  })
+
+  it('shows an error with retry when the routes of the city cannot be loaded', async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.get('*/api/routes', () =>
+        HttpResponse.json(problemDetails(503, 'Unavailable'), { status: 503 }),
+      ),
+    )
+    renderHome()
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(document.querySelector('.themes-grid')).toBeNull()
+
+    server.resetHandlers()
+    await user.click(screen.getByRole('button', { name: 'Повторить' }))
+    await waitForRoute(vilniusRoutes[0])
+  })
+
+  it('shows an empty state for a city without routes', async () => {
+    server.use(http.get('*/api/routes', () => HttpResponse.json([])))
+    renderHome()
+
+    expect(
+      await screen.findByText('Для этого города пока нет маршрутов.'),
     ).toBeInTheDocument()
-    const grid = within(document.querySelector('.places-grid'))
-    expect(grid.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent(
-      second.places[0].name,
+    await waitFor(() =>
+      expect(document.querySelector('.places-grid')).toBeNull(),
     )
   })
 })
