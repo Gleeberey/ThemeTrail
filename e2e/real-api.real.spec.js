@@ -58,7 +58,7 @@ test.describe('ThemeTrail against the real API', () => {
       ).toBeGreaterThan(0)
       await expect(page.locator('.hero-image img')).toHaveAttribute(
         'src',
-        /wikimedia\.org/,
+        /^https:\/\/(upload|thumb)\.wikimedia\.org\//,
       )
       await expect(page.locator('.hero-attribution')).toContainText(
         /CC|Public domain/i,
