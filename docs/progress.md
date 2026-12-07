@@ -22,6 +22,33 @@ Newest entries first. Each entry records what was done, the evidence, and what i
   or exported pages.
 - **Production hosting** choice and payment.
 
-### In progress
+### Stop point before the Windows restart
 
-- Stage 6 data expansion (`feature/data-expansion`), stage 7 frontend integration (`feature/frontend-integration`).
+| Branch / location                                                     | Last commit              | State                                                                      |
+| --------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------- |
+| `feature/backend`                                                     | `1ca778e` (pushed)       | Clean. Integration tests committed but **not yet executed**                |
+| `feature/frontend-integration` in `C:\Users\glebp\ThemeTrail`         | `ac4060f` (pushed, docs) | **Uncommitted stage 7 work in progress** (24 changed/new files, see below) |
+| `feature/data-expansion` in worktree `C:\Users\glebp\ThemeTrail-data` | `6615323` (pushed)       | Clean. Research notes in `data/curation/research-notes.md`                 |
+
+Stage 7 work in progress (not committed because it is not verified yet):
+
+- Done, lint-clean: API client with Problem Details parsing (`src/services/apiClient.js`), service functions
+  (`routeService.js`), `useApiQuery` hook with request cancellation, Vite proxy to `https://localhost:7025`,
+  `.env.example`, MSW opt-in only (`VITE_USE_MOCK_API=true`) with real-contract handlers and fixtures,
+  city selector in the header, catalog with theme filter / debounced search / sort synced to the URL,
+  route page by real `routeId`, loading/error/not-found states, accessible place dialog.
+- Last results: `eslint src vite.config.js` clean; `vite build` succeeds; Vitest **9/11** (the two failing tests are
+  old tests not yet updated to the new route path and sort values); Playwright not run.
+- Remaining: `RoutePlannerForm` → POST recommendations; Vitest setup with `msw/node` and updated/new tests;
+  Playwright scenarios against the real API; check that the mock chunk is not emitted in production builds;
+  ESLint ignore for `backend/TestResults/` (the generated coverage report is linted at the repo root);
+  `docs/frontend.md`.
+
+Stage 6 remaining: everything listed in `data/curation/research-notes.md` (dataset, migration, importer, tests).
+
+### Next steps after the restart
+
+1. Start Docker Desktop, confirm `docker info`, run the integration tests and the merged coverage
+   (`backend/scripts/Invoke-Coverage.ps1 -MinimumLineCoverage 70`), fix failures, commit on `feature/backend`.
+2. Finish and verify stage 7, then commit on `feature/frontend-integration`.
+3. Continue stage 6 in the `ThemeTrail-data` worktree.
