@@ -32,8 +32,13 @@ public sealed class CatalogImporter
         string? ImageUrl, string? ImageAlt, string? SourceUrl, string? WikidataId, string? ImageAuthor,
         string? ImageLicense, string? ImageLicenseUrl, string? ImageSourceUrl);
 
+    /// <param name="beforeCommit">
+    /// Optional work that runs inside the import transaction just before it is committed (the enrichment
+    /// service records the processed message id here). If it throws, the whole import is rolled back.
+    /// </param>
     public async Task<ImportReport> ImportAsync(
-        string connectionString, Catalog catalog, ImportOptions options, TextWriter log, CancellationToken ct)
+        string connectionString, Catalog catalog, ImportOptions options, TextWriter log, CancellationToken ct,
+        Func<NpgsqlConnection, NpgsqlTransaction, CancellationToken, Task>? beforeCommit = null)
     {
         await using var connection = new NpgsqlConnection(connectionString);
         await connection.OpenAsync(ct);
@@ -57,6 +62,7 @@ public sealed class CatalogImporter
         }
 
         await ReportLegacyAsync(connection, tx, cityIds, report, ct);
+        if (beforeCommit is not null) await beforeCommit(connection, tx, ct);
 
         if (options.DryRun)
         {

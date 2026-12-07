@@ -2,10 +2,14 @@
   <Folder Name="/shared/">
     <Project Path="shared/ThemeTrail.Contracts/ThemeTrail.Contracts.csproj" />
   </Folder>
+  <Folder Name="/services/">
+    <Project Path="services/ThemeTrail.EnrichmentService/ThemeTrail.EnrichmentService.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ThemeTrail.Api.IntegrationTests/ThemeTrail.Api.IntegrationTests.csproj" />
     <Project Path="tests/ThemeTrail.Api.UnitTests/ThemeTrail.Api.UnitTests.csproj" />
     <Project Path="tests/ThemeTrail.DataImporter.Tests/ThemeTrail.DataImporter.Tests.csproj" />
+    <Project Path="tests/ThemeTrail.EnrichmentService.Tests/ThemeTrail.EnrichmentService.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/ThemeTrail.DataImporter/ThemeTrail.DataImporter.csproj" />
