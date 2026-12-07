@@ -44,6 +44,12 @@ function createNumberIcon(number, selected) {
   return icon
 }
 
+function labelMarker(marker, place) {
+  marker
+    ?.getElement()
+    ?.setAttribute('aria-label', `Точка ${place.number}: ${place.name}`)
+}
+
 /** Fits the map to all stops and the drawn line whenever they change. */
 function FitBounds({ positions }) {
   const map = useMap()
@@ -129,12 +135,12 @@ function RouteMap({ places, line, selectedId, onSelect }) {
   }, [selectedId])
 
   // Leaflet creates marker elements itself; give them an accessible name.
+  // MapContainer renders its children only after its own state update, so on
+  // the first load the markers do not exist yet when this effect runs: the
+  // marker `add` handler below labels them, this effect keeps labels current.
   useEffect(() => {
     for (const place of places) {
-      markerRefs.current
-        .get(place.id)
-        ?.getElement()
-        ?.setAttribute('aria-label', `Точка ${place.number}: ${place.name}`)
+      labelMarker(markerRefs.current.get(place.id), place)
     }
   })
 
@@ -199,6 +205,7 @@ function RouteMap({ places, line, selectedId, onSelect }) {
               else markerRefs.current.delete(place.id)
             }}
             eventHandlers={{
+              add: (event) => labelMarker(event.target, place),
               click: () => onSelect(place.id),
               popupclose: () => {
                 if (selectedRef.current === place.id) onSelect(null)
