@@ -1,4 +1,6 @@
 using Npgsql;
+using ThemeTrail.Api.Caching;
+using ThemeTrail.Api.Messaging;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
@@ -37,10 +39,12 @@ public static class TelemetryExtensions
                     // Health probes run every few seconds and would drown real traffic.
                     options.Filter = context => !context.Request.Path.StartsWithSegments("/health"))
                 .AddHttpClientInstrumentation()
+                .AddSource(MessagingTelemetry.SourceName)
                 .AddNpgsql())
             .WithMetrics(metrics => metrics
                 .AddAspNetCoreInstrumentation()
                 .AddHttpClientInstrumentation()
+                .AddMeter(CacheMetrics.MeterName)
                 .AddRuntimeInstrumentation())
             .WithLogging(_ => { }, options =>
             {

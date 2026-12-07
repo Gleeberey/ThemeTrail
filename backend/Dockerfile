@@ -4,8 +4,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
 COPY ThemeTrail.Api/ThemeTrail.Api.csproj ThemeTrail.Api/
+COPY shared/ThemeTrail.Contracts/ThemeTrail.Contracts.csproj shared/ThemeTrail.Contracts/
 RUN dotnet restore ThemeTrail.Api/ThemeTrail.Api.csproj
 COPY ThemeTrail.Api/ ThemeTrail.Api/
+COPY shared/ThemeTrail.Contracts/ shared/ThemeTrail.Contracts/
 RUN dotnet publish ThemeTrail.Api/ThemeTrail.Api.csproj -c Release -o /app --no-restore /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS runtime
