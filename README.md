@@ -4,7 +4,7 @@ ThemeTrail is a web application for discovering thematic walking routes in Europ
 city and a theme (history, architecture, heritage, …) and gets a route with places in visiting order,
 descriptions, licensed photographs, an interactive map and a real pedestrian path along the streets.
 
-The project is the diploma project of Hleb Hramiaka at the European Humanities University (EHU).
+The project is the diploma project of Hleb Hramiaka at the European Humanities University.
 
 ## Current Status
 
