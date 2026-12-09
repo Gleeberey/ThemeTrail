@@ -8,7 +8,27 @@ import { rigaRoutes } from './rigaRoutes'
 
 export const cities = [
   { id: 1, name: 'Vilnius', countryCode: 'LT' },
-  { id: 2, name: 'Riga', countryCode: 'LV' },
+  // Riga carries the profile returned by the real API (GET /api/cities);
+  // Vilnius has none, so the home page falls back to the route cover.
+  {
+    id: 2,
+    name: 'Riga',
+    countryCode: 'LV',
+    nameRu: 'Рига',
+    description:
+      'Столица Латвии на берегу Даугавы близ Балтийского моря, основанная в 1201 году. Старая Рига сохранила застройку ганзейского города, а кварталы вокруг улицы Альберта образуют один из крупнейших в Европе ансамблей югендстиля.',
+    latitude: 56.9475,
+    longitude: 24.106944,
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Vistas_desde_la_iglesia_de_San_Pedro%2C_Riga%2C_Letonia%2C_2012-08-07%2C_DD_12.JPG/960px-Vistas_desde_la_iglesia_de_San_Pedro%2C_Riga%2C_Letonia%2C_2012-08-07%2C_DD_12.JPG',
+    imageAttribution: {
+      author: 'Diego Delso',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Vistas_desde_la_iglesia_de_San_Pedro,_Riga,_Letonia,_2012-08-07,_DD_12.JPG',
+    },
+  },
 ]
 
 export const themes = prototypeThemes.map((theme, index) => ({

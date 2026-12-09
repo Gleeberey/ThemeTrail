@@ -41,8 +41,10 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_city_coordinates'
                    AND conrelid = 'public.cities'::regclass) THEN
         ALTER TABLE public.cities ADD CONSTRAINT chk_city_coordinates
+            -- IS NOT NULL is explicit: a CHECK that evaluates to NULL passes, so a half pair would slip through.
             CHECK ((latitude IS NULL AND longitude IS NULL)
-                   OR (latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180));
+                   OR (latitude IS NOT NULL AND longitude IS NOT NULL
+                       AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180));
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_city_description'

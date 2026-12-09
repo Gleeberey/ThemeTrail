@@ -11,7 +11,7 @@ namespace ThemeTrail.Api.IntegrationTests;
 public class CitiesAndThemesTests(TestEnvironment env) : ApiTestBase(env)
 {
     [Fact]
-    public async Task Cities_ReturnsAllTenCities()
+    public async Task Cities_ReturnsAllCatalogCities()
     {
         var r = await Client.GetAsync("/api/cities");
         Assert.Equal(HttpStatusCode.OK, r.StatusCode);
@@ -21,8 +21,9 @@ public class CitiesAndThemesTests(TestEnvironment env) : ApiTestBase(env)
         // Cities are listed alphabetically; ids follow the import order (Vilnius first, it pre-existed).
         var byName = j.EnumerateArray().ToDictionary(e => e.GetProperty("name").GetString() ?? string.Empty);
         Assert.Equal(
-            ["Berlin", "Budapest", "Kraków", "Paris", "Prague", "Riga", "Rome", "Vienna", "Vilnius", "Warsaw"],
+            env.Catalog.Cities.Select(c => c.Name).Order(StringComparer.Ordinal).ToArray(),
             byName.Keys.Order(StringComparer.Ordinal).ToArray());
+        Assert.Subset(byName.Keys.ToHashSet(), new HashSet<string> { "Amsterdam", "Białystok", "Lisbon", "Munich", "Venice", "Zurich" });
         Assert.Equal(1, byName["Vilnius"].GetProperty("id").GetInt32());
         Assert.Equal("LT", byName["Vilnius"].GetProperty("countryCode").GetString());
         Assert.Equal("PL", byName["Kraków"].GetProperty("countryCode").GetString());
@@ -88,15 +89,43 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
     }
 
     [Fact]
-    public async Task Routes_EveryCityHasOneRoutePerTheme()
+    public async Task Cities_CarryTheImportedProfileWithAttributedPhoto()
+    {
+        var j = await Json(await Client.GetAsync("/api/cities"));
+        foreach (var city in j.EnumerateArray())
+        {
+            var name = city.GetProperty("name").GetString();
+            var expected = env.Catalog.Cities.Single(c => c.Name == name);
+            Assert.Equal(expected.NameRu, city.GetProperty("nameRu").GetString());
+            Assert.Equal(expected.Description, city.GetProperty("description").GetString());
+            Assert.Equal(Math.Round(expected.Latitude!.Value, 6), city.GetProperty("latitude").GetDecimal());
+            Assert.Equal(Math.Round(expected.Longitude!.Value, 6), city.GetProperty("longitude").GetDecimal());
+            Assert.StartsWith("https://", city.GetProperty("imageUrl").GetString());
+            var attribution = city.GetProperty("imageAttribution");
+            Assert.Equal(expected.Image!.License, attribution.GetProperty("license").GetString());
+            Assert.StartsWith("https://commons.wikimedia.org/", attribution.GetProperty("sourceUrl").GetString());
+        }
+    }
+
+    [Fact]
+    public async Task Routes_EveryCityHasAtMostOneRoutePerTheme_AsCurated()
     {
         var j = await Json(await Client.GetAsync("/api/routes"));
-        var byCity = j.EnumerateArray().GroupBy(r => r.GetProperty("cityId").GetInt32()).ToList();
+        var byCity = j.EnumerateArray().GroupBy(r => r.GetProperty("cityName").GetString()!).ToList();
         Assert.Equal(TestEnvironment.CityCount, byCity.Count);
-        Assert.All(byCity, g => Assert.Equal(new[] { 1, 2, 3 }, g.Select(r => r.GetProperty("themeId").GetInt32()).Order().ToArray()));
+        foreach (var city in byCity)
+        {
+            var themes = city.Select(r => r.GetProperty("themeSlug").GetString()).ToArray();
+            Assert.Equal(themes.Length, themes.Distinct().Count());
+            Assert.Equal(
+                env.Catalog.Cities.Single(c => c.Name == city.Key).Routes.Select(r => r.Theme).Order().ToArray(),
+                themes.Order().ToArray());
+            Assert.Contains("history", themes);
+        }
         // Route titles carry the (Russian) city name.
         Assert.Contains("Вильнюс", j[0].GetProperty("title").GetString());
-        Assert.Contains("Париж", j[TestEnvironment.RouteCount - 3].GetProperty("title").GetString());
+        Assert.Contains(j.EnumerateArray(), r => r.GetProperty("title").GetString()!.Contains("Париж"));
+        Assert.Contains(j.EnumerateArray(), r => r.GetProperty("title").GetString()!.Contains("Лиссабон"));
     }
 
     [Fact]
@@ -211,7 +240,16 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
 
     [Fact] public async Task Filter_City() => Assert.Equal(new[] { 1, 2, 3 }, await RouteIds("?cityId=1"));
     [Fact] public async Task Filter_UnknownCity() => Assert.Empty(await RouteIds("?cityId=99999"));
-    [Fact] public async Task Filter_Theme() => Assert.Equal(new[] { 2, 5, 8, 11, 14, 17, 20, 23, 26, 29 }, await RouteIds("?themeId=2"));
+    [Fact]
+    public async Task Filter_Theme()
+    {
+        // Route ids follow the import order of the catalog; theme 2 is architecture.
+        var expected = env.Catalog.Cities.SelectMany(c => c.Routes)
+            .Select((route, index) => (route.Theme, Id: index + 1))
+            .Where(r => r.Theme == "architecture").Select(r => r.Id).ToArray();
+        Assert.Equal(new[] { 2, 5, 8, 11, 14, 17, 20, 23, 26, 29 }, expected.Take(10));
+        Assert.Equal(expected, await RouteIds("?themeId=2"));
+    }
 
     // Cross-city isolation: every city returns exactly its own three routes and nothing else.
     [Theory]

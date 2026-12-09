@@ -42,7 +42,7 @@ public static class TestData
         var route = new CatalogRoute("history", "history", "Исторический Вильнюс", "Подзаголовок", "Описание маршрута",
             path.DistanceMeters, path.DurationMinutes, Image(), places, path);
         return new Catalog(1, DateTimeOffset.Parse("2026-12-07T00:00:00Z"), "test",
-            [new CatalogCity(CityName, "Вильнюс", CountryCode, "Q216", 54.687m, 25.28m, [route])]);
+            [new CatalogCity(CityName, "Вильнюс", CountryCode, "Q216", 54.687m, 25.28m, [route], "Столица Литвы.", Image())]);
     }
 
     public static CityDefinition CityDefinition() =>

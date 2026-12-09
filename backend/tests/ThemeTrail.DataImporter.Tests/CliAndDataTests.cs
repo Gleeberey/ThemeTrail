@@ -108,11 +108,21 @@ public class CommittedDataTests
         Assert.Empty(CatalogValidator.CheckCoverage(Definitions.Value, Catalog.Value));
 
     [Fact]
-    public void CommittedCatalog_CoversTenCities_WithAttributionOnEveryImage()
+    public void CommittedCatalog_CoversThirtyCities_WithAttributionOnEveryImage()
     {
         var catalog = Catalog.Value;
-        Assert.Equal(10, catalog.Cities.Count);
-        Assert.All(catalog.Cities, c => Assert.Equal(3, c.Routes.Count));
+        Assert.Equal(30, catalog.Cities.Count);
+        Assert.Equal(85, catalog.Cities.Sum(c => c.Routes.Count));
+        // A theme is omitted where too few verifiable places exist, but every city has at least two routes.
+        Assert.All(catalog.Cities, c => Assert.InRange(c.Routes.Count, 2, 3));
+        Assert.All(catalog.Cities, c => Assert.Contains(c.Routes, r => r.Theme == "history"));
+        Assert.All(catalog.Cities, c =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(c.Description));
+            Assert.NotNull(c.Latitude);
+            Assert.NotNull(c.Longitude);
+            Assert.StartsWith("https://commons.wikimedia.org/", c.Image!.SourcePageUrl);
+        });
         Assert.True(catalog.FetchedAtUtc.Year >= 2026);
 
         var places = catalog.Cities.SelectMany(c => c.Routes).SelectMany(r => r.Places).ToList();
