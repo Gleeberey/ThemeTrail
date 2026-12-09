@@ -264,7 +264,7 @@ public class CatalogPathJsonTests
         var catalog = Json.Read<Catalog>(File.ReadAllText(Samples.RepoFile(RepoPaths.CatalogRelative)));
         var routes = catalog.Cities.SelectMany(c => c.Routes).ToList();
 
-        Assert.Equal(30, routes.Count);
+        Assert.Equal(85, routes.Count);
         Assert.All(routes, r =>
         {
             Assert.NotNull(r.Path);
