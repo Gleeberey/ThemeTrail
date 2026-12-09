@@ -28,7 +28,19 @@ public class CityService : ICityService
             .Select(city => new CityDto(
                 city.Id,
                 city.Name,
-                city.CountryCode))
+                city.CountryCode,
+                city.NameRu,
+                city.Description,
+                city.Latitude,
+                city.Longitude,
+                city.ImageUrl,
+                city.ImageUrl == null || city.ImageLicense == null || city.ImageSourceUrl == null
+                    ? null
+                    : new ImageAttributionDto(
+                        city.ImageAuthor,
+                        city.ImageLicense,
+                        city.ImageLicenseUrl,
+                        city.ImageSourceUrl)))
             .ToListAsync(cancellationToken);
     }
 }

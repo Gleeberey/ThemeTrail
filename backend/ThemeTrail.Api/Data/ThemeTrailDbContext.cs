@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Models;
@@ -42,6 +42,26 @@ public partial class ThemeTrailDbContext : DbContext
             entity.Property(e => e.Name)
                 .HasMaxLength(150)
                 .HasColumnName("name");
+            entity.Property(e => e.NameRu)
+                .HasMaxLength(150)
+                .HasColumnName("name_ru");
+            entity.Property(e => e.WikidataId)
+                .HasMaxLength(20)
+                .HasColumnName("wikidata_id");
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.Latitude)
+                .HasPrecision(9, 6)
+                .HasColumnName("latitude");
+            entity.Property(e => e.Longitude)
+                .HasPrecision(9, 6)
+                .HasColumnName("longitude");
+            entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.ImageAuthor).HasColumnName("image_author");
+            entity.Property(e => e.ImageLicense)
+                .HasMaxLength(100)
+                .HasColumnName("image_license");
+            entity.Property(e => e.ImageLicenseUrl).HasColumnName("image_license_url");
+            entity.Property(e => e.ImageSourceUrl).HasColumnName("image_source_url");
         });
 
         modelBuilder.Entity<Place>(entity =>
