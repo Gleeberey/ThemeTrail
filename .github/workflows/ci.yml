@@ -181,8 +181,8 @@ jobs:
           export POSTGRES_PASSWORD=$(openssl rand -hex 16) APP_DB_PASSWORD=$(openssl rand -hex 16) IMPORTER_DB_PASSWORD=$(openssl rand -hex 16) RABBITMQ_PASSWORD=$(openssl rand -hex 16) ADMIN_API_KEY=$(openssl rand -hex 24) HTTP_PORT=8088 HTTPS_PORT=8443
           docker compose up -d --no-build --wait --wait-timeout 300
           curl -fsS http://localhost:8088/health/ready
-          # The importer must have loaded all ten cities.
-          test "$(curl -fsS http://localhost:8088/api/cities | jq length)" -eq 10
+          # The importer must have loaded every city of the committed catalogue.
+          test "$(curl -fsS http://localhost:8088/api/cities | jq length)" -eq "$(jq '.cities | length' data/enriched/catalog.json)"
           curl -fsS -o /dev/null http://localhost:8088/
           # Second read of the same resource is served from Redis (cache hit counted in metrics is checked in tests).
           curl -fsS -o /dev/null http://localhost:8088/api/cities
