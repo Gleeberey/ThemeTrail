@@ -4,7 +4,7 @@ import { HttpResponse, http } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
-import { problemDetails, routes } from '../mocks/fixtures'
+import { cities, problemDetails, routes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
 import HomePage from './HomePage'
 
@@ -44,6 +44,12 @@ describe('HomePage', () => {
     await waitForRoute(first)
 
     expect(heading1()).toHaveTextContent('Откройте Вильнюс')
+    // Without a city profile the hero shows the cover of the history route.
+    expect(document.querySelector('.hero-image img')).toHaveAttribute(
+      'src',
+      bySlug(vilniusRoutes, 'history').imageUrl,
+    )
+    expect(document.querySelector('.hero-city-description')).toBeNull()
     expect(themeTitles()).toEqual(vilniusRoutes.map((route) => route.title))
     expect(placeNames()).toEqual(byOrder(first).map((place) => place.name))
     expect(document.querySelector('.walking-pill')).toHaveTextContent(
@@ -67,12 +73,21 @@ describe('HomePage', () => {
       screen.getByText(/Рига — город, который хочется узнать/),
     ).toBeInTheDocument()
 
+    // Riga has a city profile: its own photo, attribution and description.
+    const riga = cities.find((city) => city.name === 'Riga')
     expect(document.querySelector('.hero-image img')).toHaveAttribute(
       'src',
-      rigaHistory.imageUrl,
+      riga.imageUrl,
+    )
+    expect(document.querySelector('.hero-image img')).toHaveAttribute(
+      'alt',
+      'Рига',
     )
     expect(document.querySelector('.hero-attribution')).toHaveTextContent(
-      rigaHistory.imageAttribution.license,
+      'Diego Delso',
+    )
+    expect(document.querySelector('.hero-city-description')).toHaveTextContent(
+      'основанная в 1201 году',
     )
 
     expect(themeTitles()).toEqual(rigaRoutes.map((route) => route.title))
