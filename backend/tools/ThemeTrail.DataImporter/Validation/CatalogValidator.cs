@@ -23,6 +23,9 @@ public sealed class ValidationOptions
     /// <summary>A place farther than this from the city centre is almost certainly a wrong Wikidata item.</summary>
     public double MaxDistanceFromCityMeters { get; init; } = 20_000;
 
+    /// <summary>Upper bound for the curated city description (a short introduction, not an article).</summary>
+    public int MaxCityDescriptionLength { get; init; } = 1200;
+
     /// <summary>The path must start and end this close to the first and last located stop (stops are snapped to streets).</summary>
     public double MaxPathEndpointOffsetMeters { get; init; } = 150;
 
@@ -60,6 +63,11 @@ public static class CatalogValidator
             if (city.Latitude is null || city.Longitude is null)
                 warnings.Add($"{cityLabel}: no city coordinates, distance-from-centre check skipped.");
             if (city.Routes.Count == 0) errors.Add($"{cityLabel}: city has no routes.");
+            if (string.IsNullOrWhiteSpace(city.Description)) errors.Add($"{cityLabel}: city description is missing.");
+            else if (city.Description.Length > options.MaxCityDescriptionLength)
+                errors.Add($"{cityLabel}: city description is longer than {options.MaxCityDescriptionLength} characters.");
+            if (city.Image is null) errors.Add($"{cityLabel}: no free-licensed city photo.");
+            else ValidateImage($"{cityLabel} photo", city.Image, errors);
 
             var slugs = new HashSet<string>(StringComparer.Ordinal);
             foreach (var route in city.Routes)

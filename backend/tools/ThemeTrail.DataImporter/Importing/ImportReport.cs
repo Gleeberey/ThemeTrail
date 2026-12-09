@@ -5,6 +5,8 @@ public sealed record LegacyPlace(int Id, string CityName, string Name, string Ad
 public sealed class ImportReport
 {
     public int CitiesInserted { get; set; }
+    public int CitiesUpdated { get; set; }
+    public int CitiesUnchanged { get; set; }
     public int RoutesInserted { get; set; }
     public int RoutesUpdated { get; set; }
     public int RoutesUnchanged { get; set; }
@@ -18,11 +20,11 @@ public sealed class ImportReport
     public List<string> OrphanLinks { get; } = [];
 
     public int TotalChanges =>
-        CitiesInserted + RoutesInserted + RoutesUpdated + PlacesInserted + PlacesAdopted + PlacesUpdated
+        CitiesInserted + CitiesUpdated + RoutesInserted + RoutesUpdated + PlacesInserted + PlacesAdopted + PlacesUpdated
         + RoutePlacesInserted + RoutePlacesReordered;
 
     public override string ToString() =>
-        $"cities +{CitiesInserted}; routes +{RoutesInserted} ~{RoutesUpdated} ={RoutesUnchanged}; "
+        $"cities +{CitiesInserted} ~{CitiesUpdated} ={CitiesUnchanged}; routes +{RoutesInserted} ~{RoutesUpdated} ={RoutesUnchanged}; "
         + $"places +{PlacesInserted} adopted {PlacesAdopted} ~{PlacesUpdated} ={PlacesUnchanged}; "
         + $"route_places +{RoutePlacesInserted} reordered {RoutePlacesReordered}; "
         + $"unmatched legacy places {UnmatchedLegacyPlaces.Count}; orphan links {OrphanLinks.Count}";

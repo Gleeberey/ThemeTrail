@@ -35,7 +35,21 @@ function toThemeCard(route) {
 }
 
 function HomeHero({ city, heroRoute }) {
-  const names = getCityNameForms(city?.name)
+  const names = getCityNameForms(city?.name, city?.nameRu)
+  // The city's own photo when the catalog has one, otherwise the cover of its history route.
+  const hero = city?.imageUrl
+    ? {
+        url: city.imageUrl,
+        attribution: city.imageAttribution,
+        alt: names?.nominative ?? '',
+      }
+    : heroRoute?.imageUrl
+      ? {
+          url: heroRoute.imageUrl,
+          attribution: heroRoute.imageAttribution,
+          alt: names ? `${names.nominative}: ${heroRoute.title}` : '',
+        }
+      : null
 
   return (
     <section className="hero">
@@ -57,6 +71,10 @@ function HomeHero({ city, heroRoute }) {
           её рассказывают.
         </p>
 
+        {city?.description && (
+          <p className="hero-city-description">{city.description}</p>
+        )}
+
         <a href="#themes" className="hero-button">
           Найти свой маршрут
           <Icon name="arrow" />
@@ -64,20 +82,17 @@ function HomeHero({ city, heroRoute }) {
       </div>
 
       <div className="hero-image">
-        {heroRoute?.imageUrl ? (
-          <img
-            src={heroRoute.imageUrl}
-            alt={names ? `${names.nominative}: ${heroRoute.title}` : ''}
-          />
+        {hero ? (
+          <img src={hero.url} alt={hero.alt} />
         ) : (
           <div className="place-image-placeholder" aria-hidden="true">
             <Icon name="pin" />
           </div>
         )}
 
-        {heroRoute?.imageUrl && (
+        {hero && (
           <ImageAttribution
-            attribution={heroRoute.imageAttribution}
+            attribution={hero.attribution}
             className="hero-attribution"
           />
         )}

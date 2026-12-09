@@ -17,7 +17,9 @@ test.describe('ThemeTrail against the real API', () => {
     page,
   }) => {
     await page.goto('/routes')
-    await page.getByLabel('Поиск маршрута').fill('собор')
+    // The catalogue lists the routes of the selected city.
+    await page.getByLabel('Город').selectOption({ label: 'Vilnius' })
+    await page.getByLabel('Поиск маршрута').fill('Острой брамы')
 
     const cards = page.getByRole('list', { name: 'Маршруты' }).getByRole('link')
     await expect(cards).toHaveCount(1)
@@ -37,7 +39,7 @@ test.describe('ThemeTrail against the real API', () => {
   }) => {
     await page.goto('/')
     const select = page.getByLabel('Город')
-    await expect(select.locator('option')).toHaveCount(10)
+    await expect(select.locator('option')).toHaveCount(30)
     const cityIds = await select
       .locator('option')
       .evaluateAll((options) => options.map((option) => option.value))
@@ -51,7 +53,14 @@ test.describe('ThemeTrail against the real API', () => {
 
       const routeTitle = page.locator('.route-header h2')
       await expect(routeTitle).toBeVisible()
-      await expect(page.locator('.themes-grid .theme-card')).toHaveCount(3)
+      // A theme is omitted where too few verifiable places exist.
+      await expect(
+        page.locator('.themes-grid .theme-card').first(),
+      ).toBeVisible()
+      const themeCount = await page.locator('.themes-grid .theme-card').count()
+      expect(themeCount, `${name}: themes`).toBeGreaterThanOrEqual(2)
+      expect(themeCount, `${name}: themes`).toBeLessThanOrEqual(3)
+      await expect(page.locator('.hero-city-description')).not.toBeEmpty()
       expect(
         await page.locator('.places-grid h3').count(),
         `${name}: places`,

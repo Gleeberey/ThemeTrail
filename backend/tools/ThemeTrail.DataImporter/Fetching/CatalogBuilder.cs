@@ -28,7 +28,9 @@ public static class CatalogBuilder
                 city.WikidataId,
                 cityEntity?.Latitude,
                 cityEntity?.Longitude,
-                routes));
+                routes,
+                string.IsNullOrWhiteSpace(city.Description) ? null : city.Description.Trim(),
+                cityEntity is null ? null : ResolveImage(CityImageCandidates(city, cityEntity), images)));
         }
         return new Catalog(1, fetchedAtUtc, Generator, cities);
     }
@@ -156,13 +158,24 @@ public static class CatalogBuilder
             ? [CommonsParser.NormalizeTitle(definition.ImageFile)]
             : entity.ImageFiles.Select(CommonsParser.NormalizeTitle).ToList();
 
+    /// <summary>City photo candidates, best first: the curated override alone, otherwise every P18 value.</summary>
+    public static IReadOnlyList<string> CityImageCandidates(CityDefinition city, WikidataEntity entity) =>
+        !string.IsNullOrWhiteSpace(city.ImageFile)
+            ? [CommonsParser.NormalizeTitle(city.ImageFile)]
+            : entity.ImageFiles.Select(CommonsParser.NormalizeTitle).ToList();
+
     public static CatalogImage? ResolveImage(
         PlaceDefinition definition,
         WikidataEntity entity,
+        IReadOnlyDictionary<string, CommonsImageInfo> images) =>
+        ResolveImage(ImageCandidates(definition, entity), images);
+
+    public static CatalogImage? ResolveImage(
+        IReadOnlyList<string> candidates,
         IReadOnlyDictionary<string, CommonsImageInfo> images)
     {
         // First candidate that exists on Commons and carries a free license.
-        var info = ImageCandidates(definition, entity)
+        var info = candidates
             .Select(file => images.TryGetValue(file, out var found) ? found : null)
             .FirstOrDefault(found => found is not null && LicenseRules.IsFree(found.LicenseShortName));
         if (info is null) return null;

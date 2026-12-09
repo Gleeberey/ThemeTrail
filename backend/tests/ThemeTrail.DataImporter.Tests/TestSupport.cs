@@ -55,7 +55,7 @@ public static class Samples
 
     public static Catalog Catalog(params CatalogRoute[] routes) =>
         new(1, DateTimeOffset.Parse("2026-12-07T00:00:00Z"), "test",
-            [new CatalogCity("Vilnius", "Вильнюс", "LT", "Q216", 54.687m, 25.28m, routes)]);
+            [new CatalogCity("Vilnius", "Вильнюс", "LT", "Q216", 54.687m, 25.28m, routes, "Столица Литвы.", Image())]);
 
     public static Catalog ValidCatalog() => Catalog(
         Route("history", Place("Q1"), Place("Q2", 54.685m, 25.285m), Place("Q3", 54.69m, 25.29m)));
