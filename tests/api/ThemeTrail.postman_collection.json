@@ -274,6 +274,53 @@
             },
             "description": "Priority: High"
           }
+        },
+        {
+          "name": "Weather of a city",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The forecast comes from the external Open-Meteo API: 200 with a valid forecast, or 503 Problem Details",
+                  "// when the provider is unreachable from the test environment. Any other status fails.",
+                  "pm.test('200 or 503', () => pm.expect(pm.response.code).to.be.oneOf([200, 503]))",
+                  "if (pm.response.code === 200) {",
+                  "  const w = pm.response.json()",
+                  "  pm.test('forecast of the requested city', () => pm.expect(w.cityId).to.eql(Number(pm.collectionVariables.get('cityId'))))",
+                  "  pm.test('current conditions', () => {",
+                  "    pm.expect(w.current.temperature).to.be.a('number')",
+                  "    pm.expect(w.current.apparentTemperature).to.be.a('number')",
+                  "    pm.expect(w.current.windSpeed).to.be.a('number')",
+                  "    pm.expect(w.current.description).to.be.a('string').and.not.empty",
+                  "  })",
+                  "  pm.test('hourly forecast', () => pm.expect(w.hourly).to.be.an('array').and.not.empty)",
+                  "  pm.test('time zone of the city', () => pm.expect(w.timezone).to.match(/^[A-Za-z]+\\/[A-Za-z_]+/))",
+                  "  pm.test('Open-Meteo attribution', () => pm.expect(w.source.url).to.eql('https://open-meteo.com/'))",
+                  "} else {",
+                  "  pm.test('RFC 9457 Problem Details', () => pm.expect(pm.response.json().status).to.eql(503))",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/weather?cityId={{cityId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "weather"],
+              "query": [
+                {
+                  "key": "cityId",
+                  "value": "{{cityId}}"
+                }
+              ]
+            },
+            "description": "Priority: Medium\nExternal dependency: Open-Meteo"
+          }
         }
       ]
     },
@@ -692,6 +739,92 @@
               "mode": "raw",
               "raw": "cityId=1"
             }
+          }
+        },
+        {
+          "name": "Weather without cityId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400))",
+                  "pm.test('Problem Details', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/weather",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "weather"]
+            },
+            "description": "Priority: High\nTechnique: Negative"
+          }
+        },
+        {
+          "name": "Weather with cityId = 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/weather?cityId=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "weather"],
+              "query": [
+                {
+                  "key": "cityId",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Priority: High\nTechnique: Boundary value (below lower bound)"
+          }
+        },
+        {
+          "name": "Weather of an unknown city",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404))",
+                  "pm.test('Problem Details', () => pm.expect(pm.response.json().status).to.eql(404))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/weather?cityId=999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "weather"],
+              "query": [
+                {
+                  "key": "cityId",
+                  "value": "999999"
+                }
+              ]
+            },
+            "description": "Priority: High\nTechnique: Negative"
           }
         },
         {
