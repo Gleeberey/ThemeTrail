@@ -27,6 +27,10 @@ public sealed class CatalogImporter
         int? DurationMinutes, int? DistanceMeters, string? ImageAuthor, string? ImageLicense,
         string? ImageLicenseUrl, string? ImageSourceUrl, string? PathSource, string? PathAttribution);
 
+    private sealed record CityRow(
+        string? NameRu, string? WikidataId, string? Description, decimal? Latitude, decimal? Longitude,
+        string? ImageUrl, string? ImageAuthor, string? ImageLicense, string? ImageLicenseUrl, string? ImageSourceUrl);
+
     private sealed record PlaceRow(
         string Name, string Description, string Address, decimal? Latitude, decimal? Longitude,
         string? ImageUrl, string? ImageAlt, string? SourceUrl, string? WikidataId, string? ImageAuthor,
@@ -79,15 +83,71 @@ public sealed class CatalogImporter
     private static async Task<int> UpsertCityAsync(
         NpgsqlConnection c, NpgsqlTransaction tx, CatalogCity city, ImportReport report, CancellationToken ct)
     {
-        var existing = await Scalar(c, tx, "SELECT id FROM cities WHERE name = @n AND country_code = @c", ct,
-            ("n", city.Name), ("c", city.CountryCode));
-        if (existing is int id) return id;
+        int? id = null;
+        CityRow? existing = null;
+        await using (var cmd = Command(c, tx,
+            @"SELECT id, name_ru, wikidata_id, description, latitude, longitude, image_url, image_author,
+                     image_license, image_license_url, image_source_url
+              FROM cities WHERE name = @n AND country_code = @c", ("n", city.Name), ("c", city.CountryCode)))
+        await using (var r = await cmd.ExecuteReaderAsync(ct))
+        {
+            if (await r.ReadAsync(ct))
+            {
+                id = r.GetInt32(0);
+                existing = new CityRow(Str(r, 1), Str(r, 2), Str(r, 3), Dec(r, 4), Dec(r, 5), Str(r, 6), Str(r, 7),
+                    Str(r, 8), Str(r, 9), Str(r, 10));
+            }
+        }
 
-        report.CitiesInserted++;
-        return (int)(await Scalar(c, tx,
-            "INSERT INTO cities (name, country_code) VALUES (@n, @c) RETURNING id", ct,
-            ("n", city.Name), ("c", city.CountryCode)))!;
+        // A missing photo or description in the catalog never erases what the database already has.
+        var image = city.Image;
+        var desired = new CityRow(
+            city.NameRu ?? existing?.NameRu,
+            city.WikidataId,
+            city.Description ?? existing?.Description,
+            Round(city.Latitude) ?? existing?.Latitude,
+            Round(city.Longitude) ?? existing?.Longitude,
+            image is null ? existing?.ImageUrl : image.Url,
+            image is null ? existing?.ImageAuthor : image.Author,
+            image is null ? existing?.ImageLicense : image.License,
+            image is null ? existing?.ImageLicenseUrl : image.LicenseUrl,
+            image is null ? existing?.ImageSourceUrl : image.SourcePageUrl);
+        if (desired.Latitude is null || desired.Longitude is null) desired = desired with { Latitude = null, Longitude = null };
+
+        var parameters = new (string, object?)[]
+        {
+            ("n", city.Name), ("c", city.CountryCode), ("ru", desired.NameRu), ("qid", desired.WikidataId),
+            ("desc", desired.Description), ("lat", desired.Latitude), ("lon", desired.Longitude),
+            ("img", desired.ImageUrl), ("auth", desired.ImageAuthor), ("lic", desired.ImageLicense),
+            ("licurl", desired.ImageLicenseUrl), ("isrc", desired.ImageSourceUrl),
+        };
+
+        if (id is null)
+        {
+            report.CitiesInserted++;
+            return (int)(await Scalar(c, tx,
+                @"INSERT INTO cities (name, country_code, name_ru, wikidata_id, description, latitude, longitude,
+                                      image_url, image_author, image_license, image_license_url, image_source_url)
+                  VALUES (@n, @c, @ru, @qid, @desc, @lat, @lon, @img, @auth, @lic, @licurl, @isrc)
+                  RETURNING id", ct, parameters))!;
+        }
+
+        if (existing == desired)
+        {
+            report.CitiesUnchanged++;
+            return id.Value;
+        }
+
+        report.CitiesUpdated++;
+        await Exec(c, tx,
+            @"UPDATE cities SET name_ru = @ru, wikidata_id = @qid, description = @desc, latitude = @lat,
+                     longitude = @lon, image_url = @img, image_author = @auth, image_license = @lic,
+                     image_license_url = @licurl, image_source_url = @isrc
+              WHERE id = @id", ct, parameters.Append(("id", id.Value)).ToArray());
+        return id.Value;
     }
+
+    private static decimal? Round(decimal? value) => value is { } v ? Math.Round(v, 6) : null;
 
     private static async Task UpsertRouteAsync(
         NpgsqlConnection c, NpgsqlTransaction tx, int cityId, CatalogCity city, CatalogRoute route,

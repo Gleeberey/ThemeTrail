@@ -19,6 +19,38 @@ public class CatalogValidatorTests
     }
 
     [Fact]
+    public void CityWithoutDescription_IsRejected()
+    {
+        var catalog = Samples.ValidCatalog();
+        catalog = catalog with { Cities = [catalog.Cities[0] with { Description = "  " }] };
+        Assert.Contains(Validate(catalog).Errors, e => e.Contains("city description is missing"));
+    }
+
+    [Fact]
+    public void CityDescriptionAboveLimit_IsRejected()
+    {
+        var catalog = Samples.ValidCatalog();
+        catalog = catalog with { Cities = [catalog.Cities[0] with { Description = new string('а', 1201) }] };
+        Assert.Contains(Validate(catalog).Errors, e => e.Contains("longer than 1200 characters"));
+    }
+
+    [Fact]
+    public void CityWithoutPhoto_IsRejected()
+    {
+        var catalog = Samples.ValidCatalog();
+        catalog = catalog with { Cities = [catalog.Cities[0] with { Image = null }] };
+        Assert.Contains(Validate(catalog).Errors, e => e.Contains("no free-licensed city photo"));
+    }
+
+    [Fact]
+    public void CityPhotoWithNonFreeLicense_IsRejected()
+    {
+        var catalog = Samples.ValidCatalog();
+        catalog = catalog with { Cities = [catalog.Cities[0] with { Image = Samples.Image(license: "All rights reserved") }] };
+        Assert.Contains(Validate(catalog).Errors, e => e.Contains("photo: image license 'All rights reserved'"));
+    }
+
+    [Fact]
     public void RouteWithFewerThanThreePlaces_IsRejected()
     {
         var report = Validate(WithPlaces(Samples.Place("Q1"), Samples.Place("Q2")));

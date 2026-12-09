@@ -17,12 +17,13 @@ public sealed class ImporterDatabase : IAsyncLifetime
         ["schema.sql", "seed.sql", "integrity.sql", "access_control.sql", "views.sql", "procedures.sql"];
 
     private static readonly string[] Migrations =
-        ["migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql", "migrations/003_route_walking_path.sql"];
+        ["migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql", "migrations/003_route_walking_path.sql",
+         "migrations/005_city_profile.sql"];
 
     private static readonly string[] MigrationTests =
         [
             "migrations/001_multi_city_enrichment_tests.sql", "migrations/002_importer_role_tests.sql",
-            "migrations/003_route_walking_path_tests.sql",
+            "migrations/003_route_walking_path_tests.sql", "migrations/005_city_profile_tests.sql",
         ];
 
     private readonly PostgreSqlContainer _container =
@@ -121,6 +122,52 @@ public class ImporterDatabaseTests(ImporterDatabase db)
         Assert.Contains(db.Notices, n => n.Contains("All 11 migration 001 tests passed"));
         Assert.Contains(db.Notices, n => n.Contains("All 6 importer role tests passed"));
         Assert.Contains(db.Notices, n => n.Contains("All 8 walking path tests passed"));
+        Assert.Contains(db.Notices, n => n.Contains("All 8 city profile tests passed"));
+    }
+
+    [Fact]
+    public async Task FirstImport_StoresTheCityProfileOfEveryCity()
+    {
+        Assert.Equal(db.Catalog.Cities.Count, await db.Count(
+            @"SELECT COUNT(*) FROM cities WHERE wikidata_id IS NOT NULL AND name_ru IS NOT NULL
+                AND description IS NOT NULL AND latitude IS NOT NULL AND longitude IS NOT NULL
+                AND image_url LIKE 'https://%' AND image_license IS NOT NULL AND image_source_url IS NOT NULL"));
+        var vilnius = db.Catalog.Cities.Single(c => c.Name == "Vilnius");
+        Assert.Equal(1, await db.Count(
+            $"SELECT COUNT(*) FROM cities WHERE name = 'Vilnius' AND wikidata_id = '{vilnius.WikidataId}'"));
+    }
+
+    [Fact]
+    public async Task Import_CityWithoutPhotoOrDescription_KeepsTheStoredProfile()
+    {
+        var original = db.Catalog;
+        var stripped = original with
+        {
+            Cities = original.Cities.Select((c, i) => i == 0 ? c with { Image = null, Description = null } : c).ToList(),
+        };
+        Assert.Equal(0, (await db.Import(stripped)).TotalChanges);
+        Assert.Equal(original.Cities.Count, await db.Count("SELECT COUNT(*) FROM cities WHERE image_url IS NOT NULL AND description IS NOT NULL"));
+    }
+
+    [Fact]
+    public async Task Import_ChangedCityDescription_UpdatesOnlyThatCity()
+    {
+        var original = db.Catalog;
+        var changed = original with
+        {
+            Cities = original.Cities.Select((c, i) => i == 1 ? c with { Description = c.Description + " Изменено." } : c).ToList(),
+        };
+        try
+        {
+            var report = await db.Import(changed);
+            Assert.Equal(1, report.CitiesUpdated);
+            Assert.Equal(original.Cities.Count - 1, report.CitiesUnchanged);
+            Assert.Equal(1, await db.Count("SELECT COUNT(*) FROM cities WHERE description LIKE '% Изменено.'"));
+        }
+        finally
+        {
+            Assert.Equal(1, (await db.Import(original)).CitiesUpdated);
+        }
     }
 
     [Fact]
@@ -128,7 +175,8 @@ public class ImporterDatabaseTests(ImporterDatabase db)
     {
         var r = db.FirstReport;
         var routes = db.Catalog.Cities.Sum(c => c.Routes.Count);
-        Assert.Equal(9, r.CitiesInserted);
+        Assert.Equal(db.Catalog.Cities.Count - 1, r.CitiesInserted); // Vilnius exists in the seed
+        Assert.Equal(1, r.CitiesUpdated);                            // and receives its profile
         Assert.Equal(3, r.RoutesUpdated);          // the three legacy Vilnius routes are adopted by slug
         Assert.Equal(routes - 3, r.RoutesInserted);
         Assert.Equal(11, r.PlacesAdopted);         // legacy Vilnius places matched through the explicit pointer
