@@ -21,7 +21,7 @@ public class CitiesAndThemesTests(TestEnvironment env) : ApiTestBase(env)
         // Cities are listed alphabetically; ids follow the import order (Vilnius first, it pre-existed).
         var byName = j.EnumerateArray().ToDictionary(e => e.GetProperty("name").GetString() ?? string.Empty);
         Assert.Equal(
-            env.Catalog.Cities.Select(c => c.Name).Order(StringComparer.Ordinal).ToArray(),
+            Env.Catalog.Cities.Select(c => c.Name).Order(StringComparer.Ordinal).ToArray(),
             byName.Keys.Order(StringComparer.Ordinal).ToArray());
         Assert.Subset(byName.Keys.ToHashSet(), new HashSet<string> { "Amsterdam", "Białystok", "Lisbon", "Munich", "Venice", "Zurich" });
         Assert.Equal(1, byName["Vilnius"].GetProperty("id").GetInt32());
@@ -95,7 +95,7 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
         foreach (var city in j.EnumerateArray())
         {
             var name = city.GetProperty("name").GetString();
-            var expected = env.Catalog.Cities.Single(c => c.Name == name);
+            var expected = Env.Catalog.Cities.Single(c => c.Name == name);
             Assert.Equal(expected.NameRu, city.GetProperty("nameRu").GetString());
             Assert.Equal(expected.Description, city.GetProperty("description").GetString());
             Assert.Equal(Math.Round(expected.Latitude!.Value, 6), city.GetProperty("latitude").GetDecimal());
@@ -118,7 +118,7 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
             var themes = city.Select(r => r.GetProperty("themeSlug").GetString()).ToArray();
             Assert.Equal(themes.Length, themes.Distinct().Count());
             Assert.Equal(
-                env.Catalog.Cities.Single(c => c.Name == city.Key).Routes.Select(r => r.Theme).Order().ToArray(),
+                Env.Catalog.Cities.Single(c => c.Name == city.Key).Routes.Select(r => r.Theme).Order().ToArray(),
                 themes.Order().ToArray());
             Assert.Contains("history", themes);
         }
@@ -244,7 +244,7 @@ public class RoutesTests(TestEnvironment env) : ApiTestBase(env)
     public async Task Filter_Theme()
     {
         // Route ids follow the import order of the catalog; theme 2 is architecture.
-        var expected = env.Catalog.Cities.SelectMany(c => c.Routes)
+        var expected = Env.Catalog.Cities.SelectMany(c => c.Routes)
             .Select((route, index) => (route.Theme, Id: index + 1))
             .Where(r => r.Theme == "architecture").Select(r => r.Id).ToArray();
         Assert.Equal(new[] { 2, 5, 8, 11, 14, 17, 20, 23, 26, 29 }, expected.Take(10));
