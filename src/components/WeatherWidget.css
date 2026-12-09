@@ -145,4 +145,9 @@
   .weather-hours {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  /* The route page shows four hours: one row instead of three plus one. */
+  .weather-widget--compact .weather-hours {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
