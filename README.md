@@ -10,21 +10,25 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 
 | Area | Status |
 | --- | --- |
-| Catalogue | 10 cities, 30 thematic routes (3 per city), 144 curated places, 87.6 km of precomputed walking paths |
+| Catalogue | 30 European cities, 85 thematic routes, 418 curated places, 238.5 km of precomputed walking paths |
+| Weather | Current conditions and hourly forecast per city from Open-Meteo, cached in Redis for 15 minutes |
 | Frontend | React SPA connected to the real REST API (the mock API is opt-in for development and tests only) |
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 496 backend tests (unit + Testcontainers integration), 94 Vitest tests, 18 Playwright tests, Postman suite, k6 load test |
-| Code coverage | Backend: 93.7 % lines, 87.6 % branches · Frontend: 95.8 % lines, 89.2 % branches (CI gate: 80 %) |
+| Automated tests | 556 backend tests (unit + Testcontainers integration), 122 Vitest tests, 21 Playwright tests, Postman suite, k6 load test |
+| Code coverage | Backend: 94.2 % lines, 87.8 % branches · Frontend: 96.1 % lines, 89.8 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
 | Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
 
-Figures were measured on December 7, 2026 (see [Software Testing](#software-testing)).
+Figures were measured on December 9, 2026 (see [Software Testing](#software-testing)).
 
 ## Implemented Features
 
 - City and theme selection, route catalogue with search and sorting, route details page.
+- Home page that follows the selected city: its description, licensed photo, themes, routes and places.
+- Weather widget on the home page and next to the route map: current conditions, hourly forecast and a
+  walking hint, in the city's own time zone.
 - Interactive map (Leaflet + OpenStreetMap) with numbered markers in visiting order, popups, list ↔ map
   synchronisation and real walking paths.
 - Route recommendations ranked by the selected themes, available time and walking preference.
@@ -39,7 +43,7 @@ Figures were measured on December 7, 2026 (see [Software Testing](#software-test
 | --- | --- |
 | Frontend | React 19, Vite, React Router, Zustand, Leaflet / react-leaflet, CSS |
 | Backend | C#, ASP.NET Core Web API (.NET 10), EF Core 10 (Database First), Npgsql, OpenAPI + Scalar |
-| Data | PostgreSQL 17, SQL / PL/pgSQL; Wikidata, Wikimedia Commons, OpenStreetMap, FOSSGIS OSRM (import time only) |
+| Data | PostgreSQL 17, SQL / PL/pgSQL; Wikidata, Wikimedia Commons, OpenStreetMap, FOSSGIS OSRM (import time only); Open-Meteo (weather) |
 | Messaging and caching | RabbitMQ 4.4, Redis 7.4 |
 | Observability | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Alertmanager, node-exporter |
 | Containers | Docker, Docker Compose, Caddy (web server and reverse proxy) |
@@ -67,9 +71,27 @@ flowchart LR
 
 Only the web container is published. PostgreSQL, Redis, RabbitMQ and the API stay on internal Docker networks.
 
+## Supported Cities
+
+| Region | Cities |
+| --- | --- |
+| Baltic and Nordic | Vilnius, Riga, Tallinn, Helsinki, Stockholm, Oslo, Copenhagen |
+| Central Europe | Warsaw, Kraków, Białystok, Berlin, Hamburg, Munich, Prague, Vienna, Budapest, Zurich |
+| Western Europe | Paris, Brussels, Amsterdam |
+| Southern Europe | Rome, Milan, Florence, Venice, Sanremo, Barcelona, Madrid, Lisbon, Porto, Athens |
+
+Every city has a history route; 25 cities also have an architecture and a heritage route. The heritage theme
+is omitted for Madrid, Sanremo, Helsinki, Zurich and Athens, where fewer than three verifiable places exist
+within walking distance. Each city carries a description, centre coordinates and a licensed Commons photo.
+
+The catalogue is curated in [`data/curation/routes.json`](data/curation/routes.json) and enriched by the data
+importer (Wikidata labels and coordinates, Commons photos and licences, OSRM walking paths). The import is
+idempotent: a second run changes nothing, and adding a city does not touch the existing ones.
+
 ## Database
 
-PostgreSQL 17 schema in third normal form: `cities`, `themes`, `routes`, `places` (including image licence and source
+PostgreSQL 17 schema in third normal form: `cities` (with a city profile: description, coordinates, photo
+and its attribution, added by migration 005), `themes`, `routes`, `places` (including image licence and source
 columns), `route_places`, and `processed_message` for idempotent message handling. The database has primary and foreign
 keys, UNIQUE and CHECK constraints, indexes, integrity triggers, views and an administrative procedure.
 
@@ -90,6 +112,7 @@ Layered ASP.NET Core API (controllers → services → EF Core) in [`backend/The
 | `GET /api/routes`, `GET /api/routes/{id}` | Routes (filter by `cityId`, `themeId`, `search`, `sort`); route details with places and walking path |
 | `GET /api/places`, `GET /api/places/{id}` | Places |
 | `POST /api/routes/recommendations` | Ranked route recommendations |
+| `GET /api/weather?cityId=` | Current weather and hourly forecast of a city (Open-Meteo, cached) |
 | `POST /api/admin/catalog/{cityId}/refresh` | Asynchronous catalogue refresh (requires `X-Admin-Key`, rate-limited) |
 | `GET /health/live`, `GET /health/ready` | Liveness and readiness |
 
@@ -130,6 +153,21 @@ line labelled as approximate.
 Map data © OpenStreetMap contributors (ODbL). Photographs are from Wikimedia Commons, with individual licences
 shown in the UI. Place data comes from Wikidata (CC0).
 
+## Weather Integration
+
+`GET /api/weather?cityId=` returns the current temperature, feels-like temperature, precipitation probability,
+wind, a WMO-based description and the next 12 hours, plus a walking hint that is presented as a hint, not a
+safety guarantee.
+
+- **Provider:** [Open-Meteo](https://open-meteo.com/), free for non-commercial use and without an API key, so
+  no secret reaches the frontend. Data are under CC BY 4.0, and the widget links the source next to the data.
+- **Implementation:** an `IWeatherProvider` typed `HttpClient` with a 5 s timeout, coordinates taken from the
+  city profile in PostgreSQL, input validation (400), unknown city or city without coordinates (404).
+- **Caching:** Redis, 15 minutes per city, which keeps the number of provider calls far below its limits.
+- **Failure handling:** a timeout, network error, HTTP error or invalid payload yields 503 and is not cached;
+  the rest of the site keeps working and the widget shows an "unavailable" state with a retry button. No
+  weather values are ever invented.
+
 ## Microservices
 
 | Service | Responsibility |
@@ -160,7 +198,7 @@ Read-through caching decorators wrap the catalogue services. They are enabled on
 
 - **Keys** are versioned per city (`tt:v1:{scope}:g{generation}:{name}`). `CatalogUpdated` increments the
   city's generation counter, which invalidates its cached entries without scanning keys.
-- **Limits:** a 10-minute TTL and a 250 ms command timeout.
+- **Limits:** a 10-minute TTL (15 minutes for weather) and a 250 ms command timeout.
 - **Failure handling:** if Redis is unavailable, the API serves data from PostgreSQL and readiness reports
   `Degraded` with HTTP 200.
 - **Metrics:** hits, misses, errors and invalidations.
@@ -206,17 +244,17 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 
 ## Software Testing
 
-| Suite | Tool | Location | Last result (Dec 7, 2026) |
+| Suite | Tool | Location | Last result (Dec 9, 2026) |
 | --- | --- | --- | --- |
-| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 153 passed |
-| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 129 passed |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 189 passed |
+| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 143 passed |
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
-| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 159 passed |
+| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 169 passed |
 | SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
-| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 94 passed |
-| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 12 desktop + 6 mobile/tablet passed |
-| API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 20 requests, 87 assertions passed |
-| Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 122 passed |
+| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 15 desktop + 6 mobile/tablet passed |
+| API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 24 requests, 107 assertions passed |
+| Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis (Dec 7, ten-city catalogue) |
 
 Run locally:
 
@@ -236,8 +274,8 @@ Docker must be running for the backend integration tests (Testcontainers).
 
 | Component | Lines | Branches | Tool |
 | --- | --- | --- | --- |
-| Backend (all projects, merged) | 93.7 % | 87.6 % | Coverlet + ReportGenerator |
-| Frontend | 95.8 % | 89.2 % | Vitest (v8) |
+| Backend (all projects, merged) | 94.2 % | 87.8 % | Coverlet + ReportGenerator |
+| Frontend | 96.1 % | 89.8 % | Vitest (v8) |
 
 CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
 `backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
@@ -288,8 +326,9 @@ To develop the frontend without a backend, set `VITE_USE_MOCK_API=true`.
 
 ## Known Limitations
 
-- **Home page:** its hero section still shows static prototype content for Vilnius.
 - **Catalogue data:** some place addresses and Russian descriptions are still being verified against sources.
+- **Weather:** the forecast depends on the free Open-Meteo service; when it is unavailable the widget says so.
+- **Interface language:** Russian only.
 - **Microservices:** two services only (API and enrichment); there is no dedicated API gateway.
 - **Static analysis:** CodeQL is used instead of SonarQube.
 - **Alerts:** notifications are not connected to a channel yet.

@@ -3,11 +3,15 @@ namespace ThemeTrail.DataImporter.Models;
 /// <summary>Curated input (data/curation/routes.json): which routes exist and which places they contain.</summary>
 public sealed record RouteDefinitions(int SchemaVersion, IReadOnlyList<CityDefinition> Cities);
 
+/// <param name="Description">Original Russian description of the city written from facts.</param>
+/// <param name="ImageFile">Optional Commons file used as the city photo instead of the Wikidata P18 image.</param>
 public sealed record CityDefinition(
     string Name,
     string CountryCode,
     string WikidataId,
-    IReadOnlyList<RouteDefinition> Routes);
+    IReadOnlyList<RouteDefinition> Routes,
+    string? Description = null,
+    string? ImageFile = null);
 
 public sealed record RouteDefinition(
     string Slug,

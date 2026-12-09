@@ -7,6 +7,9 @@ public static class CacheScopes
     public const string Global = "global";
 
     public static string City(int cityId) => $"city:{cityId}";
+
+    /// <summary>Weather forecasts; not part of the catalog, so catalog updates never invalidate them.</summary>
+    public const string Weather = "weather";
 }
 
 /// <summary>Read-through cache for catalog reads.</summary>
@@ -17,11 +20,13 @@ public interface ICatalogCache
     /// Never fails because of the cache: Redis errors fall through to the factory. A <c>null</c>
     /// result is not cached. Exceptions of the factory propagate.
     /// </summary>
+    /// <param name="timeToLive">Lifetime of the entry; null uses <c>Cache:DefaultTtl</c>.</param>
     Task<T?> GetOrCreateAsync<T>(
         string scope,
         string name,
         Func<CancellationToken, Task<T?>> factory,
-        CancellationToken cancellationToken) where T : class;
+        CancellationToken cancellationToken,
+        TimeSpan? timeToLive = null) where T : class;
 
     /// <summary>
     /// Invalidates every entry of a city and of the global scope (which contains cross-city lists)
@@ -38,7 +43,8 @@ public sealed class NoCatalogCache : ICatalogCache
         string scope,
         string name,
         Func<CancellationToken, Task<T?>> factory,
-        CancellationToken cancellationToken) where T : class
+        CancellationToken cancellationToken,
+        TimeSpan? timeToLive = null) where T : class
         => factory(cancellationToken);
 
     public Task InvalidateCityAsync(int cityId, CancellationToken cancellationToken) => Task.CompletedTask;

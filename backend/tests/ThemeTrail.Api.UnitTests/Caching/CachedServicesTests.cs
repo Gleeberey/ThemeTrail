@@ -19,7 +19,8 @@ public class CachedServicesTests
         public List<(string Scope, string Name)> Requests { get; } = [];
 
         public Task<T?> GetOrCreateAsync<T>(
-            string scope, string name, Func<CancellationToken, Task<T?>> factory, CancellationToken cancellationToken)
+            string scope, string name, Func<CancellationToken, Task<T?>> factory, CancellationToken cancellationToken,
+            TimeSpan? timeToLive = null)
             where T : class
         {
             Requests.Add((scope, name));

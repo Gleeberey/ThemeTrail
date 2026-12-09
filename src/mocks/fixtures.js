@@ -8,7 +8,27 @@ import { rigaRoutes } from './rigaRoutes'
 
 export const cities = [
   { id: 1, name: 'Vilnius', countryCode: 'LT' },
-  { id: 2, name: 'Riga', countryCode: 'LV' },
+  // Riga carries the profile returned by the real API (GET /api/cities);
+  // Vilnius has none, so the home page falls back to the route cover.
+  {
+    id: 2,
+    name: 'Riga',
+    countryCode: 'LV',
+    nameRu: 'Рига',
+    description:
+      'Столица Латвии на берегу Даугавы близ Балтийского моря, основанная в 1201 году. Старая Рига сохранила застройку ганзейского города, а кварталы вокруг улицы Альберта образуют один из крупнейших в Европе ансамблей югендстиля.',
+    latitude: 56.9475,
+    longitude: 24.106944,
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Vistas_desde_la_iglesia_de_San_Pedro%2C_Riga%2C_Letonia%2C_2012-08-07%2C_DD_12.JPG/960px-Vistas_desde_la_iglesia_de_San_Pedro%2C_Riga%2C_Letonia%2C_2012-08-07%2C_DD_12.JPG',
+    imageAttribution: {
+      author: 'Diego Delso',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Vistas_desde_la_iglesia_de_San_Pedro,_Riga,_Letonia,_2012-08-07,_DD_12.JPG',
+    },
+  },
 ]
 
 export const themes = prototypeThemes.map((theme, index) => ({
@@ -131,6 +151,62 @@ export const routePaths = {
 }
 
 /** Builds an RFC 9457 problem details body like the real API does. */
+/**
+ * Test double with the exact shape of GET /api/weather. The values are test
+ * data, not a forecast; the default mock handler never serves them.
+ */
+export function weatherFixture(cityId, overrides = {}) {
+  return {
+    cityId,
+    timezone: 'Europe/Vilnius',
+    utcOffsetSeconds: 7200,
+    current: {
+      time: '2026-12-09T17:00',
+      temperature: -3.4,
+      apparentTemperature: -7.6,
+      precipitationProbability: 20,
+      windSpeed: 14.2,
+      weatherCode: 3,
+      description: 'Пасмурно',
+      kind: 'cloudy',
+      isDay: false,
+    },
+    hourly: [
+      ['2026-12-09T17:00', -3.4, 20, 3, 'Пасмурно', 'cloudy'],
+      ['2026-12-09T18:00', -3.9, 35, 71, 'Небольшой снег', 'snow'],
+      ['2026-12-09T19:00', -4.2, 60, 73, 'Снег', 'snow'],
+      ['2026-12-09T20:00', -4.6, 40, 3, 'Пасмурно', 'cloudy'],
+    ].map(
+      ([
+        time,
+        temperature,
+        precipitationProbability,
+        weatherCode,
+        description,
+        kind,
+      ]) => ({
+        time,
+        temperature,
+        precipitationProbability,
+        windSpeed: 12,
+        weatherCode,
+        description,
+        kind,
+      }),
+    ),
+    walkingAdvice:
+      'Возможен снег: выбирайте нескользкую обувь и тёплую одежду.',
+    fetchedAtUtc: '2026-12-09T15:05:00Z',
+    source: {
+      name: 'Open-Meteo',
+      url: 'https://open-meteo.com/',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    },
+    ...overrides,
+  }
+}
+
 export function problemDetails(status, message, errors) {
   return {
     title: message,

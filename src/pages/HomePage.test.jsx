@@ -4,7 +4,12 @@ import { HttpResponse, http } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
-import { problemDetails, routes } from '../mocks/fixtures'
+import {
+  cities,
+  problemDetails,
+  routes,
+  weatherFixture,
+} from '../mocks/fixtures'
 import { server } from '../mocks/server'
 import HomePage from './HomePage'
 
@@ -44,6 +49,12 @@ describe('HomePage', () => {
     await waitForRoute(first)
 
     expect(heading1()).toHaveTextContent('Откройте Вильнюс')
+    // Without a city profile the hero shows the cover of the history route.
+    expect(document.querySelector('.hero-image img')).toHaveAttribute(
+      'src',
+      bySlug(vilniusRoutes, 'history').imageUrl,
+    )
+    expect(document.querySelector('.hero-city-description')).toBeNull()
     expect(themeTitles()).toEqual(vilniusRoutes.map((route) => route.title))
     expect(placeNames()).toEqual(byOrder(first).map((place) => place.name))
     expect(document.querySelector('.walking-pill')).toHaveTextContent(
@@ -67,17 +78,50 @@ describe('HomePage', () => {
       screen.getByText(/Рига — город, который хочется узнать/),
     ).toBeInTheDocument()
 
+    // Riga has a city profile: its own photo, attribution and description.
+    const riga = cities.find((city) => city.name === 'Riga')
     expect(document.querySelector('.hero-image img')).toHaveAttribute(
       'src',
-      rigaHistory.imageUrl,
+      riga.imageUrl,
+    )
+    expect(document.querySelector('.hero-image img')).toHaveAttribute(
+      'alt',
+      'Рига',
     )
     expect(document.querySelector('.hero-attribution')).toHaveTextContent(
-      rigaHistory.imageAttribution.license,
+      'Diego Delso',
+    )
+    expect(document.querySelector('.hero-city-description')).toHaveTextContent(
+      'основанная в 1201 году',
     )
 
     expect(themeTitles()).toEqual(rigaRoutes.map((route) => route.title))
     expect(placeNames()).toEqual(byOrder(rigaHistory).map((p) => p.name))
     expect(document.querySelector('main')).not.toHaveTextContent('Вильнюс')
+  })
+
+  it('loads the weather of the selected city and reloads it on a city change', async () => {
+    const user = userEvent.setup()
+    const requested = []
+    server.use(
+      http.get('*/api/weather', ({ request }) => {
+        const cityId = Number(new URL(request.url).searchParams.get('cityId'))
+        requested.push(cityId)
+        return HttpResponse.json(weatherFixture(cityId))
+      }),
+    )
+    renderHome()
+
+    expect(
+      await screen.findByRole('region', { name: 'Погода: Вильнюс' }),
+    ).toHaveTextContent('Пасмурно')
+
+    await user.selectOptions(screen.getByLabelText('Город'), 'Riga')
+
+    expect(
+      await screen.findByRole('region', { name: 'Погода: Рига' }),
+    ).toHaveTextContent('Пасмурно')
+    expect(requested).toEqual([1, 2])
   })
 
   it('keeps the chosen theme when the city changes', async () => {

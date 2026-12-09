@@ -29,6 +29,7 @@ services:
       - ./database/migrations/002_importer_role.sql:/docker-entrypoint-initdb.d/08-migration-002.sql:ro
       - ./database/migrations/003_route_walking_path.sql:/docker-entrypoint-initdb.d/09-migration-003.sql:ro
       - ./database/migrations/004_processed_message.sql:/docker-entrypoint-initdb.d/10-migration-004.sql:ro
+      - ./database/migrations/005_city_profile.sql:/docker-entrypoint-initdb.d/11-migration-005.sql:ro
       - ./deploy/postgres/90-app-role-password.sh:/docker-entrypoint-initdb.d/90-app-role-password.sh:ro
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U themetrail_admin -d themetrail']

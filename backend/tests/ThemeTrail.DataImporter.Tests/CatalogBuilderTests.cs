@@ -162,6 +162,58 @@ public class CatalogBuilderTests
     }
 
     [Fact]
+    public void Build_CityProfile_UsesCuratedPhotoOverrideAndTrimmedDescription()
+    {
+        var definitions = new RouteDefinitions(1,
+        [
+            new CityDefinition("Vilnius", "LT", "Q216", [], "  Столица Литвы.  ", "File:city_view.jpg"),
+            new CityDefinition("Riga", "LV", "Q1773", []),
+        ]);
+        var entities = new Dictionary<string, WikidataEntity>
+        {
+            ["Q216"] = Entity("Q216", new() { ["ru"] = "Вильнюс" }, images: ["P18.jpg"], lat: 54.687157m, lon: 25.279652m),
+            ["Q1773"] = Entity("Q1773", new() { ["ru"] = "Рига" }, images: ["Riga.jpg"], lat: 56.9489m, lon: 24.1064m),
+        };
+        var images = new Dictionary<string, CommonsImageInfo>
+        {
+            ["City view.jpg"] = Info("City view.jpg"),
+            ["P18.jpg"] = Info("P18.jpg"),
+            ["Riga.jpg"] = Info("Riga.jpg"),
+        };
+
+        var catalog = CatalogBuilder.Build(definitions, entities, new Dictionary<string, WikidataEntity>(), images, DateTimeOffset.UnixEpoch);
+
+        var vilnius = catalog.Cities[0];
+        Assert.Equal("Столица Литвы.", vilnius.Description);
+        Assert.Equal("City view.jpg", vilnius.Image!.FileName);
+        Assert.Equal(54.687157m, vilnius.Latitude);
+        var riga = catalog.Cities[1];
+        Assert.Null(riga.Description);
+        Assert.Equal("Riga.jpg", riga.Image!.FileName);
+    }
+
+    [Fact]
+    public void CityImageCandidates_OverrideAloneOtherwiseEveryP18()
+    {
+        Assert.Equal(["A b.jpg"], CatalogBuilder.CityImageCandidates(
+            new CityDefinition("X", "XX", "Q1", [], ImageFile: "a_b.jpg"), Entity(images: ["C.jpg"])));
+        Assert.Equal(["C.jpg", "D.jpg"], CatalogBuilder.CityImageCandidates(
+            new CityDefinition("X", "XX", "Q1", []), Entity(images: ["C.jpg", "D.jpg"])));
+    }
+
+    [Fact]
+    public void Build_CityPhotoWithNonFreeLicense_IsSkipped()
+    {
+        var definitions = new RouteDefinitions(1, [new CityDefinition("Vilnius", "LT", "Q216", [], "Описание")]);
+        var entities = new Dictionary<string, WikidataEntity> { ["Q216"] = Entity("Q216", images: ["Fair.jpg"]) };
+        var images = new Dictionary<string, CommonsImageInfo> { ["Fair.jpg"] = Info("Fair.jpg", license: "Fair use") };
+
+        var city = Assert.Single(CatalogBuilder.Build(definitions, entities, new Dictionary<string, WikidataEntity>(), images, DateTimeOffset.UnixEpoch).Cities);
+
+        Assert.Null(city.Image);
+    }
+
+    [Fact]
     public void BuildPlace_MissingEntity_Throws() =>
         Assert.Throws<InvalidDataException>(() =>
             CatalogBuilder.BuildPlace(City, new PlaceDefinition("Q404", "d"),

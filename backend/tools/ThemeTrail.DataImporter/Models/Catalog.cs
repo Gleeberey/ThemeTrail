@@ -17,7 +17,9 @@ public sealed record CatalogCity(
     string WikidataId,
     decimal? Latitude,
     decimal? Longitude,
-    IReadOnlyList<CatalogRoute> Routes);
+    IReadOnlyList<CatalogRoute> Routes,
+    string? Description = null,
+    CatalogImage? Image = null);
 
 public sealed record CatalogRoute(
     string Slug,

@@ -34,7 +34,8 @@ public sealed class RedisCatalogCache(
         string scope,
         string name,
         Func<CancellationToken, Task<T?>> factory,
-        CancellationToken cancellationToken) where T : class
+        CancellationToken cancellationToken,
+        TimeSpan? timeToLive = null) where T : class
     {
         var tag = new KeyValuePair<string, object?>("cache.name", MetricName(name));
         string? key = null;
@@ -73,7 +74,7 @@ public sealed class RedisCatalogCache(
             try
             {
                 var payload = JsonSerializer.SerializeToUtf8Bytes(result, Json);
-                await redis.GetDatabase().StringSetAsync(key, payload, options.Value.DefaultTtl);
+                await redis.GetDatabase().StringSetAsync(key, payload, timeToLive ?? options.Value.DefaultTtl);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {

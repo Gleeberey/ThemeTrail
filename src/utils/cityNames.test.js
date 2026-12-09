@@ -11,11 +11,29 @@ describe('getCityNameForms', () => {
     })
   })
 
-  it('falls back to the API name for an unknown city', () => {
+  it('declines the new catalogue cities', () => {
     expect(getCityNameForms('Lisbon')).toEqual({
-      nominative: 'Lisbon',
-      accusative: 'Lisbon',
-      instrumental: 'Lisbon',
+      nominative: 'Лиссабон',
+      accusative: 'Лиссабон',
+      instrumental: 'Лиссабоном',
+    })
+    expect(getCityNameForms('Venice').accusative).toBe('Венецию')
+    expect(getCityNameForms('Athens').instrumental).toBe('Афинами')
+  })
+
+  it('uses the Russian API name unchanged for a city without declensions', () => {
+    expect(getCityNameForms('Ljubljana', 'Любляна')).toEqual({
+      nominative: 'Любляна',
+      accusative: 'Любляна',
+      instrumental: 'Любляна',
+    })
+  })
+
+  it('falls back to the API name for an unknown city without a Russian name', () => {
+    expect(getCityNameForms('Ljubljana')).toEqual({
+      nominative: 'Ljubljana',
+      accusative: 'Ljubljana',
+      instrumental: 'Ljubljana',
     })
   })
 
