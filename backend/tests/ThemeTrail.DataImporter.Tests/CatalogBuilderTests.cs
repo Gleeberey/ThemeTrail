@@ -176,7 +176,9 @@ public class CatalogBuilderTests
         };
         var images = new Dictionary<string, CommonsImageInfo>
         {
-            ["City view.jpg"] = Info("City view.jpg"), ["P18.jpg"] = Info("P18.jpg"), ["Riga.jpg"] = Info("Riga.jpg"),
+            ["City view.jpg"] = Info("City view.jpg"),
+            ["P18.jpg"] = Info("P18.jpg"),
+            ["Riga.jpg"] = Info("Riga.jpg"),
         };
 
         var catalog = CatalogBuilder.Build(definitions, entities, new Dictionary<string, WikidataEntity>(), images, DateTimeOffset.UnixEpoch);
