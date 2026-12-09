@@ -16,7 +16,8 @@ public sealed record ProviderCurrent(
     double WindSpeed, int WeatherCode, bool IsDay);
 
 public sealed record ProviderHour(
-    string Time, double Temperature, int? PrecipitationProbability, double WindSpeed, int WeatherCode);
+    string Time, double Temperature, int? PrecipitationProbability, double WindSpeed, int WeatherCode,
+    bool? IsDay = null);
 
 /// <summary>The weather provider could not deliver a usable forecast (timeout, HTTP error, invalid payload).</summary>
 public sealed class WeatherUnavailableException(string message, Exception? inner = null) : Exception(message, inner);
@@ -40,7 +41,7 @@ public sealed class OpenMeteoClient(HttpClient http, ILogger<OpenMeteoClient> lo
     private const string CurrentVariables =
         "temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,is_day";
 
-    private const string HourlyVariables = "temperature_2m,precipitation_probability,weather_code,wind_speed_10m";
+    private const string HourlyVariables = "temperature_2m,precipitation_probability,weather_code,wind_speed_10m,is_day";
 
     public static string BuildRequestUri(decimal latitude, decimal longitude, int hours) =>
         string.Create(CultureInfo.InvariantCulture,
@@ -115,6 +116,10 @@ public sealed class OpenMeteoClient(HttpClient http, ILogger<OpenMeteoClient> lo
         var count = times.GetArrayLength();
         if (new[] { temperatures, probabilities, codes, winds }.Any(a => a.GetArrayLength() != count))
             throw new FormatException("The hourly arrays have different lengths.");
+        // Day or night decides between a sun and a moon icon; without it the icon stays neutral.
+        JsonElement? days = hourly.TryGetProperty("is_day", out var isDay) ? isDay : null;
+        if (days is { } d && d.GetArrayLength() != count)
+            throw new FormatException("The hourly arrays have different lengths.");
 
         var hours = new List<ProviderHour>(count);
         for (var i = 0; i < count; i++)
@@ -126,7 +131,8 @@ public sealed class OpenMeteoClient(HttpClient http, ILogger<OpenMeteoClient> lo
                 temperatures[i].GetDouble(),
                 probabilities[i].ValueKind == JsonValueKind.Number ? probabilities[i].GetInt32() : null,
                 winds[i].ValueKind == JsonValueKind.Number ? winds[i].GetDouble() : 0,
-                codes[i].GetInt32()));
+                codes[i].GetInt32(),
+                days is { } day && day[i].ValueKind == JsonValueKind.Number ? day[i].GetInt32() == 1 : null));
         }
 
         return new ProviderForecast(

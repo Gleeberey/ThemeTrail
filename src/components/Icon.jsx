@@ -52,6 +52,15 @@ function Icon({ name, className = '' }) {
       </>
     ),
 
+    'clear-night': <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />,
+
+    'partly-cloudy-night': (
+      <>
+        <path d="M13.5 4.5a4.5 4.5 0 0 0 5.8 5.8A4.5 4.5 0 1 1 13.5 4.5Z" />
+        <path d="M6 20h9a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.4 1.5A3.3 3.3 0 0 0 6 20Z" />
+      </>
+    ),
+
     cloudy: (
       <path d="M7 19h10a4.5 4.5 0 0 0 .6-9A6 6 0 0 0 6.2 11.6 3.8 3.8 0 0 0 7 19Z" />
     ),
@@ -97,6 +106,7 @@ function Icon({ name, className = '' }) {
   return (
     <svg
       className={className}
+      data-icon={name}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

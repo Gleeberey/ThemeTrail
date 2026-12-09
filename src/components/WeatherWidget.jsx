@@ -9,6 +9,16 @@ const formatTemperature = (value) =>
 // Open-Meteo returns local times of the city as "2026-12-09T17:00".
 const localHour = (time) => time?.slice(11, 16) ?? ''
 
+// A clear or partly cloudy sky after dark gets a moon instead of the sun.
+const NIGHT_ICONS = {
+  clear: 'clear-night',
+  'partly-cloudy': 'partly-cloudy-night',
+}
+
+function weatherIconName(kind, isDay) {
+  return isDay === false && NIGHT_ICONS[kind] ? NIGHT_ICONS[kind] : kind
+}
+
 function formatUpdatedAt(fetchedAtUtc, timezone) {
   try {
     return new Intl.DateTimeFormat('ru-RU', {
@@ -70,7 +80,10 @@ function WeatherWidget({ cityId, cityName, hours = 6, compact = false }) {
       aria-label={title}
     >
       <div className="weather-current">
-        <Icon name={current.kind} className="weather-icon" />
+        <Icon
+          name={weatherIconName(current.kind, current.isDay)}
+          className="weather-icon"
+        />
         <div>
           <p className="weather-temperature">
             {formatTemperature(current.temperature)}
@@ -101,7 +114,10 @@ function WeatherWidget({ cityId, cityName, hours = 6, compact = false }) {
           {nextHours.map((hour) => (
             <li key={hour.time}>
               <span className="weather-hour-time">{localHour(hour.time)}</span>
-              <Icon name={hour.kind} className="weather-hour-icon" />
+              <Icon
+                name={weatherIconName(hour.kind, hour.isDay)}
+                className="weather-hour-icon"
+              />
               <span className="visually-hidden">{hour.description}, </span>
               <span>{formatTemperature(hour.temperature)}</span>
               {hour.precipitationProbability !== null && (

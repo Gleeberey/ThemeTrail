@@ -78,7 +78,7 @@ public sealed class WeatherService(
         var hourly = forecast.Hourly
             .Select(h => new HourlyWeatherDto(
                 h.Time, h.Temperature, h.PrecipitationProbability, h.WindSpeed, h.WeatherCode,
-                WeatherCodes.Describe(h.WeatherCode), WeatherCodes.Kind(h.WeatherCode)))
+                WeatherCodes.Describe(h.WeatherCode), WeatherCodes.Kind(h.WeatherCode), h.IsDay))
             .ToList();
 
         return new WeatherDto(

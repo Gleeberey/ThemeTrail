@@ -67,6 +67,33 @@ describe('WeatherWidget', () => {
     expect(screen.queryByText(/не гарантия безопасности/)).toBeNull()
   })
 
+  it('shows a moon instead of the sun after dark', async () => {
+    serveWeather((cityId) => {
+      const weather = weatherFixture(cityId)
+      return {
+        ...weather,
+        current: { ...weather.current, kind: 'clear', isDay: false },
+        hourly: [
+          { ...weather.hourly[0], kind: 'clear', isDay: true },
+          { ...weather.hourly[1], kind: 'clear', isDay: false },
+          { ...weather.hourly[2], kind: 'partly-cloudy', isDay: false },
+          { ...weather.hourly[3], kind: 'cloudy', isDay: false },
+        ],
+      }
+    })
+    render(<WeatherWidget cityId={1} cityName="Вильнюс" />)
+
+    const hours = await screen.findByRole('list', { name: 'Прогноз по часам' })
+    expect(
+      document.querySelector('.weather-icon').getAttribute('data-icon'),
+    ).toBe('clear-night')
+    expect(
+      [...hours.querySelectorAll('.weather-hour-icon')].map((icon) =>
+        icon.getAttribute('data-icon'),
+      ),
+    ).toEqual(['clear', 'clear-night', 'partly-cloudy-night', 'cloudy'])
+  })
+
   it('shows a loading state first', () => {
     serveWeather()
     render(<WeatherWidget cityId={1} />)

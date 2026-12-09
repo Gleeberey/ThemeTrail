@@ -42,6 +42,7 @@ public record CurrentWeatherDto(
 );
 
 /// <param name="Time">Local time of the hour in the city ("2026-12-09T18:00").</param>
+/// <param name="IsDay">Whether the hour is in daylight; null when the provider did not say.</param>
 public record HourlyWeatherDto(
     string Time,
     double Temperature,
@@ -49,7 +50,8 @@ public record HourlyWeatherDto(
     double WindSpeed,
     int WeatherCode,
     string Description,
-    string Kind
+    string Kind,
+    bool? IsDay = null
 );
 
 /// <param name="Name">Provider name.</param>

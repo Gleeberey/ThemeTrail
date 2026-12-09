@@ -46,6 +46,7 @@ internal static class OpenMeteoSamples
                 precipitation_probability = probabilities ?? [10, 15, 20],
                 weather_code = hourlyCodes ?? [3, 3, 2],
                 wind_speed_10m = new double[] { 12.4, 11.0, 9.7 },
+                is_day = new[] { 1, 0, 0 },
             },
         });
 
@@ -101,10 +102,33 @@ public class OpenMeteoClientTests
         Assert.False(forecast.Current.IsDay);
         Assert.Equal(3, forecast.Hourly.Count);
         Assert.Equal(new[] { 10, 15, 20 }, forecast.Hourly.Select(h => h.PrecipitationProbability!.Value));
+        Assert.Equal(new bool?[] { true, false, false }, forecast.Hourly.Select(h => h.IsDay));
         var uri = Assert.Single(handler.Requests);
+        Assert.Contains("hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,is_day", uri.Query);
         Assert.Contains("latitude=54.687157&longitude=25.279652", uri.Query);
         Assert.Contains("timezone=auto", uri.Query);
         Assert.Contains("forecast_hours=12", uri.Query);
+    }
+
+    [Fact]
+    public async Task GetForecast_WithoutHourlyDaylight_LeavesItUnknown()
+    {
+        var json = OpenMeteoSamples.Forecast().Replace(",\"is_day\":[1,0,0]", "");
+        Assert.DoesNotContain("[1,0,0]", json);
+        var (client, _, _) = Create(StubHandler.Json(json));
+
+        var forecast = await client.GetForecastAsync(1m, 1m, 3, CancellationToken.None);
+
+        Assert.All(forecast.Hourly, h => Assert.Null(h.IsDay));
+    }
+
+    [Fact]
+    public async Task GetForecast_DaylightArrayOfAnotherLength_IsRejected()
+    {
+        var json = OpenMeteoSamples.Forecast().Replace("\"is_day\":[1,0,0]", "\"is_day\":[1,0]");
+        var (client, _, _) = Create(StubHandler.Json(json));
+
+        await Assert.ThrowsAsync<WeatherUnavailableException>(() => client.GetForecastAsync(1m, 1m, 3, CancellationToken.None));
     }
 
     [Fact]

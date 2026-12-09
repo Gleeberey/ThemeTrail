@@ -27,7 +27,7 @@ public sealed class FakeOpenMeteo : HttpMessageHandler
          "current":{"time":"2026-12-09T17:00","interval":900,"temperature_2m":1.2,"apparent_temperature":-2.5,
                     "precipitation_probability":10,"weather_code":3,"wind_speed_10m":12.4,"is_day":0},
          "hourly":{"time":["2026-12-09T17:00","2026-12-09T18:00"],"temperature_2m":[1.2,0.8],
-                   "precipitation_probability":[10,70],"weather_code":[3,61],"wind_speed_10m":[12.4,11.0]}}
+                   "precipitation_probability":[10,70],"weather_code":[3,61],"wind_speed_10m":[12.4,11.0],"is_day":[0,0]}}
         """;
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -98,6 +98,7 @@ public class WeatherIntegrationTests(TestEnvironment env, InfraFixture infra) : 
         Assert.Equal(-2.5, j.GetProperty("current").GetProperty("apparentTemperature").GetDouble());
         Assert.Equal(2, j.GetProperty("hourly").GetArrayLength());
         Assert.Equal("rain", j.GetProperty("hourly")[1].GetProperty("kind").GetString());
+        Assert.False(j.GetProperty("hourly")[1].GetProperty("isDay").GetBoolean());
         Assert.Contains("зонт", j.GetProperty("walkingAdvice").GetString());
         Assert.Equal("CC BY 4.0", j.GetProperty("source").GetProperty("license").GetString());
 
