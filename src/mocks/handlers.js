@@ -112,6 +112,14 @@ export const handlers = [
     return HttpResponse.json(recommendations.slice(0, limit))
   }),
 
+  // The mock API has no weather source. Answering 503 keeps the demo honest:
+  // the widget shows its "unavailable" state instead of invented weather.
+  // Tests that need a forecast override this handler with weatherFixture.
+  http.get('*/api/weather', async () => {
+    await delay(MOCK_DELAY)
+    return problem(503, 'Weather data are temporarily unavailable.')
+  }),
+
   http.get('*/api/routes/:id', async ({ params }) => {
     await delay(MOCK_DELAY)
 

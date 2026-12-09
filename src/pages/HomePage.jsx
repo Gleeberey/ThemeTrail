@@ -5,6 +5,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RoutePlannerForm from '../components/RoutePlannerForm'
 import ThemeSelector from '../components/ThemeSelector'
+import WeatherWidget from '../components/WeatherWidget'
 import PlaceCard from '../components/PlaceCard'
 import ImageAttribution from '../components/ImageAttribution'
 import ErrorState from '../components/ErrorState'
@@ -215,6 +216,14 @@ function HomePage() {
 
       <main className="container" id="main" tabIndex={-1}>
         <HomeHero city={city} heroRoute={showContent ? heroRoute : null} />
+
+        {city && (
+          <WeatherWidget
+            key={city.id}
+            cityId={city.id}
+            cityName={getCityNameForms(city.name, city.nameRu)?.nominative}
+          />
+        )}
 
         {citiesFailed && (
           <ErrorState
