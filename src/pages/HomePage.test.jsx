@@ -4,7 +4,7 @@ import { HttpResponse, http } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
-import { problemDetails, routes } from '../mocks/fixtures'
+import { problemDetails, routes, weatherFixture } from '../mocks/fixtures'
 import { server } from '../mocks/server'
 import HomePage from './HomePage'
 
@@ -78,6 +78,30 @@ describe('HomePage', () => {
     expect(themeTitles()).toEqual(rigaRoutes.map((route) => route.title))
     expect(placeNames()).toEqual(byOrder(rigaHistory).map((p) => p.name))
     expect(document.querySelector('main')).not.toHaveTextContent('Вильнюс')
+  })
+
+  it('loads the weather of the selected city and reloads it on a city change', async () => {
+    const user = userEvent.setup()
+    const requested = []
+    server.use(
+      http.get('*/api/weather', ({ request }) => {
+        const cityId = Number(new URL(request.url).searchParams.get('cityId'))
+        requested.push(cityId)
+        return HttpResponse.json(weatherFixture(cityId))
+      }),
+    )
+    renderHome()
+
+    expect(
+      await screen.findByRole('region', { name: 'Погода: Вильнюс' }),
+    ).toHaveTextContent('Пасмурно')
+
+    await user.selectOptions(screen.getByLabelText('Город'), 'Riga')
+
+    expect(
+      await screen.findByRole('region', { name: 'Погода: Рига' }),
+    ).toHaveTextContent('Пасмурно')
+    expect(requested).toEqual([1, 2])
   })
 
   it('keeps the chosen theme when the city changes', async () => {

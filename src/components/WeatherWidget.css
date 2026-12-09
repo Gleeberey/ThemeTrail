@@ -1,0 +1,148 @@
+.weather-widget {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  display: grid;
+  gap: 14px;
+}
+
+.weather-widget--compact {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  gap: 12px;
+}
+
+.weather-status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.weather-retry {
+  justify-self: start;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.weather-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.weather-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--primary);
+}
+
+.weather-temperature {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.weather-description {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.weather-facts {
+  margin: 0 0 0 auto;
+  display: flex;
+  gap: 18px;
+  font-size: 12.5px;
+}
+
+.weather-facts div {
+  display: grid;
+  gap: 2px;
+}
+
+.weather-facts dt {
+  color: var(--muted-foreground);
+}
+
+.weather-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.weather-hours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 6px;
+}
+
+.weather-hours li {
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: var(--muted);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.weather-hour-time,
+.weather-hour-rain {
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+}
+
+.weather-hour-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--primary);
+}
+
+.weather-advice {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--primary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.weather-disclaimer,
+.weather-source {
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+}
+
+.weather-source {
+  margin: 0;
+}
+
+.weather-source a {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .weather-widget {
+    padding: 14px 16px;
+  }
+
+  .weather-facts {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .weather-hours {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

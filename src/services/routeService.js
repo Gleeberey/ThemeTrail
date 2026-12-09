@@ -97,6 +97,16 @@ export function getRoute(id, { signal } = {}) {
 }
 
 /**
+ * Current weather and hourly forecast of a city (data by Open-Meteo.com).
+ * Rejects with an ApiError (status 503) when the provider is unavailable.
+ * @param {number} cityId
+ * @param {RequestOptions} [options]
+ */
+export function getWeather(cityId, { signal } = {}) {
+  return apiRequest(`/api/weather${buildQuery({ cityId })}`, { signal })
+}
+
+/**
  * @param {{ cityId: number, preferredThemeIds: number[], limit?: number }} request
  * @param {RequestOptions} [options]
  * @returns {Promise<Recommendation[]>}

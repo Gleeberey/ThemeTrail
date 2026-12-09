@@ -18,6 +18,9 @@ import {
   orderPlaces,
 } from '../utils/routeMap'
 
+import WeatherWidget from '../components/WeatherWidget'
+import { getCityNameForms } from '../utils/cityNames'
+
 // Leaflet and its CSS are loaded only when a route with coordinates is opened.
 const RouteMap = lazy(() => import('../components/RouteMap'))
 
@@ -139,6 +142,16 @@ function RoutePage() {
                         недоступна.
                       </div>
                     )}
+
+                    <WeatherWidget
+                      cityId={route.cityId}
+                      cityName={
+                        getCityNameForms(route.cityName)?.nominative ??
+                        route.cityName
+                      }
+                      hours={4}
+                      compact
+                    />
                   </div>
 
                   <ol className="route-stops" aria-label="Места маршрута">
