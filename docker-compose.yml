@@ -114,6 +114,7 @@ services:
     networks: [frontend]
 
   # Catalogue cache (ephemeral by design: no persistence, bounded memory, LRU).
+  # Only evict entries with a TTL; generation keys must survive invalidation.
   redis:
     image: redis:7.4.12-alpine
     restart: unless-stopped
@@ -127,7 +128,7 @@ services:
         '--maxmemory',
         '64mb',
         '--maxmemory-policy',
-        'allkeys-lru',
+        'volatile-lru',
       ]
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']

@@ -51,7 +51,7 @@ Invoke-Step 'Vulnerable packages' {
     $output = dotnet list $solution package --vulnerable --include-transitive 2>&1 | Out-String
     Write-Host $output
     # Vulnerable packages are listed as lines starting with '>' in every locale.
-    if ($output -match '(?im)^\s*>\s') { $global:LASTEXITCODE = 1 } else { $global:LASTEXITCODE = 0 }
+    if ($LASTEXITCODE -ne 0 -or $output -match '(?im)^\s*>\s') { $global:LASTEXITCODE = 1 }
 }
 
 Invoke-Step 'Tests and coverage' {
