@@ -209,6 +209,29 @@ public class OpenMeteoClientTests
     }
 
     [Fact]
+    public async Task GetForecast_TimeoutWhileReadingBody_ThrowsUnavailable()
+    {
+        var handler = new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StreamContent(new SlowForecastStream()),
+        }));
+        var (client, _, _) = Create(handler, TimeSpan.FromMilliseconds(100));
+
+        var ex = await Assert.ThrowsAsync<WeatherUnavailableException>(() =>
+            client.GetForecastAsync(1m, 1m, 3, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(3)));
+        Assert.Contains("did not answer in time", ex.Message);
+    }
+
+    private sealed class SlowForecastStream : MemoryStream
+    {
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
+            return 0;
+        }
+    }
+
+    [Fact]
     public async Task GetForecast_NetworkError_ThrowsUnavailable()
     {
         var handler = new StubHandler((_, _) => throw new HttpRequestException("connection refused"));
