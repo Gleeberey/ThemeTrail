@@ -52,25 +52,13 @@ public sealed class OpenMeteoClient(HttpClient http, ILogger<OpenMeteoClient> lo
         decimal latitude, decimal longitude, int hours, CancellationToken cancellationToken)
     {
         var uri = BuildRequestUri(latitude, longitude, hours);
-        HttpResponseMessage response;
+        // HttpClient.Timeout stops at the headers with ResponseHeadersRead.
+        using var requestTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        requestTimeout.CancelAfter(http.Timeout);
+
         try
         {
-            response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-        }
-        catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
-        {
-            logger.LogWarning("Weather provider {Provider} timed out after {TimeoutSeconds} s",
-                ProviderName, http.Timeout.TotalSeconds);
-            throw new WeatherUnavailableException("The weather provider did not answer in time.", ex);
-        }
-        catch (HttpRequestException ex)
-        {
-            logger.LogWarning(ex, "Weather provider {Provider} is unreachable", ProviderName);
-            throw new WeatherUnavailableException("The weather provider is unreachable.", ex);
-        }
-
-        using (response)
-        {
+            using var response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, requestTimeout.Token);
             if (!response.IsSuccessStatusCode)
             {
                 logger.LogWarning("Weather provider {Provider} answered {StatusCode}",
@@ -80,17 +68,25 @@ public sealed class OpenMeteoClient(HttpClient http, ILogger<OpenMeteoClient> lo
                     : $"The weather provider answered {(int)response.StatusCode}.");
             }
 
-            try
-            {
-                await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-                using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
-                return Parse(document.RootElement);
-            }
-            catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
-            {
-                logger.LogWarning(ex, "Weather provider {Provider} returned an invalid payload", ProviderName);
-                throw new WeatherUnavailableException("The weather provider returned an invalid payload.", ex);
-            }
+            await using var stream = await response.Content.ReadAsStreamAsync(requestTimeout.Token);
+            using var document = await JsonDocument.ParseAsync(stream, cancellationToken: requestTimeout.Token);
+            return Parse(document.RootElement);
+        }
+        catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogWarning("Weather provider {Provider} timed out after {TimeoutSeconds} s",
+                ProviderName, http.Timeout.TotalSeconds);
+            throw new WeatherUnavailableException("The weather provider did not answer in time.", ex);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException)
+        {
+            logger.LogWarning(ex, "Weather provider {Provider} is unreachable", ProviderName);
+            throw new WeatherUnavailableException("The weather provider is unreachable.", ex);
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            logger.LogWarning(ex, "Weather provider {Provider} returned an invalid payload", ProviderName);
+            throw new WeatherUnavailableException("The weather provider returned an invalid payload.", ex);
         }
     }
 

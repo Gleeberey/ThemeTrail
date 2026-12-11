@@ -10,13 +10,13 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 
 | Area | Status |
 | --- | --- |
-| Catalogue | 30 European cities, 85 thematic routes, 418 curated places, 238.5 km of precomputed walking paths |
+| Catalogue | 30 European cities, 85 thematic routes, 418 curated places, 235.0 km of precomputed walking paths |
 | Weather | Current conditions and hourly forecast per city from Open-Meteo, cached in Redis for 15 minutes |
 | Frontend | React SPA connected to the real REST API (the mock API is opt-in for development and tests only) |
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 556 backend tests (unit + Testcontainers integration), 122 Vitest tests, 21 Playwright tests, Postman suite, k6 load test |
+| Automated tests | 557 backend tests (unit + Testcontainers integration), 122 Vitest tests, 21 Playwright tests, Postman suite, k6 load test |
 | Code coverage | Backend: 94.2 % lines, 87.8 % branches · Frontend: 96.1 % lines, 89.8 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
 | Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
@@ -244,9 +244,9 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 
 ## Software Testing
 
-| Suite | Tool | Location | Last result (Dec 9, 2026) |
+| Suite | Tool | Location | Last result |
 | --- | --- | --- | --- |
-| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 189 passed |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 190 passed |
 | API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 143 passed |
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
 | Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 169 passed |
