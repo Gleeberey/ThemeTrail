@@ -127,7 +127,12 @@ test.describe('ThemeTrail route map (mock API)', () => {
     await expect(map.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible()
     // OSM blocks tile requests without a Referer; the production site sends
     // Referrer-Policy: no-referrer, so tiles must override it.
-    await expect(map.locator('img.leaflet-tile').first()).toHaveAttribute(
+    const tile = map.locator('img.leaflet-tile').first()
+    await expect(tile).toHaveAttribute(
+      'src',
+      /^https:\/\/tile\.openstreetmap\.org\/\d+\/\d+\/\d+\.png$/,
+    )
+    await expect(tile).toHaveAttribute(
       'referrerpolicy',
       'strict-origin-when-cross-origin',
     )

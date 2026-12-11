@@ -15,7 +15,7 @@ import './RouteMap.css'
 import { getBounds, truncateText } from '../utils/routeMap'
 import ImageAttribution from './ImageAttribution'
 
-const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
