@@ -179,6 +179,8 @@ jobs:
           ENRICHMENT_IMAGE: ${{ steps.meta.outputs.enrichment }}:${{ steps.meta.outputs.tag }}
         run: |
           export POSTGRES_PASSWORD=$(openssl rand -hex 16) APP_DB_PASSWORD=$(openssl rand -hex 16) IMPORTER_DB_PASSWORD=$(openssl rand -hex 16) RABBITMQ_PASSWORD=$(openssl rand -hex 16) ADMIN_API_KEY=$(openssl rand -hex 24) HTTP_PORT=8088 HTTPS_PORT=8443
+          # Bound external forecast latency within the Newman smoke-test budget.
+          export WEATHER_TIMEOUT_SECONDS=1
           docker compose up -d --no-build --wait --wait-timeout 300
           curl -fsS http://localhost:8088/health/ready
           # The importer must have loaded every city of the committed catalogue.

@@ -70,6 +70,7 @@ services:
     environment:
       ConnectionStrings__ThemeTrailDatabase: 'Host=db;Port=5432;Database=themetrail;Username=themetrail_app;Password=${APP_DB_PASSWORD}'
       AllowedHosts: ${ALLOWED_HOSTS:-*}
+      Weather__TimeoutSeconds: ${WEATHER_TIMEOUT_SECONDS:-5}
       # Read-through catalogue cache; the API falls back to PostgreSQL if Redis is down.
       Redis__ConnectionString: 'redis:6379,abortConnect=false'
       RabbitMq__Host: rabbitmq
