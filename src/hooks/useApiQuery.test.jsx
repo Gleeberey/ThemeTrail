@@ -56,13 +56,13 @@ describe('useApiQuery', () => {
     expect(signals[0].aborted).toBe(true)
     expect(signals[1].aborted).toBe(false)
 
-    // The stale response arrives late and must not be shown.
-    await act(async () => resolvers[0]('stale'))
-    expect(result.current.isLoading).toBe(true)
-    expect(result.current.data).toBeNull()
-
     await act(async () => resolvers[1]('fresh'))
     expect(result.current.data).toBe('fresh')
+
+    // A fetcher can resolve after cancellation, even after the new data arrived.
+    await act(async () => resolvers[0]('stale'))
+    expect(result.current.data).toBe('fresh')
+    expect(result.current.isLoading).toBe(false)
   })
 
   it('aborts the request on unmount without reporting an error', async () => {

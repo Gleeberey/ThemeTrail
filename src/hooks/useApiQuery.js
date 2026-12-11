@@ -27,7 +27,11 @@ export function useApiQuery(key, fetcher) {
     const controller = new AbortController()
 
     run(controller.signal).then(
-      (data) => setResult({ requestKey, data, error: null }),
+      (data) => {
+        if (!controller.signal.aborted) {
+          setResult({ requestKey, data, error: null })
+        }
+      },
       (error) => {
         if (!isAbortError(error) && !controller.signal.aborted) {
           setResult({ requestKey, data: null, error })
