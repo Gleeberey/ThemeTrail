@@ -12,13 +12,14 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 | --- | --- |
 | Catalogue | 30 European cities, 85 thematic routes, 418 curated places, 235.0 km of precomputed walking paths |
 | Weather | Current conditions and hourly forecast per city from Open-Meteo, cached in Redis for 15 minutes |
+| Languages | Interface and catalogue in 8 languages: Russian (original), English, Lithuanian, Polish, German, Italian, French, Spanish |
 | Travel modes | Walking, cycling and driving directions on demand (FOSSGIS OSRM foot, bike and car profiles), cached in Redis for 24 hours |
 | Frontend | React SPA connected to the real REST API (the mock API is opt-in for development and tests only) |
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 646 backend tests (unit + Testcontainers integration), 136 Vitest tests, 22 Playwright tests, Postman suite, k6 load test |
-| Code coverage | Backend: 94.5 % lines, 88.4 % branches · Frontend: 96.1 % lines, 90.4 % branches (CI gate: 80 %) |
+| Automated tests | 706 backend tests (unit + Testcontainers integration), 179 Vitest tests, 22 Playwright tests, Postman suite, k6 load test |
+| Code coverage | Backend: 95.6 % lines, 89.7 % branches · Frontend: 96.3 % lines, 88.0 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
 | Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
 
@@ -32,6 +33,9 @@ Figures were measured on December 14, 2026 (see [Software Testing](#software-tes
   walking hint, in the city's own time zone.
 - Interactive map (Leaflet + OpenStreetMap) with numbered markers in visiting order, popups, list ↔ map
   synchronisation and real walking paths.
+- Language switch in the header (8 languages). The choice is remembered, and the first visit follows the browser
+  language. Interface texts, numbers, distances, durations and times are localised. Catalogue content (themes,
+  cities, routes, place names and descriptions) is served by the API in the chosen language.
 - Travel mode switch on the route page (walking, cycling, driving): the route, distance, time and the leg
   to the next stop are recomputed for the chosen mode; places that a bike or car cannot reach are marked
   "finish on foot". The mode is kept in the URL (`?mode=driving`).
@@ -96,11 +100,12 @@ idempotent: a second run changes nothing, and adding a city does not touch the e
 
 PostgreSQL 17 schema in third normal form: `cities` (with a city profile: description, coordinates, photo
 and its attribution, added by migration 005), `themes`, `routes`, `places` (including image licence and source
-columns), `route_places`, and `processed_message` for idempotent message handling. The database has primary and foreign
+columns), `route_places`, `processed_message` for idempotent message handling, and the translation tables
+`city_translations`, `theme_translations`, `route_translations` and `place_translations` (migration 006). The database has primary and foreign
 keys, UNIQUE and CHECK constraints, indexes, integrity triggers, views and an administrative procedure.
 
 Two least-privilege roles are used: `themetrail_app` for the API (read access) and `themetrail_importer` for
-imports (no DELETE and no DDL). The initial scripts are in [`database/`](database). Versioned migrations with
+imports (no DDL; DELETE only on the translation tables). The initial scripts are in [`database/`](database). Versioned migrations with
 their own SQL tests are in [`database/migrations/`](database/migrations).
 
 Details: [database documentation](docs/database.md).
@@ -120,6 +125,9 @@ Layered ASP.NET Core API (controllers → services → EF Core) in [`backend/The
 | `GET /api/routes/{id}/directions?mode=` | Route through the stops for `walking` (default), `cycling` or `driving` (FOSSGIS OSRM, cached) |
 | `POST /api/admin/catalog/{cityId}/refresh` | Asynchronous catalogue refresh (requires `X-Admin-Key`, rate-limited) |
 | `GET /health/live`, `GET /health/ready` | Liveness and readiness |
+
+Every catalogue endpoint accepts `?lang=` (`ru` by default, or `en`, `lt`, `pl`, `de`, `it`, `fr`, `es`); other
+values return 400. See [Multilingual Support](#multilingual-support).
 
 Cross-cutting concerns:
 
@@ -142,6 +150,36 @@ React SPA in [`src/`](src) with the pages `/`, `/routes`, `/routes/:routeId` and
 - Mock Service Worker is loaded only when `VITE_USE_MOCK_API=true`. Production builds do not include it.
 
 Details: [frontend documentation](docs/frontend.md).
+
+## Multilingual Support
+
+- **Interface:** react-i18next with one file per language in [`src/i18n/locales/`](src/i18n/locales). A test checks
+  that every language has the same keys, no empty texts and the same placeholders. Plural forms follow each
+  language's rules (for example Russian, Lithuanian and Polish "few"/"many").
+- **Content:** Russian stays in the main tables and is the fallback for every text. Translations live in
+  separate tables, one row per entity and language. Each text records its source:
+  - `wikidata`: names of cities and places are Wikidata labels (CC0), fetched by `ThemeTrail.DataImporter labels`.
+  - `ai-assisted`: themes, city descriptions, routes and place descriptions were translated from the Russian
+    originals with the help of an AI tool. They are not yet proofread by native speakers.
+  - `curated`: reserved for texts written or checked by a person.
+- **Fallbacks:** a text without a translation is served in Russian, and the API marks it with
+  `contentLocale: "ru"`. The site then shows a note and sets `lang="ru"` on it for screen readers. A place
+  without a name in the requested language uses its English Wikidata label, and only then the Russian name.
+- **Import:** translation files are in [`data/translations/`](data/translations), and the labels are in
+  `data/enriched/labels.json`. `validate` checks them against the catalogue and prints completeness per
+  language. `import` upserts them in one transaction and removes translations that disappeared; a second run
+  changes nothing.
+- **Cache:** every cached catalogue entry is stored per language.
+
+| Language | Themes | Routes | Place descriptions | Place names (Wikidata) |
+| --- | --- | --- | --- | --- |
+| en | 3/3 | 85/85 | 418/418 | 417/418 |
+| de | 3/3 | 85/85 | 418/418 | 385/418 |
+| fr | 3/3 | 85/85 | 418/418 | 381/418 |
+| it | 3/3 | 85/85 | 418/418 | 349/418 |
+| es | 3/3 | 85/85 | 418/418 | 349/418 |
+| pl | 3/3 | 85/85 | 418/418 | 327/418 |
+| lt | 3/3 | 85/85 | 418/418 | 121/418 |
 
 ## Interactive Maps
 
@@ -264,12 +302,12 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 
 | Suite | Tool | Location | Last result |
 | --- | --- | --- | --- |
-| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 265 passed |
-| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 157 passed |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 293 passed |
+| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 170 passed |
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
-| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 169 passed |
+| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 188 passed |
 | SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
-| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 136 passed |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 179 passed |
 | End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 16 desktop + 6 mobile/tablet passed |
 | API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 24 requests, 107 assertions passed |
 | Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis (Dec 7, ten-city catalogue) |
@@ -292,8 +330,8 @@ Docker must be running for the backend integration tests (Testcontainers).
 
 | Component | Lines | Branches | Tool |
 | --- | --- | --- | --- |
-| Backend (all projects, merged) | 94.5 % | 88.4 % | Coverlet + ReportGenerator |
-| Frontend | 96.1 % | 90.4 % | Vitest (v8) |
+| Backend (all projects, merged) | 95.6 % | 89.7 % | Coverlet + ReportGenerator |
+| Frontend | 96.3 % | 88.0 % | Vitest (v8) |
 
 CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
 `backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
@@ -348,7 +386,10 @@ To develop the frontend without a backend, set `VITE_USE_MOCK_API=true`.
 - **Weather:** the forecast depends on the free Open-Meteo service; when it is unavailable the widget says so.
 - **Directions:** cycling and driving routes depend on the free FOSSGIS OSRM servers (light use only, one
   request per second). Durations do not include traffic. The "finish on foot" distance is a straight line.
-- **Interface language:** Russian only.
+- **Translations:** catalogue translations are AI-assisted and not yet proofread by native speakers. Place names
+  missing in Wikidata are shown in English (or Russian); some Wikidata labels start with a lower-case letter. The
+  catalogue refresh through the enrichment service updates Russian content only; translations are updated by
+  the importer.
 - **Microservices:** two services only (API and enrichment); there is no dedicated API gateway.
 - **Static analysis:** CodeQL is used instead of SonarQube.
 - **Alerts:** notifications are not connected to a channel yet.
