@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import '../App.css'
 
 import Header from '../components/Header'
@@ -11,8 +11,9 @@ import LoadingState from '../components/LoadingState'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getRoutes, getThemes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
-import DescriptionText from '../components/DescriptionText'
-import { pluralizePlaces } from '../utils/cityNames'
+import FavoriteButton from '../components/FavoriteButton'
+import RouteCard from '../components/RouteCard'
+import { useFavoritesStore } from '../store/favoritesStore'
 
 const SEARCH_DEBOUNCE_MS = 300
 const SORT_VALUES = ['id', 'title', 'title-desc']
@@ -28,6 +29,8 @@ function RoutesPage() {
   const themeId = searchParams.get('theme') ?? ''
   const sortParam = searchParams.get('sort')
   const sortOrder = SORT_VALUES.includes(sortParam) ? sortParam : 'id'
+  const onlyFavorites = searchParams.get('favorites') === '1'
+  const favoriteIds = useFavoritesStore((state) => state.routeIds)
 
   // The input updates immediately; the URL (and the request) follows later.
   const [searchInput, setSearchInput] = useState(urlSearch)
@@ -82,7 +85,9 @@ function RoutesPage() {
         ),
   )
 
-  const routes = routesQuery.data
+  const routes = onlyFavorites
+    ? routesQuery.data?.filter((route) => favoriteIds.includes(route.id))
+    : routesQuery.data
   const hasFilters = Boolean(urlSearch || themeId)
   const isLoading =
     routesQuery.isLoading ||
@@ -114,6 +119,10 @@ function RoutesPage() {
             themes={themesQuery.data ?? []}
             themeId={themeId}
             onThemeChange={(value) => updateParams({ theme: value })}
+            onlyFavorites={onlyFavorites}
+            onFavoritesChange={(value) =>
+              updateParams({ favorites: value ? '1' : '' })
+            }
           />
 
           {isLoading && <LoadingState>{t('routes.loading')}</LoadingState>}
@@ -137,7 +146,11 @@ function RoutesPage() {
 
           {!isLoading && !routesQuery.error && routes?.length === 0 && (
             <div className="empty-state" role="status">
-              {hasFilters ? t('routes.noMatch') : t('routes.empty')}
+              {onlyFavorites && !hasFilters
+                ? t('routes.noFavorites')
+                : hasFilters
+                  ? t('routes.noMatch')
+                  : t('routes.empty')}
             </div>
           )}
 
@@ -147,22 +160,13 @@ function RoutesPage() {
               aria-label={t('routes.listLabel')}
             >
               {routes.map((route) => (
-                <li key={route.id}>
-                  <Link to={`/routes/${route.id}`} className="theme-card">
-                    <div className="theme-content">
-                      <h2 className="route-card-title">{route.title}</h2>
-
-                      <DescriptionText item={route} text={route.description} />
-
-                      <div className="theme-status">
-                        {pluralizePlaces(t, route.places.length)}
-                        {route.durationMinutes
-                          ? ` · ${t('units.minutes', { value: route.durationMinutes })}`
-                          : ''}
-                      </div>
-                    </div>
-                  </Link>
-                </li>
+                <RouteCard
+                  key={route.id}
+                  route={route}
+                  action={
+                    <FavoriteButton routeId={route.id} title={route.title} />
+                  }
+                />
               ))}
             </ul>
           )}

@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Nawigacja główna",
     "routes": "Trasy",
-    "themes": "Trasy tematyczne"
+    "themes": "Trasy tematyczne",
+    "favorites": "Ulubione"
   },
   "city": {
     "label": "Miasto",
@@ -126,7 +127,9 @@
     "notFound": "Nie znaleziono tras.",
     "noMatch": "Nie znaleziono tras pasujących do zapytania.",
     "empty": "Nie znaleziono jeszcze żadnych tras.",
-    "listLabel": "Trasy"
+    "listLabel": "Trasy",
+    "onlyFavorites": "Tylko ulubione",
+    "noFavorites": "W tym mieście nie masz jeszcze ulubionych tras."
   },
   "route": {
     "label": "TRASA TEMATYCZNA",
@@ -243,5 +246,31 @@
     "nearestCity": "Najbliższe miasto",
     "nearestCityResult": "Najbliższe miasto: {{city}}",
     "nearestCityFar": "Najbliższe miasto w katalogu to {{city}} ({{distance}} od Ciebie)"
+  },
+  "favorites": {
+    "label": "ZAPISANE NA TYM URZĄDZENIU",
+    "title": "Ulubione",
+    "count_one": "{{count}} ulubiona trasa",
+    "count_few": "{{count}} ulubione trasy",
+    "count_many": "{{count}} ulubionych tras",
+    "count_other": "{{count}} ulubionej trasy",
+    "clearAll": "Wyczyść wszystko",
+    "clearConfirm_one": "Usunąć {{count}} trasę z ulubionych?",
+    "clearConfirm_few": "Usunąć {{count}} trasy z ulubionych?",
+    "clearConfirm_many": "Usunąć {{count}} tras z ulubionych?",
+    "clearConfirm_other": "Usunąć {{count}} trasy z ulubionych?",
+    "clearYes": "Tak, wyczyść",
+    "clearNo": "Anuluj",
+    "cleared": "Wyczyszczono ulubione",
+    "empty": "Nie masz jeszcze ulubionych tras. Kliknij serce przy trasie, aby ją tu zapisać.",
+    "browse": "Przeglądaj trasy",
+    "listLabel": "Ulubione trasy",
+    "add": "Dodaj „{{title}}” do ulubionych",
+    "remove": "Usuń „{{title}}” z ulubionych",
+    "added": "Dodano „{{title}}” do ulubionych",
+    "removed": "Usunięto „{{title}}” z ulubionych",
+    "unavailable": "Ta trasa nie jest już dostępna",
+    "removeUnavailable": "Usuń z ulubionych",
+    "removedUnavailable": "Niedostępną trasę usunięto z ulubionych"
   }
 }

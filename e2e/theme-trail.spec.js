@@ -280,3 +280,41 @@ test.describe('Home page follows the city selected in the header (mock API)', ()
     await expect(first).toContainText('Рига')
   })
 })
+
+test.describe('ThemeTrail favorites (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('a favorite route persists after reload and can be removed', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await page
+      .getByRole('button', {
+        name: /Добавить «Исторический Вильнюс» в избранное/,
+      })
+      .click()
+
+    await page
+      .getByRole('link', { name: /Избранное/ })
+      .first()
+      .click()
+    await expect(page).toHaveURL(/\/favorites$/)
+
+    const list = page.getByRole('list', { name: 'Избранные маршруты' })
+    await expect(list).toContainText('Исторический Вильнюс')
+
+    await page.reload()
+    await expect(list).toContainText('Исторический Вильнюс')
+
+    await page
+      .getByRole('button', {
+        name: /Убрать «Исторический Вильнюс» из избранного/,
+      })
+      .click()
+    await expect(page.getByText(/В избранном пока ничего нет/)).toBeVisible()
+  })
+})

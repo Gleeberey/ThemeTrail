@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Main navigation",
     "routes": "Routes",
-    "themes": "Themed routes"
+    "themes": "Themed routes",
+    "favorites": "Favorites"
   },
   "city": {
     "label": "City",
@@ -126,7 +127,9 @@
     "notFound": "Routes not found.",
     "noMatch": "No routes match your search.",
     "empty": "No routes found yet.",
-    "listLabel": "Routes"
+    "listLabel": "Routes",
+    "onlyFavorites": "Only favorites",
+    "noFavorites": "None of the routes in this city are in your favorites yet."
   },
   "route": {
     "label": "THEMED ROUTE",
@@ -243,5 +246,31 @@
     "nearestCity": "Nearest city",
     "nearestCityResult": "Nearest city: {{city}}",
     "nearestCityFar": "The nearest city in the catalogue is {{city}} ({{distance}} away)"
+  },
+  "favorites": {
+    "label": "SAVED ON THIS DEVICE",
+    "title": "Favorites",
+    "count_one": "{{count}} favorite route",
+    "count_few": "{{count}} favorite routes",
+    "count_many": "{{count}} favorite routes",
+    "count_other": "{{count}} favorite routes",
+    "clearAll": "Clear all",
+    "clearConfirm_one": "Remove {{count}} route from favorites?",
+    "clearConfirm_few": "Remove all {{count}} routes from favorites?",
+    "clearConfirm_many": "Remove all {{count}} routes from favorites?",
+    "clearConfirm_other": "Remove all {{count}} routes from favorites?",
+    "clearYes": "Yes, clear all",
+    "clearNo": "Cancel",
+    "cleared": "Favorites cleared",
+    "empty": "You have no favorite routes yet. Tap the heart on a route to save it here.",
+    "browse": "Browse routes",
+    "listLabel": "Favorite routes",
+    "add": "Add “{{title}}” to favorites",
+    "remove": "Remove “{{title}}” from favorites",
+    "added": "“{{title}}” added to favorites",
+    "removed": "“{{title}}” removed from favorites",
+    "unavailable": "This route is no longer available",
+    "removeUnavailable": "Remove from favorites",
+    "removedUnavailable": "Unavailable route removed from favorites"
   }
 }

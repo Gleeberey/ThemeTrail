@@ -6,6 +6,7 @@ import DescriptionText from '../components/DescriptionText'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RoutePlaceItem from '../components/RoutePlaceItem'
+import FavoriteButton from '../components/FavoriteButton'
 import GeolocationMessage from '../components/GeolocationMessage'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
@@ -207,7 +208,11 @@ function RoutePage() {
                 <div>
                   <span className="route-label">{t('route.label')}</span>
 
-                  <h1>{route.title}</h1>
+                  <div className="route-title-row">
+                    <h1>{route.title}</h1>
+
+                    <FavoriteButton routeId={route.id} title={route.title} />
+                  </div>
 
                   <DescriptionText item={route} text={route.description} />
 

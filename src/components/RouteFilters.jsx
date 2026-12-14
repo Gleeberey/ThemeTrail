@@ -8,6 +8,8 @@ function RouteFilters({
   themes = [],
   themeId = '',
   onThemeChange,
+  onlyFavorites,
+  onFavoritesChange,
 }) {
   const { t } = useTranslation()
 
@@ -58,6 +60,18 @@ function RouteFilters({
           <option value="title-desc">{t('routes.sortTitleDesc')}</option>
         </select>
       </div>
+
+      {onFavoritesChange && (
+        <label className="route-filter-check">
+          <input
+            type="checkbox"
+            checked={Boolean(onlyFavorites)}
+            onChange={(event) => onFavoritesChange(event.target.checked)}
+          />
+
+          {t('routes.onlyFavorites')}
+        </label>
+      )}
     </div>
   )
 }

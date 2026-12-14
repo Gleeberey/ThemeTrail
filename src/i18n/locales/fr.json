@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Navigation principale",
     "routes": "Itinéraires",
-    "themes": "Itinéraires thématiques"
+    "themes": "Itinéraires thématiques",
+    "favorites": "Favoris"
   },
   "city": {
     "label": "Ville",
@@ -126,7 +127,9 @@
     "notFound": "Itinéraires introuvables.",
     "noMatch": "Aucun itinéraire ne correspond à votre recherche.",
     "empty": "Aucun itinéraire trouvé pour le moment.",
-    "listLabel": "Itinéraires"
+    "listLabel": "Itinéraires",
+    "onlyFavorites": "Favoris uniquement",
+    "noFavorites": "Vous n’avez pas encore d’itinéraires favoris dans cette ville."
   },
   "route": {
     "label": "ITINÉRAIRE THÉMATIQUE",
@@ -243,5 +246,31 @@
     "nearestCity": "Ville la plus proche",
     "nearestCityResult": "Ville la plus proche : {{city}}",
     "nearestCityFar": "La ville la plus proche dans le catalogue est {{city}} (à {{distance}})"
+  },
+  "favorites": {
+    "label": "ENREGISTRÉ SUR CET APPAREIL",
+    "title": "Favoris",
+    "count_one": "{{count}} itinéraire favori",
+    "count_few": "{{count}} itinéraires favoris",
+    "count_many": "{{count}} itinéraires favoris",
+    "count_other": "{{count}} itinéraires favoris",
+    "clearAll": "Tout effacer",
+    "clearConfirm_one": "Retirer {{count}} itinéraire des favoris ?",
+    "clearConfirm_few": "Retirer les {{count}} itinéraires des favoris ?",
+    "clearConfirm_many": "Retirer les {{count}} itinéraires des favoris ?",
+    "clearConfirm_other": "Retirer les {{count}} itinéraires des favoris ?",
+    "clearYes": "Oui, tout effacer",
+    "clearNo": "Annuler",
+    "cleared": "Favoris effacés",
+    "empty": "Vous n’avez pas encore de favoris. Appuyez sur le cœur d’un itinéraire pour l’enregistrer ici.",
+    "browse": "Parcourir les itinéraires",
+    "listLabel": "Itinéraires favoris",
+    "add": "Ajouter « {{title}} » aux favoris",
+    "remove": "Retirer « {{title}} » des favoris",
+    "added": "« {{title}} » ajouté aux favoris",
+    "removed": "« {{title}} » retiré des favoris",
+    "unavailable": "Cet itinéraire n’est plus disponible",
+    "removeUnavailable": "Retirer des favoris",
+    "removedUnavailable": "Itinéraire indisponible retiré des favoris"
   }
 }

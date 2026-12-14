@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Hauptnavigation",
     "routes": "Routen",
-    "themes": "Themenrouten"
+    "themes": "Themenrouten",
+    "favorites": "Favoriten"
   },
   "city": {
     "label": "Stadt",
@@ -126,7 +127,9 @@
     "notFound": "Keine Routen gefunden.",
     "noMatch": "Zu Ihrer Suche wurden keine Routen gefunden.",
     "empty": "Noch keine Routen gefunden.",
-    "listLabel": "Routen"
+    "listLabel": "Routen",
+    "onlyFavorites": "Nur Favoriten",
+    "noFavorites": "In dieser Stadt gibt es noch keine favorisierten Routen."
   },
   "route": {
     "label": "THEMENROUTE",
@@ -243,5 +246,31 @@
     "nearestCity": "Nächste Stadt",
     "nearestCityResult": "Nächste Stadt: {{city}}",
     "nearestCityFar": "Die nächste Stadt im Katalog ist {{city}} ({{distance}} entfernt)"
+  },
+  "favorites": {
+    "label": "AUF DIESEM GERÄT GESPEICHERT",
+    "title": "Favoriten",
+    "count_one": "{{count}} favorisierte Route",
+    "count_few": "{{count}} favorisierte Routen",
+    "count_many": "{{count}} favorisierte Routen",
+    "count_other": "{{count}} favorisierte Routen",
+    "clearAll": "Alle entfernen",
+    "clearConfirm_one": "{{count}} Route aus den Favoriten entfernen?",
+    "clearConfirm_few": "Alle {{count}} Routen aus den Favoriten entfernen?",
+    "clearConfirm_many": "Alle {{count}} Routen aus den Favoriten entfernen?",
+    "clearConfirm_other": "Alle {{count}} Routen aus den Favoriten entfernen?",
+    "clearYes": "Ja, alle entfernen",
+    "clearNo": "Abbrechen",
+    "cleared": "Favoriten geleert",
+    "empty": "Du hast noch keine Favoriten. Tippe bei einer Route auf das Herz, um sie hier zu speichern.",
+    "browse": "Routen ansehen",
+    "listLabel": "Favorisierte Routen",
+    "add": "„{{title}}“ zu Favoriten hinzufügen",
+    "remove": "„{{title}}“ aus Favoriten entfernen",
+    "added": "„{{title}}“ zu Favoriten hinzugefügt",
+    "removed": "„{{title}}“ aus Favoriten entfernt",
+    "unavailable": "Diese Route ist nicht mehr verfügbar",
+    "removeUnavailable": "Aus Favoriten entfernen",
+    "removedUnavailable": "Nicht verfügbare Route aus Favoriten entfernt"
   }
 }
