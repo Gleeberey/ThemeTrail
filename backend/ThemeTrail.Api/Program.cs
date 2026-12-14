@@ -1,3 +1,4 @@
+using ThemeTrail.Api.Routing;
 using ThemeTrail.Api.Weather;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
@@ -40,6 +41,9 @@ builder.Services.AddScoped<IRecommendationService, RecommendationService>();
 
 // Weather of the selected city (Open-Meteo, cached in Redis when it is configured).
 builder.Services.AddWeather(builder.Configuration);
+
+// Directions for walking, cycling and driving (FOSSGIS OSRM, throttled, cached in Redis when it is configured).
+builder.Services.AddTravelRouting(builder.Configuration);
 
 // RabbitMQ publisher/consumer (only when RabbitMq:Host is set) and the protected admin endpoint.
 builder.Services.AddCatalogMessaging(builder.Configuration);
