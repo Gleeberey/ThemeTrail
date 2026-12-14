@@ -226,5 +226,22 @@
     "title": "Informazioni su ThemeTrail",
     "text": "ThemeTrail è un'applicazione web per percorsi a piedi tematici. Aiuta i viaggiatori a scoprire una città attraverso percorsi strutturati in base ai loro interessi.",
     "back": "Torna a ThemeTrail"
+  },
+  "geo": {
+    "showMyLocation": "Mostra la mia posizione",
+    "hideMyLocation": "Nascondi la mia posizione",
+    "locating": "Rilevamento della posizione…",
+    "privacy": "La tua posizione viene usata solo in questo browser e non viene inviata da nessuna parte.",
+    "userLocation": "La tua posizione",
+    "denied": "L'accesso alla posizione è bloccato. Consentilo per questo sito nelle impostazioni del browser (di solito l'icona accanto alla barra degli indirizzi) e riprova.",
+    "unavailable": "Impossibile determinare la tua posizione. Controlla che i servizi di localizzazione siano attivi e riprova.",
+    "timeout": "Il rilevamento della posizione ha richiesto troppo tempo. Riprova.",
+    "unsupported": "Il tuo browser non supporta la geolocalizzazione, oppure la pagina non è servita tramite una connessione sicura.",
+    "nearestStopBefore": "Tappa più vicina:",
+    "nearestStopAfter": ", ~{{distance}} in linea d'aria",
+    "farFromRoute": "Sei a {{distance}} da questo percorso",
+    "nearestCity": "Città più vicina",
+    "nearestCityResult": "Città più vicina: {{city}}",
+    "nearestCityFar": "La città più vicina nel catalogo è {{city}} (a {{distance}} da te)"
   }
 }

@@ -6,10 +6,12 @@ import DescriptionText from '../components/DescriptionText'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RoutePlaceItem from '../components/RoutePlaceItem'
+import GeolocationMessage from '../components/GeolocationMessage'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import TravelModeSwitch from '../components/TravelModeSwitch'
 import { useFormatters } from '../hooks/useFormatters'
+import { useGeolocation } from '../hooks/useGeolocation'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getDirections, getRoute } from '../services/routeService'
 import {
@@ -18,6 +20,7 @@ import {
   getMappablePlaces,
   orderPlaces,
 } from '../utils/routeMap'
+import { NEAR_ROUTE_METERS, nearestPlace } from '../utils/geo'
 import { normalizeTravelMode } from '../utils/travelModes'
 
 import WeatherWidget from '../components/WeatherWidget'
@@ -105,6 +108,7 @@ function RoutePage() {
 
   const [selectedId, setSelectedId] = useState(null)
   const itemRefs = useRef(new Map())
+  const geo = useGeolocation()
 
   const places = useMemo(() => orderPlaces(route?.places), [route])
   const mappablePlaces = useMemo(() => getMappablePlaces(places), [places])
@@ -147,6 +151,10 @@ function RoutePage() {
     () =>
       new Map((directions?.stops ?? []).map((stop) => [stop.placeId, stop])),
     [directions],
+  )
+  const nearest = useMemo(
+    () => nearestPlace(geo.position, mappablePlaces),
+    [geo.position, mappablePlaces],
   )
   const line = view.line
   const distance = formatDistance(view.distanceMeters)
@@ -219,6 +227,31 @@ function RoutePage() {
                   <div className="route-map-column">
                     {mappablePlaces.length > 0 ? (
                       <>
+                        <div className="locate-controls">
+                          {geo.status === 'located' ? (
+                            <button
+                              type="button"
+                              className="locate-button"
+                              onClick={geo.clear}
+                            >
+                              {t('geo.hideMyLocation')}
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="locate-button"
+                              onClick={geo.locate}
+                              disabled={geo.status === 'locating'}
+                            >
+                              {t('geo.showMyLocation')}
+                            </button>
+                          )}
+                          <span className="route-map-note locate-privacy">
+                            {t('geo.privacy')}
+                          </span>
+                        </div>
+                        <GeolocationMessage status={geo.status} />
+
                         <Suspense
                           fallback={
                             <LoadingState>{t('route.loadingMap')}</LoadingState>
@@ -228,10 +261,40 @@ function RoutePage() {
                             places={mappablePlaces}
                             line={line}
                             footLinks={footLinks}
+                            userPosition={geo.position}
                             selectedId={selectedId}
                             onSelect={handleMapSelect}
                           />
                         </Suspense>
+
+                        {nearest && (
+                          <p
+                            className="route-map-note locate-result"
+                            role="status"
+                          >
+                            {t('geo.nearestStopBefore')}{' '}
+                            <button
+                              type="button"
+                              className="link-button"
+                              onClick={() => setSelectedId(nearest.place.id)}
+                            >
+                              {nearest.place.name}
+                            </button>
+                            {t('geo.nearestStopAfter', {
+                              distance: formatDistance(
+                                Math.max(nearest.distance, 1),
+                              ),
+                            })}
+                          </p>
+                        )}
+
+                        {nearest && nearest.distance > NEAR_ROUTE_METERS && (
+                          <p className="route-map-note" role="status">
+                            {t('geo.farFromRoute', {
+                              distance: formatDistance(nearest.distance),
+                            })}
+                          </p>
+                        )}
 
                         <RouteModeNote
                           mode={mode}

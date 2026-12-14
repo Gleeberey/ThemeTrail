@@ -226,5 +226,22 @@
     "title": "About ThemeTrail",
     "text": "ThemeTrail is a web application for thematic walking routes. It helps travellers discover a city through structured routes based on their interests.",
     "back": "Back to ThemeTrail"
+  },
+  "geo": {
+    "showMyLocation": "Show my location",
+    "hideMyLocation": "Hide my location",
+    "locating": "Finding your location…",
+    "privacy": "Your location is used only in this browser and is not sent anywhere.",
+    "userLocation": "Your location",
+    "denied": "Location access is blocked. Allow it for this site in your browser settings (usually the icon next to the address bar), then try again.",
+    "unavailable": "Your location could not be determined. Check that location services are on and try again.",
+    "timeout": "Finding your location took too long. Please try again.",
+    "unsupported": "Your browser does not support location, or the page is not served over a secure connection.",
+    "nearestStopBefore": "Nearest stop:",
+    "nearestStopAfter": ", ~{{distance}} in a straight line",
+    "farFromRoute": "You are {{distance}} from this route",
+    "nearestCity": "Nearest city",
+    "nearestCityResult": "Nearest city: {{city}}",
+    "nearestCityFar": "The nearest city in the catalogue is {{city}} ({{distance}} away)"
   }
 }

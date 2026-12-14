@@ -226,5 +226,22 @@
     "title": "About ThemeTrail",
     "text": "ThemeTrail is a web application for thematic walking routes. It helps travellers discover a city through structured routes based on their interests.",
     "back": "Back to ThemeTrail"
+  },
+  "geo": {
+    "showMyLocation": "Показать моё местоположение",
+    "hideMyLocation": "Скрыть моё местоположение",
+    "locating": "Определяем местоположение…",
+    "privacy": "Ваше местоположение используется только в этом браузере и никуда не отправляется.",
+    "userLocation": "Ваше местоположение",
+    "denied": "Доступ к местоположению заблокирован. Разрешите его для этого сайта в настройках браузера (обычно значок рядом с адресной строкой) и попробуйте снова.",
+    "unavailable": "Не удалось определить местоположение. Проверьте, что геолокация включена, и попробуйте снова.",
+    "timeout": "Определение местоположения заняло слишком много времени. Попробуйте ещё раз.",
+    "unsupported": "Ваш браузер не поддерживает геолокацию, либо страница открыта не по защищённому соединению.",
+    "nearestStopBefore": "Ближайшая остановка:",
+    "nearestStopAfter": ", ~{{distance}} по прямой",
+    "farFromRoute": "Вы находитесь в {{distance}} от этого маршрута",
+    "nearestCity": "Ближайший город",
+    "nearestCityResult": "Ближайший город: {{city}}",
+    "nearestCityFar": "Ближайший город в каталоге — {{city}} ({{distance}} от вас)"
   }
 }

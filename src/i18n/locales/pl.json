@@ -226,5 +226,22 @@
     "title": "O ThemeTrail",
     "text": "ThemeTrail to aplikacja internetowa z tematycznymi trasami spacerowymi. Pomaga podróżnym poznać miasto dzięki uporządkowanym trasom dopasowanym do ich zainteresowań.",
     "back": "Wróć do ThemeTrail"
+  },
+  "geo": {
+    "showMyLocation": "Pokaż moją lokalizację",
+    "hideMyLocation": "Ukryj moją lokalizację",
+    "locating": "Ustalanie Twojej lokalizacji…",
+    "privacy": "Twoja lokalizacja jest używana tylko w tej przeglądarce i nie jest nigdzie wysyłana.",
+    "userLocation": "Twoja lokalizacja",
+    "denied": "Dostęp do lokalizacji jest zablokowany. Zezwól na niego dla tej witryny w ustawieniach przeglądarki (zwykle ikona obok paska adresu) i spróbuj ponownie.",
+    "unavailable": "Nie udało się ustalić Twojej lokalizacji. Sprawdź, czy usługi lokalizacji są włączone, i spróbuj ponownie.",
+    "timeout": "Ustalanie lokalizacji trwało zbyt długo. Spróbuj ponownie.",
+    "unsupported": "Twoja przeglądarka nie obsługuje lokalizacji lub strona nie jest udostępniana przez bezpieczne połączenie.",
+    "nearestStopBefore": "Najbliższy przystanek:",
+    "nearestStopAfter": ", ~{{distance}} w linii prostej",
+    "farFromRoute": "Jesteś {{distance}} od tej trasy",
+    "nearestCity": "Najbliższe miasto",
+    "nearestCityResult": "Najbliższe miasto: {{city}}",
+    "nearestCityFar": "Najbliższe miasto w katalogu to {{city}} ({{distance}} od Ciebie)"
   }
 }

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import L from 'leaflet'
 import { useTranslation } from 'react-i18next'
 import {
+  Circle,
   MapContainer,
   Marker,
   Polyline,
@@ -13,6 +14,7 @@ import {
 import 'leaflet/dist/leaflet.css'
 import './RouteMap.css'
 
+import { NEAR_ROUTE_METERS, nearestPlace } from '../utils/geo'
 import { getBounds, truncateText } from '../utils/routeMap'
 import DescriptionText from './DescriptionText'
 import ImageAttribution from './ImageAttribution'
@@ -27,6 +29,13 @@ function prefersReducedMotion() {
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
   )
 }
+
+const userIcon = L.divIcon({
+  className: 'user-marker',
+  html: '<span></span>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
 
 const iconCache = new Map()
 
@@ -53,6 +62,12 @@ function labelMarker(marker, place, t) {
       'aria-label',
       t('map.marker', { number: place.number, name: place.name }),
     )
+}
+
+function labelUser(marker, t) {
+  const element = marker?.getElement()
+  element?.setAttribute('role', 'img')
+  element?.setAttribute('aria-label', t('geo.userLocation'))
 }
 
 /** Fits the map to all stops and the drawn line whenever they change. */
@@ -129,10 +144,18 @@ function PlacePopup({ place }) {
  * @param {{ kind: string, positions: number[][] }} props.line
  * @param {{ placeId: number, positions: number[][], meters: number }[]} [props.footLinks]
  *   Straight "finish on foot" links from the network to a place.
+ * @param {{ lat: number, lon: number, accuracy: number } | null} [props.userPosition]
  * @param {number | null} props.selectedId
  * @param {(id: number | null) => void} props.onSelect
  */
-function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
+function RouteMap({
+  places,
+  line,
+  footLinks = [],
+  userPosition = null,
+  selectedId,
+  onSelect,
+}) {
   const { t } = useTranslation()
   const markerRefs = useRef(new Map())
   const selectedRef = useRef(selectedId)
@@ -154,13 +177,19 @@ function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
     }
   })
 
+  const userNearby = useMemo(() => {
+    const nearest = nearestPlace(userPosition, places)
+    return nearest !== null && nearest.distance <= NEAR_ROUTE_METERS
+  }, [userPosition, places])
+
   const boundsPositions = useMemo(
     () => [
       ...places.map((p) => [p.latitude, p.longitude]),
       ...(line.kind === 'path' ? line.positions : []),
       ...footLinks.flatMap((link) => link.positions),
+      ...(userNearby ? [[userPosition.lat, userPosition.lon]] : []),
     ],
-    [places, line, footLinks],
+    [places, line, footLinks, userNearby, userPosition],
   )
 
   return (
@@ -238,6 +267,34 @@ function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
             </Popup>
           </Marker>
         ))}
+
+        {userPosition && (
+          <>
+            {userPosition.accuracy > 0 && (
+              <Circle
+                center={[userPosition.lat, userPosition.lon]}
+                radius={userPosition.accuracy}
+                pathOptions={{
+                  color: '#1d4ed8',
+                  weight: 1,
+                  fillOpacity: 0.12,
+                }}
+                interactive={false}
+                className="user-accuracy"
+              />
+            )}
+            <Marker
+              position={[userPosition.lat, userPosition.lon]}
+              icon={userIcon}
+              title={t('geo.userLocation')}
+              keyboard={false}
+              zIndexOffset={1000}
+              eventHandlers={{
+                add: (event) => labelUser(event.target, t),
+              }}
+            />
+          </>
+        )}
 
         <SelectionSync
           places={places}
