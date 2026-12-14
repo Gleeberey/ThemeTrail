@@ -82,6 +82,37 @@ function mockDirections(route, mode) {
   }
 }
 
+// Every place of the catalogue with its city, like GET /api/places.
+const allPlaces = routes.flatMap((route) =>
+  route.places.map((place) => ({
+    ...place,
+    cityId: route.cityId,
+    cityName: route.cityName,
+  })),
+)
+
+function validateBuilderRequest(url) {
+  const mode = url.searchParams.get('mode') ?? 'walking'
+  const raw = url.searchParams.get('ids') ?? ''
+  const ids = raw
+    .split(',')
+    .map((part) => (/^\d+$/.test(part) ? Number(part) : NaN))
+  const errors = {}
+
+  if (!(mode in MODE_SPEED_KMH)) {
+    errors.mode = ['mode must be one of: walking, cycling, driving.']
+  }
+  if (ids.some((id) => !Number.isSafeInteger(id) || id < 1)) {
+    errors.ids = ['ids must be a comma-separated list of positive integers.']
+  } else if (ids.length < 2 || ids.length > 12) {
+    errors.ids = ['Between 2 and 12 places are required.']
+  } else if (new Set(ids).size !== ids.length) {
+    errors.ids = ['Places must not repeat.']
+  }
+
+  return { mode, ids, errors }
+}
+
 export const handlers = [
   http.get('*/api/cities', async () => {
     await delay(MOCK_DELAY)
@@ -176,6 +207,55 @@ export const handlers = [
   http.get('*/api/weather', async () => {
     await delay(MOCK_DELAY)
     return problem(503, 'Weather data are temporarily unavailable.')
+  }),
+
+  http.get('*/api/places', async ({ request }) => {
+    await delay(MOCK_DELAY)
+
+    const cityId = new URL(request.url).searchParams.get('cityId')
+    return HttpResponse.json(
+      allPlaces.filter((place) => !cityId || place.cityId === Number(cityId)),
+    )
+  }),
+
+  // Registered before /api/places/:id so "directions" is not an id.
+  http.get('*/api/places/directions', async ({ request }) => {
+    await delay(MOCK_DELAY)
+
+    const { mode, ids, errors } = validateBuilderRequest(new URL(request.url))
+    if (Object.keys(errors).length > 0) {
+      return problem(400, 'One or more validation errors occurred.', errors)
+    }
+
+    const stops = ids.map((id) => allPlaces.find((place) => place.id === id))
+    if (stops.some((place) => !place)) return problem(404, 'Place not found')
+    if (new Set(stops.map((place) => place.cityId)).size > 1) {
+      return problem(422, 'Places belong to different cities.')
+    }
+    if (stops.some((place) => place.latitude == null)) {
+      return problem(422, 'Some places have no coordinates.')
+    }
+
+    return HttpResponse.json({
+      ...mockDirections(
+        {
+          id: null,
+          places: stops.map((place, index) => ({
+            ...place,
+            visitOrder: index + 1,
+          })),
+        },
+        mode,
+      ),
+      routeId: null,
+    })
+  }),
+
+  http.get('*/api/places/:id', async ({ params }) => {
+    await delay(MOCK_DELAY)
+
+    const place = allPlaces.find((item) => String(item.id) === params.id)
+    return place ? HttpResponse.json(place) : problem(404, 'Place not found')
   }),
 
   http.get('*/api/routes/:id/directions', async ({ params, request }) => {

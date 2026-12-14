@@ -112,6 +112,41 @@ export function getDirections(id, mode, { signal } = {}) {
 }
 
 /**
+ * Route through places in the given order (custom route builder). Rejects
+ * with an ApiError: 400 invalid ids or mode, 404 unknown place or no route,
+ * 422 places of different cities or without coordinates, 503 provider down.
+ * @param {number[]} ids 2 to 12 distinct place ids, in visiting order.
+ * @param {'walking' | 'cycling' | 'driving'} mode
+ * @param {RequestOptions} [options]
+ */
+export function getPlacesDirections(ids, mode, { signal } = {}) {
+  return apiRequest(
+    `/api/places/directions${buildQuery({ ids: ids.join(','), mode })}`,
+    { signal },
+  )
+}
+
+/**
+ * Places of a city, in the interface language.
+ * @param {number} cityId
+ * @param {RequestOptions} [options]
+ * @returns {Promise<Array<Place & { cityId: number, cityName: string }>>}
+ */
+export function getPlaces(cityId, { signal } = {}) {
+  return apiRequest(`/api/places${buildQuery({ cityId })}`, { signal })
+}
+
+/**
+ * One place with its city. Rejects with an ApiError (404) when unknown.
+ * @param {number | string} id
+ * @param {RequestOptions} [options]
+ * @returns {Promise<Place & { cityId: number, cityName: string }>}
+ */
+export function getPlace(id, { signal } = {}) {
+  return apiRequest(`/api/places/${encodeURIComponent(id)}`, { signal })
+}
+
+/**
  * Current weather and hourly forecast of a city (data by Open-Meteo.com).
  * Rejects with an ApiError (status 503) when the provider is unavailable.
  * @param {number} cityId

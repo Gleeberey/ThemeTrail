@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage'
 import RoutesPage from './pages/RoutesPage'
 import RoutePage from './pages/RoutePage'
 import FavoritesPage from './pages/FavoritesPage'
+import BuilderPage from './pages/BuilderPage'
 import AboutPage from './pages/AboutPage'
 
 // Moves keyboard/screen-reader focus to the page content after navigation.
@@ -32,6 +33,7 @@ function App() {
       <Route path="/routes" element={<RoutesPage />} />
       <Route path="/routes/:routeId" element={<RoutePage />} />
       <Route path="/favorites" element={<FavoritesPage />} />
+      <Route path="/builder" element={<BuilderPage />} />
       <Route path="/about" element={<AboutPage />} />
     </Routes>
   )

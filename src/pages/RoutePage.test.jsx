@@ -537,4 +537,35 @@ describe('RoutePage geolocation', () => {
       await screen.findByText(/не поддерживает геолокацию/),
     ).toBeInTheDocument()
   })
+
+  it('links to the route builder with the stops in order and the current mode', async () => {
+    const user = userEvent.setup()
+    renderRoutePage('/routes/1')
+
+    const link = await screen.findByRole('link', {
+      name: 'Начать с этого маршрута',
+    })
+    const ids = routes[0].places.map((place) => place.id).join(',')
+    expect(link).toHaveAttribute('href', `/builder?places=${ids}&mode=walking`)
+
+    await user.click(screen.getByRole('radio', { name: 'Велосипед' }))
+    expect(link).toHaveAttribute('href', `/builder?places=${ids}&mode=cycling`)
+  })
+
+  it('hides the builder link when fewer than two stops have coordinates', async () => {
+    server.use(
+      http.get('*/api/routes/:id', () =>
+        HttpResponse.json({
+          ...routes[0],
+          places: routes[0].places.slice(0, 1),
+        }),
+      ),
+    )
+    renderRoutePage('/routes/1')
+
+    await screen.findByRole('heading', { level: 1 })
+    expect(
+      screen.queryByRole('link', { name: 'Начать с этого маршрута' }),
+    ).toBeNull()
+  })
 })

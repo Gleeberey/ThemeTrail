@@ -6,6 +6,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 using ThemeTrail.Api.Routing;
 
 namespace ThemeTrail.Api.IntegrationTests;
@@ -296,5 +297,208 @@ public class RoutingIntegrationTests(TestEnvironment env, InfraFixture infra) : 
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/routes/1/directions")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/routes/1/directions")).StatusCode);
         Assert.Equal(2, provider.Requests);
+    }
+
+    private async Task<List<(int Id, int CityId)>> PlacesWithCoordinatesAsync()
+    {
+        await using var admin = new NpgsqlConnection(env.AdminConnectionString);
+        await admin.OpenAsync();
+        await using var cmd = new NpgsqlCommand(
+            "SELECT id, city_id FROM places WHERE latitude IS NOT NULL ORDER BY city_id, id", admin);
+        await using var reader = await cmd.ExecuteReaderAsync();
+        var list = new List<(int, int)>();
+        while (await reader.ReadAsync()) list.Add((reader.GetInt32(0), reader.GetInt32(1)));
+        return list;
+    }
+
+    private async Task<(List<int> SameCity, int OtherCity)> TwoCitiesAsync()
+    {
+        var places = await PlacesWithCoordinatesAsync();
+        var first = places[0].CityId;
+        return (places.Where(p => p.CityId == first).Take(3).Select(p => p.Id).ToList(),
+            places.First(p => p.CityId != first).Id);
+    }
+
+    [Fact]
+    public async Task PlacesDirections_ReturnsTheRouteThroughPlacesInTheRequestedOrder()
+    {
+        await infra.FlushRedisAsync();
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider);
+        using var client = factory.CreateClient();
+        var (ids, _) = await TwoCitiesAsync();
+        var requested = new[] { ids[2], ids[0], ids[1] };
+
+        var response = await client.GetAsync($"/api/places/directions?ids={string.Join(',', requested)}&mode=cycling");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var j = await Json(response);
+        Assert.Equal(JsonValueKind.Null, j.GetProperty("routeId").ValueKind);
+        Assert.Equal("cycling", j.GetProperty("mode").GetString());
+        Assert.Equal(2, j.GetProperty("legs").GetArrayLength());
+        Assert.Equal(requested, j.GetProperty("stops").EnumerateArray().Select(s => s.GetProperty("placeId").GetInt32()));
+        Assert.Equal(requested[1], j.GetProperty("legs")[0].GetProperty("toPlaceId").GetInt32());
+        Assert.Equal(0, j.GetProperty("skippedPlaces").GetInt32());
+        Assert.False(j.GetProperty("trafficAware").GetBoolean());
+        Assert.Equal("FOSSGIS OSRM", j.GetProperty("provider").GetString());
+        Assert.StartsWith("/routed-bike/route/v1/bike/", Assert.Single(provider.Paths));
+    }
+
+    [Fact]
+    public async Task PlacesDirections_SecondIdenticalRequest_IsServedFromTheCache()
+    {
+        await infra.FlushRedisAsync();
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider);
+        using var client = factory.CreateClient();
+        var (ids, _) = await TwoCitiesAsync();
+        var url = $"/api/places/directions?ids={ids[0]},{ids[1]}";
+
+        var first = await client.GetAsync(url);
+        var second = await client.GetAsync(url);
+
+        Assert.Equal(1, provider.Requests);
+        Assert.Equal(await first.Content.ReadAsStringAsync(), await second.Content.ReadAsStringAsync());
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("?ids=1")]
+    [InlineData("?ids=1,1")]
+    [InlineData("?ids=1,x")]
+    [InlineData("?ids=0,1")]
+    [InlineData("?ids=1,2,3,4,5,6,7,8,9,10,11,12,13")]
+    public async Task PlacesDirections_InvalidIds_Returns400WithoutCallingTheProvider(string query)
+    {
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider, redis: null);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/api/places/directions" + query);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.True((await Json(response)).GetProperty("errors").TryGetProperty("ids", out _));
+        Assert.Equal(0, provider.Requests);
+    }
+
+    [Fact]
+    public async Task PlacesDirections_InvalidMode_Returns400()
+    {
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider, redis: null);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/api/places/directions?ids=1,2&mode=flying");
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var errors = (await Json(response)).GetProperty("errors");
+        Assert.Contains("walking, cycling, driving", Assert.Single(errors.GetProperty("mode").EnumerateArray()).GetString());
+        Assert.Equal(0, provider.Requests);
+    }
+
+    [Fact]
+    public async Task PlacesDirections_UnknownPlace_Returns404()
+    {
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider, redis: null);
+        using var client = factory.CreateClient();
+        var (ids, _) = await TwoCitiesAsync();
+
+        var response = await client.GetAsync($"/api/places/directions?ids={ids[0]},99999999");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal("Place not found", (await Json(response)).GetProperty("detail").GetString());
+        Assert.Equal(0, provider.Requests);
+    }
+
+    [Fact]
+    public async Task PlacesDirections_PlacesOfDifferentCities_Returns422()
+    {
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider, redis: null);
+        using var client = factory.CreateClient();
+        var (ids, other) = await TwoCitiesAsync();
+
+        var response = await client.GetAsync($"/api/places/directions?ids={ids[0]},{other}");
+
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
+        Assert.Equal("All places must belong to the same city", (await Json(response)).GetProperty("detail").GetString());
+        Assert.Equal(0, provider.Requests);
+    }
+
+    [Fact]
+    public async Task PlacesDirections_PlaceWithoutCoordinates_Returns422()
+    {
+        var (ids, _) = await TwoCitiesAsync();
+        await using var admin = new NpgsqlConnection(env.AdminConnectionString);
+        await admin.OpenAsync();
+        await using var insert = new NpgsqlCommand(
+            "INSERT INTO places (city_id, name, description, address) " +
+            "SELECT city_id, 'No Coordinates Test Place', 'd', 'a' FROM places WHERE id = @id RETURNING id", admin);
+        insert.Parameters.AddWithValue("id", ids[0]);
+        var placeId = (int)(await insert.ExecuteScalarAsync())!;
+        try
+        {
+            var provider = new FakeOsrm();
+            await using var factory = Factory(provider, redis: null);
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync($"/api/places/directions?ids={ids[0]},{placeId}");
+
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
+            Assert.Equal($"Place {placeId} has no coordinates", (await Json(response)).GetProperty("detail").GetString());
+            Assert.Equal(0, provider.Requests);
+        }
+        finally
+        {
+            await using var delete = new NpgsqlCommand("DELETE FROM places WHERE id = @id", admin);
+            delete.Parameters.AddWithValue("id", placeId);
+            await delete.ExecuteNonQueryAsync();
+        }
+    }
+
+    [Fact]
+    public async Task PlacesDirections_ProviderNoRoute_Returns404NoRoute()
+    {
+        await infra.FlushRedisAsync();
+        var provider = new FakeOsrm
+        {
+            Status = HttpStatusCode.BadRequest,
+            Body = """{"code":"NoRoute","message":"Impossible route between points"}""",
+        };
+        await using var factory = Factory(provider);
+        using var client = factory.CreateClient();
+        var (ids, _) = await TwoCitiesAsync();
+
+        var response = await client.GetAsync($"/api/places/directions?ids={ids[0]},{ids[1]}&mode=driving");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal("No Route", (await Json(response)).GetProperty("title").GetString());
+    }
+
+    [Fact]
+    public async Task PlacesDirections_ProviderError_Returns503()
+    {
+        await infra.FlushRedisAsync();
+        var provider = new FakeOsrm { Status = HttpStatusCode.InternalServerError };
+        await using var factory = Factory(provider);
+        using var client = factory.CreateClient();
+        var (ids, _) = await TwoCitiesAsync();
+
+        var response = await client.GetAsync($"/api/places/directions?ids={ids[0]},{ids[1]}");
+
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("Directions are temporarily unavailable.", (await Json(response)).GetProperty("detail").GetString());
+    }
+
+    [Fact]
+    public async Task PlacesDirections_DoesNotCollideWithPlaceById()
+    {
+        var provider = new FakeOsrm();
+        await using var factory = Factory(provider, redis: null);
+        using var client = factory.CreateClient();
+        var (ids, _) = await TwoCitiesAsync();
+
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync($"/api/places/{ids[0]}")).StatusCode);
     }
 }

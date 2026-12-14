@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll } from 'vitest'
 
 import i18n from '../i18n'
 import { server } from '../mocks/server'
+import { useCustomRoutesStore } from '../store/customRoutesStore'
 import { useFavoritesStore } from '../store/favoritesStore'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
 
@@ -21,6 +22,7 @@ afterEach(() => {
   useRoutePreferencesStore.setState(useRoutePreferencesStore.getInitialState())
   window.localStorage.clear()
   useFavoritesStore.setState({ routeIds: [] })
+  useCustomRoutesStore.setState({ routes: [] })
 })
 
 afterAll(() => server.close())

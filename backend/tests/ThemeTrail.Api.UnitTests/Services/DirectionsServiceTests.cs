@@ -40,12 +40,13 @@ public class DirectionsServiceTests
     private sealed class Fixture
     {
         public IRouteService Routes { get; } = Substitute.For<IRouteService>();
+        public IPlaceLocationReader Locations { get; } = Substitute.For<IPlaceLocationReader>();
         public IRoutingProvider Provider { get; } = Substitute.For<IRoutingProvider>();
         public RecordingCache Cache { get; } = new();
         public RoutingOptions Options { get; } = new() { WalkingApproachThresholdMeters = 50, CacheTtl = TimeSpan.FromHours(5) };
 
         public DirectionsService Service => new(
-            Routes, Provider, Cache, Microsoft.Extensions.Options.Options.Create(Options), new TestLogger<DirectionsService>());
+            Routes, Locations, Provider, Cache, Microsoft.Extensions.Options.Options.Create(Options), new TestLogger<DirectionsService>());
 
         public Fixture WithRoute(RouteDto? route)
         {
@@ -209,6 +210,142 @@ public class DirectionsServiceTests
         var leg = Assert.Single(dto.Legs);
         Assert.Equal(new DirectionsLegDto(10, 20, 600, 451), leg);
         Assert.Equal(new[] { 54.68, 25.28 }, dto.Stops[0].AccessPoint);
+    }
+}
+
+public class PlaceIdListTests
+{
+    [Theory]
+    [InlineData("12,5,40", new[] { 12, 5, 40 })]
+    [InlineData("1,2", new[] { 1, 2 })]
+    public void Valid_KeepsTheOrder(string value, int[] expected)
+    {
+        Assert.True(PlaceIdList.TryParse(value, out var ids, out _));
+        Assert.Equal(expected, ids);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("5")]
+    [InlineData("1,2,3,4,5,6,7,8,9,10,11,12,13")]
+    [InlineData("1,1")]
+    [InlineData("1,0")]
+    [InlineData("1,-2")]
+    [InlineData("1,a")]
+    [InlineData("1,,2")]
+    [InlineData("1, 2")]
+    [InlineData("1,99999999999")]
+    public void Invalid_IsRejectedWithAMessage(string? value)
+    {
+        Assert.False(PlaceIdList.TryParse(value, out _, out var error));
+        Assert.StartsWith("ids ", error);
+    }
+
+    [Fact]
+    public void TwelvePlaces_AreAllowed() =>
+        Assert.True(PlaceIdList.TryParse(string.Join(',', Enumerable.Range(1, 12)), out _, out _));
+}
+
+public class PlacesDirectionsTests
+{
+    private static PlaceLocation Loc(int id, int city = 3, bool coordinates = true) =>
+        new(id, city, coordinates ? 54.68m + id / 1000m : null, coordinates ? 25.28m + id / 1000m : null);
+
+    private static (DirectionsService Service, IRoutingProvider Provider, RecordingCache Cache) Create(params PlaceLocation[] places)
+    {
+        var locations = Substitute.For<IPlaceLocationReader>();
+        locations.GetAsync(Arg.Any<IReadOnlyList<int>>(), Arg.Any<CancellationToken>()).Returns(places);
+        var provider = Substitute.For<IRoutingProvider>();
+        provider.GetRouteAsync(Arg.Any<TravelMode>(), Arg.Any<IReadOnlyList<RoutingStop>>(), Arg.Any<CancellationToken>())
+            .Returns(call => OsrmSamples.ProviderRoute(((IReadOnlyList<RoutingStop>)call[1]).Count, 4));
+        var cache = new RecordingCache();
+        var options = new RoutingOptions { WalkingApproachThresholdMeters = 50, CacheTtl = TimeSpan.FromHours(5) };
+        var service = new DirectionsService(
+            Substitute.For<IRouteService>(), locations, provider, cache,
+            Microsoft.Extensions.Options.Options.Create(options), new TestLogger<DirectionsService>());
+        return (service, provider, cache);
+    }
+
+    [Fact]
+    public async Task Found_UsesRequestOrder_MapsWithNullRouteId_AndCachesPerMode()
+    {
+        var (service, provider, cache) = Create(Loc(5), Loc(12), Loc(40));
+
+        var lookup = await service.GetPlacesDirectionsAsync([12, 5, 40], TravelMode.Cycling, CancellationToken.None);
+
+        Assert.Equal(DirectionsLookupStatus.Found, lookup.Status);
+        var d = lookup.Directions!;
+        Assert.Null(d.RouteId);
+        Assert.Equal(0, d.SkippedPlaces);
+        Assert.False(d.TrafficAware);
+        Assert.Equal(new[] { 12, 5, 40 }, d.Stops.Select(s => s.PlaceId));
+        Assert.Equal(new[] { (12, 5), (5, 40) }, d.Legs.Select(l => (l.FromPlaceId, l.ToPlaceId)));
+        var sent = (IReadOnlyList<RoutingStop>)Assert.Single(provider.ReceivedCalls()).GetArguments()[1]!;
+        Assert.Equal(new RoutingStop(54.692, 25.292), sent[0]);
+        var call = Assert.Single(cache.Calls);
+        Assert.Equal("directions:cycling:places:12-5-40", call.Name);
+        Assert.Equal(CacheScopes.City(3), call.Scope);
+        Assert.Equal(TimeSpan.FromHours(5), call.Ttl);
+    }
+
+    [Fact]
+    public async Task UnknownPlace_ReturnsPlaceNotFound_WithoutAskingTheProvider()
+    {
+        var (service, provider, cache) = Create(Loc(1));
+
+        var lookup = await service.GetPlacesDirectionsAsync([1, 2], TravelMode.Walking, CancellationToken.None);
+
+        Assert.Equal(DirectionsLookupStatus.PlaceNotFound, lookup.Status);
+        Assert.Equal(2, lookup.PlaceId);
+        Assert.Empty(cache.Calls);
+        await provider.DidNotReceiveWithAnyArgs().GetRouteAsync(default, default!, default);
+    }
+
+    [Fact]
+    public async Task PlacesOfDifferentCities_ReturnDifferentCities()
+    {
+        var (service, _, cache) = Create(Loc(1, city: 1), Loc(2, city: 2));
+
+        var lookup = await service.GetPlacesDirectionsAsync([1, 2], TravelMode.Walking, CancellationToken.None);
+
+        Assert.Equal(DirectionsLookupStatus.DifferentCities, lookup.Status);
+        Assert.Empty(cache.Calls);
+    }
+
+    [Fact]
+    public async Task PlaceWithoutCoordinates_ReturnsMissingCoordinates_WithItsId()
+    {
+        var (service, _, _) = Create(Loc(1), Loc(2, coordinates: false));
+
+        var lookup = await service.GetPlacesDirectionsAsync([1, 2], TravelMode.Walking, CancellationToken.None);
+
+        Assert.Equal(DirectionsLookupStatus.MissingCoordinates, lookup.Status);
+        Assert.Equal(2, lookup.PlaceId);
+    }
+
+    [Fact]
+    public async Task ProviderNoRoute_ReturnsNoRoute_AndUnavailableIsPropagated()
+    {
+        var (service, provider, _) = Create(Loc(1), Loc(2));
+        provider.GetRouteAsync(Arg.Any<TravelMode>(), Arg.Any<IReadOnlyList<RoutingStop>>(), Arg.Any<CancellationToken>()).ThrowsAsync(new NoRouteFoundException("none"));
+        Assert.Equal(
+            DirectionsLookupStatus.NoRoute,
+            (await service.GetPlacesDirectionsAsync([1, 2], TravelMode.Driving, CancellationToken.None)).Status);
+
+        var (down, downProvider, _) = Create(Loc(1), Loc(2));
+        downProvider.GetRouteAsync(Arg.Any<TravelMode>(), Arg.Any<IReadOnlyList<RoutingStop>>(), Arg.Any<CancellationToken>()).ThrowsAsync(new RoutingUnavailableException("down"));
+        await Assert.ThrowsAsync<RoutingUnavailableException>(
+            () => down.GetPlacesDirectionsAsync([1, 2], TravelMode.Driving, CancellationToken.None));
+    }
+
+    [Fact]
+    public void PlacesCacheName_DiffersForModeAndOrder()
+    {
+        Assert.NotEqual(
+            DirectionsService.PlacesCacheName(TravelMode.Walking, [1, 2]), DirectionsService.PlacesCacheName(TravelMode.Cycling, [1, 2]));
+        Assert.NotEqual(
+            DirectionsService.PlacesCacheName(TravelMode.Walking, [1, 2]), DirectionsService.PlacesCacheName(TravelMode.Walking, [2, 1]));
     }
 }
 

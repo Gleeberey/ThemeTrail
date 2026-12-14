@@ -5,7 +5,7 @@ namespace ThemeTrail.Api.DTOs;
 /// Durations are the routing profile's estimates; they do not include live traffic.
 /// </summary>
 public record DirectionsDto(
-    int RouteId,
+    int? RouteId,
     string Mode,
     int DistanceMeters,
     int DurationSeconds,

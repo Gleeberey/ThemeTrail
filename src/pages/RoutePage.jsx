@@ -22,6 +22,7 @@ import {
   orderPlaces,
 } from '../utils/routeMap'
 import { NEAR_ROUTE_METERS, nearestPlace } from '../utils/geo'
+import { buildBuilderPath } from '../utils/builder'
 import { normalizeTravelMode } from '../utils/travelModes'
 
 import WeatherWidget from '../components/WeatherWidget'
@@ -359,10 +360,28 @@ function RoutePage() {
                 <div className="empty-state">{t('route.noPlaces')}</div>
               )}
 
-              <div style={{ marginTop: '32px' }}>
+              <div
+                style={{
+                  marginTop: '32px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '12px',
+                }}
+              >
                 <Link to="/routes" className="hero-button">
                   {t('route.allRoutes')}
                 </Link>
+                {mappablePlaces.length >= 2 && (
+                  <Link
+                    to={buildBuilderPath(
+                      mappablePlaces.map((place) => place.id).slice(0, 12),
+                      mode,
+                    )}
+                    className="hero-button"
+                  >
+                    {t('route.startFromThis')}
+                  </Link>
+                )}
               </div>
             </>
           )}

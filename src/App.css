@@ -1788,3 +1788,268 @@ main:focus {
     height: 22px;
   }
 }
+
+/* CUSTOM ROUTE BUILDER */
+
+.header-right > .header-builder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-builder svg {
+  width: 18px;
+  height: 18px;
+}
+
+.header-builder:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.builder h1 {
+  margin: 8px 0 8px;
+}
+
+.builder h2 {
+  margin: 24px 0 12px;
+  font-size: 18px;
+}
+
+.builder-intro,
+.builder-hint {
+  margin: 0 0 12px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.builder-count {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.builder-notice,
+.builder-feedback {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 13px;
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.builder-column {
+  min-width: 0;
+}
+
+.builder-stops,
+.builder-places,
+.builder-saved-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.builder-places {
+  max-height: 360px;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+.builder-stop,
+.builder-place,
+.builder-saved-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.builder-stop.is-selected {
+  border-color: var(--primary);
+}
+
+.builder-stop-body,
+.builder-place-info,
+.builder-saved-info {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.builder-place-info span,
+.builder-saved-info span,
+.builder-leg {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.builder-button {
+  padding: 7px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.builder-button-quiet {
+  background: transparent;
+  color: inherit;
+  border-color: var(--border);
+}
+
+.builder-button-danger {
+  background: #b42318;
+  border-color: #b42318;
+}
+
+.builder-button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.builder-button:disabled,
+.builder-button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.builder-button:focus-visible,
+.builder-input:focus-visible,
+.builder-saved-item input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.builder-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.builder-input,
+.builder-saved-item input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+
+.builder-input[aria-invalid='true'],
+.builder-saved-item input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.builder-field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.builder-field-row .builder-button {
+  flex-shrink: 0;
+}
+
+.builder-inline-form {
+  flex: 1 1 100%;
+}
+
+.builder-error {
+  margin: 6px 0 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.builder-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.builder-confirm p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.builder-summary {
+  margin-top: 12px;
+}
+
+.builder-save,
+.builder-share {
+  margin-top: 20px;
+}
+
+.builder-link-fallback {
+  margin-top: 10px;
+}
+
+.builder-saved {
+  margin-top: 32px;
+}
+
+@media (min-width: 900px) {
+  .builder-layout {
+    grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .builder-map-column {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  /* The nav links are hidden on phones; the builder icon stays. */
+  .header-right > .header-builder {
+    display: inline-flex;
+    position: relative;
+    padding: 6px;
+  }
+
+  .header-builder-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .header-builder svg {
+    width: 22px;
+    height: 22px;
+  }
+}
