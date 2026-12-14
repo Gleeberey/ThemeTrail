@@ -309,6 +309,14 @@ public class RoutingRequestGateTests
     private static RoutingRequestGate Gate(TimeSpan interval) =>
         new(Options.Create(new RoutingOptions { MinRequestInterval = interval }), TimeProvider.System);
 
+    /// <summary>A clock the test moves by hand; timers still run on real time.</summary>
+    private sealed class ManualClock(DateTimeOffset start) : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = start;
+
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
     [Fact]
     public async Task Enter_SpacesRequestsByTheConfiguredInterval()
     {
@@ -365,13 +373,19 @@ public class RoutingRequestGateTests
     [Fact]
     public async Task Enter_CancelledWhileWaiting_ReleasesTheGate()
     {
-        var gate = Gate(TimeSpan.FromMilliseconds(600));
+        // A long interval on a controlled clock: the second caller is always still waiting when it is
+        // cancelled, however slow the machine is.
+        var clock = new ManualClock(DateTimeOffset.UnixEpoch);
+        var gate = new RoutingRequestGate(
+            Options.Create(new RoutingOptions { MinRequestInterval = TimeSpan.FromHours(1) }), clock);
         using (await gate.EnterAsync(CancellationToken.None)) { }
         using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => gate.EnterAsync(cts.Token));
 
-        // The semaphore was released: the next caller gets in after the interval instead of hanging.
+        // The semaphore was released: once the interval has passed the next caller gets in at once
+        // instead of hanging.
+        clock.Now += TimeSpan.FromHours(2);
         var next = gate.EnterAsync(CancellationToken.None);
         var finished = await Task.WhenAny(next, Task.Delay(TimeSpan.FromSeconds(5)));
         Assert.Same(next, finished);
