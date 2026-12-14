@@ -97,6 +97,21 @@ export function getRoute(id, { signal } = {}) {
 }
 
 /**
+ * Route through the stops of a catalog route for one travel mode
+ * (FOSSGIS OSRM profile of that mode). Rejects with an ApiError: 404 when no
+ * route exists for the mode, 503 when the routing provider is unavailable.
+ * @param {number | string} id
+ * @param {'walking' | 'cycling' | 'driving'} mode
+ * @param {RequestOptions} [options]
+ */
+export function getDirections(id, mode, { signal } = {}) {
+  return apiRequest(
+    `/api/routes/${encodeURIComponent(id)}/directions${buildQuery({ mode })}`,
+    { signal },
+  )
+}
+
+/**
  * Current weather and hourly forecast of a city (data by Open-Meteo.com).
  * Rejects with an ApiError (status 503) when the provider is unavailable.
  * @param {number} cityId

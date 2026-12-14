@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  chooseModeView,
+  getFootLinks,
   choosePolyline,
   formatDistance,
   formatDuration,
@@ -12,6 +14,7 @@ import {
   sanitizePathCoordinates,
   truncateText,
 } from './routeMap'
+import { normalizeTravelMode } from './travelModes'
 
 const place = (id, visitOrder, latitude = null, longitude = null) => ({
   id,
@@ -179,5 +182,169 @@ describe('formatting', () => {
     expect(truncateText('short', 10)).toBe('short')
     expect(truncateText('one two three four five', 14)).toBe('one two three…')
     expect(truncateText(null)).toBe('')
+  })
+})
+
+describe('chooseModeView', () => {
+  const places = [
+    { id: 1, latitude: 54.68, longitude: 25.28 },
+    { id: 2, latitude: 54.69, longitude: 25.29 },
+  ]
+  const route = {
+    distanceMeters: 900,
+    durationMinutes: 15,
+    path: {
+      coordinates: [
+        [54.68, 25.28],
+        [54.685, 25.285],
+        [54.69, 25.29],
+      ],
+      distanceMeters: 1200,
+      durationMinutes: 18,
+    },
+  }
+  const directions = {
+    coordinates: [
+      [54.68, 25.28],
+      [54.69, 25.29],
+    ],
+    distanceMeters: 3000,
+    durationSeconds: 600,
+  }
+  const base = { route, mappablePlaces: places, directionsError: null }
+
+  it('prefers computed directions for every mode', () => {
+    const view = chooseModeView({
+      ...base,
+      mode: 'driving',
+      directions,
+      isLoading: false,
+    })
+    expect(view).toMatchObject({
+      status: 'computed',
+      distanceMeters: 3000,
+      durationMinutes: 10,
+    })
+    expect(view.line.kind).toBe('path')
+  })
+
+  it('shows the stored walking path while walking directions load or fail', () => {
+    const loading = chooseModeView({
+      ...base,
+      mode: 'walking',
+      directions: null,
+      isLoading: true,
+    })
+    expect(loading).toMatchObject({
+      status: 'loading',
+      distanceMeters: 1200,
+      durationMinutes: 18,
+    })
+    expect(loading.line.positions).toHaveLength(3)
+
+    const failed = chooseModeView({
+      ...base,
+      mode: 'walking',
+      directions: null,
+      isLoading: false,
+      directionsError: { status: 503 },
+    })
+    expect(failed.status).toBe('unavailable')
+    expect(failed.line.kind).toBe('path')
+  })
+
+  it('never draws a line for cycling or driving without computed directions', () => {
+    for (const [error, status] of [
+      [{ status: 404 }, 'no-route'],
+      [{ status: 503 }, 'unavailable'],
+      [{ status: 0 }, 'unavailable'],
+    ]) {
+      const view = chooseModeView({
+        ...base,
+        mode: 'cycling',
+        directions: null,
+        isLoading: false,
+        directionsError: error,
+      })
+      expect(view).toMatchObject({
+        status,
+        distanceMeters: null,
+        durationMinutes: null,
+      })
+      expect(view.line).toEqual({ kind: 'none', positions: [] })
+    }
+  })
+
+  it('ignores directions with an unusable geometry', () => {
+    const view = chooseModeView({
+      ...base,
+      mode: 'driving',
+      directions: { ...directions, coordinates: [[91, 0]] },
+      isLoading: false,
+    })
+    expect(view.line.kind).toBe('none')
+  })
+})
+
+describe('getFootLinks', () => {
+  const places = [
+    { id: 1, latitude: 54.68, longitude: 25.28 },
+    { id: 2, latitude: 54.69, longitude: 25.29 },
+  ]
+
+  it('links the access point to the place for stops that must be finished on foot', () => {
+    const links = getFootLinks(
+      {
+        stops: [
+          {
+            placeId: 1,
+            accessPoint: [54.68, 25.28],
+            walkingDistanceMeters: 3,
+            finishOnFoot: false,
+          },
+          {
+            placeId: 2,
+            accessPoint: [54.691, 25.29],
+            walkingDistanceMeters: 111,
+            finishOnFoot: true,
+          },
+        ],
+      },
+      places,
+    )
+    expect(links).toEqual([
+      {
+        placeId: 2,
+        positions: [
+          [54.691, 25.29],
+          [54.69, 25.29],
+        ],
+        meters: 111,
+      },
+    ])
+  })
+
+  it('skips unknown places and invalid access points', () => {
+    expect(getFootLinks(null, places)).toEqual([])
+    expect(
+      getFootLinks(
+        {
+          stops: [
+            { placeId: 9, accessPoint: [54.6, 25.2], finishOnFoot: true },
+            { placeId: 1, accessPoint: [200, 25.2], finishOnFoot: true },
+          ],
+        },
+        places,
+      ),
+    ).toEqual([])
+  })
+})
+
+describe('normalizeTravelMode', () => {
+  it('keeps supported modes and defaults to walking', () => {
+    expect(normalizeTravelMode('driving')).toBe('driving')
+    expect(normalizeTravelMode('cycling')).toBe('cycling')
+    expect(normalizeTravelMode('plane')).toBe('walking')
+    expect(normalizeTravelMode(null)).toBe('walking')
   })
 })

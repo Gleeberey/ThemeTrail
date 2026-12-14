@@ -163,10 +163,34 @@ test.describe('ThemeTrail route map (mock API)', () => {
   test('route without a path shows a dashed approximate line', async ({
     page,
   }) => {
+    // The mock answers 503 for walking directions of a route without a path.
     await page.goto('/routes/2')
 
     await expect(page.locator('path.route-line-approximate')).toHaveCount(1)
     await expect(page.getByText(/приблизительная прямая/)).toBeVisible()
+  })
+
+  test('switching the travel mode redraws the route and keeps the places', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.getByText(/^Пешеходный маршрут\./)).toBeVisible()
+
+    await page.getByRole('radio', { name: 'Авто' }).check()
+
+    await expect(page).toHaveURL(/\/routes\/1\?mode=driving$/)
+    await expect(page.getByRole('radio', { name: 'Авто' })).toBeChecked()
+    await expect(page.getByText(/без учёта пробок/)).toBeVisible()
+    await expect(page.locator('path.route-line-path')).toHaveCount(1)
+    await expect(page.locator('path.route-line-foot')).toHaveCount(1)
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    await expect(page.getByText(/Подъезда к месту нет/)).toBeVisible()
+
+    // Keyboard: arrow keys move between the radio options.
+    await page.getByRole('radio', { name: 'Авто' }).focus()
+    await page.keyboard.press('ArrowLeft')
+    await expect(page.getByRole('radio', { name: 'Велосипед' })).toBeChecked()
+    await expect(page.getByText(/^Велосипедный маршрут\./)).toBeVisible()
   })
 })
 

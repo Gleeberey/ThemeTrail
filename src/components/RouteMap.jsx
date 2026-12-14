@@ -120,10 +120,12 @@ function PlacePopup({ place }) {
  * @param {Object} props
  * @param {Array} props.places Mappable places (with `number`) in visit order.
  * @param {{ kind: string, positions: number[][] }} props.line
+ * @param {{ placeId: number, positions: number[][], meters: number }[]} [props.footLinks]
+ *   Straight "finish on foot" links from the network to a place.
  * @param {number | null} props.selectedId
  * @param {(id: number | null) => void} props.onSelect
  */
-function RouteMap({ places, line, selectedId, onSelect }) {
+function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
   const markerRefs = useRef(new Map())
   const selectedRef = useRef(selectedId)
   const reducedMotion = prefersReducedMotion()
@@ -148,8 +150,9 @@ function RouteMap({ places, line, selectedId, onSelect }) {
     () => [
       ...places.map((p) => [p.latitude, p.longitude]),
       ...(line.kind === 'path' ? line.positions : []),
+      ...footLinks.flatMap((link) => link.positions),
     ],
-    [places, line],
+    [places, line, footLinks],
   )
 
   return (
@@ -193,6 +196,20 @@ function RouteMap({ places, line, selectedId, onSelect }) {
             className={`route-line-${line.kind}`}
           />
         )}
+
+        {footLinks.map((link) => (
+          <Polyline
+            key={`foot-${link.placeId}`}
+            positions={link.positions}
+            pathOptions={{
+              color: '#a0662f',
+              weight: 3,
+              opacity: 0.9,
+              dashArray: '4 6',
+            }}
+            className="route-line-foot"
+          />
+        ))}
 
         {places.map((place) => (
           <Marker
