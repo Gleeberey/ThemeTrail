@@ -1,4 +1,7 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { DISTANCE_RANGES, DURATION_RANGES } from '../utils/routeFilters'
 
 function RouteFilters({
   searchQuery,
@@ -10,8 +13,14 @@ function RouteFilters({
   onThemeChange,
   onlyFavorites,
   onFavoritesChange,
+  distance = '',
+  onDistanceChange,
+  duration = '',
+  onDurationChange,
+  onReset,
 }) {
   const { t } = useTranslation()
+  const searchRef = useRef(null)
 
   return (
     <div className="route-filters" role="search">
@@ -20,6 +29,7 @@ function RouteFilters({
 
         <input
           id="routeSearch"
+          ref={searchRef}
           type="search"
           value={searchQuery}
           placeholder={t('routes.searchPlaceholder')}
@@ -41,6 +51,46 @@ function RouteFilters({
             {themes.map((theme) => (
               <option key={theme.id} value={theme.id}>
                 {theme.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {onDistanceChange && (
+        <div className="route-filter-field">
+          <label htmlFor="routeDistance">{t('routes.distance')}</label>
+
+          <select
+            id="routeDistance"
+            value={distance}
+            onChange={(event) => onDistanceChange(event.target.value)}
+          >
+            <option value="">{t('routes.anyDistance')}</option>
+
+            {DISTANCE_RANGES.map((range) => (
+              <option key={range.value} value={range.value}>
+                {t(range.labelKey)}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {onDurationChange && (
+        <div className="route-filter-field">
+          <label htmlFor="routeDuration">{t('routes.duration')}</label>
+
+          <select
+            id="routeDuration"
+            value={duration}
+            onChange={(event) => onDurationChange(event.target.value)}
+          >
+            <option value="">{t('routes.anyDuration')}</option>
+
+            {DURATION_RANGES.map((range) => (
+              <option key={range.value} value={range.value}>
+                {t(range.labelKey)}
               </option>
             ))}
           </select>
@@ -71,6 +121,19 @@ function RouteFilters({
 
           {t('routes.onlyFavorites')}
         </label>
+      )}
+
+      {onReset && (
+        <button
+          type="button"
+          className="route-filters-reset"
+          onClick={() => {
+            onReset()
+            searchRef.current?.focus()
+          }}
+        >
+          {t('routes.reset')}
+        </button>
       )}
     </div>
   )

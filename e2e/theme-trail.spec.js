@@ -377,3 +377,70 @@ test.describe('ThemeTrail custom route builder (mock API)', () => {
     await expect(map.locator('path.route-line-path')).toHaveCount(1)
   })
 })
+
+test.describe('ThemeTrail catalogue filters, GPX and fullscreen (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('distance filter narrows the catalogue, is kept in the URL and can be reset', async ({
+    page,
+  }) => {
+    await page.goto('/routes')
+    const cards = page.getByRole('list', { name: 'Маршруты' }).getByRole('link')
+    await expect(cards).toHaveCount(3)
+    await expect(page.getByText('Найдено 3 маршрута')).toBeVisible()
+
+    await page.getByLabel('Расстояние').selectOption('2-4')
+    await expect(page).toHaveURL(/distance=2-4/)
+    await expect(cards).toHaveCount(1)
+    await expect(page.getByText('Найден 1 маршрут')).toBeVisible()
+
+    await page.getByRole('button', { name: 'Сбросить фильтры' }).click()
+    await expect(page).not.toHaveURL(/distance=/)
+    await expect(cards).toHaveCount(3)
+  })
+
+  test('route page downloads a GPX file with the stops and a track', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+
+    const downloadPromise = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Скачать GPX' }).click()
+    const download = await downloadPromise
+
+    expect(download.suggestedFilename()).toMatch(/\.gpx$/)
+    const path = await download.path()
+    const { readFile } = await import('node:fs/promises')
+    const xml = await readFile(path, 'utf8')
+    expect(xml).toContain('<trkpt')
+    expect(xml).toContain('Кафедральный собор')
+    expect(xml).toContain('Башня Гедимина')
+  })
+
+  test('map full screen toggle changes its state and keeps focus', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+
+    const toggle = page.getByRole('button', { name: 'Во весь экран' })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await toggle.click()
+
+    const exit = page.getByRole('button', {
+      name: 'Выйти из полноэкранного режима',
+    })
+    await expect(exit).toHaveAttribute('aria-pressed', 'true')
+    await expect(exit).toBeFocused()
+
+    await exit.click()
+    await expect(
+      page.getByRole('button', { name: 'Во весь экран' }),
+    ).toHaveAttribute('aria-pressed', 'false')
+  })
+})

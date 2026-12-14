@@ -130,7 +130,27 @@
     "empty": "Aucun itinéraire trouvé pour le moment.",
     "listLabel": "Itinéraires",
     "onlyFavorites": "Favoris uniquement",
-    "noFavorites": "Vous n’avez pas encore d’itinéraires favoris dans cette ville."
+    "noFavorites": "Vous n’avez pas encore d’itinéraires favoris dans cette ville.",
+    "distance": "Distance",
+    "duration": "Durée",
+    "anyDistance": "Toutes",
+    "anyDuration": "Toutes",
+    "distanceOptions": {
+      "upTo2": "jusqu'à 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "plus de 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "jusqu'à 45 min",
+      "from45to90": "45–90 min",
+      "over90": "plus de 90 min"
+    },
+    "reset": "Réinitialiser les filtres",
+    "found_one": "{{count}} parcours trouvé",
+    "found_few": "{{count}} parcours trouvés",
+    "found_many": "{{count}} parcours trouvés",
+    "found_other": "{{count}} parcours trouvés"
   },
   "route": {
     "label": "ITINÉRAIRE THÉMATIQUE",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Carte interactive de l'itinéraire",
-    "marker": "Point {{number}} : {{name}}"
+    "marker": "Point {{number}} : {{name}}",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran"
   },
   "travelMode": {
     "label": "Mode de déplacement",
@@ -328,8 +350,6 @@
     "saved": "Itinéraire « {{name}} » enregistré.",
     "storageNote": "Les itinéraires enregistrés restent uniquement dans ce navigateur.",
     "copyLink": "Copier le lien",
-    "copied": "Lien copié.",
-    "copyFallback": "Copie automatique impossible. Copiez le lien manuellement :",
     "myRoutes": "Mes itinéraires",
     "myRoutesEmpty": "Vous n’avez pas encore d’itinéraire enregistré.",
     "unknownCity": "Autre ville",
@@ -346,5 +366,16 @@
     "deleted": "Itinéraire « {{name}} » supprimé.",
     "renamed": "Itinéraire renommé en « {{name}} ».",
     "opened": "Itinéraire « {{name}} » ouvert."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu principal"
+  },
+  "share": {
+    "button": "Partager",
+    "copied": "Lien copié.",
+    "copyFallback": "Copie automatique impossible. Copiez le lien manuellement :"
+  },
+  "gpx": {
+    "download": "Télécharger le GPX"
   }
 }

@@ -130,7 +130,27 @@
     "empty": "Maršrutų kol kas nerasta.",
     "listLabel": "Maršrutai",
     "onlyFavorites": "Tik mėgstamiausi",
-    "noFavorites": "Šiame mieste dar nėra mėgstamiausių maršrutų."
+    "noFavorites": "Šiame mieste dar nėra mėgstamiausių maršrutų.",
+    "distance": "Atstumas",
+    "duration": "Trukmė",
+    "anyDistance": "Bet koks",
+    "anyDuration": "Bet kokia",
+    "distanceOptions": {
+      "upTo2": "iki 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "daugiau nei 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "iki 45 min.",
+      "from45to90": "45–90 min.",
+      "over90": "daugiau nei 90 min."
+    },
+    "reset": "Atstatyti filtrus",
+    "found_one": "Rastas {{count}} maršrutas",
+    "found_few": "Rasti {{count}} maršrutai",
+    "found_many": "Rasta {{count}} maršruto",
+    "found_other": "Rasta {{count}} maršrutų"
   },
   "route": {
     "label": "TEMINIS MARŠRUTAS",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Interaktyvus maršruto žemėlapis",
-    "marker": "Taškas {{number}}: {{name}}"
+    "marker": "Taškas {{number}}: {{name}}",
+    "fullscreen": "Visas ekranas",
+    "exitFullscreen": "Išjungti viso ekrano režimą"
   },
   "travelMode": {
     "label": "Judėjimo būdas",
@@ -328,8 +350,6 @@
     "saved": "Maršrutas „{{name}}“ išsaugotas.",
     "storageNote": "Išsaugoti maršrutai laikomi tik šioje naršyklėje.",
     "copyLink": "Kopijuoti nuorodą",
-    "copied": "Nuoroda nukopijuota.",
-    "copyFallback": "Automatiškai nukopijuoti nepavyko. Nukopijuokite nuorodą rankiniu būdu:",
     "myRoutes": "Mano maršrutai",
     "myRoutesEmpty": "Išsaugotų maršrutų dar nėra.",
     "unknownCity": "Kitas miestas",
@@ -346,5 +366,16 @@
     "deleted": "Maršrutas „{{name}}“ ištrintas.",
     "renamed": "Maršrutas pervadintas: „{{name}}“.",
     "opened": "Maršrutas „{{name}}“ atidarytas."
+  },
+  "a11y": {
+    "skipToContent": "Pereiti prie pagrindinio turinio"
+  },
+  "share": {
+    "button": "Dalytis",
+    "copied": "Nuoroda nukopijuota.",
+    "copyFallback": "Automatiškai nukopijuoti nepavyko. Nukopijuokite nuorodą rankiniu būdu:"
+  },
+  "gpx": {
+    "download": "Atsisiųsti GPX"
   }
 }

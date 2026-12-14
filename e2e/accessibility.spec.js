@@ -49,6 +49,40 @@ test.describe('Accessibility (axe-core, WCAG 2.1 AA)', () => {
     await expectNoViolations(page)
   })
 
+  test('route page with the map in full screen', async ({ page }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    await page.getByRole('button', { name: 'Во весь экран' }).click()
+    await expect(
+      page.getByRole('button', { name: 'Выйти из полноэкранного режима' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    await expectNoViolations(page)
+  })
+
+  test('favorites page', async ({ page }) => {
+    await page.goto('/favorites')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expectNoViolations(page)
+  })
+
+  test('route builder with places in the URL', async ({ page }) => {
+    await page.goto('/builder?places=1,2,3&mode=walking')
+    await expect(page.locator('.route-marker')).toHaveCount(3)
+    await expectNoViolations(page)
+  })
+
+  test('skip link is the first focusable element', async ({ page }) => {
+    await page.goto('/routes')
+    await page.keyboard.press('Tab')
+    const skip = page.getByRole('link', {
+      name: 'Перейти к основному содержимому',
+    })
+    await expect(skip).toBeFocused()
+    await expect(skip).toBeInViewport()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#main')).toBeFocused()
+  })
+
   test('not-found route', async ({ page }) => {
     await page.goto('/routes/9999')
     await expect(page.getByText('Маршрут не найден.')).toBeVisible()

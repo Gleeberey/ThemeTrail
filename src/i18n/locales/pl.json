@@ -130,7 +130,27 @@
     "empty": "Nie znaleziono jeszcze żadnych tras.",
     "listLabel": "Trasy",
     "onlyFavorites": "Tylko ulubione",
-    "noFavorites": "W tym mieście nie masz jeszcze ulubionych tras."
+    "noFavorites": "W tym mieście nie masz jeszcze ulubionych tras.",
+    "distance": "Dystans",
+    "duration": "Czas trwania",
+    "anyDistance": "Dowolny",
+    "anyDuration": "Dowolny",
+    "distanceOptions": {
+      "upTo2": "do 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "ponad 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "do 45 min",
+      "from45to90": "45–90 min",
+      "over90": "ponad 90 min"
+    },
+    "reset": "Wyczyść filtry",
+    "found_one": "Znaleziono {{count}} trasę",
+    "found_few": "Znaleziono {{count}} trasy",
+    "found_many": "Znaleziono {{count}} tras",
+    "found_other": "Znaleziono {{count}} trasy"
   },
   "route": {
     "label": "TRASA TEMATYCZNA",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Interaktywna mapa trasy",
-    "marker": "Punkt {{number}}: {{name}}"
+    "marker": "Punkt {{number}}: {{name}}",
+    "fullscreen": "Pełny ekran",
+    "exitFullscreen": "Zamknij pełny ekran"
   },
   "travelMode": {
     "label": "Sposób poruszania się",
@@ -328,8 +350,6 @@
     "saved": "Trasa „{{name}}” zapisana.",
     "storageNote": "Zapisane trasy są przechowywane tylko w tej przeglądarce.",
     "copyLink": "Kopiuj link",
-    "copied": "Link skopiowany.",
-    "copyFallback": "Nie udało się skopiować automatycznie. Skopiuj link ręcznie:",
     "myRoutes": "Moje trasy",
     "myRoutesEmpty": "Nie masz jeszcze zapisanych tras.",
     "unknownCity": "Inne miasto",
@@ -346,5 +366,16 @@
     "deleted": "Trasa „{{name}}” usunięta.",
     "renamed": "Zmieniono nazwę trasy na „{{name}}”.",
     "opened": "Otwarto trasę „{{name}}”."
+  },
+  "a11y": {
+    "skipToContent": "Przejdź do głównej treści"
+  },
+  "share": {
+    "button": "Udostępnij",
+    "copied": "Link skopiowany.",
+    "copyFallback": "Nie udało się skopiować automatycznie. Skopiuj link ręcznie:"
+  },
+  "gpx": {
+    "download": "Pobierz GPX"
   }
 }

@@ -14,6 +14,7 @@ import {
 import 'leaflet/dist/leaflet.css'
 import './RouteMap.css'
 
+import { useFullscreen } from '../hooks/useFullscreen'
 import { NEAR_ROUTE_METERS, nearestPlace } from '../utils/geo'
 import { getBounds, truncateText } from '../utils/routeMap'
 import DescriptionText from './DescriptionText'
@@ -81,6 +82,20 @@ function FitBounds({ positions }) {
       map.fitBounds(bounds, { padding: [32, 32], maxZoom: 16, animate: false })
     }
   }, [map, key])
+
+  return null
+}
+
+/** Hands the Leaflet map to the parent (for invalidateSize after resizing). */
+function MapHandle({ mapRef }) {
+  const map = useMap()
+
+  useEffect(() => {
+    mapRef.current = map
+    return () => {
+      mapRef.current = null
+    }
+  }, [map, mapRef])
 
   return null
 }
@@ -160,6 +175,22 @@ function RouteMap({
   const markerRefs = useRef(new Map())
   const selectedRef = useRef(selectedId)
   const reducedMotion = prefersReducedMotion()
+  const containerRef = useRef(null)
+  const toggleRef = useRef(null)
+  const mapRef = useRef(null)
+  const fullscreen = useFullscreen(containerRef)
+  const wasActive = useRef(false)
+
+  // The container changed size: Leaflet must re-measure it. Focus stays on
+  // the toggle (the browser may move it when fullscreen is left with Escape).
+  useEffect(() => {
+    if (wasActive.current === fullscreen.active) return
+    wasActive.current = fullscreen.active
+    mapRef.current?.invalidateSize()
+    toggleRef.current?.focus()
+    const timer = setTimeout(() => mapRef.current?.invalidateSize(), 250)
+    return () => clearTimeout(timer)
+  }, [fullscreen.active])
 
   // Layout effect: must be current before SelectionSync opens a popup, whose
   // popupclose handler of the previous marker reads this ref.
@@ -193,7 +224,21 @@ function RouteMap({
   )
 
   return (
-    <div className="route-map" role="region" aria-label={t('map.label')}>
+    <div
+      ref={containerRef}
+      className={`route-map${fullscreen.expanded ? ' is-expanded' : ''}`}
+      role="region"
+      aria-label={t('map.label')}
+    >
+      <button
+        ref={toggleRef}
+        type="button"
+        className="map-fullscreen-toggle"
+        aria-pressed={fullscreen.active}
+        onClick={fullscreen.toggle}
+      >
+        {fullscreen.active ? t('map.exitFullscreen') : t('map.fullscreen')}
+      </button>
       <MapContainer
         center={[places[0].latitude, places[0].longitude]}
         zoom={14}
@@ -211,6 +256,7 @@ function RouteMap({
           maxZoom={19}
           referrerPolicy="strict-origin-when-cross-origin"
         />
+        <MapHandle mapRef={mapRef} />
         <FitBounds positions={boundsPositions} />
 
         {line.kind !== 'none' && (

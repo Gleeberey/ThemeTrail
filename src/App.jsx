@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Route, Routes, useLocation } from 'react-router-dom'
 
 import HomePage from './pages/HomePage'
@@ -11,31 +12,52 @@ import AboutPage from './pages/AboutPage'
 // Moves keyboard/screen-reader focus to the page content after navigation.
 function useFocusOnNavigation() {
   const { pathname } = useLocation()
-  const isFirstRender = useRef(true)
+  const lastPathname = useRef(pathname)
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
+    // Compared with the last path, so StrictMode's second effect run on the
+    // first render does not steal focus from the skip link.
+    if (lastPathname.current === pathname) return
+    lastPathname.current = pathname
 
     document.getElementById('main')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [pathname])
 }
 
+function SkipLink() {
+  const { t } = useTranslation()
+
+  const skip = (event) => {
+    const main = document.getElementById('main')
+    if (!main) return
+    event.preventDefault()
+    main.focus()
+    main.scrollIntoView?.()
+  }
+
+  return (
+    <a className="skip-link" href="#main" onClick={skip}>
+      {t('a11y.skipToContent')}
+    </a>
+  )
+}
+
 function App() {
   useFocusOnNavigation()
 
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/routes" element={<RoutesPage />} />
-      <Route path="/routes/:routeId" element={<RoutePage />} />
-      <Route path="/favorites" element={<FavoritesPage />} />
-      <Route path="/builder" element={<BuilderPage />} />
-      <Route path="/about" element={<AboutPage />} />
-    </Routes>
+    <>
+      <SkipLink />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/routes" element={<RoutesPage />} />
+        <Route path="/routes/:routeId" element={<RoutePage />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/builder" element={<BuilderPage />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Routes>
+    </>
   )
 }
 

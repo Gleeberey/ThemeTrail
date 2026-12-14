@@ -130,7 +130,27 @@
     "empty": "Nessun percorso trovato per ora.",
     "listLabel": "Percorsi",
     "onlyFavorites": "Solo preferiti",
-    "noFavorites": "In questa città non hai ancora percorsi preferiti."
+    "noFavorites": "In questa città non hai ancora percorsi preferiti.",
+    "distance": "Distanza",
+    "duration": "Durata",
+    "anyDistance": "Qualsiasi",
+    "anyDuration": "Qualsiasi",
+    "distanceOptions": {
+      "upTo2": "fino a 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "oltre 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "fino a 45 min",
+      "from45to90": "45–90 min",
+      "over90": "oltre 90 min"
+    },
+    "reset": "Reimposta i filtri",
+    "found_one": "{{count}} percorso trovato",
+    "found_few": "{{count}} percorsi trovati",
+    "found_many": "{{count}} percorsi trovati",
+    "found_other": "{{count}} percorsi trovati"
   },
   "route": {
     "label": "PERCORSO TEMATICO",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Mappa interattiva del percorso",
-    "marker": "Punto {{number}}: {{name}}"
+    "marker": "Punto {{number}}: {{name}}",
+    "fullscreen": "Schermo intero",
+    "exitFullscreen": "Esci dallo schermo intero"
   },
   "travelMode": {
     "label": "Modalità di spostamento",
@@ -328,8 +350,6 @@
     "saved": "Percorso «{{name}}» salvato.",
     "storageNote": "I percorsi salvati restano solo in questo browser.",
     "copyLink": "Copia link",
-    "copied": "Link copiato.",
-    "copyFallback": "Impossibile copiare automaticamente. Copia il link manualmente:",
     "myRoutes": "I miei percorsi",
     "myRoutesEmpty": "Non hai ancora percorsi salvati.",
     "unknownCity": "Altra città",
@@ -346,5 +366,16 @@
     "deleted": "Percorso «{{name}}» eliminato.",
     "renamed": "Percorso rinominato in «{{name}}».",
     "opened": "Percorso «{{name}}» aperto."
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto principale"
+  },
+  "share": {
+    "button": "Condividi",
+    "copied": "Link copiato.",
+    "copyFallback": "Impossibile copiare automaticamente. Copia il link manualmente:"
+  },
+  "gpx": {
+    "download": "Scarica GPX"
   }
 }

@@ -68,3 +68,62 @@
     transform: none;
   }
 }
+
+/* MAP FULLSCREEN, ROUTE ACTIONS, SKIP LINK */
+.route-map {
+  position: relative;
+}
+
+.map-fullscreen-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+}
+
+.map-fullscreen-toggle:hover {
+  border-color: var(--primary);
+}
+
+.map-fullscreen-toggle:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.route-map.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: var(--card);
+}
+
+.route-map:fullscreen {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+body:has(.route-map.is-expanded) {
+  overflow: hidden;
+}
+
+@media (pointer: coarse), (max-width: 620px) {
+  .map-fullscreen-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

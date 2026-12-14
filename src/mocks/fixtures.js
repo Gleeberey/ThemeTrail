@@ -107,6 +107,11 @@ export const routes = prototypeThemes.map((theme, index) => ({
   })),
 }))
 
+// Sample catalogue statistics so the distance and duration filters have data.
+// The first route has none in the list (its stats come with the detail path).
+Object.assign(routes[1], { distanceMeters: 3200, durationMinutes: 60 })
+Object.assign(routes[2], { distanceMeters: 5400, durationMinutes: 100 })
+
 // Second city (real catalogue snapshot) so the city switch works in mock mode.
 const themeIdBySlug = Object.fromEntries(themes.map((t) => [t.slug, t.id]))
 
