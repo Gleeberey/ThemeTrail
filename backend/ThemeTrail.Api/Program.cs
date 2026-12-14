@@ -1,3 +1,4 @@
+using ThemeTrail.Api.Localization;
 using ThemeTrail.Api.Routing;
 using ThemeTrail.Api.Weather;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -36,6 +37,8 @@ builder.AddThemeTrailTelemetry();
 
 // Register application services.
 // Catalog read services are wrapped by a Redis read-through cache when Redis:ConnectionString is set.
+// The content language comes from the ?lang= query parameter (Russian by default).
+builder.Services.AddContentLanguage();
 builder.Services.AddCatalogServices(builder.Configuration);
 builder.Services.AddScoped<IRecommendationService, RecommendationService>();
 

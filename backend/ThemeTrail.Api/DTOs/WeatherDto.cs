@@ -17,7 +17,8 @@ public record WeatherDto(
     IReadOnlyList<HourlyWeatherDto> Hourly,
     string? WalkingAdvice,
     DateTimeOffset FetchedAtUtc,
-    WeatherSourceDto Source
+    WeatherSourceDto Source,
+    string? WalkingAdviceCode = null
 );
 
 /// <param name="Time">Local time of the observation in the city ("2026-12-09T17:00").</param>

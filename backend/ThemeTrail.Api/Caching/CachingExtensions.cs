@@ -1,4 +1,5 @@
 using StackExchange.Redis;
+using ThemeTrail.Api.Localization;
 using ThemeTrail.Api.Services;
 
 namespace ThemeTrail.Api.Caching;
@@ -43,10 +44,10 @@ public static class CachingExtensions
         services.AddScoped<ThemeService>();
         services.AddScoped<RouteService>();
         services.AddScoped<PlaceService>();
-        services.AddScoped<ICityService>(p => new CachedCityService(p.GetRequiredService<CityService>(), p.GetRequiredService<ICatalogCache>()));
-        services.AddScoped<IThemeService>(p => new CachedThemeService(p.GetRequiredService<ThemeService>(), p.GetRequiredService<ICatalogCache>()));
-        services.AddScoped<IRouteService>(p => new CachedRouteService(p.GetRequiredService<RouteService>(), p.GetRequiredService<ICatalogCache>()));
-        services.AddScoped<IPlaceService>(p => new CachedPlaceService(p.GetRequiredService<PlaceService>(), p.GetRequiredService<ICatalogCache>()));
+        services.AddScoped<ICityService>(p => new CachedCityService(p.GetRequiredService<CityService>(), p.GetRequiredService<ICatalogCache>(), p.GetService<IContentLanguage>()));
+        services.AddScoped<IThemeService>(p => new CachedThemeService(p.GetRequiredService<ThemeService>(), p.GetRequiredService<ICatalogCache>(), p.GetService<IContentLanguage>()));
+        services.AddScoped<IRouteService>(p => new CachedRouteService(p.GetRequiredService<RouteService>(), p.GetRequiredService<ICatalogCache>(), p.GetService<IContentLanguage>()));
+        services.AddScoped<IPlaceService>(p => new CachedPlaceService(p.GetRequiredService<PlaceService>(), p.GetRequiredService<ICatalogCache>(), p.GetService<IContentLanguage>()));
 
         if (IsEnabled(configuration))
         {

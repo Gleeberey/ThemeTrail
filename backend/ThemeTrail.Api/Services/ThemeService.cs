@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.DTOs;
+using ThemeTrail.Api.Localization;
 using ThemeTrail.Api.Models;
 
 namespace ThemeTrail.Api.Services;
@@ -18,21 +19,27 @@ public interface IThemeService
 public class ThemeService : IThemeService
 {
     private readonly ThemeTrailDbContext _context;
+    private readonly string _language;
 
-    public ThemeService(ThemeTrailDbContext context)
+    public ThemeService(ThemeTrailDbContext context, IContentLanguage? language = null)
     {
         _context = context;
+        _language = (language ?? FixedContentLanguage.Base).Code;
     }
 
-    private static IQueryable<ThemeDto> ProjectThemes(
+    private IQueryable<ThemeDto> ProjectThemes(
         IQueryable<Theme> query)
     {
+        var language = _language;
         return query.Select(theme => new ThemeDto(
             theme.Id,
             theme.Slug,
-            theme.Name,
-            theme.Description,
-            theme.Icon));
+            theme.Translations.Where(t => t.Locale == language).Select(t => t.Name).FirstOrDefault() ?? theme.Name,
+            theme.Translations.Any(t => t.Locale == language)
+                ? theme.Translations.Where(t => t.Locale == language).Select(t => t.Description).FirstOrDefault()
+                : theme.Description,
+            theme.Icon,
+            theme.Translations.Any(t => t.Locale == language) ? language : ContentLanguages.Base));
     }
 
     public async Task<IReadOnlyList<ThemeDto>> GetThemesAsync(

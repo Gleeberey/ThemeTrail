@@ -12,7 +12,8 @@ public record RoutePlaceDto(
     int VisitOrder,
     string? SourceUrl,
     string? WikidataId,
-    ImageAttributionDto? ImageAttribution
+    ImageAttributionDto? ImageAttribution,
+    string ContentLocale = "ru"
 );
 
 public record RouteDto(
@@ -31,7 +32,8 @@ public record RouteDto(
     int? DistanceMeters,
     ImageAttributionDto? ImageAttribution,
     IReadOnlyList<RoutePlaceDto> Places,
-    RoutePathDto? Path = null
+    RoutePathDto? Path = null,
+    string ContentLocale = "ru"
 );
 
 /// <summary>Real walking path through the stops; each coordinate is [latitude, longitude].</summary>
