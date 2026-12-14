@@ -1,0 +1,1793 @@
+{
+  "locale": "fr",
+  "source": "ai-assisted",
+  "themes": {
+    "history": {
+      "name": "Histoire",
+      "description": "Le centre historique de la ville : cathédrales, châteaux, places et lieux où la vie urbaine a commencé"
+    },
+    "architecture": {
+      "name": "Architecture",
+      "description": "Édifices remarquables de différentes époques, du baroque et de l'Art nouveau au modernisme du XXe siècle"
+    },
+    "heritage": {
+      "name": "Patrimoine et mémoire",
+      "description": "Patrimoine juif, mémoriaux et lieux de la mémoire historique"
+    }
+  },
+  "cities": {
+    "Q216": {
+      "description": "Capitale de la Lituanie, mentionnée pour la première fois dans des sources écrites en 1323, dans les lettres du grand-duc Gediminas. La vieille ville, l'un des plus vastes centres médiévaux conservés d'Europe du Nord, est inscrite au patrimoine mondial de l'UNESCO. Une université y a été fondée en 1579, et le visage du centre est marqué par le gothique, le baroque et le classicisme."
+    },
+    "Q270": {
+      "description": "Capitale de la Pologne, sur la Vistule, devenue résidence des rois au tournant des XVIe et XVIIe siècles sous Sigismond III. Pendant la Seconde Guerre mondiale, le centre fut presque entièrement détruit, puis la vieille ville fut reconstruite d'après des plans et des tableaux conservés ; elle est inscrite à l'UNESCO. Aujourd'hui, Varsovie associe quartiers reconstruits, architecture d'après-guerre et gratte-ciel modernes."
+    },
+    "Q31487": {
+      "description": "Ancienne capitale de la Pologne, dont la résidence royale se trouvait sur la colline du Wawel. Le centre historique, avec la place du Marché, figure dès 1978 sur la première liste du patrimoine mondial de l'UNESCO. La ville abrite l'université Jagellonne, fondée en 1364."
+    },
+    "Q1085": {
+      "description": "Capitale de la Tchéquie, sur la Vltava, centre historique de la Bohême et résidence des empereurs du Saint-Empire romain germanique. Le centre historique, avec le château de Prague, le pont Charles et la place de la Vieille-Ville, est inscrit à l'UNESCO. La ville a conservé des édifices des périodes romane, gothique, Renaissance et baroque, ainsi que des constructions de l'Art nouveau tchèque."
+    },
+    "Q64": {
+      "description": "Capitale de l'Allemagne, capitale de l'État unifié depuis 1871, puis divisée en Berlin-Est et Berlin-Ouest de 1949 à 1990. L'île des Musées, sur la Spree, est inscrite au patrimoine mondial de l'UNESCO, tout comme les cités d'habitation du modernisme berlinois des années 1910-1930. Aujourd'hui, la ville est connue pour ses musées, son architecture du XXe siècle et les vestiges du mur de Berlin."
+    },
+    "Q1741": {
+      "description": "Capitale de l'Autriche, sur le Danube, ancienne résidence de la dynastie des Habsbourg et centre de l'Empire. Le centre historique, avec la cathédrale Saint-Étienne, la Hofburg et le Ring, est inscrit au patrimoine mondial de l'UNESCO ; la ville est connue pour ses traditions musicales et ses cafés viennois."
+    },
+    "Q1781": {
+      "description": "Capitale de la Hongrie, formée en 1873 par la réunion de Buda, Pest et Óbuda sur les rives du Danube. Les quais avec le château, le Parlement et les ponts sont inscrits au patrimoine mondial de l'UNESCO, et la ville est connue pour ses bains thermaux et ses édifices Art nouveau."
+    },
+    "Q1773": {
+      "description": "Capitale de la Lettonie, sur la Daugava, près de la mer Baltique, fondée en 1201. La vieille ville de Riga a conservé le bâti d'une cité hanséatique, et les quartiers autour de la rue Alberta forment l'un des plus grands ensembles Art nouveau d'Europe."
+    },
+    "Q220": {
+      "description": "Capitale de l'Italie, fondée selon la tradition en 753 av. J.-C. sur sept collines au bord du Tibre. La ville a conservé le Colisée, le Forum romain et le Panthéon, et l'on trouve dans ses limites un État distinct, le Vatican."
+    },
+    "Q90": {
+      "description": "Capitale de la France, sur les rives de la Seine, l'un des principaux centres culturels d'Europe. L'île de la Cité, avec la cathédrale Notre-Dame, a donné naissance à la ville, tandis que la tour Eiffel, le Louvre et les boulevards de l'époque du baron Haussmann ont façonné son visage actuel."
+    },
+    "Q727": {
+      "description": "Capitale des Pays-Bas, née au XIIIe siècle d'un village de pêcheurs près d'un barrage sur l'Amstel. Au XVIIe siècle, durant le Siècle d'or, la ville devint l'un des plus grands centres commerciaux du monde, et c'est alors que fut tracé le demi-cercle de canaux inscrit au patrimoine mondial de l'UNESCO. Aujourd'hui, Amsterdam est connue pour ses musées, ses étroites maisons de brique en bord de canal et l'habitude de se déplacer à vélo."
+    },
+    "Q239": {
+      "description": "Capitale de la Belgique et l'un des principaux centres de l'Union européenne, développée autour d'un établissement médiéval sur la Senne. Le cœur historique de la ville est la Grand-Place, avec ses maisons de corporations, inscrite au patrimoine mondial de l'UNESCO. Au tournant des XIXe et XXe siècles, l'Art nouveau s'est épanoui à Bruxelles : Victor Horta y a travaillé, et quatre de ses hôtels particuliers figurent à l'UNESCO."
+    },
+    "Q1492": {
+      "description": "Capitale de la Catalogne, au bord de la Méditerranée, fondée par les Romains comme colonie de Barcino. Le noyau médiéval de la ville est le quartier gothique ; à la fin du XIXe et au début du XXe siècle, Barcelone s'est étendue avec l'Eixample et est devenue le centre du modernisme catalan. Antoni Gaudí et Lluís Domènech i Montaner y ont travaillé, et une partie de leurs édifices figure à l'UNESCO."
+    },
+    "Q2807": {
+      "description": "Capitale de l'Espagne, située au centre de la péninsule Ibérique, à environ 650 mètres d'altitude. Madrid est devenue capitale permanente en 1561 sous Philippe II, et son centre historique a conservé des places et des palais de l'époque des Habsbourg et des Bourbons. Au début du XXe siècle, la rue principale de la ville, la Gran Vía, a été bordée d'édifices de style éclectique et Art déco."
+    },
+    "Q597": {
+      "description": "Capitale du Portugal, sur l'estuaire du Tage, l'une des plus anciennes villes d'Europe occidentale. Le tremblement de terre de 1755 a détruit une grande partie du centre, et le quartier de la Baixa a été reconstruit selon un plan régulier du marquis de Pombal. Au-dessus de la ville s'élèvent les collines avec le château Saint-Georges et le quartier de l'Alfama."
+    },
+    "Q36433": {
+      "description": "Ville du nord du Portugal, à l'embouchure du Douro, qui a donné son nom au porto. Le centre historique avec le quartier de la Ribeira, le pont Louis Ier et les versants au-dessus du fleuve sont inscrits au patrimoine mondial de l'UNESCO. Porto est connue pour ses églises baroques à tours, les azulejos des façades et la gare de São Bento."
+    },
+    "Q490": {
+      "description": "Plus grande ville de Lombardie et centre d'affaires du nord de l'Italie. Au Moyen Âge, Milan fut gouvernée par les Visconti et les Sforza, puis, à l'époque moderne, elle fit partie des possessions des Habsbourg. La ville abrite la cathédrale de Milan, le théâtre de la Scala et la « Cène » de Léonard de Vinci ; aujourd'hui, Milan est aussi connue pour la mode et le design."
+    },
+    "Q2044": {
+      "description": "Capitale de la Toscane, l'un des principaux centres de la Renaissance italienne des XVe et XVIe siècles. La ville fut longtemps gouvernée par la maison de banquiers des Médicis, sous le patronage de laquelle travaillèrent Brunelleschi, Botticelli et Michel-Ange. Le centre historique de Florence est inscrit au patrimoine mondial de l'UNESCO."
+    },
+    "Q641": {
+      "description": "Ville de la lagune de l'Adriatique, étendue sur plus d'une centaine de petites îles et sillonnée d'un réseau de canaux. Pendant près de mille ans, jusqu'en 1797, Venise fut la capitale d'une république indépendante qui contrôlait les routes commerciales de la Méditerranée. La ville et sa lagune sont inscrites au patrimoine mondial de l'UNESCO."
+    },
+    "Q33962": {
+      "description": "Ville de la côte de la mer Ligure, près de la frontière française, connue comme le centre de la Riviera italienne des fleurs. À la fin du XIXe et au début du XXe siècle, des hôtes fortunés venus de Russie et d'autres pays y passaient l'hiver et ont laissé des villas et une église orthodoxe. Depuis 1951, Sanremo accueille un festival de musique, et dans le bâtiment du casino de 1905, les salles de jeu fonctionnent toujours."
+    },
+    "Q1726": {
+      "description": "Capitale de la Bavière et troisième ville d'Allemagne. Le centre historique, avec la Marienplatz et ses églises gothiques, s'associe au quartier des musées Kunstareal et au parc olympique construit pour les Jeux de 1972. La ville est connue pour ses brasseries, la fête de l'Oktoberfest et ses grandes universités."
+    },
+    "Q1055": {
+      "description": "Deuxième ville d'Allemagne et l'un des plus grands ports maritimes d'Europe. Le passé hanséatique s'est conservé dans le quartier des entrepôts de la Speicherstadt et les immeubles de bureaux du Kontorhausviertel, et le nouveau symbole de la ville est l'Elbphilharmonie."
+    },
+    "Q1748": {
+      "description": "Capitale du Danemark, étendue sur les îles de Seeland et d'Amager, au bord du détroit de l'Øresund. Les palais royaux, les maisons colorées de Nyhavn et l'architecture moderne des quais en font l'une des villes d'Europe du Nord les plus agréables à parcourir à pied."
+    },
+    "Q1754": {
+      "description": "Capitale de la Suède, bâtie sur des îles là où le lac Mälar se jette dans la mer Baltique. La vieille ville de Gamla Stan, fondée au XIIIe siècle, conserve son plan médiéval, tandis que l'Hôtel de ville et la Salle de concert sont des exemples classiques de l'architecture suédoise du XXe siècle."
+    },
+    "Q585": {
+      "description": "Capitale de la Norvège, située au fond du fjord d'Oslo. La forteresse médiévale d'Akershus, le Palais royal et la remise du prix Nobel de la paix à l'Hôtel de ville sont liés à l'histoire de l'État, tandis que le nouveau quartier de Bjørvika transforme le visage du front de mer."
+    },
+    "Q1757": {
+      "description": "Capitale de la Finlande, au bord du golfe de Finlande, fondée en 1550 par le roi Gustave Vasa. Le noyau néoclassique autour de la place du Sénat a été créé selon le projet de Carl Ludvig Engel dans la première moitié du XIXe siècle, et au XXe siècle la ville est devenue le centre du modernisme finlandais."
+    },
+    "Q1770": {
+      "description": "Capitale de l'Estonie, au bord du golfe de Finlande, mentionnée pour la première fois au XIIe siècle. La vieille ville, avec ses remparts et ses ruelles étroites, a conservé l'aspect d'un port hanséatique médiéval et est inscrite au patrimoine mondial de l'UNESCO."
+    },
+    "Q72": {
+      "description": "Plus grande ville de Suisse, située au bord du lac de Zurich, là où naît la Limmat. La vieille ville, avec ses églises romanes et gothiques, côtoie le quartier bancaire et les musées, et c'est ici qu'est né en 1916 le mouvement dada."
+    },
+    "Q1524": {
+      "description": "Capitale de la Grèce, l'une des plus anciennes villes du monde ; son histoire s'étend sur environ trois mille ans. L'Acropole domine la ville moderne, et autour de l'agora d'Athènes et dans le quartier de Plaka se côtoient ruines antiques, églises byzantines et édifices néoclassiques du XIXe siècle."
+    },
+    "Q761": {
+      "description": "Plus grande ville du nord-est de la Pologne et capitale de la voïvodie de Podlachie. Le visage du centre a été façonné par le palais des Branicki du XVIIIe siècle et par la coexistence des communautés polonaise, juive, biélorusse et orthodoxe ; c'est à Białystok qu'est né Ludwik Zamenhof, le créateur de l'espéranto."
+    }
+  },
+  "routes": {
+    "Q216/history": {
+      "title": "Vilnius historique : de la colline du Château à la Porte de l'Aurore",
+      "subtitle": "À travers les siècles et les ruelles de la vieille ville",
+      "description": "L'itinéraire part de la tour de la colline du Château et suit les rues principales de la vieille ville. Vous verrez la cathédrale, une église gothique, la plus ancienne université de la région, l'hôtel de ville et la porte de la ville avec sa chapelle vénérée."
+    },
+    "Q216/architecture": {
+      "title": "L'architecture du XXe siècle à Vilnius : du Seimas à la Neris",
+      "subtitle": "Un regard neuf sur une ville familière",
+      "description": "Une promenade parmi des édifices de la seconde moitié du XXe siècle et sur un pont qui a été témoin du changement d'époques. L'itinéraire montre un Vilnius qui figure rarement dans les guides consacrés à la vieille ville."
+    },
+    "Q216/heritage": {
+      "title": "Le patrimoine juif de Vilnius : la Jérusalem du Nord",
+      "subtitle": "Mémoire, culture et histoires de personnes",
+      "description": "Vilnius a longtemps été appelée la Jérusalem du Nord en raison de ses savants et de sa vie religieuse. L'itinéraire relie l'unique synagogue en activité, les emplacements d'édifices détruits et le monument à un penseur du XVIIIe siècle."
+    },
+    "Q270/history": {
+      "title": "Le centre historique de Varsovie : de la Barbacane au Château royal",
+      "subtitle": "La vieille ville reconstruite après la guerre",
+      "description": "L'itinéraire traverse la vieille ville de Varsovie : de la Barbacane défensive à la place du Marché, à la cathédrale et à la place du Château. Presque tout y a été reconstruit après les destructions de la Seconde Guerre mondiale."
+    },
+    "Q270/architecture": {
+      "title": "L'architecture du XXe siècle à Varsovie : de la place de la Constitution aux gratte-ciel",
+      "subtitle": "Du réalisme socialiste aux tours modernes",
+      "description": "L'itinéraire montre comment Varsovie a changé dans la seconde moitié du XXe siècle et de nos jours : les ensembles monumentaux des années 1950, une gare de l'époque moderniste et des immeubles de grande hauteur contemporains."
+    },
+    "Q270/heritage": {
+      "title": "Patrimoine et mémoire juifs de Varsovie : de la synagogue Nożyk au ghetto",
+      "subtitle": "Traces de la communauté d'avant-guerre et lieux de mémoire",
+      "description": "Avant la guerre, Varsovie était l'un des plus grands centres juifs d'Europe. L'itinéraire réunit l'unique synagogue d'avant-guerre conservée, un musée et des lieux commémoratifs liés à l'histoire du ghetto."
+    },
+    "Q31487/history": {
+      "title": "Cracovie historique : du Wawel à la place du Marché",
+      "subtitle": "La ville royale et son université",
+      "description": "L'itinéraire mène de la colline royale du Wawel aux plus anciens bâtiments de l'université et à la place principale de la ville médiévale. Les symboles de l'État polonais y sont concentrés."
+    },
+    "Q31487/architecture": {
+      "title": "L'architecture de Cracovie : du gothique aux musées modernes",
+      "subtitle": "Le gothique et les audaces des XXe-XXIe siècles",
+      "description": "L'itinéraire met en regard différentes époques de l'architecture cracovienne : une basilique gothique et une porte de la ville, un pavillon d'exposition brutaliste et des musées modernes."
+    },
+    "Q31487/heritage": {
+      "title": "Le patrimoine juif de Cracovie : Kazimierz et Podgórze",
+      "subtitle": "Des anciennes synagogues à la mémoire du ghetto",
+      "description": "L'itinéraire parcourt le quartier juif historique de Kazimierz et s'achève à Podgórze, où se trouvait le ghetto pendant la guerre. Synagogues, ancien cimetière et musées de la mémoire s'y côtoient."
+    },
+    "Q1085/history": {
+      "title": "Le centre historique de Prague : du Château à la place de la Vieille-Ville",
+      "subtitle": "La Voie royale à travers le pont",
+      "description": "L'itinéraire reprend l'ancien chemin qui va du château de Prague à la Vieille-Ville par le pont Charles. Vous passerez devant une cathédrale gothique, un pont médiéval et une horloge ancienne."
+    },
+    "Q1085/architecture": {
+      "title": "L'architecture de Prague : de la néo-Renaissance à la Maison dansante",
+      "subtitle": "Art nouveau, modernisme et accents contemporains",
+      "description": "L'itinéraire montre la Prague de la fin du XIXe et du XXe siècle : un théâtre au bord de la Vltava, des exemples d'Art nouveau, une gare et des édifices modernes qui ont changé la silhouette de la ville."
+    },
+    "Q1085/heritage": {
+      "title": "Le patrimoine juif de Prague : Josefov",
+      "subtitle": "Les plus anciennes synagogues d'Europe et le cimetière",
+      "description": "L'itinéraire couvre l'ancien quartier juif de Josefov. Y subsistent des synagogues de différentes époques, un mémorial aux victimes du nazisme et un cimetière ancien."
+    },
+    "Q64/history": {
+      "title": "Le centre historique de Berlin : du Reichstag à la Nikolaikirche",
+      "subtitle": "La capitale sur les rives de la Spree",
+      "description": "L'itinéraire relie les symboles de Berlin : le Parlement, la porte de Brandebourg, le château reconstitué, la cathédrale et le plus ancien quartier autour de l'église Saint-Nicolas."
+    },
+    "Q64/architecture": {
+      "title": "L'architecture de Berlin : de Scharoun et Mies à la Fernsehturm",
+      "subtitle": "Le modernisme à Berlin-Ouest et à Berlin-Est",
+      "description": "L'itinéraire montre comment les parties occidentale et orientale de la ville ont construit leurs centres : édifices de musées et de concerts du Kulturforum, une place historique, la tour de télévision et une avenue des années 1950."
+    },
+    "Q64/heritage": {
+      "title": "Mémoire et patrimoine de Berlin : du mémorial au Musée juif",
+      "subtitle": "Des lieux qui rappellent des pages difficiles de l'histoire",
+      "description": "L'itinéraire comprend des espaces commémoratifs et des musées au centre de Berlin, consacrés aux victimes du nazisme et à la ville divisée. C'est une promenade grave, conçue pour une visite recueillie."
+    },
+    "Q1741/history": {
+      "title": "La Vienne impériale : de la cathédrale Saint-Étienne à la Votivkirche",
+      "subtitle": "La résidence des Habsbourg et le Ring",
+      "description": "L'itinéraire mène de la cathédrale gothique, au cœur de la ville, au palais impérial et aux édifices du Ring construits au XIXe siècle."
+    },
+    "Q1741/architecture": {
+      "title": "L'architecture de Vienne : du baroque à la Sécession",
+      "subtitle": "Baroque, historicisme et premier modernisme",
+      "description": "L'itinéraire réunit un édifice d'Art nouveau sobre, un opéra, une église baroque et deux chefs-d'œuvre de la Sécession viennoise."
+    },
+    "Q1741/heritage": {
+      "title": "Le patrimoine juif de Vienne : du Stadttempel à la Judenplatz",
+      "subtitle": "Synagogue, musée et mémorial dans le centre ancien",
+      "description": "Un court itinéraire dans le centre de Vienne : une synagogue en activité, une place historique, le mémorial aux victimes de la Shoah et le Musée juif."
+    },
+    "Q1781/history": {
+      "title": "Budapest historique : du Bastion des Pêcheurs au Parlement",
+      "subtitle": "La colline du Château et les ponts sur le Danube",
+      "description": "L'itinéraire commence sur la colline du Château, à Buda, descend vers le pont des Chaînes et s'achève à Pest, devant le Parlement, sur les rives du Danube."
+    },
+    "Q1781/architecture": {
+      "title": "L'architecture de Budapest : de la gare aux bains Gellért",
+      "subtitle": "Néo-Renaissance et Art nouveau hongrois",
+      "description": "L'itinéraire montre comment Budapest s'est construite au tournant des XIXe et XXe siècles : une gare à charpente métallique, un opéra, un palais Art nouveau et des bains."
+    },
+    "Q1781/heritage": {
+      "title": "Le patrimoine juif de Budapest : Erzsébetváros et les quais",
+      "subtitle": "Synagogues, musée et monument au bord du Danube",
+      "description": "L'itinéraire traverse l'ancien quartier juif de Budapest. De grandes synagogues et des lieux de mémoire de la période nazie et de la dictature y subsistent."
+    },
+    "Q1773/history": {
+      "title": "Le centre historique de Riga : du château de Riga au monument de la Liberté",
+      "subtitle": "Une ville hanséatique sur la Daugava",
+      "description": "L'itinéraire réunit les principaux lieux historiques de la vieille ville de Riga : le château, la cathédrale, des maisons médiévales, une tour défensive et le monument à l'indépendance."
+    },
+    "Q1773/architecture": {
+      "title": "L'architecture de Riga : de l'Art nouveau aux tours staliniennes",
+      "subtitle": "Jugendstil et ensembles soviétiques",
+      "description": "Riga possède l'un des plus beaux ensembles Art nouveau d'Europe. L'itinéraire l'associe à l'opéra, à la cathédrale orthodoxe, à l'édifice de l'Académie des sciences et au Marché central."
+    },
+    "Q1773/heritage": {
+      "title": "Mémoire et patrimoine juif de Riga",
+      "subtitle": "Synagogues et musée de l'Occupation",
+      "description": "Un court itinéraire parmi les lieux de mémoire de Riga : le musée de l'histoire du XXe siècle, une synagogue en activité et l'emplacement d'une synagogue détruite en 1941."
+    },
+    "Q220/history": {
+      "title": "La Rome antique : du Colisée au Panthéon",
+      "subtitle": "Le cœur de l'Empire",
+      "description": "L'itinéraire passe par les principaux monuments de la Rome antique : l'arène, l'arc de triomphe, le forum, le Capitole et le temple de tous les dieux."
+    },
+    "Q220/architecture": {
+      "title": "L'architecture de Rome : places et fontaines baroques",
+      "subtitle": "De Borromini à Salvi",
+      "description": "Un itinéraire dans la Rome baroque : de l'église de Borromini et de la piazza Navona au monument à Victor-Emmanuel II, à la fontaine de Trevi et à l'escalier de la Trinité-des-Monts."
+    },
+    "Q220/heritage": {
+      "title": "La Rome juive : du Portique d'Octavie à l'île Tibérine",
+      "subtitle": "La plus ancienne communauté juive d'Europe",
+      "description": "Un itinéraire dans le quartier où se trouvait le ghetto de Rome depuis le XVIe siècle. Il passe par des ruines antiques, une synagogue avec son musée et l'île du Tibre."
+    },
+    "Q90/history": {
+      "title": "Paris historique : l'île de la Cité et le Louvre",
+      "subtitle": "Du gothique au palais royal",
+      "description": "Un itinéraire dans le berceau de Paris : l'île de la Seine avec ses édifices gothiques, le plus ancien pont de la ville et l'ancien palais royal."
+    },
+    "Q90/architecture": {
+      "title": "L'architecture de Paris : de l'Opéra Garnier à l'Institut du monde arabe",
+      "subtitle": "De l'éclectisme du XIXe siècle aux édifices high-tech",
+      "description": "L'itinéraire montre le contraste entre l'éclectisme du Second Empire et les édifices audacieux de la seconde moitié du XXe siècle."
+    },
+    "Q90/heritage": {
+      "title": "Patrimoine et mémoire juifs de Paris : le Marais",
+      "subtitle": "La rue des Rosiers, musées et mémoriaux",
+      "description": "Un itinéraire dans le Marais, le quartier juif historique de Paris, et jusqu'au mémorial des déportés sur l'île de la Cité."
+    },
+    "Q727/history": {
+      "title": "Amsterdam historique : du Béguinage à la tour Montelbaan",
+      "subtitle": "Canaux, églises et place du Dam",
+      "description": "L'itinéraire va de la cour tranquille du Béguinage à la place du Dam, avec le palais royal et la Nieuwe Kerk, puis, par la Oude Kerk et la Waag, à la tour Montelbaan, vestige des fortifications de la ville."
+    },
+    "Q727/architecture": {
+      "title": "L'architecture d'Amsterdam : de la gare centrale au Concertgebouw",
+      "subtitle": "Néo-Renaissance, école d'Amsterdam et Art déco",
+      "description": "L'itinéraire montre comment le visage d'Amsterdam a changé de la fin du XIXe au début du XXe siècle : le néogothique de brique de Cuypers, la Bourse de Berlage, un bâtiment de l'école d'Amsterdam et un cinéma Art déco."
+    },
+    "Q727/heritage": {
+      "title": "Mémoire et patrimoine juif d'Amsterdam",
+      "subtitle": "La maison d'Anne Frank et le quartier juif",
+      "description": "L'itinéraire relie les lieux de mémoire de la Seconde Guerre mondiale et de l'histoire juive de la ville : le monument national, la maison d'Anne Frank, la synagogue portugaise, le Musée juif, un ancien théâtre qui servit de point de déportation et le musée de la Résistance."
+    },
+    "Q239/history": {
+      "title": "Bruxelles historique : du Manneken-Pis au Sablon",
+      "subtitle": "De la Grand-Place à la place Royale",
+      "description": "L'itinéraire traverse le centre historique de Bruxelles : la célèbre statue, la place principale avec l'hôtel de ville, la cathédrale gothique, le palais royal, la place Royale néoclassique et l'église du Sablon."
+    },
+    "Q239/architecture": {
+      "title": "L'architecture de Bruxelles : de l'éclectisme à Victor Horta",
+      "subtitle": "La Bourse, la galerie et l'Art nouveau",
+      "description": "Une promenade de la Bourse et des Galeries Saint-Hubert au gigantesque palais de justice, puis à Saint-Gilles, vers les maisons de Victor Horta, créateur de l'Art nouveau belge."
+    },
+    "Q239/heritage": {
+      "title": "Patrimoine juif et lieux de mémoire de Bruxelles",
+      "subtitle": "Synagogue, musée et mémorial aux victimes de la Shoah",
+      "description": "Un court itinéraire dans l'histoire juive de la Belgique : le mémorial national aux victimes de l'occupation nazie, la principale synagogue de la ville et le musée de la communauté juive près du Sablon."
+    },
+    "Q1492/history": {
+      "title": "Le centre historique de Barcelone : des Drassanes à Santa Maria del Mar",
+      "subtitle": "Le quartier gothique et le Born",
+      "description": "L'itinéraire mène des chantiers navals royaux médiévaux, par la place Royale et le palais de la Generalitat, au temple romain, à la cathédrale et à la basilique Santa Maria del Mar."
+    },
+    "Q1492/architecture": {
+      "title": "L'architecture de Barcelone : Gaudí et le modernisme catalan",
+      "subtitle": "De l'hôpital Sant Pau au Palau de la Música",
+      "description": "L'itinéraire parcourt les principales réalisations du modernisme catalan : l'hôpital de Domènech i Montaner, la Sagrada Família, deux maisons de Gaudí sur le passeig de Gràcia et le Palau de la Música Catalana."
+    },
+    "Q1492/heritage": {
+      "title": "Le quartier juif et les lieux de mémoire de Barcelone",
+      "subtitle": "Du Born au carrer de Marlet",
+      "description": "L'itinéraire relie des lieux de mémoire du vieux Barcelone : le centre de mémoire sur les ruines du quartier de 1714, une place portant les marques du bombardement de 1938 et le quartier juif médiéval d'El Call avec sa synagogue principale."
+    },
+    "Q2807/history": {
+      "title": "Madrid historique : du temple de Debod à la Puerta del Sol",
+      "subtitle": "Palais et places du Madrid des Habsbourg",
+      "description": "Une promenade du temple égyptien, dans le parc, au palais royal et à la cathédrale de l'Almudena, puis aux places de la vieille ville : la plaza de la Villa, la Plaza Mayor et la Puerta del Sol."
+    },
+    "Q2807/architecture": {
+      "title": "L'architecture de Madrid : la Gran Vía et les palais du début du XXe siècle",
+      "subtitle": "Éclectisme, Beaux-Arts et premiers gratte-ciel",
+      "description": "Un itinéraire parmi des édifices de la fin du XIXe et du XXe siècle : un gratte-ciel d'après-guerre sur la place d'Espagne, l'édifice de la Telefónica et le Metrópolis sur la Gran Vía, la Banque d'Espagne, le palais de Cibeles et la Bibliothèque nationale."
+    },
+    "Q597/history": {
+      "title": "Lisbonne historique : du château à la Praça do Comércio",
+      "subtitle": "Collines, cathédrale et place au bord du fleuve",
+      "description": "L'itinéraire descend du château Saint-Georges à la cathédrale et à la Casa dos Bicos, débouche sur la place principale au bord du fleuve et s'achève parmi les ruines du couvent do Carmo, endommagé par le tremblement de terre de 1755."
+    },
+    "Q597/architecture": {
+      "title": "L'architecture de Lisbonne aux XIXe-XXe siècles",
+      "subtitle": "Fer, néo-manuélin et Art déco",
+      "description": "Un itinéraire dans la Baixa et ses environs : un arc de triomphe, l'ascenseur en fonte de Santa Justa, la gare du Rossio, le Théâtre national, le funiculaire da Glória et un cinéma de 1950."
+    },
+    "Q597/heritage": {
+      "title": "Patrimoine juif et mémoire de Lisbonne",
+      "subtitle": "Le pogrom de 1506 et la synagogue Shaaré Tikvah",
+      "description": "Un court itinéraire parmi des lieux liés à l'histoire des Juifs de Lisbonne : l'église et la place où a commencé le pogrom de 1506, et la principale synagogue de la ville."
+    },
+    "Q36433/history": {
+      "title": "Porto historique : de la cathédrale Sé à la tour des Clercs",
+      "subtitle": "La Ribeira et les églises baroques",
+      "description": "L'itinéraire parcourt le vieux Porto : une cathédrale romano-gothique sur la colline, la maison de l'infant Henri, le palais de la Bourse, l'église Saint-François, la tour des Clercs et l'église du Carmo."
+    },
+    "Q36433/architecture": {
+      "title": "L'architecture de Porto : du pont Louis Ier au marché do Bolhão",
+      "subtitle": "Fer, azulejos et Art nouveau",
+      "description": "Un itinéraire parmi des édifices de la fin du XIXe et du début du XXe siècle : un pont de fer, une gare ornée de panneaux d'azulejos, une librairie néogothique, un café de style Art nouveau et un marché à la façade néoclassique."
+    },
+    "Q36433/heritage": {
+      "title": "Le patrimoine juif de Porto",
+      "subtitle": "De l'ancien quartier juif de Olival à la synagogue Kadoorie",
+      "description": "Un itinéraire sur les traces de la communauté juive de Porto : une arche de la Torah dans l'ancien quartier juif, le tribunal et la prison sur la place voisine, et la synagogue Kadoorie de 1938, autour de laquelle la communauté s'est reconstituée au XXe siècle."
+    },
+    "Q490/history": {
+      "title": "Milan historique : de San Lorenzo au Duomo",
+      "subtitle": "Des colonnes romaines à la Scala",
+      "description": "L'itinéraire relie les lieux les plus anciens et les plus célèbres de Milan : les basiliques San Lorenzo et Sant'Ambrogio, l'église abritant la « Cène », le château des Sforza, le théâtre de la Scala et la cathédrale de la ville."
+    },
+    "Q490/architecture": {
+      "title": "L'architecture de Milan : de la Galerie à la Forêt verticale",
+      "subtitle": "XIXe-XXIe siècles : galerie, rationalisme, gratte-ciel",
+      "description": "L'itinéraire montre comment l'architecture de Milan a évolué depuis le XIXe siècle : la galerie Victor-Emmanuel II, la tour Velasca, une villa rationaliste, le gratte-ciel Pirelli, la gare centrale et les tours d'habitation du Bosco Verticale."
+    },
+    "Q490/heritage": {
+      "title": "Patrimoine juif et lieux de mémoire de Milan",
+      "subtitle": "Synagogue, piazza Fontana et Mémorial de la Shoah",
+      "description": "Un itinéraire parmi les lieux de la communauté juive et de la mémoire du XXe siècle : la synagogue centrale, la piazza Fontana, la Maison de la mémoire et le Mémorial de la Shoah sur les voies souterraines de la gare."
+    },
+    "Q2044/history": {
+      "title": "Le centre historique de Florence : du Duomo au palais Pitti",
+      "subtitle": "De la cathédrale au palais des Médicis",
+      "description": "Une courte promenade au cœur de Florence : la cathédrale avec la coupole de Brunelleschi, l'église d'Orsanmichele, le Palazzo Vecchio, la galerie des Offices, le Ponte Vecchio et le palais Pitti sur l'autre rive de l'Arno."
+    },
+    "Q2044/architecture": {
+      "title": "L'architecture de Florence : de Brunelleschi à la gare des années 1930",
+      "subtitle": "Renaissance et rationalisme",
+      "description": "Un itinéraire parmi les édifices qui ont façonné le visage de Florence : la gare rationaliste de 1934, la façade d'Alberti, le palais Rucellai, l'église de Brunelleschi, le palais des Médicis et le premier hospice « Renaissance » pour enfants trouvés."
+    },
+    "Q2044/heritage": {
+      "title": "Le patrimoine juif de Florence",
+      "subtitle": "Cimetière, ancien ghetto et Grande Synagogue",
+      "description": "Un itinéraire dans l'histoire juive de Florence : l'ancien cimetière de 1777, la place de la République, sur l'emplacement de l'ancien ghetto, et la Grande Synagogue de style mauresque."
+    },
+    "Q641/history": {
+      "title": "Le centre historique de Venise : de l'église des Frari au pont des Soupirs",
+      "subtitle": "La République des doges",
+      "description": "L'itinéraire traverse Venise d'ouest en est : de la basilique gothique des Frari au pont du Rialto, puis à la basilique, au campanile et au palais de la place Saint-Marc, et enfin au pont des Soupirs."
+    },
+    "Q641/architecture": {
+      "title": "L'architecture moderne de Venise : ponts, gare et reconversions",
+      "subtitle": "De Santa Lucia au pont de l'Académie",
+      "description": "Un itinéraire dans la Venise des XXe-XXIe siècles : le pont de Calatrava, la gare de 1954, le pont Scalzi, le Fondaco dei Tedeschi, grand magasin transformé par Koolhaas, le musée du Palazzo Grassi de Tadao Ando et le pont de bois de l'Académie."
+    },
+    "Q641/heritage": {
+      "title": "Le ghetto de Venise et le patrimoine juif de la ville",
+      "subtitle": "Le premier ghetto du monde",
+      "description": "Un itinéraire dans le quartier de Cannaregio, où les Juifs de Venise étaient tenus de vivre à partir de 1516 : le Campo di Ghetto Nuovo, le Musée juif et trois synagogues."
+    },
+    "Q33962/history": {
+      "title": "Sanremo historique : du fort au sanctuaire de la Madonna della Costa",
+      "subtitle": "La vieille ville de La Pigna",
+      "description": "L'itinéraire part d'un fort côtier, passe par le musée municipal et la cathédrale jusqu'au quartier de La Pigna, puis monte au sanctuaire baroque qui domine la vieille ville."
+    },
+    "Q33962/architecture": {
+      "title": "L'architecture de Sanremo : du casino à la villa Nobel",
+      "subtitle": "Église russe, Art nouveau et villas de la Riviera",
+      "description": "Un itinéraire parmi des édifices de la fin du XIXe et du XXe siècle : une église orthodoxe de style néo-russe, un casino Art nouveau, le théâtre Ariston et deux villas sur le Corso Cavallotti."
+    },
+    "Q1726/history": {
+      "title": "Le centre historique de Munich : de la Résidence à l'Isartor",
+      "subtitle": "La capitale bavaroise autour de la Marienplatz",
+      "description": "L'itinéraire traverse la vieille ville de Munich : de la résidence des souverains bavarois à la cathédrale, à l'hôtel de ville, à la plus ancienne église paroissiale et au marché. Il s'achève à la porte médiévale de la ville, au bord de l'Isar."
+    },
+    "Q1726/architecture": {
+      "title": "L'architecture de Munich : du classicisme de la Königsplatz au musée du XXIe siècle",
+      "subtitle": "Le quartier des musées et l'arc de triomphe",
+      "description": "L'itinéraire parcourt le Kunstareal et ses environs : des édifices néoclassiques de l'époque de Louis Ier, l'arc de triomphe de la Leopoldstrasse, un bâtiment monumental des années 1930 et un musée du début du XXIe siècle."
+    },
+    "Q1726/heritage": {
+      "title": "Patrimoine juif et lieux de mémoire de Munich",
+      "subtitle": "Synagogue, musée et centre de documentation",
+      "description": "L'itinéraire relie le centre juif contemporain de la Sankt-Jakobs-Platz à des lieux qui évoquent l'époque du national-socialisme, né à Munich : une place du souvenir et un centre de documentation."
+    },
+    "Q1055/history": {
+      "title": "Hambourg historique : de l'église Saint-Pierre à Saint-Michel",
+      "subtitle": "Une ville hanséatique sur l'Elbe",
+      "description": "L'itinéraire parcourt l'ancien centre de Hambourg : de l'église Saint-Pierre à l'hôtel de ville, aux vestiges de l'église Saint-Nicolas et à la ville d'entrepôts de la Speicherstadt. Il s'achève à l'église principale de la ville, Saint-Michel."
+    },
+    "Q1055/architecture": {
+      "title": "L'architecture de Hambourg : de la Kunsthalle à l'Elbphilharmonie",
+      "subtitle": "Expressionnisme de brique et symboles modernes",
+      "description": "L'itinéraire montre comment le visage de Hambourg a changé de la fin du XIXe siècle à nos jours : un musée et une gare de l'époque historiciste, des immeubles de bureaux des années 1920 en brique sombre et une salle de concert sur le quai."
+    },
+    "Q1055/heritage": {
+      "title": "Le patrimoine juif de Hambourg : Grindel et Sankt Pauli",
+      "subtitle": "Synagogue en activité, emplacement d'une synagogue détruite et école de filles",
+      "description": "L'itinéraire passe par des lieux liés à la vie juive de Hambourg : de la synagogue en activité de la Hohe Weide à la place où se dressait la synagogue de la Bornplatz, détruite après 1938, puis au bâtiment de l'école juive de filles devenu mémorial."
+    },
+    "Q1748/history": {
+      "title": "Copenhague historique : de Rosenborg à Nyhavn",
+      "subtitle": "Châteaux royaux et vieux port",
+      "description": "L'itinéraire traverse le centre de Copenhague : du château royal de Rosenborg à la Tour ronde, à la cathédrale, au palais de Christiansborg, à l'ancienne Bourse et au quai de Nyhavn."
+    },
+    "Q1748/architecture": {
+      "title": "L'architecture de Copenhague : de la gare à l'opéra",
+      "subtitle": "Le design danois sur les quais",
+      "description": "L'itinéraire met en regard le romantisme national du début du XXe siècle et l'architecture contemporaine : de la gare centrale et de l'hôtel de ville aux quais, où se trouvent la bibliothèque, le théâtre et l'opéra."
+    },
+    "Q1748/heritage": {
+      "title": "Patrimoine juif et mémoire de Copenhague",
+      "subtitle": "Musée, synagogue et Résistance",
+      "description": "Un court itinéraire parmi les lieux de l'histoire juive du Danemark : un musée, la principale synagogue et le musée du mouvement de Résistance, auquel se rattache aussi le sauvetage des Juifs danois en 1943."
+    },
+    "Q1754/history": {
+      "title": "Stockholm historique : du Palais royal à Riddarholmen",
+      "subtitle": "Gamla Stan, la vieille ville sur les îles",
+      "description": "L'itinéraire parcourt la vieille ville sur l'île de Stadsholmen et sur la voisine Riddarholmen : du palais royal à la cathédrale, à la place principale et à la Maison de la noblesse."
+    },
+    "Q1754/architecture": {
+      "title": "L'architecture de Stockholm : de l'Hôtel de ville à la bibliothèque Asplund",
+      "subtitle": "Romantisme national et modernisme",
+      "description": "L'itinéraire met en regard les étapes de l'architecture suédoise du XXe siècle : le romantisme national de l'Hôtel de ville, le néoclassicisme des années 1920, le fonctionnalisme de la bibliothèque municipale et la reconstruction moderniste du centre dans les années 1960-1970."
+    },
+    "Q1754/heritage": {
+      "title": "Le patrimoine juif de Stockholm : de Gamla Stan à Norrmalm",
+      "subtitle": "Musée, synagogue et mémoire de Wallenberg",
+      "description": "L'itinéraire relie le Musée juif de la vieille ville, la Grande Synagogue et la place Raoul-Wallenberg, du nom du diplomate suédois qui sauva des Juifs de Budapest en 1944."
+    },
+    "Q585/history": {
+      "title": "Oslo historique : de la forteresse d'Akershus au Palais royal",
+      "subtitle": "La capitale au bord du fjord",
+      "description": "L'itinéraire part de la forteresse médiévale au bord du fjord et suit les rues centrales d'Oslo jusqu'à la cathédrale, au Storting, au Théâtre national et au Palais royal."
+    },
+    "Q585/architecture": {
+      "title": "L'architecture d'Oslo : de l'Hôtel de ville à l'Opéra",
+      "subtitle": "Du fonctionnalisme au front de mer de l'avenir",
+      "description": "L'itinéraire montre l'Oslo des XXe-XXIe siècles : l'Hôtel de ville du milieu du XXe siècle, une ancienne gare devenue musée, la gare centrale et les nouveaux immeubles du front de mer de Bjørvika."
+    },
+    "Q585/heritage": {
+      "title": "Patrimoine juif et mémoire d'Oslo",
+      "subtitle": "Synagogue, musée juif et forteresse d'Akershus",
+      "description": "L'itinéraire raconte l'histoire des Juifs de Norvège : de la synagogue en activité au musée juif installé dans l'ancienne synagogue, puis au musée de la Résistance dans la forteresse d'Akershus, qui présente l'histoire de l'occupation de 1940 à 1945."
+    },
+    "Q1757/history": {
+      "title": "Helsinki historique : de la place du Sénat à la cathédrale de la Dormition",
+      "subtitle": "Un centre néoclassique au bord du golfe de Finlande",
+      "description": "L'itinéraire parcourt le noyau historique d'Helsinki : de la cathédrale luthérienne et des édifices de la place du Sénat au palais présidentiel, à la place du Marché et à la cathédrale orthodoxe sur la presqu'île de Katajanokka."
+    },
+    "Q1757/architecture": {
+      "title": "L'architecture d'Helsinki : de la gare de Saarinen au Palais Finlandia",
+      "subtitle": "Romantisme national, fonctionnalisme, modernité",
+      "description": "L'itinéraire traverse le nouveau centre d'Helsinki : une gare du début du XXe siècle, un palais de verre des années 1930, un musée d'art contemporain, la bibliothèque Oodi, le Parlement et la salle de concert d'Alvar Aalto."
+    },
+    "Q1770/history": {
+      "title": "Tallinn historique : de Toompea à la porte de Viru",
+      "subtitle": "Une ville hanséatique médiévale",
+      "description": "L'itinéraire traverse la vieille ville de Tallinn : du château et de la cathédrale sur la colline de Toompea, il descend vers la tour Kiek in de Kök, l'église Saint-Nicolas, l'hôtel de ville et les portes de la ville."
+    },
+    "Q1770/architecture": {
+      "title": "L'architecture de Tallinn : de Linnahall au théâtre Estonia",
+      "subtitle": "Du néogothique à l'héritage olympique",
+      "description": "L'itinéraire montre le Tallinn des XIXe-XXe siècles : l'ancien complexe de concerts et de sports de 1980, le quartier industriel de Rotermann, le théâtre Estonia, une salle d'art des années 1930 et l'église Saint-Jean sur la place de la Liberté."
+    },
+    "Q1770/heritage": {
+      "title": "Patrimoine juif et mémoire de Tallinn",
+      "subtitle": "Synagogue et musées de l'Occupation",
+      "description": "L'itinéraire relie la synagogue contemporaine de Tallinn à des lieux qui racontent l'occupation soviétique et les répressions en Estonie : le musée Vabamu et l'ancienne prison de Patarei."
+    },
+    "Q72/history": {
+      "title": "Zurich historique : du Lindenhof au Grossmünster",
+      "subtitle": "La vieille ville sur la Limmat",
+      "description": "L'itinéraire parcourt la vieille ville de Zurich : de la colline du Lindenhof aux églises Saint-Pierre et Fraumünster, puis le long de la Limmat jusqu'à la Wasserkirche, au Grossmünster et à l'hôtel de ville."
+    },
+    "Q72/architecture": {
+      "title": "L'architecture de Zurich : du Musée national à la gare de Stadelhofen",
+      "subtitle": "De l'historicisme à Calatrava",
+      "description": "L'itinéraire montre différentes époques de l'architecture zurichoise : un musée-château et la gare centrale du XIXe siècle, le Kunsthaus du début du XXe siècle, l'opéra de Fellner et Helmer et la gare de Santiago Calatrava."
+    },
+    "Q1524/history": {
+      "title": "Athènes historique : de l'Olympiéion à l'agora d'Athènes",
+      "subtitle": "La cité antique sous l'Acropole",
+      "description": "L'itinéraire traverse le centre antique d'Athènes : du temple de Zeus olympien à l'Acropole et à son musée, puis à l'agora d'Athènes et à la Tour des Vents."
+    },
+    "Q1524/architecture": {
+      "title": "L'Athènes néoclassique : du Panathénaïque à la Trilogie d'Athènes",
+      "subtitle": "L'architecture du XIXe siècle",
+      "description": "L'itinéraire montre comment la nouvelle capitale de la Grèce a été créée au XIXe siècle : un stade de marbre, une salle d'exposition, le palais royal, la demeure de Schliemann, l'Ancien Parlement et l'ensemble d'édifices de la rue Panepistimiou."
+    },
+    "Q761/history": {
+      "title": "Białystok historique : du palais des Branicki à la place Kościuszko",
+      "subtitle": "Le « Versailles de la Podlachie » et le vieux centre",
+      "description": "L'itinéraire commence au palais des Branicki, résidence de magnats du XVIIIe siècle, et mène à travers le parc à la cathédrale, à la place du Marché et à l'hôtel de ville."
+    },
+    "Q761/architecture": {
+      "title": "L'architecture de Białystok : de la cathédrale orthodoxe à l'opéra",
+      "subtitle": "Églises et édifices nouveaux",
+      "description": "Un court itinéraire parmi des édifices des XIXe-XXIe siècles : une cathédrale orthodoxe, une église-monument à l'indépendance de style moderniste et le bâtiment contemporain de l'Opéra de Podlachie."
+    },
+    "Q761/heritage": {
+      "title": "Le patrimoine juif de Białystok : le berceau de l'espéranto",
+      "subtitle": "Synagogue, ghetto et mémoire de Zamenhof",
+      "description": "Avant la guerre, les Juifs représentaient une part importante des habitants de Białystok. L'itinéraire passe par des lieux de mémoire : le monument à Ludwik Zamenhof, l'emplacement de la Grande Synagogue incendiée et le quartier du ghetto."
+    }
+  },
+  "places": {
+    "Q1497616": {
+      "description": "La seule tour conservée du château haut, sur la colline du Château. De sa plate-forme s'ouvre une vue sur les toits rouges de la vieille ville et sur la vallée de la Neris."
+    },
+    "Q1281237": {
+      "description": "La principale cathédrale du pays, avec une façade néoclassique de la fin du XVIIIe siècle et un campanile isolé sur la place de la Cathédrale."
+    },
+    "Q937290": {
+      "description": "Une église de brique rouge, à la charnière des XVe et XVIe siècles, l'un des plus élégants exemples du gothique tardif en Lituanie."
+    },
+    "Q658192": {
+      "description": "Une université fondée en 1579 comme académie jésuite. Ses cours et ses galeries se sont constituées au fil de plusieurs siècles."
+    },
+    "Q1257109": {
+      "description": "L'hôtel de ville néoclassique, sur la place où, pendant des siècles, s'est déroulée la vie commerciale et publique de la ville."
+    },
+    "Q937212": {
+      "description": "La seule porte de ville conservée, avec une chapelle qui abrite une icône vénérée de la Mère de Dieu."
+    },
+    "Q3331436": {
+      "description": "Le Parlement, sur l'avenue Gediminas, construit à l'époque soviétique et devenu le théâtre d'événements importants en 1991."
+    },
+    "Q12118147": {
+      "description": "Un théâtre d'opéra au bord du fleuve, avec de grandes surfaces vitrées et de vastes foyers, caractéristique de l'architecture des années 1970."
+    },
+    "Q2029084": {
+      "description": "Un pont sur la Neris reliant le centre au quartier de Šnipiškės. Les groupes sculptés de l'époque soviétique qui l'ornaient ont été retirés en 2015."
+    },
+    "Q18405651": {
+      "description": "Un bâtiment d'exposition de l'avenue de la Constitution, construit en 1980 et converti en musée d'art."
+    },
+    "Q7931195": {
+      "description": "Un complexe sportif et de concerts du début des années 1970, au bord de la Neris, connu pour la hardiesse de sa toiture suspendue."
+    },
+    "Q1076328": {
+      "description": "Une synagogue ouverte en 1903. C'est le seul édifice synagogal d'avant-guerre conservé à Vilnius où le culte se poursuit."
+    },
+    "Q115472976": {
+      "description": "Une rue proche du vieux centre, liée à l'histoire de la communauté juive de la ville."
+    },
+    "Q1548437": {
+      "description": "L'emplacement de la Grande Synagogue, centre spirituel du quartier juif, détruite au XXe siècle."
+    },
+    "Q110475464": {
+      "description": "Un monument au Gaon de Vilna, Elijah ben Salomon Zalman, rabbin et savant du XVIIIe siècle."
+    },
+    "Q1108269": {
+      "description": "Un ouvrage défensif en brique du XVIe siècle devant l'entrée de la vieille ville, qui faisait partie des fortifications."
+    },
+    "Q2712497": {
+      "description": "La place centrale de la vieille ville, bordée d'étroites maisons colorées reconstituées après la guerre."
+    },
+    "Q648754": {
+      "description": "Un édifice gothique de la vieille ville, lié à d'importantes cérémonies de l'histoire polonaise et reconstruit après 1944."
+    },
+    "Q958585": {
+      "description": "Une colonne de la place du Château, érigée au XVIIe siècle en l'honneur du roi Sigismond III Vasa."
+    },
+    "Q756098": {
+      "description": "Une ancienne résidence des rois, aujourd'hui musée. Le château actuel a été reconstitué dans les années 1970-1980 à partir des matériaux conservés."
+    },
+    "Q5164150": {
+      "description": "Une place bordée d'un ensemble d'immeubles d'habitation des années 1950 en classicisme socialiste."
+    },
+    "Q167566": {
+      "description": "Un édifice de grande hauteur au centre de la ville, construit dans les années 1950, qui demeure l'un des principaux repères de Varsovie."
+    },
+    "Q693034": {
+      "description": "Une gare du milieu des années 1970 avec un grand hall vitré, exemple caractéristique de l'architecture moderniste."
+    },
+    "Q1357866": {
+      "description": "Un gratte-ciel de bureaux contemporain sur la place de l'Europe, qui incarne le nouveau visage du quartier d'affaires de la capitale."
+    },
+    "Q2915221": {
+      "description": "Une synagogue de la fin du XIXe siècle, la seule de Varsovie à avoir survécu à la guerre et à rester en activité."
+    },
+    "Q429069": {
+      "description": "Le Musée de l'histoire des Juifs polonais, situé sur l'emplacement de l'ancien ghetto, qui raconte leur histoire millénaire."
+    },
+    "Q429007": {
+      "description": "Un monument de 1948 devant le musée, consacré aux combattants du soulèvement du ghetto de Varsovie."
+    },
+    "Q633284": {
+      "description": "Un mémorial à l'endroit d'où partaient en 1942 les trains vers les camps de la mort."
+    },
+    "Q18820": {
+      "description": "Un château royal sur une colline au-dessus de la Vistule, résidence des monarques polonais pendant plusieurs siècles."
+    },
+    "Q638519": {
+      "description": "La cathédrale du Wawel, où les rois de Pologne étaient couronnés et enterrés."
+    },
+    "Q919596": {
+      "description": "Le plus ancien bâtiment de l'université Jagellonne, avec une cour gothique, aujourd'hui un musée."
+    },
+    "Q770631": {
+      "description": "L'une des plus grandes places de ville médiévales d'Europe, centre de la vie publique de Cracovie."
+    },
+    "Q1072350": {
+      "description": "Les halles au centre de la place du Marché, où l'on vendait des tissus et d'autres marchandises."
+    },
+    "Q1143171": {
+      "description": "Une église gothique près de la place, avec deux tours différentes et un autel en bois de Veit Stoss."
+    },
+    "Q11787222": {
+      "description": "Un musée d'art contemporain à Zabłocie, voisin de l'ancienne fabrique de Schindler ; le nouveau bâtiment s'allie aux corps de bâtiments historiques."
+    },
+    "Q2084317": {
+      "description": "Une basilique gothique du XIVe siècle à Kazimierz, fondée par le roi Casimir le Grand ; sa haute nef est particulièrement impressionnante."
+    },
+    "Q572206": {
+      "description": "Un musée d'art japonais au bord de la Vistule, ouvert dans les années 1990 sur un projet de l'architecte japonais Arata Isozaki."
+    },
+    "Q11699302": {
+      "description": "Un pavillon d'exposition des années 1960 sur la place Szczepański, exemple d'architecture brutaliste dans un cadre historique."
+    },
+    "Q1363724": {
+      "description": "Une porte gothique des fortifications de la ville, entrée nord de la vieille ville."
+    },
+    "Q598951": {
+      "description": "Une synagogue du XVIe siècle avec une salle à l'étage ; on y organise aujourd'hui des expositions et des événements."
+    },
+    "Q3502453": {
+      "description": "L'une des plus anciennes synagogues conservées de Pologne, qui abrite aujourd'hui un musée de l'histoire et des traditions des Juifs de Cracovie."
+    },
+    "Q3618": {
+      "description": "Une petite synagogue du XVIe siècle, toujours en activité, avec un cimetière où subsistent d'anciennes pierres tombales."
+    },
+    "Q5101454": {
+      "description": "Une pharmacie de l'ancien ghetto, dont le propriétaire aida ses voisins pendant l'occupation ; c'est aujourd'hui un musée."
+    },
+    "Q286522": {
+      "description": "Le bâtiment d'une ancienne fabrique de Podgórze, où se trouve aujourd'hui un musée consacré à Cracovie pendant l'occupation."
+    },
+    "Q193369": {
+      "description": "Un immense ensemble de château au-dessus de la Vltava, centre du pouvoir des souverains tchèques pendant des siècles."
+    },
+    "Q5949": {
+      "description": "Une cathédrale gothique sur le territoire du Château, dont la construction s'est étalée sur de nombreuses décennies."
+    },
+    "Q204871": {
+      "description": "Un pont de pierre du XIVe siècle sur la Vltava, orné d'une galerie de statues, fondé sur ordre de Charles IV."
+    },
+    "Q729370": {
+      "description": "Une horloge médiévale sur l'hôtel de ville de la place de la Vieille-Ville, autour de laquelle les spectateurs se rassemblent chaque heure."
+    },
+    "Q421678": {
+      "description": "La place principale de la Vieille-Ville, entourée d'édifices gothiques et baroques."
+    },
+    "Q244816": {
+      "description": "Un édifice insolite sur le quai, construit dans les années 1990 ; ses formes courbes sont comparées à un couple dansant."
+    },
+    "Q732697": {
+      "description": "Un théâtre au bord de la Vltava, élevé au XIXe siècle comme symbole du renouveau national."
+    },
+    "Q2334312": {
+      "description": "Un édifice Art nouveau du début du XXe siècle, avec des salles richement décorées et une salle de concert."
+    },
+    "Q751174": {
+      "description": "La gare principale de Prague, avec un hall Art nouveau du début du XXe siècle."
+    },
+    "Q1413217": {
+      "description": "Une tour de télévision sur la colline de Žižkov, construite à la fin du XXe siècle comme audacieux exemple de high-tech."
+    },
+    "Q990003": {
+      "description": "Une synagogue du XIXe siècle au décor mauresque et aux riches peintures."
+    },
+    "Q443107": {
+      "description": "Une synagogue gothique du XIIIe siècle, l'une des plus anciennes encore en activité en Europe."
+    },
+    "Q599211": {
+      "description": "Une synagogue dont les murs portent les noms de dizaines de milliers de Juifs de Bohême et de Moravie morts sous le nazisme."
+    },
+    "Q438026": {
+      "description": "Un cimetière des XVe-XVIIIe siècles avec des milliers de pierres tombales disposées en plusieurs couches."
+    },
+    "Q517766": {
+      "description": "Une synagogue construite au XVIe siècle et remaniée au XIXe ; elle abrite aujourd'hui une exposition sur l'histoire des Juifs de Tchéquie."
+    },
+    "Q151897": {
+      "description": "Le Parlement allemand de la fin du XIXe siècle, complété en 1999 par une coupole de verre avec une plate-forme panoramique."
+    },
+    "Q82425": {
+      "description": "Une porte néoclassique de la fin du XVIIIe siècle, devenue le symbole de la ville et de la réunification du pays."
+    },
+    "Q20196262": {
+      "description": "Un complexe muséal dans le bâtiment reconstitué du château de la ville, ouvert dans les années 2020."
+    },
+    "Q154563": {
+      "description": "Une grande cathédrale protestante de l'île des Musées, avec une vaste coupole du début du XXe siècle."
+    },
+    "Q679052": {
+      "description": "L'église qui a donné son nom au plus ancien quartier de Berlin ; érigée au Moyen Âge, elle a été reconstruite par la suite."
+    },
+    "Q32653910": {
+      "description": "Une salle de concert des années 1960 aux formes asymétriques, construite sur un projet de Hans Scharoun."
+    },
+    "Q32659772": {
+      "description": "Un musée d'art contemporain des années 1960, sur un projet de Mies van der Rohe, pavillon transparent sous un toit plat."
+    },
+    "Q170103": {
+      "description": "Une place avec une salle de concerts et deux cathédrales du XVIIIe siècle disposées symétriquement."
+    },
+    "Q151356": {
+      "description": "Une tour de télévision de la fin des années 1960 sur l'Alexanderplatz, la plus haute construction de Berlin."
+    },
+    "Q683226": {
+      "description": "Un large boulevard des années 1950 en classicisme socialiste, bordé d'immeubles d'habitation monumentaux."
+    },
+    "Q160700": {
+      "description": "Un mémorial de 2005 : un champ de blocs de béton de hauteurs différentes au centre de la ville."
+    },
+    "Q819081": {
+      "description": "Un centre de documentation et une exposition sur l'emplacement des anciens bâtiments des organes de répression nazis."
+    },
+    "Q68689": {
+      "description": "L'ancien poste-frontière entre les zones d'occupation, du temps de la guerre froide."
+    },
+    "Q157003": {
+      "description": "Le musée de l'histoire et de la culture juives en Allemagne ; le bâtiment de Daniel Libeskind a ouvert en 2001."
+    },
+    "Q5943": {
+      "description": "Une cathédrale gothique au centre de la ville, avec une haute tour sud et un toit de tuiles multicolores."
+    },
+    "Q46242": {
+      "description": "Un ensemble palatial où vivaient les Habsbourg ; on y trouve aujourd'hui la résidence du président et des musées."
+    },
+    "Q702121": {
+      "description": "Le Parlement de style néogrec, construit dans les années 1880 sur le Ring."
+    },
+    "Q686468": {
+      "description": "Un hôtel de ville néogothique de la fin du XIXe siècle, avec une haute tour centrale."
+    },
+    "Q254476": {
+      "description": "Une église néogothique construite en mémoire de l'empereur échappé à un attentat en 1853."
+    },
+    "Q694760": {
+      "description": "Un édifice d'Adolf Loos sur la Michaelerplatz, qui souleva la polémique en 1911 en raison de l'absence de décor sur la façade."
+    },
+    "Q209937": {
+      "description": "Un opéra du XIXe siècle sur le Ring, l'une des principales adresses musicales de la ville."
+    },
+    "Q408847": {
+      "description": "Une église baroque du XVIIIe siècle avec une grande coupole et deux colonnes de part et d'autre du portique."
+    },
+    "Q265129": {
+      "description": "Un pavillon d'exposition de 1898 avec une coupole dorée en feuilles, manifeste de la Sécession viennoise."
+    },
+    "Q19951120": {
+      "description": "Un immeuble d'habitation d'Otto Wagner de la fin du XIXe siècle, dont la façade est ornée d'un motif floral en carreaux de céramique."
+    },
+    "Q253663": {
+      "description": "Une synagogue du début du XIXe siècle, intégrée à la cour d'immeubles d'habitation, ce qui lui a permis de survivre en 1938."
+    },
+    "Q390730": {
+      "description": "Une petite place de la vieille ville, liée à l'histoire de la communauté juive médiévale."
+    },
+    "Q869983": {
+      "description": "Un mémorial de l'an 2000 en forme de « bibliothèque » aux livres fermés, à la mémoire des Juifs autrichiens morts."
+    },
+    "Q1716827": {
+      "description": "Un musée dans un palais historique, qui raconte la vie et l'histoire des Juifs de Vienne."
+    },
+    "Q493117": {
+      "description": "Une terrasse panoramique ornée de tourelles néoromanes, construite au tournant des XIXe et XXe siècles."
+    },
+    "Q493133": {
+      "description": "Une église de la colline du Château, au toit de tuiles colorées, lieu de couronnement des rois de Hongrie."
+    },
+    "Q46313": {
+      "description": "Un ensemble palatial sur la colline au-dessus du Danube, détruit et reconstruit à de nombreuses reprises."
+    },
+    "Q465534": {
+      "description": "Le premier pont permanent entre Buda et Pest, ouvert au milieu du XIXe siècle."
+    },
+    "Q11819": {
+      "description": "Le Parlement néogothique, construit à la fin du XIXe et au début du XXe siècle sur les rives du Danube."
+    },
+    "Q522868": {
+      "description": "Une gare des années 1870 avec une grande charpente métallique, construite sur un projet d'une firme liée au nom d'Eiffel."
+    },
+    "Q36833": {
+      "description": "Un opéra de la seconde moitié du XIXe siècle, à l'intérieur néo-Renaissance somptueux."
+    },
+    "Q854317": {
+      "description": "Un palais du début du XXe siècle au bord du Danube, exemple de l'Art nouveau hongrois."
+    },
+    "Q195344": {
+      "description": "Un marché couvert de la fin du XIXe siècle avec une grande halle, un toit de tuiles colorées et des rangées d'étals."
+    },
+    "Q646140": {
+      "description": "Un complexe de bains du début du XXe siècle, de style Art nouveau, avec des mosaïques et des colonnes."
+    },
+    "Q725839": {
+      "description": "Une synagogue de 1913 aux ornements Art nouveau éclatants."
+    },
+    "Q569083": {
+      "description": "Une synagogue des années 1870 de style mauresque, construite sur un projet d'Otto Wagner."
+    },
+    "Q754397": {
+      "description": "L'une des plus grandes synagogues d'Europe, construite au milieu du XIXe siècle."
+    },
+    "Q372376": {
+      "description": "Un musée de l'avenue Andrássy consacré aux périodes des dictatures fasciste et communiste."
+    },
+    "Q473811": {
+      "description": "Un monument de 2005 : des rangées de chaussures en métal sur le quai du Danube, en mémoire des personnes fusillées à cet endroit."
+    },
+    "Q322183": {
+      "description": "Un château au bord de la Daugava, fondé au XIVe siècle ; il abrite aujourd'hui la résidence du président et des musées."
+    },
+    "Q282196": {
+      "description": "Trois maisons médiévales de la rue Maza Pils, le plus ancien ensemble d'habitation de la ville."
+    },
+    "Q1133059": {
+      "description": "La plus grande cathédrale médiévale des pays baltes, avec un orgue et une riche histoire."
+    },
+    "Q186097": {
+      "description": "Une tour des fortifications du XIVe siècle, qui abrite aujourd'hui un musée militaire."
+    },
+    "Q337179": {
+      "description": "Un monument de 1935 au centre de la ville, symbole de l'indépendance de la Lettonie."
+    },
+    "Q2687278": {
+      "description": "Une rue bordée d'édifices Art nouveau du début du XXe siècle ; le décor des façades en est le principal mérite."
+    },
+    "Q555773": {
+      "description": "Un opéra sur le boulevard, l'une des principales scènes de Lettonie."
+    },
+    "Q1550015": {
+      "description": "Une cathédrale orthodoxe du XIXe siècle de style néo-byzantin, aux coupoles dorées."
+    },
+    "Q1615464": {
+      "description": "Un édifice de grande hauteur des années 1950 avec une plate-forme panoramique, l'un des exemples marquants de l'architecture stalinienne."
+    },
+    "Q190670": {
+      "description": "Un marché installé dans d'anciens hangars à dirigeables, l'un des plus grands d'Europe."
+    },
+    "Q1586390": {
+      "description": "Un musée qui raconte la période d'occupation de la Lettonie au XXe siècle."
+    },
+    "Q1846214": {
+      "description": "La seule synagogue d'avant-guerre conservée à Riga, encore en activité aujourd'hui."
+    },
+    "Q1846204": {
+      "description": "L'emplacement de la grande synagogue incendiée en 1941 ; un mémorial y a été érigé."
+    },
+    "Q10285": {
+      "description": "Un amphithéâtre inauguré en l'an 80 apr. J.-C., où se déroulaient des combats de gladiateurs et des spectacles."
+    },
+    "Q5786": {
+      "description": "Un arc de triomphe du début du IVe siècle, élevé en l'honneur de la victoire de l'empereur Constantin."
+    },
+    "Q180212": {
+      "description": "Une place avec des ruines de temples, de basiliques et d'arcs de triomphe, centre de la vie publique de la Rome antique."
+    },
+    "Q34921": {
+      "description": "Une place sur la colline du Capitole, conçue par Michel-Ange au XVIe siècle."
+    },
+    "Q99309": {
+      "description": "Un temple du IIe siècle avec une immense coupole percée d'une ouverture ronde en son centre, conservé presque intact."
+    },
+    "Q1324617": {
+      "description": "Une église du XVIIe siècle au couronnement de coupole en spirale inhabituel, d'après un projet de Borromini."
+    },
+    "Q463400": {
+      "description": "Une place ovale sur l'emplacement d'un ancien stade, ornée de fontaines, dont la fontaine des Quatre-Fleuves."
+    },
+    "Q506234": {
+      "description": "Un mémorial monumental du début du XXe siècle, en marbre blanc, au centre de la ville."
+    },
+    "Q185382": {
+      "description": "Une fontaine baroque du XVIIIe siècle, intégrée à la façade d'un palais."
+    },
+    "Q848072": {
+      "description": "Un escalier monumental du XVIIIe siècle reliant la place d'Espagne à l'église de la colline."
+    },
+    "Q659138": {
+      "description": "Un ancien théâtre du Ier siècle av. J.-C., plus tard transformé en palais d'habitation."
+    },
+    "Q1241207": {
+      "description": "Un portique antique qui servait au Moyen Âge d'entrée au quartier du ghetto."
+    },
+    "Q1548485": {
+      "description": "La principale synagogue de la ville, du début du XXe siècle, à la coupole carrée caractéristique."
+    },
+    "Q6756984": {
+      "description": "Un musée annexé à la synagogue, avec une collection d'objets rituels et de documents sur l'histoire de la communauté."
+    },
+    "Q545404": {
+      "description": "Une petite île du Tibre, reliée aux rives par d'anciens ponts."
+    },
+    "Q2981": {
+      "description": "Une cathédrale gothique des XIIe-XIVe siècles sur l'île de la Cité, endommagée par l'incendie de 2019 et rouverte depuis."
+    },
+    "Q193193": {
+      "description": "Une chapelle royale du XIIIe siècle, connue pour ses vitraux qui couvrent presque tous les murs."
+    },
+    "Q138101": {
+      "description": "Un ancien palais royal, utilisé comme prison pendant la Révolution."
+    },
+    "Q335277": {
+      "description": "Le plus ancien pont conservé de Paris, achevé en 1607."
+    },
+    "Q19675": {
+      "description": "Une ancienne résidence des rois, musée depuis 1793, avec l'une des plus grandes collections du monde."
+    },
+    "Q187840": {
+      "description": "Un opéra des années 1870 au décor somptueux et au grand escalier d'honneur."
+    },
+    "Q13397": {
+      "description": "Une pyramide de verre de 1989 dans la cour du Louvre, sur un projet de I. M. Pei."
+    },
+    "Q178065": {
+      "description": "Un centre culturel des années 1970 dont les tuyaux et les escaliers sont rejetés à l'extérieur."
+    },
+    "Q640968": {
+      "description": "L'hôtel de ville de Paris, de style néo-Renaissance, reconstruit après l'incendie de 1871."
+    },
+    "Q860166": {
+      "description": "Un édifice des années 1980 dont la façade régule l'éclairage, sur un projet de Jean Nouvel."
+    },
+    "Q3176233": {
+      "description": "Une rue au cœur du Marais, depuis longtemps liée à la communauté juive."
+    },
+    "Q977732": {
+      "description": "Un musée dans un hôtel particulier historique, consacré à la culture et à l'art juifs."
+    },
+    "Q479218": {
+      "description": "Un mémorial et un musée consacrés aux victimes de la Shoah."
+    },
+    "Q3333162": {
+      "description": "Un mémorial souterrain à la pointe de l'île de la Cité, consacré aux personnes déportées pendant l'occupation."
+    },
+    "Q1629214": {
+      "description": "Une cour intérieure tranquille, bordée de maisons des XVIIe-XVIIIe siècles, fondée au Moyen Âge pour une communauté de béguines ; en son fond subsiste l'une des plus anciennes maisons en bois de la ville."
+    },
+    "Q1056152": {
+      "description": "L'hôtel de ville de style baroque hollandais, construit sur un projet de Jacob van Campen et achevé en 1665 ; il fut plus tard transformé en palais royal."
+    },
+    "Q1419675": {
+      "description": "Une église gothique du début du XVe siècle sur la place du Dam, où se déroulent les cérémonies d'investiture des monarques néerlandais ; on y trouve aujourd'hui une salle d'exposition."
+    },
+    "Q623558": {
+      "description": "Le plus ancien édifice conservé de la ville, consacré au début du XIVe siècle ; l'épouse de Rembrandt, Saskia van Uylenburgh, est enterrée dans l'église."
+    },
+    "Q2466999": {
+      "description": "D'anciennes portes de la ville de la fin du XVe siècle, devenues plus tard poids public ; le bâtiment abritait un théâtre d'anatomie, où Rembrandt peignit « La Leçon d'anatomie du docteur Tulp »."
+    },
+    "Q1946061": {
+      "description": "Une tour défensive du début du XVIe siècle au bord d'un canal, couronnée plus tard d'une flèche conçue par l'architecte Hendrick de Keyser."
+    },
+    "Q50719": {
+      "description": "Une gare de 1889, œuvre de Pierre Cuypers, de style néo-Renaissance et néogothique, construite sur des îles artificielles dans les eaux de l'IJ."
+    },
+    "Q2078885": {
+      "description": "Un bâtiment de compagnies maritimes de 1913-1916, considéré comme le premier de l'école d'Amsterdam ; Johan van der Mey, Michel de Klerk et Piet Kramer y ont travaillé. On y trouve aujourd'hui un hôtel."
+    },
+    "Q851200": {
+      "description": "La Bourse des marchandises de Hendrik Berlage, construite en 1898-1903 ; sa façade austère en brique, sans décor superflu, fut une étape importante vers le modernisme."
+    },
+    "Q599272": {
+      "description": "Un cinéma ouvert en 1921 à la demande d'Abraham Tuschinski ; la façade et les intérieurs allient les formes de l'Art déco et de l'école d'Amsterdam."
+    },
+    "Q190804": {
+      "description": "Le bâtiment du musée national, construit par Pierre Cuypers et ouvert en 1885 ; son aspect mêle néogothique et néo-Renaissance."
+    },
+    "Q849957": {
+      "description": "Une salle de concert de style néoclassique, ouverte en 1888 et célèbre pour l'acoustique de sa grande salle."
+    },
+    "Q473851": {
+      "description": "Un monument aux victimes de la Seconde Guerre mondiale, inauguré sur la place du Dam en 1956 ; le projet est dû à l'architecte Johannes Oud."
+    },
+    "Q165366": {
+      "description": "Une maison sur un canal où la famille Frank s'est cachée en 1942-1944 ; un musée y a ouvert en 1960."
+    },
+    "Q1853707": {
+      "description": "La synagogue de la communauté séfarade, consacrée en 1675 ; l'une des plus grandes anciennes synagogues d'Europe."
+    },
+    "Q702726": {
+      "description": "Le musée de l'histoire et de la culture des Juifs des Pays-Bas, fondé en 1932 ; il occupe aujourd'hui un ensemble d'anciennes synagogues proche de la synagogue portugaise."
+    },
+    "Q2206529": {
+      "description": "Un ancien théâtre par lequel, en 1942-1943, des dizaines de milliers de Juifs d'Amsterdam furent envoyés à la déportation ; on y trouve aujourd'hui un mémorial et un musée."
+    },
+    "Q828307": {
+      "description": "Un musée consacré à la Résistance néerlandaise pendant l'occupation allemande de 1940 à 1945 ; fondé en 1985."
+    },
+    "Q152072": {
+      "description": "Une statue en bronze d'un garçon-fontaine, œuvre de Jérôme Duquesnoy l'Ancien, installée en 1619 ; l'un des symboles de la ville."
+    },
+    "Q215429": {
+      "description": "La place principale de la ville, entourée de maisons de corporations du XVIIe siècle et d'un hôtel de ville gothique ; inscrite au patrimoine mondial de l'UNESCO."
+    },
+    "Q269654": {
+      "description": "Une cathédrale gothique, construite à partir du XIIIe siècle et dédiée à saint Michel et sainte Gudule, patrons de Bruxelles."
+    },
+    "Q635307": {
+      "description": "Le palais officiel des rois des Belges, sur la place des Palais ; l'édifice a pris son aspect actuel au XIXe et au début du XXe siècle."
+    },
+    "Q1049313": {
+      "description": "La place d'un ensemble néoclassique du XVIIIe siècle, créée à l'emplacement du palais incendié des ducs de Brabant ; au centre se dresse le monument à Godefroid de Bouillon."
+    },
+    "Q2002492": {
+      "description": "Du gothique tardif des XVe-XVIe siècles ; l'église est connue pour ses vitraux et la chapelle de la famille de Thurn und Taxis."
+    },
+    "Q28485845": {
+      "description": "Un édifice de la Bourse de style éclectique, construit en 1868-1873 sur un projet de Léon Suys."
+    },
+    "Q1491935": {
+      "description": "Une galerie commerçante couverte, ouverte en 1847 sur un projet de Jean-Pierre Cluysenaar ; l'une des premières d'Europe."
+    },
+    "Q1131318": {
+      "description": "Le musée occupe l'ancien grand magasin « Old England » de 1899, un édifice léger d'acier et de verre de style Art nouveau, construit sur un projet de Paul Saintenoy."
+    },
+    "Q850537": {
+      "description": "Un monumental palais de justice, construit par Joseph Poelaert en 1866-1883 ; l'un des plus grands édifices du XIXe siècle au monde."
+    },
+    "Q1995367": {
+      "description": "Un musée dans la maison et l'atelier de Victor Horta, que l'architecte a construits pour lui-même en 1898-1901."
+    },
+    "Q1881679": {
+      "description": "Un hôtel particulier de 1893-1894, œuvre de Victor Horta, considéré comme l'un des premiers édifices Art nouveau ; inscrit à l'UNESCO."
+    },
+    "Q42414319": {
+      "description": "Un mémorial à Anderlecht à la mémoire des Juifs de Belgique assassinés pendant l'occupation nazie ; la première pierre a été posée en 1964."
+    },
+    "Q2447775": {
+      "description": "La principale synagogue de Bruxelles, construite en 1875 de style néoroman."
+    },
+    "Q1165167": {
+      "description": "Un musée fondé en 1989, qui raconte l'histoire et la culture de la communauté juive de Belgique ; situé dans le quartier du Sablon."
+    },
+    "Q263924": {
+      "description": "Des chantiers navals royaux médiévaux, fondés au XIIIe siècle ; on y trouve aujourd'hui le Musée maritime."
+    },
+    "Q1519964": {
+      "description": "Une place à arcades et à palmiers, aménagée au milieu du XIXe siècle sur un projet de Francesc Daniel Molina ; les lampadaires sont une œuvre de jeunesse d'Antoni Gaudí."
+    },
+    "Q599118": {
+      "description": "Le siège du gouvernement de Catalogne : des salles gothiques du XVe siècle et une façade Renaissance sur la place Sant Jaume, réalisée au début du XVIIe siècle."
+    },
+    "Q3819019": {
+      "description": "Les colonnes d'un temple romain du Ier siècle av. J.-C., conservées dans la cour intérieure d'une maison de la rue Paradís."
+    },
+    "Q17155": {
+      "description": "Une cathédrale gothique dont la construction a commencé en 1298 ; la façade et la flèche ont été achevées à la fin du XIXe et au début du XXe siècle."
+    },
+    "Q908802": {
+      "description": "Une basilique du gothique catalan, élevée en 1329-1383 grâce aux dons des paroissiens, marins et marchands du quartier de la Ribera."
+    },
+    "Q507282": {
+      "description": "Un complexe hospitalier de Lluís Domènech i Montaner, construit au début du XXe siècle ; les pavillons sont ornés de mosaïques et de céramiques ; inscrit à l'UNESCO."
+    },
+    "Q48435": {
+      "description": "Un temple conçu par Antoni Gaudí : la construction se poursuit depuis 1882, et Gaudí la dirigea de 1883 jusqu'à sa mort en 1926."
+    },
+    "Q207870": {
+      "description": "Un immeuble d'habitation de Gaudí, de 1906-1912, avec une façade de pierre ondulée et des balcons en fer forgé, connu sous le nom de « La Pedrera »."
+    },
+    "Q461371": {
+      "description": "Une maison du passeig de Gràcia, remaniée par Gaudí en 1904-1906 ; la façade est couverte de céramique colorée, et le toit évoque le dos d'un dragon."
+    },
+    "Q327940": {
+      "description": "Une salle de concert de Lluís Domènech i Montaner, construite en 1905-1908 ; célèbre pour sa coupole de vitrail et son décor de céramique."
+    },
+    "Q18695772": {
+      "description": "Un centre culturel dans un ancien pavillon de marché du XIXe siècle ; en dessous subsistent les ruines d'un quartier de la ville détruit après le siège de Barcelone en 1714."
+    },
+    "Q9060949": {
+      "description": "Une place tranquille du quartier gothique ; sur le mur de l'église, il reste des traces d'éclats du bombardement aérien du 30 janvier 1938, qui fit des dizaines de morts, surtout des enfants."
+    },
+    "Q3756831": {
+      "description": "Le quartier juif médiéval de Barcelone, qui exista jusqu'au pogrom de 1391 ; les ruelles étroites autour du carrer de Marlet subsistent."
+    },
+    "Q2916029": {
+      "description": "La principale synagogue médiévale de Barcelone, rue de Marlet, découverte par des historiens à la fin du XXe siècle ; elle est aujourd'hui ouverte aux visiteurs."
+    },
+    "Q1140249": {
+      "description": "Un temple égyptien du IIe siècle av. J.-C., offert par l'Égypte à l'Espagne en 1968 et transporté à Madrid pierre par pierre."
+    },
+    "Q171517": {
+      "description": "Le palais d'apparat des rois d'Espagne, construit après l'incendie de 1734 à l'emplacement de l'Alcázar médiéval."
+    },
+    "Q849711": {
+      "description": "Une cathédrale dont la première pierre fut posée en 1883, consacrée par le pape Jean-Paul II en 1993."
+    },
+    "Q2711992": {
+      "description": "Une place du vieux Madrid avec l'ancien hôtel de ville du XVIIe siècle et la tour des Lujanes du XVe siècle, de style gothico-mudéjar."
+    },
+    "Q1123493": {
+      "description": "Une place rectangulaire à arcades, élevée au début du XVIIe siècle sous Philippe III ; son aspect actuel s'est formé après l'incendie de 1790."
+    },
+    "Q427163": {
+      "description": "La place centrale de Madrid ; sur le trottoir devant la Casa de Correos est marqué le kilomètre zéro des routes espagnoles."
+    },
+    "Q649426": {
+      "description": "Un gratte-ciel construit en 1948-1953 sur la place d'Espagne ; l'un des symboles du Madrid d'après-guerre."
+    },
+    "Q2092717": {
+      "description": "Le bâtiment de la compagnie de téléphone, de 1929, sur la Gran Vía, l'un des premiers gratte-ciel de Madrid ; construit sur un projet d'Ignacio de Cárdenas."
+    },
+    "Q465250": {
+      "description": "Un immeuble de bureaux de 1911 à l'angle de la Gran Vía et de la calle de Alcalá, de style Beaux-Arts ; la coupole est couronnée d'une sculpture de la Victoire."
+    },
+    "Q4889526": {
+      "description": "Le bâtiment principal de la Banque d'Espagne, construit en 1884-1891 sur un projet d'Eduardo Adaro, de style éclectique."
+    },
+    "Q1849031": {
+      "description": "L'ancien hôtel des postes central, de 1907-1919, construit par Antonio Palacios et Joaquín Otamendi ; on y trouve aujourd'hui la mairie de Madrid."
+    },
+    "Q750403": {
+      "description": "Le bâtiment principal de la Bibliothèque nationale, sur le paseo de Recoletos, élevé dans la seconde moitié du XIXe siècle."
+    },
+    "Q636780": {
+      "description": "Une forteresse sur la colline au-dessus de l'Alfama : des fortifications mauresques du XIe siècle, prises en 1147 par l'armée du premier roi portugais, Alphonse Ier."
+    },
+    "Q432290": {
+      "description": "Une cathédrale dont la première pierre fut posée au milieu du XIIe siècle après la reconquête de la ville sur les Maures ; achevée plus tard en styles gothique et baroque."
+    },
+    "Q2700618": {
+      "description": "Une maison de 1523 à la façade ornée de pointes de pierre en « diamant », construite pour Brás de Albuquerque, fils du vice-roi des Indes."
+    },
+    "Q999002": {
+      "description": "La place principale de la ville, au bord du Tage, réaménagée après le tremblement de terre de 1755 à l'emplacement du palais royal."
+    },
+    "Q1470414": {
+      "description": "Un couvent gothique du tournant des XIVe-XVe siècles ; après le tremblement de terre de 1755, ses nefs sont restées sans toit, et l'on y trouve aujourd'hui un musée archéologique."
+    },
+    "Q637590": {
+      "description": "Un arc de triomphe achevé en 1873, en souvenir de la reconstruction de la ville après le tremblement de terre de 1755."
+    },
+    "Q168001": {
+      "description": "Un ascenseur-tour en fonte de 1902, créé par Raoul Mesnier de Ponsard ; il relie les rues de la Baixa à la place du Carmo."
+    },
+    "Q431458": {
+      "description": "Une gare de 1890 de style néo-manuélin, avec des arcs en fer à cheval sur la façade, construite sur un projet de José Luís Monteiro."
+    },
+    "Q116125": {
+      "description": "Un théâtre néoclassique sur la place du Rossio, conçu par Fortunato Lodi et ouvert en 1846."
+    },
+    "Q99636": {
+      "description": "Un funiculaire ouvert en 1885 ; il relie la place des Restauradores au quartier du Bairro Alto."
+    },
+    "Q1092450": {
+      "description": "Un cinéma de l'avenue de la Liberté, conçu par Fernando Silva et ouvert en 1950."
+    },
+    "Q1977280": {
+      "description": "L'église d'un couvent dominicain du XIIIe siècle ; c'est là que commença en avril 1506 le massacre des « nouveaux chrétiens », des Juifs convertis, qui coûta la vie à des milliers de personnes."
+    },
+    "Q1805938": {
+      "description": "La place près de l'église Saint-Dominique, où un mémorial aux victimes du pogrom de 1506 a été inauguré en 2008."
+    },
+    "Q3113484": {
+      "description": "La principale synagogue de Lisbonne, de style byzantin, construite au début du XXe siècle ; la première synagogue ouvertement édifiée au Portugal après l'expulsion des Juifs à la fin du XVe siècle."
+    },
+    "Q1441255": {
+      "description": "Une cathédrale du XIIe siècle aux formes romanes, remaniée plus tard en styles gothique et baroque ; elle se dresse sur la colline au-dessus de la Ribeira."
+    },
+    "Q5047957": {
+      "description": "Une maison du XIVe siècle où serait né, selon la tradition, l'infant Henri le Navigateur ; elle abrite aujourd'hui des archives historiques."
+    },
+    "Q1371109": {
+      "description": "Un palais néoclassique, construit à partir de 1842 à l'emplacement d'un couvent incendié ; célèbre pour sa salle Arabe."
+    },
+    "Q1549939": {
+      "description": "Une église gothique des XIVe-XVe siècles dont l'intérieur est couvert de sculptures baroques à la dorure abondante."
+    },
+    "Q54802080": {
+      "description": "Une église baroque et une tour d'environ 75 mètres de haut, construites par Nicolau Nasoni au XVIIIe siècle ; la principale verticale de la ville."
+    },
+    "Q10300891": {
+      "description": "Une église rococo du XVIIIe siècle ; la façade latérale est couverte d'azulejos du début du XXe siècle."
+    },
+    "Q1322447": {
+      "description": "Un pont en arc de fer à deux niveaux sur le Douro, ouvert en 1886 ; construit sur un projet de Théophile Seyrig, associé d'Eiffel."
+    },
+    "Q579250": {
+      "description": "Une gare du début du XXe siècle, conçue par José Marques da Silva ; le vestibule est orné de panneaux d'azulejos représentant des scènes historiques."
+    },
+    "Q3408689": {
+      "description": "Une librairie ouverte en 1906 dans un édifice néogothique, avec un escalier de bois et un plafond de vitrail."
+    },
+    "Q3208239": {
+      "description": "Un café ouvert en 1921, aux intérieurs Art nouveau et au décor de stuc."
+    },
+    "Q10328805": {
+      "description": "Un marché municipal à la façade néoclassique du début du XXe siècle ; rouvert en 2022 après rénovation."
+    },
+    "Q74474538": {
+      "description": "Le heikhal, l'arche des rouleaux de la Torah, lié à l'ancien quartier juif de Porto ; il est protégé comme monument d'intérêt public."
+    },
+    "Q9672205": {
+      "description": "Un bâtiment de cour d'appel et de prison de la fin du XVIIIe siècle, sur une place qui s'appelait autrefois Campo do Olival, à la limite de l'ancien quartier juif. Monument national ; on y trouve aujourd'hui le Centre portugais de photographie."
+    },
+    "Q1140204": {
+      "description": "Une synagogue de 1938 aux formes modernistes sévères ; considérée comme l'une des plus grandes de la péninsule Ibérique."
+    },
+    "Q810080": {
+      "description": "L'une des plus anciennes églises de Milan, fondée au IVe siècle ; devant elle se dressent des colonnes romaines."
+    },
+    "Q1071570": {
+      "description": "Une basilique fondée par l'évêque Ambroise au IVe siècle ; l'édifice roman actuel s'est formé aux XIe-XIIe siècles."
+    },
+    "Q244952": {
+      "description": "Une église et un couvent du XVe siècle ; le réfectoire abrite la « Cène » de Léonard de Vinci, peinte à la fin du XVe siècle."
+    },
+    "Q23354": {
+      "description": "Un château élevé par les Visconti au XIVe siècle et remanié par les Sforza au XVe siècle ; il abrite aujourd'hui des musées de la ville."
+    },
+    "Q5471": {
+      "description": "Un opéra ouvert en 1778 sur un projet de Giuseppe Piermarini ; l'une des principales scènes lyriques du monde."
+    },
+    "Q18068": {
+      "description": "Une cathédrale gothique dont la construction a commencé en 1386 et s'est étendue sur des siècles ; la façade a été achevée au début du XIXe siècle."
+    },
+    "Q1156274": {
+      "description": "Une tour de 1958, construite par le bureau BBPR ; sa forme qui s'élargit vers le haut rappelle les tours-forteresses médiévales."
+    },
+    "Q51112": {
+      "description": "Une galerie à coupole de verre, conçue par Giuseppe Mengoni et ouverte en 1867."
+    },
+    "Q2525507": {
+      "description": "Une villa des années 1930, œuvre de Piero Portaluppi, de style rationaliste ; aujourd'hui un musée."
+    },
+    "Q920809": {
+      "description": "Un gratte-ciel construit en 1956-1960 sur un projet de Gio Ponti ; l'un des symboles de l'Italie d'après-guerre."
+    },
+    "Q801193": {
+      "description": "Une gare monumentale, ouverte en 1931 sur un projet d'Ulisse Stacchini."
+    },
+    "Q2501413": {
+      "description": "Deux tours d'habitation de Stefano Boeri, construites avant 2014 ; des centaines d'arbres ont été plantés sur leurs balcons."
+    },
+    "Q3961354": {
+      "description": "La principale synagogue de la ville, construite en 1892 sur un projet de Luca Beltrami."
+    },
+    "Q3382248": {
+      "description": "La place près de la cathédrale de Milan ; le 12 décembre 1969, l'explosion dans un bâtiment bancaire de cette place coûta la vie à 17 personnes."
+    },
+    "Q3661254": {
+      "description": "Un bâtiment ouvert en 2015, qui réunit des organisations conservant la mémoire de la Résistance et des déportations."
+    },
+    "Q3854475": {
+      "description": "Un mémorial sur les voies souterraines de la gare centrale, d'où partaient en 1943-1944 des trains de déportés ; ouvert en 2013."
+    },
+    "Q191739": {
+      "description": "La cathédrale, commencée en 1296 par Arnolfo di Cambio ; la coupole de Brunelleschi, achevée en 1436, est devenue le symbole de la ville."
+    },
+    "Q860816": {
+      "description": "Un édifice du XIVe siècle, qui servit de marché aux grains puis devint église ; les niches abritaient des statues des saints patrons des corporations, œuvres de Donatello et de Ghiberti."
+    },
+    "Q271928": {
+      "description": "L'hôtel de ville, construit vers 1299 par Arnolfo di Cambio ; il est couronné d'une tour d'environ 94 mètres de haut."
+    },
+    "Q51252": {
+      "description": "Un palais construit à partir de 1560 sur un projet de Giorgio Vasari pour les magistrats de la ville ; aujourd'hui l'une des plus anciennes galeries de peinture du monde."
+    },
+    "Q208633": {
+      "description": "Un pont de pierre reconstruit au XIVe siècle ; depuis la fin du XVIe siècle, des orfèvres y tiennent commerce."
+    },
+    "Q29286": {
+      "description": "Un palais commencé au XVe siècle pour le banquier Luca Pitti, puis devenu résidence des Médicis ; on y trouve aujourd'hui des musées."
+    },
+    "Q800761": {
+      "description": "Une gare de 1934, construite par le groupe de Giovanni Michelucci ; exemple du rationalisme italien."
+    },
+    "Q51175": {
+      "description": "Une église dominicaine des XIIIe-XVe siècles ; la façade de marbre de style Renaissance précoce fut achevée par Leon Battista Alberti en 1470."
+    },
+    "Q923702": {
+      "description": "Un palais du milieu du XVe siècle conçu par Leon Battista Alberti, l'un des premiers palais florentins à la façade rythmée par les ordres antiques."
+    },
+    "Q573881": {
+      "description": "Une église reconstruite dans les années 1420 sur un projet de Filippo Brunelleschi ; l'église paroissiale de la famille des Médicis."
+    },
+    "Q911047": {
+      "description": "Un palais construit par Michelozzo en 1444-1460 pour les Médicis ; modèle du palais urbain florentin."
+    },
+    "Q1257947": {
+      "description": "Un hospice pour enfants trouvés, construit à partir de 1419 sur un projet de Brunelleschi ; son portique est considéré comme l'un des premiers exemples de l'architecture de la Renaissance."
+    },
+    "Q3676981": {
+      "description": "Un cimetière juif monumental, fondé en 1777."
+    },
+    "Q1283790": {
+      "description": "Une place créée dans les années 1880 à l'emplacement de l'ancien marché et du ghetto qui existait depuis 1571 ; au centre se dresse la Colonne de l'Abondance."
+    },
+    "Q1548456": {
+      "description": "La principale synagogue de la ville, de style mauresque, construite en 1874-1882 sur un projet de Marco Treves ; le Musée juif s'y trouve aussi."
+    },
+    "Q224961": {
+      "description": "Une immense basilique gothique de brique des XIIIe-XVe siècles ; elle abrite l'« Assomption de la Vierge » du Titien et le tombeau du peintre."
+    },
+    "Q52505": {
+      "description": "Un pont de pierre sur le Grand Canal, construit par Antonio da Ponte en 1588-1591."
+    },
+    "Q172988": {
+      "description": "Une basilique de style byzantin, fondée au IXe siècle pour abriter les reliques de saint Marc ; l'édifice actuel est construit depuis le XIe siècle et orné de mosaïques."
+    },
+    "Q754194": {
+      "description": "Le campanile de la basilique, haut d'environ 98 mètres ; après son effondrement en 1902, il a été reconstruit et rouvert en 1912."
+    },
+    "Q189883": {
+      "description": "La résidence des doges et du gouvernement de la république ; un palais gothique à arcades, constitué aux XIVe-XVe siècles."
+    },
+    "Q52517": {
+      "description": "Un pont couvert du début du XVIIe siècle, qui reliait le palais des Doges à la prison."
+    },
+    "Q52501": {
+      "description": "Une passerelle de Santiago Calatrava sur le Grand Canal, ouverte en 2008."
+    },
+    "Q801567": {
+      "description": "L'actuel bâtiment de la gare, ouvert en 1954, dans l'esprit du modernisme italien."
+    },
+    "Q52508": {
+      "description": "Un pont de pierre sur le Grand Canal, construit en 1934 à l'emplacement d'un pont métallique du XIXe siècle."
+    },
+    "Q1259067": {
+      "description": "Un édifice du XVIe siècle où commerçaient les marchands allemands ; reconstruit en 2016 par le bureau OMA de Rem Koolhaas en centre commercial avec terrasse sur le toit."
+    },
+    "Q907964": {
+      "description": "Un palais du XVIIIe siècle, transformé en 2006 par Tadao Ando en musée d'art contemporain."
+    },
+    "Q52509": {
+      "description": "Un pont de bois sur le Grand Canal, construit en 1933 à la place d'un pont métallique du XIXe siècle."
+    },
+    "Q649030": {
+      "description": "Le quartier où les Juifs vénitiens étaient tenus de vivre à partir de 1516 ; de son nom vient le mot « ghetto »."
+    },
+    "Q17347510": {
+      "description": "Un musée fondé en 1954 ; il rassemble des objets de culte et des livres, et des visites guidées mènent aux anciennes synagogues du ghetto."
+    },
+    "Q12051106": {
+      "description": "La plus ancienne des synagogues du ghetto, fondée en 1528 par la communauté d'origine allemande."
+    },
+    "Q28035407": {
+      "description": "Une synagogue de 1532, l'une des cinq « écoles » du ghetto ; elle fait partie du parcours de visite du Musée juif."
+    },
+    "Q62259167": {
+      "description": "Une synagogue de 1538, construite pour la communauté des Juifs orientaux (levantins) dans le quartier du Ghetto Vecchio."
+    },
+    "Q18288315": {
+      "description": "Un fort côtier construit à l'époque moderne pour défendre le littoral de Sanremo."
+    },
+    "Q55672100": {
+      "description": "Un palais constitué au XVIe siècle ; il abrite aujourd'hui le musée de la ville."
+    },
+    "Q2942785": {
+      "description": "Une cathédrale romane du XIIe siècle avec des ajouts gothiques et baroques ; dédiée à saint Sire, patron de la ville."
+    },
+    "Q141444886": {
+      "description": "La vieille ville à flanc de colline : un labyrinthe d'escaliers étroits, d'arcs et de passages couverts ; son nom signifie « pomme de pin »."
+    },
+    "Q3949764": {
+      "description": "Un sanctuaire baroque de 1630 au sommet de la colline au-dessus de La Pigna ; de la terrasse devant lui, on voit toute la ville et la mer."
+    },
+    "Q1826299": {
+      "description": "Une église orthodoxe de style néo-russe, construite au début des années 1910 sur un projet d'Alexeï Chtchoussev pour la colonie russe de la ville."
+    },
+    "Q2699028": {
+      "description": "Le bâtiment du casino de 1905, de style Art nouveau, construit sur un projet de l'architecte français Eugène Ferret."
+    },
+    "Q1871404": {
+      "description": "Un théâtre-cinéma ouvert en 1953 ; il accueille depuis 1977 le festival de la chanson."
+    },
+    "Q55671697": {
+      "description": "Une villa de la fin du XIXe siècle, entourée d'un jardin ouvert aux visiteurs."
+    },
+    "Q55348831": {
+      "description": "La villa où Alfred Nobel vécut depuis le début des années 1890 et où il mourut en 1896 ; aujourd'hui un musée."
+    },
+    "Q686548": {
+      "description": "Un ancien ensemble palatial des ducs, princes-électeurs et rois de Bavière ; construit à partir du XIVe siècle, il comprend de nombreuses cours, salles et musées."
+    },
+    "Q167193": {
+      "description": "La cathédrale de l'archidiocèse de Munich et Freising, élevée en brique à la fin du XVe siècle ; ses deux tours à coupoles sont devenues le symbole de la ville."
+    },
+    "Q152979": {
+      "description": "Un hôtel de ville néogothique sur la Marienplatz, construit dans la seconde moitié du XIXe siècle ; la tour porte le célèbre carillon animé."
+    },
+    "Q707645": {
+      "description": "La plus ancienne église paroissiale de la ville, sur la colline du Petersberg ; de sa tour, surnommée le « Vieux Pierre », la vue s'ouvre sur la vieille ville."
+    },
+    "Q686629": {
+      "description": "Un marché alimentaire de plein air au centre de la ville ; on y commerce depuis le début du XIXe siècle."
+    },
+    "Q260660": {
+      "description": "Une porte de ville du XIVe siècle, l'une des rares portes conservées de l'enceinte médiévale de Munich ; un musée occupe aujourd'hui la tour."
+    },
+    "Q822301": {
+      "description": "Une porte monumentale sur la Königsplatz, construite par Leo von Klenze au milieu du XIXe siècle dans l'esprit du classicisme grec."
+    },
+    "Q162077": {
+      "description": "Un musée de sculpture antique de Leo von Klenze, ouvert en 1830 ; l'un des premiers musées publics d'Allemagne."
+    },
+    "Q250195": {
+      "description": "Un musée d'art, d'architecture et de design des XXe-XXIe siècles, ouvert en 2002 sur un projet de Stephan Braunfels."
+    },
+    "Q254294": {
+      "description": "Un arc de triomphe du milieu du XIXe siècle sur la Leopoldstrasse, qui reprend l'arc romain de Constantin ; une inscription rappelle les destructions de la guerre et appelle à la paix."
+    },
+    "Q697782": {
+      "description": "Un bâtiment d'exposition au style monumental des années 1930, construit sur un projet de Paul Ludwig Troost ; il abrite aujourd'hui un musée d'art contemporain."
+    },
+    "Q161751": {
+      "description": "La principale synagogue de Munich, consacrée en 2006 ; son nom signifie « Tente de Jacob »."
+    },
+    "Q320903": {
+      "description": "Le musée de l'histoire et de la culture des Juifs de Munich, ouvert en 2007 dans un bâtiment moderne de la Sankt-Jakobs-Platz."
+    },
+    "Q15124929": {
+      "description": "Une place au centre de Munich avec un mémorial aux victimes du national-socialisme, qui rappelle les crimes du régime nazi."
+    },
+    "Q1961427": {
+      "description": "Un centre de documentation ouvert en 2015 sur l'emplacement de l'ancienne « Maison brune », siège du parti nazi ; il raconte la naissance du nazisme et ses conséquences."
+    },
+    "Q535443": {
+      "description": "L'une des cinq principales églises luthériennes de Hambourg ; la paroisse existe depuis le XIIe siècle, et l'édifice actuel a été construit après le grand incendie de 1842."
+    },
+    "Q3987": {
+      "description": "Un hôtel de ville néo-Renaissance, construit en 1886-1897 ; le parlement et le gouvernement du Land de Hambourg y siègent aujourd'hui."
+    },
+    "Q425622": {
+      "description": "Une église détruite par les bombardements de 1943 ; sa haute tour et les vestiges de ses murs sont conservés comme mémorial aux victimes de la guerre et de la dictature."
+    },
+    "Q661881": {
+      "description": "Le plus grand complexe d'entrepôts sur pilotis de bois au monde, construit en brique rouge à partir des années 1880 ; inscrit au patrimoine mondial de l'UNESCO."
+    },
+    "Q674472": {
+      "description": "La principale église de Hambourg, de style baroque, avec une tour de cuivre ; l'édifice actuel a été construit dans la seconde moitié du XVIIIe siècle et reconstruit après l'incendie de 1906."
+    },
+    "Q169542": {
+      "description": "Un grand musée d'art ; son bâtiment principal a ouvert en 1869, et plusieurs corps de bâtiment y ont été ajoutés par la suite."
+    },
+    "Q6456": {
+      "description": "La gare centrale avec un grand hall vitré, ouverte en 1906 ; l'une des gares les plus fréquentées d'Allemagne."
+    },
+    "Q2801439": {
+      "description": "L'un des plus grands immeubles de bureaux du Kontorhausviertel, construit en 1927-1943 ; les façades en klinker sombre sont ornées de sculptures."
+    },
+    "Q542783": {
+      "description": "Un immeuble de bureaux des années 1920, de l'architecte Fritz Höger, en klinker sombre ; l'angle aigu de l'édifice rappelle la proue d'un navire. Inscrit au patrimoine de l'UNESCO."
+    },
+    "Q673223": {
+      "description": "Une salle de concert ouverte en 2017 sur un projet du bureau Herzog & de Meuron ; la superstructure de verre repose sur un entrepôt de brique des années 1960."
+    },
+    "Q2375432": {
+      "description": "Une synagogue en activité dans le quartier d'Eimsbüttel, l'un des centres de la communauté juive du Hambourg actuel."
+    },
+    "Q894009": {
+      "description": "Ici se dressait la principale synagogue du quartier de Grindel, construite en 1906 et détruite en 1938-1939 ; le contour du bâtiment est tracé sur la place."
+    },
+    "Q1598945": {
+      "description": "Le bâtiment d'une école juive de filles de 1884, fermée par les autorités nazies en 1942. On y trouve aujourd'hui un centre commémoratif et éducatif."
+    },
+    "Q206101": {
+      "description": "Un château de style Renaissance néerlandaise, construit par le roi Christian IV au début du XVIIe siècle ; les joyaux de la couronne y sont conservés."
+    },
+    "Q1140534": {
+      "description": "Une tour du XVIIe siècle, construite sous Christian IV comme observatoire ; on y monte non par un escalier, mais par une rampe en spirale à pente douce."
+    },
+    "Q1451811": {
+      "description": "La cathédrale principale de Copenhague ; l'édifice néoclassique actuel a été construit par Christian Frederik Hansen après le bombardement de la ville en 1807."
+    },
+    "Q940733": {
+      "description": "Un palais sur l'île de Slotsholmen, où siègent aujourd'hui le Parlement et la Cour suprême du Danemark ; l'édifice actuel a été construit au début du XXe siècle."
+    },
+    "Q326528": {
+      "description": "Un bâtiment de Bourse des années 1620, de style Renaissance néerlandaise ; connu pour sa flèche formée de quatre queues de dragon entrelacées."
+    },
+    "Q943946": {
+      "description": "Un canal et un quai creusés dans les années 1670, bordés de maisons multicolores des XVIIe-XVIIIe siècles ; ce fut autrefois un port de commerce."
+    },
+    "Q1495052": {
+      "description": "Une gare conçue par Heinrich Wenck, ouverte en 1911 ; au-dessus de la salle d'attente s'élève une haute voûte de bois."
+    },
+    "Q2010247": {
+      "description": "Un hôtel de ville de brique rouge, construit en 1892-1905 par Martin Nyrop dans l'esprit du romantisme national ; sa tour est l'un des points les plus hauts du centre."
+    },
+    "Q3434214": {
+      "description": "Un édifice du quai où travaille le Centre danois d'architecture ; ouvert en 2018 sur un projet du bureau OMA."
+    },
+    "Q1142174": {
+      "description": "Le corps de bâtiment moderne de la Bibliothèque royale, ouvert en 1999 ; revêtu de granit noir et de verre, il donne directement sur l'eau."
+    },
+    "Q4568402": {
+      "description": "Le bâtiment d'un théâtre sur le quai, construit en 2008 sur un projet du bureau Lundgaard & Tranberg."
+    },
+    "Q838297": {
+      "description": "Un opéra ouvert en 2005 sur un projet de Henning Larsen ; le large auvent du toit avance au-dessus du quai de l'île de Holmen."
+    },
+    "Q872947": {
+      "description": "Un musée dans l'ancien arsenal royal ; l'intérieur a été conçu par Daniel Libeskind et ouvert en 2004."
+    },
+    "Q4346882": {
+      "description": "La principale synagogue de Copenhague, construite en 1833 sur un projet de Gustav Friedrich Hetsch."
+    },
+    "Q3432853": {
+      "description": "Un musée du parc Churchill consacré à l'occupation du Danemark et au mouvement de Résistance ; il évoque aussi le sauvetage des Juifs danois en 1943."
+    },
+    "Q750444": {
+      "description": "La résidence des monarques suédois, construite en style baroque après l'incendie de 1697 ; l'un des plus grands palais royaux encore en usage en Europe."
+    },
+    "Q1133075": {
+      "description": "La cathédrale de Stockholm, fondée au XIIIe siècle, où ont lieu les couronnements et les mariages royaux ; elle conserve la sculpture « Saint Georges et le dragon » de 1489."
+    },
+    "Q3048023": {
+      "description": "Une place ancienne au centre de la vieille ville, où eut lieu en 1520 le « bain de sang de Stockholm » ; entourée de maisons du XVIIIe siècle."
+    },
+    "Q1547268": {
+      "description": "Le bâtiment de la Maison de la noblesse, construit en 1641-1674 en style baroque néerlandais."
+    },
+    "Q657118": {
+      "description": "Une église du XIIIe siècle sur l'île de Riddarholmen, devenue nécropole des rois de Suède ; la flèche ajourée en fonte date du XIXe siècle."
+    },
+    "Q648483": {
+      "description": "Un hôtel de ville de brique rouge au bord du lac Mälar, construit en 1911-1923 par Ragnar Östberg ; le banquet en l'honneur des lauréats des prix Nobel s'y tient."
+    },
+    "Q204298": {
+      "description": "Un centre culturel sur la place Sergel, ouvert en 1974 sur un projet de Peter Celsing ; la façade de verre est devenue un élément du visage moderniste du centre."
+    },
+    "Q653773": {
+      "description": "Une salle de concert dotée d'un portique de dix colonnes, construite en 1926 sur un projet d'Ivar Tengbom ; les prix Nobel y sont remis."
+    },
+    "Q2688028": {
+      "description": "Les deux premières tours de grande hauteur de Stockholm, construites au milieu des années 1920 sur la Kungsgatan, de style néoclassique."
+    },
+    "Q1246991": {
+      "description": "La bibliothèque de Gunnar Asplund, construite en 1928 ; la salle de lecture cylindrique est devenue le symbole du fonctionnalisme suédois."
+    },
+    "Q684827": {
+      "description": "Le musée raconte la vie de la communauté juive de Suède, qui reçut le droit de s'établir dans le pays à la fin du XVIIIe siècle."
+    },
+    "Q619484": {
+      "description": "Une synagogue construite en 1870 en style mauresque, sur un projet de Fredrik Wilhelm Scholander."
+    },
+    "Q10649682": {
+      "description": "La place porte le nom du diplomate suédois Raoul Wallenberg, qui sauva en 1944 des milliers de Juifs hongrois."
+    },
+    "Q644464": {
+      "description": "Une forteresse médiévale de la fin du XIIIe siècle, transformée plus tard en château Renaissance ; des musées occupent aujourd'hui son territoire et des cérémonies d'État s'y tiennent."
+    },
+    "Q1063209": {
+      "description": "La cathédrale principale d'Oslo, consacrée en 1697 ; le plafond de la nef a été peint au XXe siècle par Hugo Lous Mohr."
+    },
+    "Q109016": {
+      "description": "Le Parlement de Norvège, construit dans les années 1860 sur un projet d'Emil Victor Langlet."
+    },
+    "Q565382": {
+      "description": "Le Théâtre national, ouvert en 1899 ; l'édifice néobaroque se dresse près de la rue principale de la ville."
+    },
+    "Q863932": {
+      "description": "La résidence du roi de Norvège, construite en 1825-1849 dans le style classique ; elle est entourée d'un parc."
+    },
+    "Q373850": {
+      "description": "Un édifice de brique rouge, construit de 1931 à 1950 ; c'est là que se déroule la cérémonie de remise du prix Nobel de la paix."
+    },
+    "Q941120": {
+      "description": "Le Musée du prix de la paix, ouvert en 2005 dans le bâtiment de l'ancienne gare de Vestbanen, de 1872."
+    },
+    "Q1410317": {
+      "description": "La gare centrale d'Oslo, dont l'édifice actuel a été mis en service en 1980 ; le principal nœud ferroviaire du pays."
+    },
+    "Q43280": {
+      "description": "Un opéra de 2008 sur un projet du bureau Snøhetta ; le toit de marbre incliné descend vers l'eau et est ouvert à la promenade."
+    },
+    "Q844926": {
+      "description": "Le musée Munch à Bjørvika, ouvert en 2021 sur un projet du bureau espagnol Estudio Herreros ; un haut bâtiment à tour inclinée se dresse près du fjord."
+    },
+    "Q745748": {
+      "description": "Une synagogue en activité, rue Bergstien, construite en 1920 pour la communauté juive de la capitale."
+    },
+    "Q6189888": {
+      "description": "Un musée dans l'ancienne synagogue de la Calmeyers gate ; il raconte l'histoire des Juifs de Norvège."
+    },
+    "Q1781522": {
+      "description": "Un musée sur le territoire de la forteresse d'Akershus, consacré à l'occupation de la Norvège et au mouvement de Résistance en 1940-1945."
+    },
+    "Q738015": {
+      "description": "Une cathédrale luthérienne blanche de style néoclassique, conçue par Carl Ludvig Engel et achevée en 1852 ; la dominante de la ville."
+    },
+    "Q3129969": {
+      "description": "L'ancien bâtiment du Sénat sur la place du Sénat, construit en 1818-1822 par Carl Engel ; le gouvernement de la Finlande y travaille aujourd'hui."
+    },
+    "Q490622": {
+      "description": "L'un des plus anciens bâtiments de pierre du centre d'Helsinki, construit dans les années 1750 pour le marchand Johan Sederholm."
+    },
+    "Q608346": {
+      "description": "Un palais près du quai, construit au début du XIXe siècle comme maison de marchand ; il sert aujourd'hui aux réceptions officielles du président de la Finlande."
+    },
+    "Q541933": {
+      "description": "La place du marché près du port, où l'on commerce depuis l'époque de l'Empire russe ; c'est de là que partent les bacs vers la forteresse de Suomenlinna."
+    },
+    "Q1355001": {
+      "description": "Une cathédrale orthodoxe de 1868, en brique rouge, aux coupoles dorées, sur la presqu'île de Katajanokka ; l'un des plus grands édifices orthodoxes d'Europe occidentale."
+    },
+    "Q1044613": {
+      "description": "Une gare conçue par Eliel Saarinen, ouverte en 1919 ; à l'entrée se dressent des figures de granit portant des globes lumineux."
+    },
+    "Q630304": {
+      "description": "Un édifice fonctionnaliste de verre et de béton, construit en 1936 ; on y trouve aujourd'hui un café, des boutiques et des espaces d'exposition."
+    },
+    "Q1633361": {
+      "description": "Un musée d'art contemporain, ouvert en 1998 sur un projet de l'architecte américain Steven Holl."
+    },
+    "Q18659999": {
+      "description": "La bibliothèque centrale, ouverte en 2018 sur un projet du bureau ALA Architects ; un bâtiment à la façade de bois et aux salles ouvertes."
+    },
+    "Q2744984": {
+      "description": "Le Parlement, construit en 1931 sur un projet de Johan Siren ; la façade de granit rouge est ornée d'une colonnade."
+    },
+    "Q1142522": {
+      "description": "Une salle de concert de 1971, conçue par Alvar Aalto ; la façade est revêtue de marbre blanc d'Italie."
+    },
+    "Q859010": {
+      "description": "Un château sur la colline de Toompea, où siège aujourd'hui le Parlement d'Estonie ; la tour Pikk Hermann se dresse contre son mur."
+    },
+    "Q568214": {
+      "description": "Une cathédrale orthodoxe à cinq coupoles, construite en 1894-1900 face au château."
+    },
+    "Q914562": {
+      "description": "Une tour d'artillerie du XVe siècle ; son nom, en bas allemand, signifie « Regarde dans la cuisine »."
+    },
+    "Q613788": {
+      "description": "Une église gothique Saint-Nicolas des XIIIe-XVe siècles ; elle abrite aujourd'hui un musée d'art sacré avec un fragment de la « Danse macabre » de Bernt Notke."
+    },
+    "Q904057": {
+      "description": "Le seul hôtel de ville gothique conservé en Europe du Nord, construit au début du XVe siècle ; la flèche est surmontée de la figure du Vieux Thomas."
+    },
+    "Q12378759": {
+      "description": "Les tours d'une porte du XIVe siècle, vestiges des fortifications de la ville, par lesquelles on entre dans la vieille ville du côté de la rue Viru."
+    },
+    "Q1810907": {
+      "description": "Un complexe de concerts et de sports en calcaire et en béton, construit pour les Jeux olympiques de 1980, quand Tallinn accueillit les épreuves de voile."
+    },
+    "Q18523881": {
+      "description": "Un quartier d'anciens bâtiments d'usine du XIXe siècle, transformé et complété par des constructions modernes."
+    },
+    "Q11704264": {
+      "description": "Le bâtiment d'un théâtre de 1913, conçu par les architectes finlandais Armas Lindgren et Wivi Lönn, de style national romantique nordique. L'opéra national y travaille."
+    },
+    "Q18625817": {
+      "description": "Un bâtiment d'exposition de style fonctionnaliste, construit en 1934 sur un projet d'Edgar Johan Kuusik."
+    },
+    "Q3136517": {
+      "description": "Une église luthérienne néogothique sur la place de la Liberté, construite dans les années 1860."
+    },
+    "Q2304576": {
+      "description": "Une synagogue ouverte en 2007, la première de Tallinn depuis la Seconde Guerre mondiale ; le centre de la communauté juive de la ville."
+    },
+    "Q625590": {
+      "description": "Le musée raconte l'histoire de l'Estonie de 1940 à 1991, lorsque le pays était sous la domination de l'URSS et de l'Allemagne nazie."
+    },
+    "Q5401903": {
+      "description": "Une forteresse maritime du XIXe siècle, plus tard une prison qui fonctionna sous plusieurs régimes ; aujourd'hui un lieu de mémoire des victimes des répressions."
+    },
+    "Q10987378": {
+      "description": "Une colline au-dessus de la Limmat, avec une place plantée de tilleuls, qui serait, selon la tradition, l'emplacement d'une forteresse romaine ; la vue s'ouvre de là sur la vieille ville."
+    },
+    "Q690687": {
+      "description": "La plus ancienne église de Zurich ; sa tour porte le plus grand cadran d'église d'Europe, d'environ 8,7 mètres de diamètre."
+    },
+    "Q690944": {
+      "description": "Une église sur l'emplacement d'une abbaye de femmes du IXe siècle ; connue pour ses vitraux de Marc Chagall de 1970."
+    },
+    "Q477189": {
+      "description": "Une église du gothique tardif du XVe siècle au bord de la Limmat ; elle se dressait autrefois sur une île au milieu du fleuve."
+    },
+    "Q684948": {
+      "description": "Une église romane à deux tours, liée aux débuts de la Réforme : Ulrich Zwingli y prêcha à partir de 1519."
+    },
+    "Q9315546": {
+      "description": "Un hôtel de ville de style Renaissance tardive sur le quai, construit en 1694-1698 ; le parlement du canton y siège."
+    },
+    "Q691896": {
+      "description": "Le Musée national suisse, dans un édifice qui rappelle un château, construit en 1898 par Gustav Gull ; un corps de bâtiment moderne y a été ajouté en 2016."
+    },
+    "Q224494": {
+      "description": "La gare centrale, ouverte en 1871 ; dans le hall est suspendue la sculpture « L'Ange protecteur » de Niki de Saint Phalle."
+    },
+    "Q685038": {
+      "description": "Un musée d'art ; le bâtiment de Karl Moser, de 1910, est complété par un corps de bâtiment de David Chipperfield, ouvert en 2021."
+    },
+    "Q670406": {
+      "description": "Un opéra néo-Renaissance, construit en 1890-1891 sur un projet du bureau Fellner et Helmer."
+    },
+    "Q673228": {
+      "description": "Une gare de 1990 conçue par Santiago Calatrava, aux structures d'acier ondulées."
+    },
+    "Q1123019": {
+      "description": "Les vestiges de l'immense temple de Zeus olympien : la construction commença au VIe siècle av. J.-C. et s'acheva sous l'empereur Hadrien, au IIe siècle apr. J.-C."
+    },
+    "Q421084": {
+      "description": "Un musée ouvert en 2009 au pied de l'Acropole, qui conserve les trouvailles du rocher sacré ; le bâtiment est conçu par Bernard Tschumi."
+    },
+    "Q131013": {
+      "description": "Un rocher portant un ensemble de temples du Ve siècle av. J.-C. : le Parthénon, l'Érechthéion et les Propylées ; site du patrimoine mondial de l'UNESCO."
+    },
+    "Q395367": {
+      "description": "Le centre de la vie publique de l'Athènes antique, où se réunissait l'assemblée du peuple et où l'on faisait du commerce ; le temple d'Héphaïstos y est bien conservé."
+    },
+    "Q372717": {
+      "description": "Une tour octogonale de marbre du Ier siècle av. J.-C., dotée d'une horloge à eau ; les murs représentent les vents et portent des cadrans solaires gravés."
+    },
+    "Q208811": {
+      "description": "Un stade de marbre blanc, restauré pour les premiers Jeux olympiques modernes de 1896 à l'emplacement du stade antique."
+    },
+    "Q147478": {
+      "description": "Une salle d'exposition dans le Jardin national, construite en 1888 sur un projet de Theophil Hansen aux frais d'Evangelos Zappas."
+    },
+    "Q477089": {
+      "description": "Le bâtiment de l'ancien palais royal, construit en 1836-1843 sur un projet de Friedrich von Gärtner ; le Parlement de la Grèce y travaille depuis 1934."
+    },
+    "Q1658537": {
+      "description": "Une demeure construite en 1878-1880 pour Heinrich Schliemann sur un projet d'Ernst Ziller ; on y trouve aujourd'hui le Musée numismatique."
+    },
+    "Q19363322": {
+      "description": "Un édifice construit en 1858-1874 sur un projet de François Boulanger ; le Parlement de la Grèce y siégeait, et le Musée historique national s'y trouve aujourd'hui."
+    },
+    "Q755348": {
+      "description": "Un ensemble d'édifices néoclassiques de l'Académie, de l'université et de la Bibliothèque nationale, rue Panepistimiou, créés au XIXe siècle sur des projets des frères Hansen."
+    },
+    "Q2376970": {
+      "description": "Le palais baroque du magnat Jan Klemens Branicki, remanié au XVIIIe siècle ; pour sa magnificence, on l'appelle le « Versailles de la Podlachie »."
+    },
+    "Q11811306": {
+      "description": "Le parc du palais des Branicki, avec ses allées et ses pavillons de jardin, constitué au XVIIIe siècle."
+    },
+    "Q9167749": {
+      "description": "Le principal édifice catholique de la ville, un ensemble formé d'une ancienne église du début du XVIIe siècle et d'un nouvel édifice du début du XXe siècle."
+    },
+    "Q9324457": {
+      "description": "La place principale de la ville, nommée en l'honneur de Tadeusz Kościuszko ; au centre se dresse l'hôtel de ville baroque."
+    },
+    "Q3894621": {
+      "description": "Un hôtel de ville du baroque tardif, du XVIIIe siècle, sur la place du Marché ; le musée de Podlachie s'y trouve aujourd'hui."
+    },
+    "Q9339035": {
+      "description": "Une cathédrale orthodoxe, construite en 1843-1846 ; l'église principale de l'éparchie de Białystok et Gdańsk."
+    },
+    "Q2053935": {
+      "description": "Une église-monument à l'indépendance, construite en 1927-1946 sur un projet d'Oskar Sosnowski dans l'esprit du modernisme."
+    },
+    "Q11798515": {
+      "description": "Un bâtiment moderne d'opéra et de philharmonie, l'une des plus grandes institutions culturelles du nord-est de la Pologne."
+    },
+    "Q11823323": {
+      "description": "Un monument au créateur de l'espéranto, Ludwik Zamenhof, né à Białystok en 1859 dans une famille juive."
+    },
+    "Q1548430": {
+      "description": "La Grande Synagogue de la rue Suraska fut incendiée par les troupes allemandes en juin 1941 avec les personnes qui s'y étaient réfugiées ; un monument se dresse à son emplacement."
+    },
+    "Q702654": {
+      "description": "Le quartier du ghetto créé par les Allemands en 1941 pour plus de 40 000 Juifs ; liquidé en août 1943."
+    }
+  }
+}

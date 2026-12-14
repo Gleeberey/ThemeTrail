@@ -1,0 +1,1793 @@
+{
+  "locale": "de",
+  "source": "ai-assisted",
+  "themes": {
+    "history": {
+      "name": "Geschichte",
+      "description": "Das historische Stadtzentrum: Kathedralen, Burgen, Plätze und die Orte, an denen das städtische Leben seinen Anfang nahm"
+    },
+    "architecture": {
+      "name": "Architektur",
+      "description": "Herausragende Bauten verschiedener Epochen: vom Barock und Jugendstil bis zur Moderne des 20. Jahrhunderts"
+    },
+    "heritage": {
+      "name": "Erbe und Erinnerung",
+      "description": "Jüdisches Erbe, Gedenkstätten und Orte der historischen Erinnerung"
+    }
+  },
+  "cities": {
+    "Q216": {
+      "description": "Hauptstadt Litauens, erstmals 1323 in den Briefen des Großfürsten Gediminas schriftlich erwähnt. Die Altstadt, eines der größten erhaltenen mittelalterlichen Zentren Nordeuropas, gehört zum UNESCO-Welterbe. 1579 wurde hier die Universität gegründet; das Bild des Zentrums prägen Gotik, Barock und Klassizismus."
+    },
+    "Q270": {
+      "description": "Hauptstadt Polens an der Weichsel, die um die Wende vom 16. zum 17. Jahrhundert unter Sigismund III. zur Residenz der Könige wurde. Im Zweiten Weltkrieg wurde das Stadtzentrum fast vollständig zerstört; die Altstadt wurde danach anhand erhaltener Pläne und Gemälde wiederaufgebaut und steht auf der UNESCO-Liste. Heute verbindet Warschau wiederaufgebaute Viertel, Nachkriegsbauten und moderne Wolkenkratzer."
+    },
+    "Q31487": {
+      "description": "Ehemalige Hauptstadt Polens, in der sich auf dem Wawel-Hügel die Residenz der Könige befand. Das historische Zentrum mit dem Hauptmarkt wurde 1978 in die erste Liste des UNESCO-Welterbes aufgenommen. In der Stadt besteht die 1364 gegründete Jagiellonen-Universität."
+    },
+    "Q1085": {
+      "description": "Hauptstadt Tschechiens an der Moldau, historisches Zentrum Böhmens und Residenz der Kaiser des Heiligen Römischen Reiches. Das historische Zentrum mit der Prager Burg, der Karlsbrücke und dem Altstädter Ring gehört zum UNESCO-Welterbe. In der Stadt sind Bauten der Romanik, Gotik, Renaissance und des Barock sowie des tschechischen Jugendstils erhalten."
+    },
+    "Q64": {
+      "description": "Hauptstadt Deutschlands, seit 1871 Hauptstadt des geeinten Staates und von 1949 bis 1990 in Ost- und West-Berlin geteilt. Die Museumsinsel in der Spree gehört zum UNESCO-Welterbe, ebenso die Siedlungen der Berliner Moderne der 1910er bis 1930er Jahre. Heute ist die Stadt für ihre Museen, die Architektur des 20. Jahrhunderts und die Spuren der Berliner Mauer bekannt."
+    },
+    "Q1741": {
+      "description": "Hauptstadt Österreichs an der Donau, ehemalige Residenz der Habsburger und Zentrum des Kaiserreichs. Das historische Zentrum mit dem Stephansdom, der Hofburg und der Ringstraße gehört zum UNESCO-Welterbe; die Stadt ist für ihre Musiktradition und ihre Wiener Kaffeehäuser bekannt."
+    },
+    "Q1781": {
+      "description": "Hauptstadt Ungarns, 1873 durch die Vereinigung von Buda, Pest und Óbuda an beiden Ufern der Donau entstanden. Die Uferpromenaden mit Burg, Parlament und Brücken gehören zum UNESCO-Welterbe; die Stadt ist für ihre Thermalbäder und Jugendstilbauten bekannt."
+    },
+    "Q1773": {
+      "description": "Hauptstadt Lettlands am Ufer der Düna unweit der Ostsee, 1201 gegründet. Das Alte Riga hat die Bebauung einer Hansestadt bewahrt, und die Viertel um die Albertstraße bilden eines der größten Jugendstil-Ensembles Europas."
+    },
+    "Q220": {
+      "description": "Hauptstadt Italiens, der Überlieferung nach 753 v. Chr. auf sieben Hügeln am Tiber gegründet. In der Stadt sind das Kolosseum, das Forum Romanum und das Pantheon erhalten; innerhalb ihrer Grenzen liegt ein eigener Staat, der Vatikan."
+    },
+    "Q90": {
+      "description": "Hauptstadt Frankreichs an den Ufern der Seine und eines der bedeutendsten Kulturzentren Europas. Die Île de la Cité mit der Kathedrale Notre-Dame war der Ursprung der Stadt, während der Eiffelturm, der Louvre und die Boulevards aus der Zeit von Baron Haussmann ihr heutiges Gesicht prägen."
+    },
+    "Q727": {
+      "description": "Hauptstadt der Niederlande, im 13. Jahrhundert aus einer Fischersiedlung an einem Damm im Fluss Amstel hervorgegangen. Im 17. Jahrhundert, dem Goldenen Zeitalter, wurde die Stadt zu einem der größten Handelszentren der Welt, und damals wurde auch der Grachtengürtel angelegt, der zum UNESCO-Welterbe gehört. Heute ist Amsterdam für seine Museen, die schmalen Backsteinhäuser an den Grachten und die Gewohnheit bekannt, sich mit dem Fahrrad fortzubewegen."
+    },
+    "Q239": {
+      "description": "Hauptstadt Belgiens und eines der wichtigsten Zentren der Europäischen Union, gewachsen um eine mittelalterliche Siedlung an der Senne. Der historische Kern der Stadt ist die Grand-Place mit ihren Zunfthäusern, die zum UNESCO-Welterbe gehört. Um die Wende vom 19. zum 20. Jahrhundert entstand in Brüssel der Jugendstil: Hier wirkte Victor Horta, von dessen Stadthäusern vier auf der UNESCO-Liste stehen."
+    },
+    "Q1492": {
+      "description": "Hauptstadt Kataloniens am Mittelmeer, von den Römern als Kolonie Barcino gegründet. Der mittelalterliche Kern der Stadt ist das Gotische Viertel; Ende des 19. und Anfang des 20. Jahrhunderts wuchs Barcelona um den Stadtteil Eixample und wurde zum Zentrum des katalanischen Modernisme. Hier wirkten Antoni Gaudí und Lluís Domènech i Montaner, von deren Bauten einige zum UNESCO-Welterbe gehören."
+    },
+    "Q2807": {
+      "description": "Hauptstadt Spaniens im Zentrum der Iberischen Halbinsel in rund 650 Metern Höhe. Dauerhafte Hauptstadt wurde Madrid 1561 unter Philipp II.; das historische Zentrum hat Plätze und Paläste der Habsburger- und Bourbonenzeit bewahrt. Anfang des 20. Jahrhunderts wurde die Hauptstraße der Stadt, die Gran Vía, mit Gebäuden im Stil des Eklektizismus und des Art déco bebaut."
+    },
+    "Q597": {
+      "description": "Hauptstadt Portugals am Ufer des Tejo-Ästuars und eine der ältesten Städte Westeuropas. Das Erdbeben von 1755 zerstörte einen großen Teil des Zentrums, und das Viertel Baixa wurde nach einem regelmäßigen Plan des Marquês de Pombal neu errichtet. Über der Stadt erheben sich Hügel mit dem Castelo de São Jorge und dem Viertel Alfama."
+    },
+    "Q36433": {
+      "description": "Stadt im Norden Portugals an der Mündung des Douro, die dem Portwein ihren Namen gab. Das historische Zentrum mit dem Viertel Ribeira, die Ponte Luís I und die Hänge über dem Fluss gehören zum UNESCO-Welterbe. Porto ist für seine Barockkirchen mit Türmen, die Azulejos an den Fassaden und den Bahnhof São Bento bekannt."
+    },
+    "Q490": {
+      "description": "Größte Stadt der Lombardei und Wirtschaftszentrum Norditaliens. Im Mittelalter wurde Mailand von den Visconti und den Sforza regiert, in der Neuzeit gehörte es zu den Besitzungen der Habsburger. In der Stadt befinden sich der Mailänder Dom, die Scala und das „Abendmahl“ von Leonardo da Vinci; heute ist Mailand auch für Mode und Design bekannt."
+    },
+    "Q2044": {
+      "description": "Hauptstadt der Toskana und eines der wichtigsten Zentren der italienischen Renaissance des 15. und 16. Jahrhunderts. Lange Zeit wurde die Stadt vom Bankhaus der Medici regiert, mit deren Unterstützung Brunelleschi, Botticelli und Michelangelo arbeiteten. Das historische Zentrum von Florenz gehört zum UNESCO-Welterbe."
+    },
+    "Q641": {
+      "description": "Stadt in der Lagune der Adria, verteilt auf mehr als hundert kleine Inseln und von einem Netz aus Kanälen durchzogen. Fast tausend Jahre lang, bis 1797, war Venedig die Hauptstadt einer unabhängigen Republik, die die Handelswege des Mittelmeers kontrollierte. Die Stadt und ihre Lagune gehören zum UNESCO-Welterbe."
+    },
+    "Q33962": {
+      "description": "Stadt an der Küste des Ligurischen Meeres nahe der französischen Grenze, bekannt als Zentrum der italienischen Blumenriviera. Ende des 19. und Anfang des 20. Jahrhunderts überwinterten hier wohlhabende Gäste aus Russland und anderen Ländern, die Villen und eine orthodoxe Kirche hinterließen. Seit 1951 findet in Sanremo ein Musikfestival statt, und im Casino-Gebäude von 1905 sind weiterhin Spielsäle in Betrieb."
+    },
+    "Q1726": {
+      "description": "Hauptstadt Bayerns und drittgrößte Stadt Deutschlands. Das historische Zentrum mit dem Marienplatz und den gotischen Kirchen verbindet sich mit dem Museumsviertel Kunstareal und dem für die Spiele von 1972 errichteten Olympiapark. Die Stadt ist für ihre Brauereien, das Oktoberfest und große Universitäten bekannt."
+    },
+    "Q1055": {
+      "description": "Zweitgrößte Stadt Deutschlands und einer der größten Seehäfen Europas. Die hanseatische Vergangenheit ist im Viertel der Speicherstadt und im Kontorhausviertel erhalten geblieben, und zum neuen Wahrzeichen der Stadt wurde die Elbphilharmonie."
+    },
+    "Q1748": {
+      "description": "Hauptstadt Dänemarks, auf den Inseln Seeland und Amager am Öresund gelegen. Königliche Schlösser, die bunten Häuser von Nyhavn und die moderne Architektur der Uferpromenaden machen sie zu einer der angenehmsten Städte Nordeuropas für Spaziergänge."
+    },
+    "Q1754": {
+      "description": "Hauptstadt Schwedens auf Inseln, dort, wo der Mälarsee in die Ostsee mündet. Die im 13. Jahrhundert gegründete Altstadt Gamla stan bewahrt die mittelalterliche Anlage, während das Stadthaus und das Konserthuset klassische Beispiele der schwedischen Architektur des 20. Jahrhunderts sind."
+    },
+    "Q585": {
+      "description": "Hauptstadt Norwegens am inneren Ende des Oslofjords. Die mittelalterliche Festung Akershus, das Königliche Schloss und die Verleihung des Friedensnobelpreises im Rathaus sind mit der Geschichte des Staates verbunden, während das neue Viertel Bjørvika das Bild der Uferpromenade verändert."
+    },
+    "Q1757": {
+      "description": "Hauptstadt Finnlands am Finnischen Meerbusen, 1550 von König Gustav Wasa gegründet. Der klassizistische Kern rund um den Senatsplatz entstand in der ersten Hälfte des 19. Jahrhunderts nach Plänen von Carl Ludwig Engel, und im 20. Jahrhundert wurde die Stadt zum Zentrum der finnischen Moderne."
+    },
+    "Q1770": {
+      "description": "Hauptstadt Estlands am Finnischen Meerbusen, erstmals im 12. Jahrhundert erwähnt. Die Altstadt mit Stadtmauer und engen Gassen hat das Bild eines mittelalterlichen Hansehafens bewahrt und gehört zum UNESCO-Welterbe."
+    },
+    "Q72": {
+      "description": "Größte Stadt der Schweiz, am Ufer des Zürichsees dort gelegen, wo die Limmat entspringt. Die Altstadt mit romanischen und gotischen Kirchen liegt neben dem Bankenviertel und den Museen, und 1916 entstand hier die Dada-Bewegung."
+    },
+    "Q1524": {
+      "description": "Hauptstadt Griechenlands und eine der ältesten Städte der Welt; ihre Geschichte reicht etwa dreitausend Jahre zurück. Über der modernen Stadt erhebt sich die Akropolis, und rund um die Antike Agora und im Viertel Plaka stehen antike Ruinen, byzantinische Kirchen und klassizistische Gebäude des 19. Jahrhunderts nebeneinander."
+    },
+    "Q761": {
+      "description": "Größte Stadt im Nordosten Polens und Hauptstadt der Woiwodschaft Podlachien. Das Bild des Zentrums prägen der Branicki-Palast aus dem 18. Jahrhundert und das Nebeneinander der polnischen, jüdischen, belarussischen und orthodoxen Gemeinden; in Białystok wurde Ludwik Zamenhof, der Schöpfer der Sprache Esperanto, geboren."
+    }
+  },
+  "routes": {
+    "Q216/history": {
+      "title": "Das historische Vilnius: vom Burgberg bis zum Tor der Morgenröte",
+      "subtitle": "Durch die Jahrhunderte und Gassen der Altstadt",
+      "description": "Die Route führt vom Turm auf dem Burgberg durch die Hauptstraßen der Altstadt. Sie sehen die Kathedrale, eine gotische Kirche, die älteste Universität der Region, das Rathaus und das Stadttor mit der verehrten Kapelle."
+    },
+    "Q216/architecture": {
+      "title": "Architektur des 20. Jahrhunderts in Vilnius: vom Seimas bis zur Nėris",
+      "subtitle": "Ein neuer Blick auf eine vertraute Stadt",
+      "description": "Ein Spaziergang zu Gebäuden der zweiten Hälfte des 20. Jahrhunderts und zu einer Brücke, die den Wechsel der Epochen miterlebt hat. Die Route zeigt ein Vilnius, das selten in den Reiseführern zur Altstadt auftaucht."
+    },
+    "Q216/heritage": {
+      "title": "Jüdisches Erbe in Vilnius: das Jerusalem des Nordens",
+      "subtitle": "Erinnerung, Kultur und Menschenschicksale",
+      "description": "Vilnius wurde lange wegen seiner Gelehrten und seines religiösen Lebens das Jerusalem des Nordens genannt. Die Route verbindet die einzige aktive Synagoge, die Stätten zerstörter Gebäude und das Denkmal für einen Denker des 18. Jahrhunderts."
+    },
+    "Q270/history": {
+      "title": "Das historische Zentrum von Warschau: von der Barbakane bis zum Königsschloss",
+      "subtitle": "Die nach dem Krieg wiederaufgebaute Altstadt",
+      "description": "Die Route führt durch die Altstadt von Warschau: von der Verteidigungsanlage Barbakane zum Marktplatz, zur Kathedrale und zum Schlossplatz. Fast alles wurde hier nach den Zerstörungen des Zweiten Weltkriegs neu errichtet."
+    },
+    "Q270/architecture": {
+      "title": "Architektur des 20. Jahrhunderts in Warschau: vom Konstitutionsplatz bis zu den Wolkenkratzern",
+      "subtitle": "Vom sozialistischen Realismus zu modernen Türmen",
+      "description": "Die Route zeigt, wie sich Warschau in der zweiten Hälfte des 20. Jahrhunderts und heute verändert hat: monumentale Bebauung der 1950er Jahre, ein Bahnhof der Moderne und moderne Hochhäuser."
+    },
+    "Q270/heritage": {
+      "title": "Jüdisches Erbe und Erinnerung in Warschau: von der Nożyk-Synagoge bis zum Ghetto",
+      "subtitle": "Spuren der Vorkriegsgemeinde und Gedenkorte",
+      "description": "Vor dem Krieg war Warschau eines der größten jüdischen Zentren Europas. Die Route verbindet die einzige erhaltene Vorkriegssynagoge, ein Museum und Gedenkorte, die mit der Geschichte des Ghettos verbunden sind."
+    },
+    "Q31487/history": {
+      "title": "Das historische Krakau: vom Wawel zum Hauptmarkt",
+      "subtitle": "Die Königsstadt und ihre Universität",
+      "description": "Die Route führt vom königlichen Wawel-Hügel zu den ältesten Universitätsgebäuden und zum Hauptplatz der mittelalterlichen Stadt. Hier konzentrieren sich die Symbole der polnischen Staatlichkeit."
+    },
+    "Q31487/architecture": {
+      "title": "Architektur in Krakau: von der Gotik bis zu modernen Museen",
+      "subtitle": "Gotik und kühne Lösungen des 20. und 21. Jahrhunderts",
+      "description": "Die Route stellt verschiedene Epochen der Krakauer Architektur gegenüber: eine gotische Basilika und ein Stadttor, einen brutalistischen Ausstellungspavillon und moderne Museen."
+    },
+    "Q31487/heritage": {
+      "title": "Jüdisches Erbe in Krakau: Kazimierz und Podgórze",
+      "subtitle": "Von den alten Synagogen bis zur Erinnerung an das Ghetto",
+      "description": "Die Route führt durch das historische jüdische Viertel Kazimierz und endet in Podgórze, wo sich während des Krieges das Ghetto befand. Hier stehen Synagogen, ein alter Friedhof und Gedenkmuseen nebeneinander."
+    },
+    "Q1085/history": {
+      "title": "Das historische Zentrum von Prag: von der Burg zum Altstädter Ring",
+      "subtitle": "Der Krönungsweg über die Brücke",
+      "description": "Die Route folgt dem alten Weg von der Prager Burg über die Karlsbrücke zur Altstadt. Sie kommen an einer gotischen Kathedrale, einer mittelalterlichen Brücke und einer historischen Uhr vorbei."
+    },
+    "Q1085/architecture": {
+      "title": "Architektur in Prag: von der Neorenaissance bis zum Tanzenden Haus",
+      "subtitle": "Jugendstil, Moderne und zeitgenössische Akzente",
+      "description": "Die Route zeigt das Prag des späten 19. und des 20. Jahrhunderts: ein Theater am Ufer der Moldau, Beispiele des Jugendstils, einen Bahnhof und moderne Gebäude, die die Silhouette der Stadt verändert haben."
+    },
+    "Q1085/heritage": {
+      "title": "Jüdisches Erbe in Prag: Josefov",
+      "subtitle": "Die ältesten Synagogen Europas und der Friedhof",
+      "description": "Die Route umfasst das ehemalige jüdische Viertel Josefov. Hier sind Synagogen verschiedener Epochen, ein Mahnmal für die Opfer des Nationalsozialismus und ein alter Friedhof erhalten."
+    },
+    "Q64/history": {
+      "title": "Das historische Zentrum von Berlin: vom Reichstag bis zur Nikolaikirche",
+      "subtitle": "Die Hauptstadt an der Spree",
+      "description": "Die Route verbindet die Wahrzeichen Berlins: das Parlamentsgebäude, das Brandenburger Tor, das wiedererrichtete Stadtschloss, den Dom und das älteste Viertel rund um die Nikolaikirche."
+    },
+    "Q64/architecture": {
+      "title": "Architektur in Berlin: von Scharoun und Mies bis zum Fernsehturm",
+      "subtitle": "Moderne in West- und Ost-Berlin",
+      "description": "Die Route zeigt, wie der westliche und der östliche Teil der Stadt ihre Zentren bauten: Museums- und Konzertgebäude des Kulturforums, ein historischer Platz, der Fernsehturm und die Prachtstraße der 1950er Jahre."
+    },
+    "Q64/heritage": {
+      "title": "Erinnerung und Erbe in Berlin: vom Mahnmal bis zum Jüdischen Museum",
+      "subtitle": "Orte, die an schwierige Kapitel der Geschichte erinnern",
+      "description": "Die Route umfasst Gedenkorte und Museen im Zentrum Berlins, die den Opfern des Nationalsozialismus und der geteilten Stadt gewidmet sind. Es ist ein ernster Spaziergang, der einen nachdenklichen Besuch verlangt."
+    },
+    "Q1741/history": {
+      "title": "Das kaiserliche Wien: vom Stephansdom bis zur Votivkirche",
+      "subtitle": "Residenz der Habsburger und Ringstraße",
+      "description": "Die Route führt vom gotischen Dom im Herzen der Stadt zum Kaiserpalast und zu den im 19. Jahrhundert errichteten Bauten der Ringstraße."
+    },
+    "Q1741/architecture": {
+      "title": "Architektur in Wien: vom Barock bis zur Secession",
+      "subtitle": "Barock, Historismus und früher Modernismus",
+      "description": "Die Route verbindet ein Gebäude im Stil des strengen Jugendstils, ein Opernhaus, eine Barockkirche und zwei Meisterwerke der Wiener Secession."
+    },
+    "Q1741/heritage": {
+      "title": "Jüdisches Erbe in Wien: vom Stadttempel bis zum Judenplatz",
+      "subtitle": "Synagoge, Museum und Mahnmal in der Altstadt",
+      "description": "Eine kleine Route durch das Zentrum Wiens: eine aktive Synagoge, ein historischer Platz, das Mahnmal für die Opfer des Holocaust und das Jüdische Museum."
+    },
+    "Q1781/history": {
+      "title": "Das historische Budapest: von der Fischerbastei bis zum Parlament",
+      "subtitle": "Der Burgberg und die Brücken über die Donau",
+      "description": "Die Route beginnt auf dem Burgberg in Buda, führt hinab zur Kettenbrücke und endet in Pest am Parlamentsgebäude am Donauufer."
+    },
+    "Q1781/architecture": {
+      "title": "Architektur in Budapest: vom Bahnhof bis zum Gellértbad",
+      "subtitle": "Neorenaissance und ungarischer Jugendstil",
+      "description": "Die Route zeigt, wie Budapest um die Wende vom 19. zum 20. Jahrhundert gebaut wurde: ein Bahnhof mit Metallüberdachung, ein Opernhaus, ein Palais im Jugendstil und Bäder."
+    },
+    "Q1781/heritage": {
+      "title": "Jüdisches Erbe in Budapest: Erzsébetváros und das Donauufer",
+      "subtitle": "Synagogen, ein Museum und ein Denkmal am Donauufer",
+      "description": "Die Route führt durch das ehemalige jüdische Viertel von Budapest. Hier sind große Synagogen und Gedenkorte an die Zeit des Nationalsozialismus und der Diktatur erhalten."
+    },
+    "Q1773/history": {
+      "title": "Das historische Zentrum von Riga: vom Rigaer Schloss bis zum Freiheitsdenkmal",
+      "subtitle": "Eine Hansestadt an der Düna",
+      "description": "Die Route verbindet die wichtigsten historischen Orte des Alten Riga: das Schloss, den Dom, mittelalterliche Häuser, einen Wehrturm und das Unabhängigkeitsdenkmal."
+    },
+    "Q1773/architecture": {
+      "title": "Architektur in Riga: vom Jugendstil bis zu den Stalin-Hochhäusern",
+      "subtitle": "Jugendstil und sowjetische Ensembles",
+      "description": "Riga besitzt eines der besten Jugendstil-Ensembles Europas. Die Route verbindet es mit dem Opernhaus, einer orthodoxen Kathedrale, dem Gebäude der Akademie der Wissenschaften und dem Zentralmarkt."
+    },
+    "Q1773/heritage": {
+      "title": "Erinnerung und jüdisches Erbe in Riga",
+      "subtitle": "Synagogen und das Okkupationsmuseum",
+      "description": "Eine kleine Route zu Gedenkorten in Riga: ein Museum zur Geschichte des 20. Jahrhunderts, eine aktive Synagoge und der Ort einer 1941 zerstörten Synagoge."
+    },
+    "Q220/history": {
+      "title": "Das antike Rom: vom Kolosseum zum Pantheon",
+      "subtitle": "Das Herz des Imperiums",
+      "description": "Die Route führt an den wichtigsten Denkmälern des antiken Roms vorbei: Arena, Triumphbogen, Forum, Kapitol und der Tempel aller Götter."
+    },
+    "Q220/architecture": {
+      "title": "Architektur in Rom: Barockplätze und Brunnen",
+      "subtitle": "Von Borromini bis Salvi",
+      "description": "Die Route durch das barocke Rom: von der Kirche Borrominis und der Piazza Navona bis zum Denkmal für Vittorio Emanuele, zum Trevi-Brunnen und zur Spanischen Treppe."
+    },
+    "Q220/heritage": {
+      "title": "Das jüdische Rom: von der Portikus der Octavia bis zur Tiberinsel",
+      "subtitle": "Die älteste jüdische Gemeinde Europas",
+      "description": "Die Route durch das Viertel, in dem sich seit dem 16. Jahrhundert das römische Ghetto befand. Sie führt an antiken Ruinen, einer Synagoge mit Museum und der Insel im Tiber vorbei."
+    },
+    "Q90/history": {
+      "title": "Das historische Paris: die Île de la Cité und der Louvre",
+      "subtitle": "Von der Gotik bis zum Königspalast",
+      "description": "Die Route durch die Wiege von Paris: die Insel in der Seine mit gotischen Bauten, die älteste Brücke der Stadt und der ehemalige Königspalast."
+    },
+    "Q90/architecture": {
+      "title": "Architektur in Paris: von der Opéra Garnier bis zum Institut du monde arabe",
+      "subtitle": "Vom Eklektizismus des 19. Jahrhunderts bis zu Hightech-Bauten",
+      "description": "Die Route zeigt den Kontrast zwischen dem Eklektizismus des Zweiten Kaiserreichs und den kühnen Bauten der zweiten Hälfte des 20. Jahrhunderts."
+    },
+    "Q90/heritage": {
+      "title": "Jüdisches Erbe und Erinnerung in Paris: das Marais",
+      "subtitle": "Rue des Rosiers, Museen und Mahnmale",
+      "description": "Die Route durch das Marais, das historische jüdische Viertel von Paris, und zum Mahnmal für die Deportierten auf der Île de la Cité."
+    },
+    "Q727/history": {
+      "title": "Das historische Amsterdam: vom Begijnhof bis zum Montelbaanstoren",
+      "subtitle": "Grachten, Kirchen und der Dam",
+      "description": "Die Route führt vom ruhigen Hof des Begijnhofs zum Dam mit dem Königlichen Palast und der Nieuwe Kerk, dann über die Oude Kerk und die Waag zum Montelbaanstoren, der von den Stadtbefestigungen übrig geblieben ist."
+    },
+    "Q727/architecture": {
+      "title": "Architektur in Amsterdam: vom Hauptbahnhof bis zum Concertgebouw",
+      "subtitle": "Neorenaissance, Amsterdamer Schule und Art déco",
+      "description": "Die Route zeigt, wie sich das Bild Amsterdams vom Ende des 19. bis zum Anfang des 20. Jahrhunderts veränderte: die Backstein-Neugotik von Cuypers, die Börse von Berlage, ein Gebäude der Amsterdamer Schule und ein Kino im Art-déco-Stil."
+    },
+    "Q727/heritage": {
+      "title": "Erinnerung und jüdisches Erbe in Amsterdam",
+      "subtitle": "Das Anne-Frank-Haus und das jüdische Viertel",
+      "description": "Die Route verbindet Orte der Erinnerung an den Zweiten Weltkrieg und die jüdische Geschichte der Stadt: das Nationaldenkmal, das Anne-Frank-Haus, die Portugiesische Synagoge, das Jüdische Museum, ein ehemaliges Theater, das als Sammelstelle für Deportationen diente, und das Widerstandsmuseum."
+    },
+    "Q239/history": {
+      "title": "Das historische Brüssel: vom Manneken Pis bis zum Sablon",
+      "subtitle": "Von der Grand-Place bis zum Place Royale",
+      "description": "Die Route führt durch das historische Zentrum Brüssels: die berühmte Statue, der Hauptplatz mit dem Rathaus, eine gotische Kathedrale, der Königspalast, der klassizistische Place Royale und die Kirche am Sablon."
+    },
+    "Q239/architecture": {
+      "title": "Architektur in Brüssel: vom Eklektizismus bis zu Victor Horta",
+      "subtitle": "Börse, Passage und Jugendstil",
+      "description": "Ein Spaziergang von der Börse und den Galeries Royales Saint-Hubert zum gigantischen Justizpalast und dann nach Saint-Gilles zu den Häusern von Victor Horta, dem Schöpfer des belgischen Art nouveau."
+    },
+    "Q239/heritage": {
+      "title": "Jüdisches Erbe und Gedenkorte in Brüssel",
+      "subtitle": "Synagoge, Museum und Mahnmal für die Opfer des Holocaust",
+      "description": "Eine kleine Route durch die jüdische Geschichte Belgiens: das Nationaldenkmal für die Opfer der nationalsozialistischen Besatzung, die Hauptsynagoge der Stadt und das Museum der jüdischen Gemeinde am Sablon."
+    },
+    "Q1492/history": {
+      "title": "Das historische Zentrum von Barcelona: von den Drassanes bis Santa Maria del Mar",
+      "subtitle": "Das Gotische Viertel und La Ribera",
+      "description": "Die Route führt von den mittelalterlichen königlichen Werften über die Plaça Reial und den Palau de la Generalitat zu einem römischen Tempel, zur Kathedrale und zur Basilika Santa Maria del Mar."
+    },
+    "Q1492/architecture": {
+      "title": "Architektur in Barcelona: Gaudí und der katalanische Modernisme",
+      "subtitle": "Vom Hospital de Sant Pau bis zum Palau de la Música",
+      "description": "Die Route zu den wichtigsten Bauten des katalanischen Modernisme: das Krankenhaus von Domènech i Montaner, die Sagrada Família, zwei Häuser von Gaudí am Passeig de Gràcia und der Palau de la Música Catalana."
+    },
+    "Q1492/heritage": {
+      "title": "Das jüdische Viertel und Gedenkorte in Barcelona",
+      "subtitle": "Vom Born bis zum Carrer de Marlet",
+      "description": "Die Route verbindet Gedenkorte des alten Barcelona: ein Erinnerungszentrum auf den Ruinen eines Viertels von 1714, ein Platz mit Spuren der Bombardierung von 1938 und das mittelalterliche jüdische Viertel El Call mit der Hauptsynagoge."
+    },
+    "Q2807/history": {
+      "title": "Das historische Madrid: vom Templo de Debod bis zur Puerta del Sol",
+      "subtitle": "Paläste und Plätze des Madrids der Habsburger",
+      "description": "Ein Spaziergang vom ägyptischen Tempel im Park über den Königspalast und die Almudena-Kathedrale zu den Plätzen der Altstadt: Plaza de la Villa, Plaza Mayor und Puerta del Sol."
+    },
+    "Q2807/architecture": {
+      "title": "Architektur in Madrid: die Gran Vía und die Paläste des frühen 20. Jahrhunderts",
+      "subtitle": "Eklektizismus, Beaux-Arts und die ersten Wolkenkratzer",
+      "description": "Die Route zu Gebäuden vom Ende des 19. und aus dem 20. Jahrhundert: ein Wolkenkratzer der Nachkriegszeit an der Plaza de España, das Telefónica-Gebäude und das Edificio Metrópolis an der Gran Vía, die Banco de España, der Palacio de Cibeles und die Nationalbibliothek."
+    },
+    "Q597/history": {
+      "title": "Das historische Lissabon: von der Burg zur Praça do Comércio",
+      "subtitle": "Hügel, Kathedrale und ein Platz am Fluss",
+      "description": "Die Route führt vom Castelo de São Jorge hinab zur Kathedrale und zur Casa dos Bicos, gelangt zum Hauptplatz am Fluss und endet zwischen den Ruinen des beim Erdbeben von 1755 beschädigten Karmeliterklosters."
+    },
+    "Q597/architecture": {
+      "title": "Architektur in Lissabon im 19. und 20. Jahrhundert",
+      "subtitle": "Eisen, Neomanuelinik und Art déco",
+      "description": "Die Route durch die Baixa und ihre Umgebung: ein Triumphbogen, der gusseiserne Elevador de Santa Justa, der Bahnhof Rossio, das Nationaltheater, die Standseilbahn Glória und ein Kino von 1950."
+    },
+    "Q597/heritage": {
+      "title": "Jüdisches Erbe und Erinnerung in Lissabon",
+      "subtitle": "Das Pogrom von 1506 und die Synagoge Shaaré Tikvá",
+      "description": "Eine kurze Route zu Orten, die mit der Geschichte der Juden Lissabons verbunden sind: die Kirche und der Platz, an denen das Pogrom von 1506 begann, und die Hauptsynagoge der Stadt."
+    },
+    "Q36433/history": {
+      "title": "Das historische Porto: von der Kathedrale Sé bis zum Torre dos Clérigos",
+      "subtitle": "Ribeira und Barockkirchen",
+      "description": "Die Route führt durch das alte Porto: die romanisch-gotische Kathedrale auf dem Hügel, das Haus des Infanten Dom Henrique, der Börsenpalast, die Kirche São Francisco, der Torre dos Clérigos und die Igreja do Carmo."
+    },
+    "Q36433/architecture": {
+      "title": "Architektur in Porto: von der Ponte Luís I bis zum Mercado do Bolhão",
+      "subtitle": "Eisen, Azulejos und Art nouveau",
+      "description": "Die Route zu Bauten vom Ende des 19. und Anfang des 20. Jahrhunderts: eine Eisenbrücke, ein Bahnhof mit Azulejo-Bildern, eine Buchhandlung im neugotischen Stil, ein Café im Geist des Art nouveau und eine Markthalle mit klassizistischer Fassade."
+    },
+    "Q36433/heritage": {
+      "title": "Jüdisches Erbe in Porto",
+      "subtitle": "Vom ehemaligen jüdischen Viertel Olival bis zur Synagoge Kadoorie",
+      "description": "Die Route folgt den Spuren der jüdischen Gemeinde von Porto: ein Toraschrein im ehemaligen jüdischen Viertel, das Gerichts- und Gefängnisgebäude auf dem benachbarten Platz und die Synagoge Kadoorie von 1938, um die herum die Gemeinde des 20. Jahrhunderts wiederauflebte."
+    },
+    "Q490/history": {
+      "title": "Das historische Mailand: von San Lorenzo bis zum Dom",
+      "subtitle": "Von römischen Säulen bis zur Scala",
+      "description": "Die Route verbindet die ältesten und die bekanntesten Orte Mailands: die Basiliken San Lorenzo und Sant'Ambrogio, die Kirche mit dem „Abendmahl“, das Castello Sforzesco, die Scala und den Hauptdom der Stadt."
+    },
+    "Q490/architecture": {
+      "title": "Architektur in Mailand: von der Galleria bis zum Bosco Verticale",
+      "subtitle": "19. bis 21. Jahrhundert: Passage, Rationalismus, Wolkenkratzer",
+      "description": "Die Route zeigt, wie sich die Architektur Mailands seit dem 19. Jahrhundert verändert hat: die Galleria Vittorio Emanuele II, der Torre Velasca, eine Villa im Geist des Rationalismus, das Pirelli-Hochhaus, der Hauptbahnhof und die Wohntürme des Bosco Verticale."
+    },
+    "Q490/heritage": {
+      "title": "Jüdisches Erbe und Gedenkorte in Mailand",
+      "subtitle": "Synagoge, Piazza Fontana und Shoah-Gedenkstätte",
+      "description": "Die Route zu Orten der jüdischen Gemeinde und der Erinnerung an das 20. Jahrhundert: die Zentralsynagoge, die Piazza Fontana, das Haus der Erinnerung und die Shoah-Gedenkstätte auf den unterirdischen Gleisen des Bahnhofs."
+    },
+    "Q2044/history": {
+      "title": "Das historische Zentrum von Florenz: vom Dom zum Palazzo Pitti",
+      "subtitle": "Vom Dom zum Palast der Medici",
+      "description": "Ein kurzer Spaziergang durch das Herz von Florenz: der Dom mit der Kuppel Brunelleschis, die Kirche Orsanmichele, der Palazzo Vecchio, die Uffizien, der Ponte Vecchio und der Palazzo Pitti am anderen Ufer des Arno."
+    },
+    "Q2044/architecture": {
+      "title": "Architektur in Florenz: von Brunelleschi bis zum Bahnhof der 1930er Jahre",
+      "subtitle": "Renaissance und Rationalismus",
+      "description": "Die Route zu den Gebäuden, die das Bild von Florenz geprägt haben: der rationalistische Bahnhof von 1934, die Fassade von Alberti, der Palazzo Rucellai, die Kirche Brunelleschis, der Palast der Medici und das erste „Renaissance“-Findelhaus."
+    },
+    "Q2044/heritage": {
+      "title": "Jüdisches Erbe in Florenz",
+      "subtitle": "Friedhof, ehemaliges Ghetto und Große Synagoge",
+      "description": "Die Route durch die jüdische Geschichte von Florenz: der alte Friedhof von 1777, die Piazza della Repubblica an der Stelle des ehemaligen Ghettos und die Große Synagoge im maurischen Stil."
+    },
+    "Q641/history": {
+      "title": "Das historische Zentrum von Venedig: von der Frari-Kirche bis zur Seufzerbrücke",
+      "subtitle": "Die Republik der Dogen",
+      "description": "Die Route durchquert Venedig von West nach Ost: von der gotischen Basilika der Frari zur Rialtobrücke, dann zu Dom, Campanile und Palast am Markusplatz und zur Seufzerbrücke."
+    },
+    "Q641/architecture": {
+      "title": "Moderne Architektur in Venedig: Brücken, Bahnhof und Umbauten",
+      "subtitle": "Von Santa Lucia bis zur Ponte dell'Accademia",
+      "description": "Die Route durch das Venedig des 20. und 21. Jahrhunderts: die Calatrava-Brücke, der Bahnhof von 1954, die Scalzi-Brücke, das von Koolhaas umgebaute Kaufhaus Fondaco dei Tedeschi, das Museum Palazzo Grassi von Tadao Ando und die hölzerne Ponte dell'Accademia."
+    },
+    "Q641/heritage": {
+      "title": "Das Ghetto von Venedig und das jüdische Erbe der Stadt",
+      "subtitle": "Das erste Ghetto der Welt",
+      "description": "Die Route durch das Viertel Cannaregio, in dem die Juden Venedigs seit 1516 leben mussten: der Campo del Ghetto Nuovo, das Jüdische Museum und drei Synagogen."
+    },
+    "Q33962/history": {
+      "title": "Das historische Sanremo: vom Fort bis zum Santuario della Madonna della Costa",
+      "subtitle": "Die Altstadt La Pigna",
+      "description": "Die Route führt vom Küstenfort durch das Stadtmuseum und die Kathedrale zum Viertel La Pigna und steigt zum barocken Heiligtum über der Altstadt auf."
+    },
+    "Q33962/architecture": {
+      "title": "Architektur in Sanremo: vom Casino bis zur Villa Nobel",
+      "subtitle": "Russische Kirche, Jugendstil und Villen der Riviera",
+      "description": "Die Route zu Bauten vom Ende des 19. und aus dem 20. Jahrhundert: eine orthodoxe Kirche im neurussischen Stil, ein Jugendstil-Casino, das Teatro Ariston und zwei Villen an der Uferstraße Corso Cavallotti."
+    },
+    "Q1726/history": {
+      "title": "Das historische Zentrum von München: von der Residenz bis zum Isartor",
+      "subtitle": "Die bayerische Hauptstadt rund um den Marienplatz",
+      "description": "Die Route führt durch die Münchner Altstadt: von der Residenz der bayerischen Herrscher zur Hauptkirche, zum Rathaus, zur ältesten Pfarrkirche und zum Markt. Sie endet am mittelalterlichen Stadttor am Ufer der Isar."
+    },
+    "Q1726/architecture": {
+      "title": "Architektur in München: vom Klassizismus am Königsplatz bis zum Museum des 21. Jahrhunderts",
+      "subtitle": "Das Museumsviertel und das Siegestor",
+      "description": "Die Route führt durch das Kunstareal und seine Umgebung: klassizistische Bauten aus der Zeit Ludwigs I., das Siegestor an der Leopoldstraße, ein monumentales Gebäude der 1930er Jahre und ein Museum des frühen 21. Jahrhunderts."
+    },
+    "Q1726/heritage": {
+      "title": "Jüdisches Erbe und Gedenkorte in München",
+      "subtitle": "Synagoge, Museum und Dokumentationszentrum",
+      "description": "Die Route verbindet das moderne jüdische Zentrum am St.-Jakobs-Platz mit Orten, die von der Zeit des in München entstandenen Nationalsozialismus erzählen: einem Gedenkplatz und einem Dokumentationszentrum."
+    },
+    "Q1055/history": {
+      "title": "Das historische Hamburg: von der Petrikirche bis zum Michel",
+      "subtitle": "Eine Hansestadt an der Elbe",
+      "description": "Die Route führt durch die Hamburger Altstadt: von der Petrikirche zum Rathaus, zu den Resten der Nikolaikirche und zur Speicherstadt. Sie endet an der Hauptkirche der Stadt, St. Michaelis."
+    },
+    "Q1055/architecture": {
+      "title": "Architektur in Hamburg: von der Kunsthalle bis zur Elbphilharmonie",
+      "subtitle": "Backsteinexpressionismus und moderne Wahrzeichen",
+      "description": "Die Route zeigt, wie sich das Bild Hamburgs vom Ende des 19. Jahrhunderts bis heute verändert hat: ein Museum und ein Bahnhof der Zeit des Historismus, Kontorhäuser der 1920er Jahre aus dunklem Backstein und ein Konzerthaus am Hafenufer."
+    },
+    "Q1055/heritage": {
+      "title": "Jüdisches Erbe in Hamburg: Grindelviertel und St. Pauli",
+      "subtitle": "Aktive Synagoge, Ort einer zerstörten Synagoge und eine Mädchenschule",
+      "description": "Die Route führt zu Orten, die mit dem jüdischen Leben Hamburgs verbunden sind: von der aktiven Synagoge an der Hohen Weide zum Platz, auf dem die nach 1938 zerstörte Synagoge am Bornplatz stand, und zum Gebäude der jüdischen Mädchenschule, das zum Mahnmal wurde."
+    },
+    "Q1748/history": {
+      "title": "Das historische Kopenhagen: von Rosenborg bis Nyhavn",
+      "subtitle": "Königliche Schlösser und der alte Hafen",
+      "description": "Die Route führt durch das Zentrum Kopenhagens: vom königlichen Schloss Rosenborg zum Rundetårn, zur Domkirche, zum Schloss Christiansborg, zur alten Börse und zur Uferpromenade Nyhavn."
+    },
+    "Q1748/architecture": {
+      "title": "Architektur in Kopenhagen: vom Hauptbahnhof bis zum Opernhaus",
+      "subtitle": "Dänisches Design am Hafenufer",
+      "description": "Die Route stellt die Nationalromantik des frühen 20. Jahrhunderts und die zeitgenössische Architektur gegenüber: vom Hauptbahnhof und vom Rathaus zum Hafenufer, an dem Bibliothek, Theater und Oper stehen."
+    },
+    "Q1748/heritage": {
+      "title": "Jüdisches Erbe und Erinnerung in Kopenhagen",
+      "subtitle": "Museum, Synagoge und Widerstand",
+      "description": "Eine kleine Route zu Orten der jüdischen Geschichte Dänemarks: ein Museum, die Hauptsynagoge und das Museum der Widerstandsbewegung, zu der auch die Rettung der dänischen Juden im Jahr 1943 gehört."
+    },
+    "Q1754/history": {
+      "title": "Das historische Stockholm: vom Königlichen Schloss bis Riddarholmen",
+      "subtitle": "Gamla stan, die Altstadt auf den Inseln",
+      "description": "Die Route führt durch die Altstadt auf der Insel Stadsholmen und die benachbarte Insel Riddarholmen: vom Königlichen Schloss zur Domkirche, zum Hauptplatz und zum Ritterhaus."
+    },
+    "Q1754/architecture": {
+      "title": "Architektur in Stockholm: vom Stadthaus bis zur Asplund-Bibliothek",
+      "subtitle": "Nationalromantik und Moderne",
+      "description": "Die Route stellt Etappen der schwedischen Architektur des 20. Jahrhunderts gegenüber: die Nationalromantik des Stadthauses, den Neoklassizismus der 1920er Jahre, den Funktionalismus der Stadtbibliothek und den modernistischen Umbau des Zentrums in den 1960er und 1970er Jahren."
+    },
+    "Q1754/heritage": {
+      "title": "Jüdisches Erbe in Stockholm: von Gamla stan nach Norrmalm",
+      "subtitle": "Museum, Synagoge und die Erinnerung an Wallenberg",
+      "description": "Die Route verbindet das Jüdische Museum in der Altstadt, die Große Synagoge und den Raoul-Wallenberg-Platz, benannt nach dem schwedischen Diplomaten, der 1944 Juden in Budapest rettete."
+    },
+    "Q585/history": {
+      "title": "Das historische Oslo: von der Festung Akershus bis zum Königlichen Schloss",
+      "subtitle": "Die Hauptstadt am Fjord",
+      "description": "Die Route führt von der mittelalterlichen Festung am Fjordufer durch die zentralen Straßen Oslos zur Kathedrale, zum Storting, zum Nationaltheater und zum Königlichen Schloss."
+    },
+    "Q585/architecture": {
+      "title": "Architektur in Oslo: vom Rathaus bis zur Oper",
+      "subtitle": "Vom Funktionalismus zur Uferpromenade der Zukunft",
+      "description": "Die Route zeigt das Oslo des 20. und 21. Jahrhunderts: ein Rathaus aus der Mitte des 20. Jahrhunderts, ein ehemaliger Bahnhof, der zum Museum wurde, den Hauptbahnhof und die neue Bebauung an der Uferpromenade von Bjørvika."
+    },
+    "Q585/heritage": {
+      "title": "Jüdisches Erbe und Erinnerung in Oslo",
+      "subtitle": "Synagoge, Jüdisches Museum und die Festung Akershus",
+      "description": "Die Route erzählt von der Geschichte der Juden Norwegens: von der aktiven Synagoge zum Jüdischen Museum im Gebäude einer ehemaligen Synagoge und zum Widerstandsmuseum in der Festung Akershus, das die Geschichte der Besatzung von 1940 bis 1945 zeigt."
+    },
+    "Q1757/history": {
+      "title": "Das historische Helsinki: vom Senatsplatz bis zur Uspenski-Kathedrale",
+      "subtitle": "Ein klassizistisches Zentrum am Finnischen Meerbusen",
+      "description": "Die Route führt durch den historischen Kern Helsinkis: vom lutherischen Dom und den Gebäuden am Senatsplatz zum Präsidentenpalast, zum Marktplatz und zur orthodoxen Kathedrale auf der Halbinsel Katajanokka."
+    },
+    "Q1757/architecture": {
+      "title": "Architektur in Helsinki: vom Saarinen-Bahnhof bis zur Finlandia-Halle",
+      "subtitle": "Nationalromantik, Funktionalismus, Gegenwart",
+      "description": "Die Route führt durch das neue Zentrum Helsinkis: ein Bahnhof vom Anfang des 20. Jahrhunderts, ein Glaspalast der 1930er Jahre, ein Museum für zeitgenössische Kunst, die Bibliothek Oodi, das Parlamentsgebäude und die Konzerthalle von Alvar Aalto."
+    },
+    "Q1770/history": {
+      "title": "Das historische Tallinn: von Toompea bis zum Viru-Tor",
+      "subtitle": "Eine mittelalterliche Hansestadt",
+      "description": "Die Route führt durch die Altstadt von Tallinn: von der Burg und der Kathedrale auf dem Domberg Toompea hinab zum Turm Kiek in de Kök, zur Nikolaikirche, zum Rathaus und zu den Stadttoren."
+    },
+    "Q1770/architecture": {
+      "title": "Architektur in Tallinn: von der Linnahall bis zum Estonia-Theater",
+      "subtitle": "Von der Neugotik bis zum olympischen Erbe",
+      "description": "Die Route zeigt das Tallinn des 19. und 20. Jahrhunderts: ein ehemaliger Konzert- und Sportkomplex von 1980, das Industrieviertel Rotermann, das Estonia-Theater, eine Kunsthalle der 1930er Jahre und die Johanniskirche am Freiheitsplatz."
+    },
+    "Q1770/heritage": {
+      "title": "Jüdisches Erbe und Erinnerung in Tallinn",
+      "subtitle": "Synagoge und Museen der Okkupation",
+      "description": "Die Route verbindet die moderne Synagoge von Tallinn mit Orten, die von der sowjetischen Besatzung und den Repressionen in Estland erzählen: dem Museum Vabamu und dem ehemaligen Gefängnis Patarei."
+    },
+    "Q72/history": {
+      "title": "Das historische Zürich: vom Lindenhof bis zum Grossmünster",
+      "subtitle": "Die Altstadt an der Limmat",
+      "description": "Die Route führt durch die Zürcher Altstadt: vom Lindenhof zu den Kirchen St. Peter und Fraumünster, dann entlang der Limmat zur Wasserkirche, zum Grossmünster und zum Rathaus."
+    },
+    "Q72/architecture": {
+      "title": "Architektur in Zürich: vom Landesmuseum bis zum Bahnhof Stadelhofen",
+      "subtitle": "Vom Historismus bis Calatrava",
+      "description": "Die Route zeigt verschiedene Epochen der Zürcher Architektur: ein Museum in Schlossform und den Hauptbahnhof des 19. Jahrhunderts, das Kunsthaus vom Anfang des 20. Jahrhunderts, das Opernhaus von Fellner und Helmer und den Bahnhof von Santiago Calatrava."
+    },
+    "Q1524/history": {
+      "title": "Das historische Athen: vom Olympieion bis zur Antiken Agora",
+      "subtitle": "Die antike Stadt unter der Akropolis",
+      "description": "Die Route führt durch das antike Zentrum Athens: vom Tempel des Olympischen Zeus zur Akropolis und zum Museum, dann zur Antiken Agora und zum Turm der Winde."
+    },
+    "Q1524/architecture": {
+      "title": "Das klassizistische Athen: vom Panathinaiko bis zur Athener Trilogie",
+      "subtitle": "Architektur des 19. Jahrhunderts",
+      "description": "Die Route zeigt, wie im 19. Jahrhundert die neue Hauptstadt Griechenlands entstand: ein Marmorstadion, eine Ausstellungshalle, der Königspalast, das Haus von Schliemann, das Alte Parlament und das Gebäudeensemble in der Panepistimiou-Straße."
+    },
+    "Q761/history": {
+      "title": "Das historische Białystok: vom Branicki-Palast bis zum Kościuszko-Markt",
+      "subtitle": "Das „Versailles von Podlachien“ und das alte Zentrum",
+      "description": "Die Route beginnt am Branicki-Palast, der Residenz der Magnaten des 18. Jahrhunderts, und führt durch den Park zur Kathedrale, zum Marktplatz und zum Rathaus."
+    },
+    "Q761/architecture": {
+      "title": "Architektur in Białystok: von der orthodoxen Kathedrale bis zur Oper",
+      "subtitle": "Kirchen und neue Bauten",
+      "description": "Eine kurze Route zu Gebäuden des 19. bis 21. Jahrhunderts: eine orthodoxe Kathedrale, eine Kirche als Unabhängigkeitsdenkmal im Stil der Moderne und das zeitgenössische Gebäude der Podlachischen Oper."
+    },
+    "Q761/heritage": {
+      "title": "Jüdisches Erbe in Białystok: die Heimat des Esperanto",
+      "subtitle": "Synagoge, Ghetto und die Erinnerung an Zamenhof",
+      "description": "Vor dem Krieg stellten Juden einen bedeutenden Teil der Einwohner von Białystok. Die Route führt zu Gedenkorten: dem Denkmal für Ludwik Zamenhof, dem Ort der niedergebrannten Großen Synagoge und dem Ghettoviertel."
+    }
+  },
+  "places": {
+    "Q1497616": {
+      "description": "Der einzige erhaltene Turm der Oberen Burg auf dem Burgberg. Von seiner Plattform öffnet sich der Blick auf die roten Dächer der Altstadt und das Tal der Neris."
+    },
+    "Q1281237": {
+      "description": "Die Hauptkirche des Landes mit einer klassizistischen Fassade vom Ende des 18. Jahrhunderts und einem frei stehenden Glockenturm am Kathedralenplatz."
+    },
+    "Q937290": {
+      "description": "Eine Kirche aus rotem Backstein an der Wende vom 15. zum 16. Jahrhundert, eines der elegantesten Beispiele der Spätgotik in Litauen."
+    },
+    "Q658192": {
+      "description": "Die Universität, 1579 als Jesuitenakademie gegründet. Ihre Höfe und Galerien entstanden im Lauf mehrerer Jahrhunderte."
+    },
+    "Q1257109": {
+      "description": "Das klassizistische Rathausgebäude an dem Platz, auf dem sich jahrhundertelang das Handels- und Gesellschaftsleben der Stadt abspielte."
+    },
+    "Q937212": {
+      "description": "Das einzige erhaltene Stadttor mit einer Kapelle, in der ein verehrtes Marienbild aufbewahrt wird."
+    },
+    "Q3331436": {
+      "description": "Das Parlamentsgebäude an der Gediminas-Allee, in der Sowjetzeit errichtet und Schauplatz wichtiger Ereignisse des Jahres 1991."
+    },
+    "Q12118147": {
+      "description": "Das Opernhaus am Fluss mit großen verglasten Flächen und weiträumigen Foyers, typisch für die Architektur der 1970er Jahre."
+    },
+    "Q2029084": {
+      "description": "Die Brücke über die Neris, die das Zentrum mit dem Stadtteil Šnipiškės verbindet. Die sowjetzeitlichen Skulpturengruppen auf ihr wurden 2015 entfernt."
+    },
+    "Q18405651": {
+      "description": "Ein Ausstellungsgebäude an der Konstitucijos-Allee, 1980 erbaut und zu einem Kunstmuseum umgenutzt."
+    },
+    "Q7931195": {
+      "description": "Eine Sport- und Konzertanlage vom Anfang der 1970er Jahre am Ufer der Neris, bekannt für ihre kühne Hängedachkonstruktion."
+    },
+    "Q1076328": {
+      "description": "Die 1903 eröffnete Synagoge. Sie ist das einzige erhaltene Vorkriegs-Synagogengebäude in Vilnius, in dem weiterhin Gottesdienste stattfinden."
+    },
+    "Q115472976": {
+      "description": "Eine Straße unweit der Altstadt, die mit der Geschichte der jüdischen Gemeinde der Stadt verbunden ist."
+    },
+    "Q1548437": {
+      "description": "Der Ort, an dem die Große Synagoge stand, das geistliche Zentrum des jüdischen Viertels, die im 20. Jahrhundert zerstört wurde."
+    },
+    "Q110475464": {
+      "description": "Das Denkmal für den Gaon von Wilna, Elijah ben Salomon Salman, einen Rabbiner und Gelehrten des 18. Jahrhunderts."
+    },
+    "Q1108269": {
+      "description": "Eine Verteidigungsanlage aus Backstein des 16. Jahrhunderts vor dem Eingang zur Altstadt, Teil der Stadtbefestigung."
+    },
+    "Q2712497": {
+      "description": "Der zentrale Platz der Altstadt mit schmalen bunten Häusern, die nach dem Krieg wiedererrichtet wurden."
+    },
+    "Q648754": {
+      "description": "Die gotische Kirche der Altstadt, mit wichtigen Zeremonien in der Geschichte Polens verbunden und nach 1944 wiederaufgebaut."
+    },
+    "Q958585": {
+      "description": "Die Säule auf dem Schlossplatz, im 17. Jahrhundert zu Ehren von König Sigismund III. Wasa errichtet."
+    },
+    "Q756098": {
+      "description": "Die ehemalige Residenz der Könige und heute ein Museum. Das jetzige Schloss wurde in den 1970er und 1980er Jahren anhand erhaltener Unterlagen wiedererrichtet."
+    },
+    "Q5164150": {
+      "description": "Ein Platz mit einem Wohnbauensemble der 1950er Jahre im Stil des sozialistischen Klassizismus."
+    },
+    "Q167566": {
+      "description": "Das Hochhaus im Stadtzentrum, in den 1950er Jahren erbaut, ist bis heute eines der wichtigsten Wahrzeichen Warschaus."
+    },
+    "Q693034": {
+      "description": "Ein Bahnhof aus der Mitte der 1970er Jahre mit einer großen Glashalle, ein typisches Beispiel der modernistischen Architektur."
+    },
+    "Q1357866": {
+      "description": "Ein moderner Büro-Wolkenkratzer am Europaplatz, der das neue Gesicht des Geschäftsviertels der Hauptstadt verkörpert."
+    },
+    "Q2915221": {
+      "description": "Eine Synagoge vom Ende des 19. Jahrhunderts, die einzige in Warschau, die den Krieg überstanden hat und weiterhin in Betrieb ist."
+    },
+    "Q429069": {
+      "description": "Das Museum der Geschichte der polnischen Juden, am Ort des ehemaligen Ghettos gelegen, erzählt von ihrer tausendjährigen Geschichte."
+    },
+    "Q429007": {
+      "description": "Das Denkmal von 1948 vor dem Museum, den Teilnehmern des Aufstands im Warschauer Ghetto gewidmet."
+    },
+    "Q633284": {
+      "description": "Eine Gedenkstätte an dem Ort, von dem 1942 die Züge in die Vernichtungslager abfuhren."
+    },
+    "Q18820": {
+      "description": "Das Königsschloss auf dem Hügel über der Weichsel, über mehrere Jahrhunderte die Residenz der polnischen Monarchen."
+    },
+    "Q638519": {
+      "description": "Die Kathedrale auf dem Wawel, in der die polnischen Könige gekrönt und bestattet wurden."
+    },
+    "Q919596": {
+      "description": "Das älteste Gebäude der Jagiellonen-Universität mit einem gotischen Hof, heute ein Museum."
+    },
+    "Q770631": {
+      "description": "Einer der größten mittelalterlichen Stadtplätze Europas und das Zentrum des gesellschaftlichen Lebens in Krakau."
+    },
+    "Q1072350": {
+      "description": "Die Tuchhallen in der Mitte des Hauptmarkts, in denen Stoffe und andere Waren verkauft wurden."
+    },
+    "Q1143171": {
+      "description": "Eine gotische Kirche am Platz mit zwei unterschiedlichen Türmen und einem Holzaltar von Veit Stoß."
+    },
+    "Q11787222": {
+      "description": "Ein Museum für zeitgenössische Kunst in Zabłocie neben der ehemaligen Schindler-Fabrik; der Neubau verbindet sich mit den historischen Gebäuden."
+    },
+    "Q2084317": {
+      "description": "Eine gotische Basilika des 14. Jahrhunderts in Kazimierz, von König Kasimir dem Großen gestiftet; ihr hohes Schiff beeindruckt besonders."
+    },
+    "Q572206": {
+      "description": "Ein Museum für japanische Kunst am Weichselufer, in den 1990er Jahren nach dem Entwurf des japanischen Architekten Arata Isozaki eröffnet."
+    },
+    "Q11699302": {
+      "description": "Ein Ausstellungspavillon der 1960er Jahre am Plac Szczepański, ein Beispiel brutalistischer Architektur in historischer Umgebung."
+    },
+    "Q1363724": {
+      "description": "Das gotische Tor der Stadtbefestigung, der nördliche Eingang zur Altstadt."
+    },
+    "Q598951": {
+      "description": "Eine Synagoge des 16. Jahrhunderts mit einem Saal im Obergeschoss; heute finden dort Ausstellungen und Veranstaltungen statt."
+    },
+    "Q3502453": {
+      "description": "Eine der ältesten erhaltenen Synagogen Polens; heute befindet sich hier ein Museum zur Geschichte und zu den Traditionen der Krakauer Juden."
+    },
+    "Q3618": {
+      "description": "Eine kleine aktive Synagoge des 16. Jahrhunderts mit einem Friedhof, auf dem alte Grabsteine erhalten sind."
+    },
+    "Q5101454": {
+      "description": "Eine Apotheke im ehemaligen Ghetto, in der der Besitzer während der Besatzung seinen Nachbarn half; heute ein Museum."
+    },
+    "Q286522": {
+      "description": "Das Gebäude einer ehemaligen Fabrik in Podgórze, in dem heute ein Museum über Krakau in den Jahren der Besatzung arbeitet."
+    },
+    "Q193369": {
+      "description": "Ein riesiger Burgkomplex über der Moldau, über Jahrhunderte das Machtzentrum der böhmischen Herrscher."
+    },
+    "Q5949": {
+      "description": "Eine gotische Kathedrale auf dem Burggelände, deren Bau sich über viele Jahrzehnte hinzog."
+    },
+    "Q204871": {
+      "description": "Eine steinerne Brücke des 14. Jahrhunderts über die Moldau mit einer Galerie von Statuen, auf Anordnung Karls IV. gegründet."
+    },
+    "Q729370": {
+      "description": "Eine mittelalterliche Uhr am Rathaus des Altstädter Rings, vor der sich jede Stunde Zuschauer versammeln."
+    },
+    "Q421678": {
+      "description": "Der Hauptplatz der Altstadt, umgeben von gotischen und barocken Gebäuden."
+    },
+    "Q244816": {
+      "description": "Ein ungewöhnliches Gebäude am Ufer, in den 1990er Jahren errichtet; seine geschwungenen Formen werden als tanzendes Paar bezeichnet."
+    },
+    "Q732697": {
+      "description": "Ein Theater am Moldauufer, im 19. Jahrhundert als Symbol der nationalen Wiedergeburt erbaut."
+    },
+    "Q2334312": {
+      "description": "Ein Jugendstilgebäude vom Anfang des 20. Jahrhunderts mit reich geschmückten Sälen und einem Konzertsaal."
+    },
+    "Q751174": {
+      "description": "Der Hauptbahnhof von Prag mit einer Jugendstilhalle vom Anfang des 20. Jahrhunderts."
+    },
+    "Q1413217": {
+      "description": "Ein Fernsehturm auf dem Žižkov-Hügel, Ende des 20. Jahrhunderts als kühnes Beispiel des Hightech-Stils erbaut."
+    },
+    "Q990003": {
+      "description": "Eine Synagoge des 19. Jahrhunderts mit maurischer Ausstattung und reicher Ausmalung."
+    },
+    "Q443107": {
+      "description": "Eine gotische Synagoge des 13. Jahrhunderts, eine der ältesten noch genutzten Europas."
+    },
+    "Q599211": {
+      "description": "Eine Synagoge, an deren Wänden die Namen von Zehntausenden böhmischer und mährischer Juden stehen, die in der Zeit des Nationalsozialismus ums Leben kamen."
+    },
+    "Q438026": {
+      "description": "Ein Friedhof des 15. bis 18. Jahrhunderts mit Tausenden von Grabsteinen, die in mehreren Schichten angeordnet sind."
+    },
+    "Q517766": {
+      "description": "Eine im 16. Jahrhundert erbaute und im 19. Jahrhundert umgebaute Synagoge; heute zeigt sie eine Ausstellung zur Geschichte der Juden in Tschechien."
+    },
+    "Q151897": {
+      "description": "Das deutsche Parlamentsgebäude vom Ende des 19. Jahrhunderts, 1999 um eine Glaskuppel mit Panoramaplattform ergänzt."
+    },
+    "Q82425": {
+      "description": "Ein klassizistisches Tor vom Ende des 18. Jahrhunderts, das zum Symbol der Stadt und der Vereinigung des Landes wurde."
+    },
+    "Q20196262": {
+      "description": "Ein Museumskomplex im wiedererrichteten Gebäude des Stadtschlosses, in den 2020er Jahren eröffnet."
+    },
+    "Q154563": {
+      "description": "Eine große evangelische Kirche auf der Museumsinsel mit einer großen Kuppel vom Anfang des 20. Jahrhunderts."
+    },
+    "Q679052": {
+      "description": "Die Kirche, die dem ältesten Viertel Berlins ihren Namen gab; im Mittelalter erbaut und später wiederaufgebaut."
+    },
+    "Q32653910": {
+      "description": "Ein Konzertsaal der 1960er Jahre mit asymmetrischen Formen, nach einem Entwurf von Hans Scharoun erbaut."
+    },
+    "Q32659772": {
+      "description": "Ein Museum für moderne Kunst aus den 1960er Jahren nach einem Entwurf von Mies van der Rohe, ein transparenter Pavillon unter einem Flachdach."
+    },
+    "Q170103": {
+      "description": "Ein Platz mit einem Konzerthaus und zwei symmetrisch angeordneten Domen des 18. Jahrhunderts."
+    },
+    "Q151356": {
+      "description": "Ein Fernsehturm vom Ende der 1960er Jahre am Alexanderplatz, das höchste Bauwerk Berlins."
+    },
+    "Q683226": {
+      "description": "Ein breiter Boulevard der 1950er Jahre im Geist des sozialistischen Klassizismus mit monumentalen Wohnhäusern."
+    },
+    "Q160700": {
+      "description": "Ein Mahnmal von 2005: ein Feld aus Betonblöcken unterschiedlicher Höhe im Stadtzentrum."
+    },
+    "Q819081": {
+      "description": "Ein Dokumentationszentrum mit Ausstellung am Ort der ehemaligen Gebäude der nationalsozialistischen Repressionsorgane."
+    },
+    "Q68689": {
+      "description": "Ein ehemaliger Grenzübergang an der Grenze zwischen den Besatzungszonen zur Zeit des Kalten Krieges."
+    },
+    "Q157003": {
+      "description": "Das Museum für jüdische Geschichte und Kultur in Deutschland; das Gebäude von Daniel Libeskind wurde 2001 eröffnet."
+    },
+    "Q5943": {
+      "description": "Eine gotische Kathedrale im Stadtzentrum mit hohem Südturm und buntem Ziegeldach."
+    },
+    "Q46242": {
+      "description": "Ein Palastkomplex, in dem die Habsburger lebten; heute befinden sich hier der Sitz des Bundespräsidenten und Museen."
+    },
+    "Q702121": {
+      "description": "Das Parlamentsgebäude im neugriechischen Stil, in den 1880er Jahren an der Ringstraße erbaut."
+    },
+    "Q686468": {
+      "description": "Ein neugotisches Rathaus vom Ende des 19. Jahrhunderts mit hohem Mittelturm."
+    },
+    "Q254476": {
+      "description": "Eine neugotische Kirche, zur Erinnerung an die Rettung des Kaisers vor einem Attentat im Jahr 1853 erbaut."
+    },
+    "Q694760": {
+      "description": "Das Gebäude von Adolf Loos am Michaelerplatz, das 1911 wegen der fehlenden Fassadendekoration Streit auslöste."
+    },
+    "Q209937": {
+      "description": "Ein Opernhaus des 19. Jahrhunderts an der Ringstraße, eine der wichtigsten Musikadressen der Stadt."
+    },
+    "Q408847": {
+      "description": "Eine Barockkirche des 18. Jahrhunderts mit großer Kuppel und zwei Säulen an den Seiten des Portikus."
+    },
+    "Q265129": {
+      "description": "Ein Ausstellungspavillon von 1898 mit einer goldenen Kuppel aus Blättern, ein Manifest der Wiener Secession."
+    },
+    "Q19951120": {
+      "description": "Ein Wohnhaus von Otto Wagner vom Ende des 19. Jahrhunderts mit einer Fassade, die ein Blumenornament aus Keramikfliesen schmückt."
+    },
+    "Q253663": {
+      "description": "Eine Synagoge vom Beginn des 19. Jahrhunderts, in einen Hof von Wohnhäusern eingebaut, weshalb sie 1938 erhalten blieb."
+    },
+    "Q390730": {
+      "description": "Ein kleiner Platz im alten Teil der Stadt, der mit der Geschichte der mittelalterlichen jüdischen Gemeinde verbunden ist."
+    },
+    "Q869983": {
+      "description": "Ein Mahnmal von 2000 in Form einer „Bibliothek“ mit geschlossenen Büchern zum Gedenken an die ermordeten österreichischen Juden."
+    },
+    "Q1716827": {
+      "description": "Ein Museum in einem historischen Palais, das vom Leben und der Geschichte der Juden in Wien erzählt."
+    },
+    "Q493117": {
+      "description": "Eine Aussichtsterrasse mit Türmchen im neuromanischen Stil, um die Wende vom 19. zum 20. Jahrhundert erbaut."
+    },
+    "Q493133": {
+      "description": "Die Kirche auf dem Burgberg mit buntem Ziegeldach, Ort der Krönungen der ungarischen Könige."
+    },
+    "Q46313": {
+      "description": "Ein Palastkomplex auf dem Hügel über der Donau, der mehrfach zerstört und umgebaut wurde."
+    },
+    "Q465534": {
+      "description": "Die erste feste Brücke zwischen Buda und Pest, Mitte des 19. Jahrhunderts eröffnet."
+    },
+    "Q11819": {
+      "description": "Das Parlamentsgebäude im neugotischen Stil, Ende des 19. und Anfang des 20. Jahrhunderts am Donauufer erbaut."
+    },
+    "Q522868": {
+      "description": "Ein Bahnhof der 1870er Jahre mit großer Metallüberdachung, nach dem Entwurf eines Unternehmens erbaut, das mit dem Namen Eiffels verbunden ist."
+    },
+    "Q36833": {
+      "description": "Ein Opernhaus aus der zweiten Hälfte des 19. Jahrhunderts mit prunkvollem Neorenaissance-Interieur."
+    },
+    "Q854317": {
+      "description": "Ein Palast vom Anfang des 20. Jahrhunderts am Donauufer, ein Beispiel des ungarischen Art nouveau."
+    },
+    "Q195344": {
+      "description": "Eine Markthalle vom Ende des 19. Jahrhunderts mit großer Halle, buntem Ziegeldach und Verkaufsständen."
+    },
+    "Q646140": {
+      "description": "Ein Badekomplex vom Anfang des 20. Jahrhunderts im Jugendstil mit Mosaiken und Säulen."
+    },
+    "Q725839": {
+      "description": "Eine Synagoge von 1913 mit leuchtenden Jugendstilornamenten."
+    },
+    "Q569083": {
+      "description": "Eine Synagoge der 1870er Jahre im maurischen Stil, nach einem Entwurf von Otto Wagner erbaut."
+    },
+    "Q754397": {
+      "description": "Eine der größten Synagogen Europas, Mitte des 19. Jahrhunderts erbaut."
+    },
+    "Q372376": {
+      "description": "Ein Museum an der Andrássy út, das den Zeiten der faschistischen und der kommunistischen Diktatur gewidmet ist."
+    },
+    "Q473811": {
+      "description": "Ein Denkmal von 2005: Reihen metallener Schuhe am Donauufer zum Gedenken an die hier erschossenen Menschen."
+    },
+    "Q322183": {
+      "description": "Eine im 14. Jahrhundert gegründete Burg am Ufer der Düna; heute befinden sich hier der Sitz des Präsidenten und Museen."
+    },
+    "Q282196": {
+      "description": "Drei mittelalterliche Häuser in der Mazā Pils iela, das älteste Wohnensemble der Stadt."
+    },
+    "Q1133059": {
+      "description": "Der größte mittelalterliche Dom des Baltikums mit einer Orgel und einer reichen Geschichte."
+    },
+    "Q186097": {
+      "description": "Ein Turm der Verteidigungsanlagen des 14. Jahrhunderts, in dem sich heute ein Militärmuseum befindet."
+    },
+    "Q337179": {
+      "description": "Ein Denkmal von 1935 im Stadtzentrum, Symbol der Unabhängigkeit Lettlands."
+    },
+    "Q2687278": {
+      "description": "Eine Straße mit Jugendstilgebäuden vom Anfang des 20. Jahrhunderts; der Fassadenschmuck ist ihr größter Vorzug."
+    },
+    "Q555773": {
+      "description": "Das Opernhaus am Boulevard, eine der wichtigsten Bühnen Lettlands."
+    },
+    "Q1550015": {
+      "description": "Eine orthodoxe Kathedrale des 19. Jahrhunderts im neobyzantinischen Stil mit goldenen Kuppeln."
+    },
+    "Q1615464": {
+      "description": "Ein Hochhaus der 1950er Jahre mit Aussichtsplattform, ein auffälliges Beispiel der stalinistischen Architektur."
+    },
+    "Q190670": {
+      "description": "Ein Markt in ehemaligen Zeppelinhallen, einer der größten in Europa."
+    },
+    "Q1586390": {
+      "description": "Ein Museum, das von der Zeit der Besatzung Lettlands im 20. Jahrhundert erzählt."
+    },
+    "Q1846214": {
+      "description": "Die einzige erhaltene Vorkriegssynagoge in Riga, die auch heute noch genutzt wird."
+    },
+    "Q1846204": {
+      "description": "Der Ort der großen Synagoge, die 1941 niedergebrannt wurde; hier steht heute ein Mahnmal."
+    },
+    "Q10285": {
+      "description": "Ein im Jahr 80 n. Chr. eröffnetes Amphitheater, in dem Gladiatorenkämpfe und Schauspiele stattfanden."
+    },
+    "Q5786": {
+      "description": "Ein Triumphbogen vom Anfang des 4. Jahrhunderts, zu Ehren des Siegs von Kaiser Konstantin errichtet."
+    },
+    "Q180212": {
+      "description": "Ein Platz mit Ruinen von Tempeln, Basiliken und Triumphbögen, das Zentrum des öffentlichen Lebens im antiken Rom."
+    },
+    "Q34921": {
+      "description": "Der Platz auf dem Kapitolshügel, im 16. Jahrhundert von Michelangelo entworfen."
+    },
+    "Q99309": {
+      "description": "Ein Tempel des 2. Jahrhunderts mit riesiger Kuppel und einer runden Öffnung in der Mitte, fast vollständig erhalten."
+    },
+    "Q1324617": {
+      "description": "Eine Kirche des 17. Jahrhunderts mit einem ungewöhnlichen spiralförmigen Kuppelabschluss nach einem Entwurf von Borromini."
+    },
+    "Q463400": {
+      "description": "Ein ovaler Platz an der Stelle eines antiken Stadions mit Brunnen, darunter der Vierströmebrunnen."
+    },
+    "Q506234": {
+      "description": "Ein monumentales Denkmal vom Anfang des 20. Jahrhunderts aus weißem Marmor im Stadtzentrum."
+    },
+    "Q185382": {
+      "description": "Ein Barockbrunnen des 18. Jahrhunderts, in die Fassade eines Palastes eingebaut."
+    },
+    "Q848072": {
+      "description": "Eine monumentale Treppe des 18. Jahrhunderts, die die Piazza di Spagna mit der Kirche auf dem Hügel verbindet."
+    },
+    "Q659138": {
+      "description": "Ein antikes Theater des 1. Jahrhunderts v. Chr., später zu einem Wohnpalast umgebaut."
+    },
+    "Q1241207": {
+      "description": "Ein antiker Portikus, der im Mittelalter als Eingang zum Ghettoviertel diente."
+    },
+    "Q1548485": {
+      "description": "Die Hauptsynagoge der Stadt vom Anfang des 20. Jahrhunderts mit ihrer charakteristischen quadratischen Kuppel."
+    },
+    "Q6756984": {
+      "description": "Ein Museum bei der Synagoge mit einer Sammlung von Kultgegenständen und Dokumenten zur Geschichte der Gemeinde."
+    },
+    "Q545404": {
+      "description": "Eine kleine Insel im Tiber, durch antike Brücken mit den Ufern verbunden."
+    },
+    "Q2981": {
+      "description": "Eine gotische Kathedrale des 12. bis 14. Jahrhunderts auf der Île de la Cité, die 2019 von einem Brand beschädigt und wieder eröffnet wurde."
+    },
+    "Q193193": {
+      "description": "Eine Königskapelle des 13. Jahrhunderts, bekannt für ihre Glasfenster, die fast alle Wände bedecken."
+    },
+    "Q138101": {
+      "description": "Ein ehemaliger Königspalast, der in den Jahren der Revolution als Gefängnis diente."
+    },
+    "Q335277": {
+      "description": "Die älteste erhaltene Brücke von Paris, 1607 fertiggestellt."
+    },
+    "Q19675": {
+      "description": "Die ehemalige Residenz der Könige, seit 1793 ein Museum mit einer der größten Sammlungen der Welt."
+    },
+    "Q187840": {
+      "description": "Ein Opernhaus der 1870er Jahre mit prunkvollem Dekor und Prunktreppe."
+    },
+    "Q13397": {
+      "description": "Die Glaspyramide von 1989 im Hof des Louvre, nach einem Entwurf von I. M. Pei."
+    },
+    "Q178065": {
+      "description": "Ein Kulturzentrum der 1970er Jahre mit nach außen verlegten Rohren und Treppen."
+    },
+    "Q640968": {
+      "description": "Das Pariser Rathaus im Stil der Neorenaissance, nach dem Brand von 1871 wiederaufgebaut."
+    },
+    "Q860166": {
+      "description": "Ein Gebäude der 1980er Jahre mit einer Fassade, die den Lichteinfall reguliert, nach einem Entwurf von Jean Nouvel."
+    },
+    "Q3176233": {
+      "description": "Eine Straße im Herzen des Marais-Viertels, seit Langem mit der jüdischen Gemeinde verbunden."
+    },
+    "Q977732": {
+      "description": "Ein Museum in einem historischen Stadtpalais, das der jüdischen Kultur und Kunst gewidmet ist."
+    },
+    "Q479218": {
+      "description": "Ein Mahnmal und Museum, das den Opfern des Holocaust gewidmet ist."
+    },
+    "Q3333162": {
+      "description": "Ein unterirdisches Mahnmal an der Spitze der Île de la Cité, das den in den Jahren der Besatzung Deportierten gewidmet ist."
+    },
+    "Q1629214": {
+      "description": "Ein ruhiger Innenhof mit Häusern des 17. und 18. Jahrhunderts, im Mittelalter für eine Gemeinschaft von Beginen gegründet; in seinem hinteren Teil ist eines der ältesten Holzhäuser der Stadt erhalten."
+    },
+    "Q1056152": {
+      "description": "Das Rathaus im Stil des niederländischen Barock, nach einem Entwurf von Jacob van Campen erbaut und 1665 fertiggestellt; später wurde es in einen Königspalast umgewandelt."
+    },
+    "Q1419675": {
+      "description": "Eine gotische Kirche vom Anfang des 15. Jahrhunderts am Dam, in der die Amtseinführungen der niederländischen Monarchen stattfinden; heute befindet sich hier ein Ausstellungsraum."
+    },
+    "Q623558": {
+      "description": "Das älteste erhaltene Gebäude der Stadt, Anfang des 14. Jahrhunderts geweiht; in der Kirche ist Rembrandts Frau Saskia van Uylenburgh begraben."
+    },
+    "Q2466999": {
+      "description": "Ein ehemaliges Stadttor vom Ende des 15. Jahrhunderts, später zur Waage umgebaut; im Gebäude befand sich ein anatomisches Theater, in dem Rembrandt die „Anatomie des Dr. Tulp“ malte."
+    },
+    "Q1946061": {
+      "description": "Ein Wehrturm vom Anfang des 16. Jahrhunderts am Kanalufer, später mit einem Turmaufsatz nach einem Entwurf des Architekten Hendrick de Keyser gekrönt."
+    },
+    "Q50719": {
+      "description": "Ein Bahnhof von 1889 von Pierre Cuypers im Geist der Neorenaissance und Neugotik, auf künstlichen Inseln im Wasser des IJ erbaut."
+    },
+    "Q2078885": {
+      "description": "Das Gebäude der Schifffahrtsgesellschaften von 1913 bis 1916, das als erstes Gebäude der Amsterdamer Schule gilt; daran arbeiteten Johan van der Mey, Michel de Klerk und Piet Kramer. Heute befindet sich hier ein Hotel."
+    },
+    "Q851200": {
+      "description": "Das Börsengebäude von Hendrik Berlage, in den Jahren 1898 bis 1903 erbaut; die strenge Backsteinfassade ohne überflüssigen Dekor war ein wichtiger Schritt zur Moderne."
+    },
+    "Q599272": {
+      "description": "Ein 1921 im Auftrag von Abraham Tuschinski eröffnetes Kino; Fassade und Interieurs verbinden Formen des Art déco und der Amsterdamer Schule."
+    },
+    "Q190804": {
+      "description": "Das Gebäude des Nationalmuseums, von Pierre Cuypers erbaut und 1885 eröffnet; in seinem Erscheinungsbild mischen sich Neugotik und Neorenaissance."
+    },
+    "Q849957": {
+      "description": "Ein Konzertsaal im neoklassizistischen Stil, 1888 eröffnet und berühmt für die Akustik des Hauptsaals."
+    },
+    "Q473851": {
+      "description": "Ein Denkmal für die Opfer des Zweiten Weltkriegs, 1956 am Dam enthüllt; der Entwurf stammt vom Architekten Johan Oud."
+    },
+    "Q165366": {
+      "description": "Das Haus an der Gracht, in dem sich die Familie Frank in den Jahren 1942 bis 1944 versteckte; 1960 wurde hier ein Museum eröffnet."
+    },
+    "Q1853707": {
+      "description": "Die Synagoge der sephardischen Gemeinde, 1675 geweiht; eine der größten alten Synagogen Europas."
+    },
+    "Q702726": {
+      "description": "Das 1932 gegründete Museum für Geschichte und Kultur der Juden in den Niederlanden; es befindet sich heute im Komplex ehemaliger Synagogen neben der Portugiesischen Synagoge."
+    },
+    "Q2206529": {
+      "description": "Ein ehemaliges Theater, über das in den Jahren 1942 und 1943 Zehntausende Amsterdamer Juden zur Deportation geschickt wurden; heute befinden sich hier ein Mahnmal und ein Museum."
+    },
+    "Q828307": {
+      "description": "Ein Museum, das dem niederländischen Widerstand in den Jahren der deutschen Besatzung 1940 bis 1945 gewidmet ist; 1985 gegründet."
+    },
+    "Q152072": {
+      "description": "Die Bronzestatue eines Brunnenjungen von Jérôme Duquesnoy dem Älteren, 1619 aufgestellt; eines der Wahrzeichen der Stadt."
+    },
+    "Q215429": {
+      "description": "Der Hauptplatz der Stadt, umgeben von Zunfthäusern des 17. Jahrhunderts und einem gotischen Rathaus; gehört zum UNESCO-Welterbe."
+    },
+    "Q269654": {
+      "description": "Eine gotische Kathedrale, seit dem 13. Jahrhundert erbaut und den Heiligen Michael und Gudula geweiht, den Schutzpatronen Brüssels."
+    },
+    "Q635307": {
+      "description": "Der offizielle Palast der belgischen Könige am Place des Palais; sein heutiges Aussehen erhielt das Gebäude im 19. und Anfang des 20. Jahrhunderts."
+    },
+    "Q1049313": {
+      "description": "Der Platz eines klassizistischen Ensembles des 18. Jahrhunderts, an der Stelle des abgebrannten Palastes der Herzöge von Brabant angelegt; in der Mitte steht das Denkmal für Gottfried von Bouillon."
+    },
+    "Q2002492": {
+      "description": "Spätgotik des 15. und 16. Jahrhunderts; die Kirche ist für ihre Glasfenster und die Kapelle der Familie Thurn und Taxis bekannt."
+    },
+    "Q28485845": {
+      "description": "Ein Börsengebäude im Geist des Eklektizismus, 1868 bis 1873 nach einem Entwurf von Léon Suys erbaut."
+    },
+    "Q1491935": {
+      "description": "Eine überdachte Einkaufsgalerie, 1847 nach einem Entwurf von Jean-Pierre Cluysenaar eröffnet; eine der ersten in Europa."
+    },
+    "Q1131318": {
+      "description": "Das Museum befindet sich im ehemaligen Kaufhaus „Old England“ von 1899, einem leichten Stahl-Glas-Bau im Jugendstil nach einem Entwurf von Paul Saintenoy."
+    },
+    "Q850537": {
+      "description": "Das monumentale Gerichtsgebäude, von Joseph Poelaert in den Jahren 1866 bis 1883 erbaut; eines der größten Gebäude des 19. Jahrhunderts weltweit."
+    },
+    "Q1995367": {
+      "description": "Ein Museum im Haus und Atelier von Victor Horta, das der Architekt in den Jahren 1898 bis 1901 für sich selbst baute."
+    },
+    "Q1881679": {
+      "description": "Ein Stadthaus von 1893 bis 1894 von Victor Horta, das als eines der ersten Gebäude im Art-nouveau-Stil gilt; steht auf der UNESCO-Liste."
+    },
+    "Q42414319": {
+      "description": "Ein Mahnmal in Anderlecht zum Gedenken an die in den Jahren der nationalsozialistischen Besatzung ermordeten belgischen Juden; der Grundstein wurde 1964 gelegt."
+    },
+    "Q2447775": {
+      "description": "Die Hauptsynagoge von Brüssel, 1875 im neuromanischen Stil erbaut."
+    },
+    "Q1165167": {
+      "description": "Ein 1989 gegründetes Museum, das von der Geschichte und Kultur der jüdischen Gemeinde Belgiens erzählt; es liegt im Viertel Sablon."
+    },
+    "Q263924": {
+      "description": "Mittelalterliche königliche Werften, im 13. Jahrhundert gegründet; heute befindet sich hier das Seefahrtsmuseum."
+    },
+    "Q1519964": {
+      "description": "Ein Platz mit Arkaden und Palmen, Mitte des 19. Jahrhunderts nach einem Entwurf von Francesc Daniel Molina bebaut; die Laternen sind eine frühe Arbeit von Antoni Gaudí."
+    },
+    "Q599118": {
+      "description": "Der Sitz der Regierung Kataloniens: gotische Säle des 15. Jahrhunderts und eine Renaissancefassade an der Plaça de Sant Jaume, Anfang des 17. Jahrhunderts geschaffen."
+    },
+    "Q3819019": {
+      "description": "Säulen eines römischen Tempels des 1. Jahrhunderts v. Chr., die im Innenhof eines Hauses in der Carrer del Paradís erhalten sind."
+    },
+    "Q17155": {
+      "description": "Eine gotische Kathedrale, deren Bau 1298 begann; Fassade und Turmhelm wurden Ende des 19. und Anfang des 20. Jahrhunderts vollendet."
+    },
+    "Q908802": {
+      "description": "Eine Basilika der katalanischen Gotik, von 1329 bis 1383 mit Mitteln der Gemeindemitglieder erbaut, der Seeleute und Kaufleute des Viertels La Ribera."
+    },
+    "Q507282": {
+      "description": "Ein Krankenhauskomplex von Lluís Domènech i Montaner, Anfang des 20. Jahrhunderts erbaut; die Pavillons sind mit Mosaiken und Keramik verziert; steht auf der UNESCO-Liste."
+    },
+    "Q48435": {
+      "description": "Eine Kirche nach einem Entwurf von Antoni Gaudí: Der Bau läuft seit 1882, Gaudí leitete ihn ab 1883 bis zu seinem Tod 1926."
+    },
+    "Q207870": {
+      "description": "Ein Wohnhaus von Gaudí aus den Jahren 1906 bis 1912 mit wellenförmiger Steinfassade und schmiedeeisernen Balkonen, bekannt als „La Pedrera“."
+    },
+    "Q461371": {
+      "description": "Ein Haus am Passeig de Gràcia, 1904 bis 1906 von Gaudí umgebaut; die Fassade ist mit farbiger Keramik bedeckt, und das Dach erinnert an den Rücken eines Drachen."
+    },
+    "Q327940": {
+      "description": "Ein Konzertsaal von Lluís Domènech i Montaner, 1905 bis 1908 erbaut; berühmt für seine Buntglaskuppel und den Keramikschmuck."
+    },
+    "Q18695772": {
+      "description": "Ein Kulturzentrum in einer ehemaligen Markthalle des 19. Jahrhunderts; darunter sind die Ruinen eines Stadtviertels erhalten, das nach der Belagerung Barcelonas 1714 zerstört wurde."
+    },
+    "Q9060949": {
+      "description": "Ein ruhiger Platz im Gotischen Viertel; an der Kirchenwand sind Spuren von Splittern des Luftangriffs vom 30. Januar 1938 geblieben, bei dem Dutzende Menschen, überwiegend Kinder, ums Leben kamen."
+    },
+    "Q3756831": {
+      "description": "Das mittelalterliche jüdische Viertel Barcelonas, das bis zum Pogrom von 1391 bestand; die engen Gassen rund um die Carrer de Marlet sind erhalten."
+    },
+    "Q2916029": {
+      "description": "Die mittelalterliche Hauptsynagoge Barcelonas in der Carrer de Marlet, die Historiker Ende des 20. Jahrhunderts entdeckten; heute für Besucher zugänglich."
+    },
+    "Q1140249": {
+      "description": "Ein ägyptischer Tempel des 2. Jahrhunderts v. Chr., 1968 von Ägypten Spanien geschenkt und Stein für Stein nach Madrid versetzt."
+    },
+    "Q171517": {
+      "description": "Der Prunkpalast der spanischen Könige, nach dem Brand von 1734 an der Stelle des mittelalterlichen Alcázar erbaut."
+    },
+    "Q849711": {
+      "description": "Eine Kathedrale, 1883 gegründet und 1993 von Papst Johannes Paul II. geweiht."
+    },
+    "Q2711992": {
+      "description": "Ein Platz im alten Madrid mit dem ehemaligen Rathaus des 17. Jahrhunderts und dem gotisch-mudejaren Turm der Lujanes aus dem 15. Jahrhundert."
+    },
+    "Q1123493": {
+      "description": "Ein rechteckiger Platz mit Arkaden, Anfang des 17. Jahrhunderts unter Philipp III. angelegt; sein heutiges Aussehen entstand nach dem Brand von 1790."
+    },
+    "Q427163": {
+      "description": "Der zentrale Platz Madrids; auf dem Gehweg vor dem Gebäude der Casa de Correos ist der Kilometer null der spanischen Straßen markiert."
+    },
+    "Q649426": {
+      "description": "Ein Wolkenkratzer, 1948 bis 1953 an der Plaza de España errichtet; eines der Wahrzeichen des Madrids der Nachkriegszeit."
+    },
+    "Q2092717": {
+      "description": "Das Gebäude der Telefongesellschaft von 1929 an der Gran Vía, einer der ersten Wolkenkratzer Madrids; nach einem Entwurf von Ignacio de Cárdenas erbaut."
+    },
+    "Q465250": {
+      "description": "Ein Bürogebäude von 1911 an der Ecke Gran Vía und Calle de Alcalá im Beaux-Arts-Stil; die Kuppel krönt eine Siegesskulptur."
+    },
+    "Q4889526": {
+      "description": "Das Hauptgebäude der Bank von Spanien, 1884 bis 1891 nach einem Entwurf von Eduardo Adaro im eklektischen Stil erbaut."
+    },
+    "Q1849031": {
+      "description": "Das ehemalige Hauptpostamt, 1907 bis 1919 von Antonio Palacios und Joaquín Otamendi erbaut; heute befindet sich hier das Madrider Rathaus."
+    },
+    "Q750403": {
+      "description": "Das Hauptgebäude der Nationalbibliothek am Paseo de Recoletos, in der zweiten Hälfte des 19. Jahrhunderts errichtet."
+    },
+    "Q636780": {
+      "description": "Eine Festung auf dem Hügel über der Alfama: maurische Befestigungen des 11. Jahrhunderts, 1147 vom Heer des ersten portugiesischen Königs Afonso I. eingenommen."
+    },
+    "Q432290": {
+      "description": "Eine Kathedrale, Mitte des 12. Jahrhunderts nach der Rückeroberung der Stadt von den Mauren gegründet; später im gotischen und barocken Stil erweitert."
+    },
+    "Q2700618": {
+      "description": "Ein Haus von 1523 mit einer Fassade aus steinernen Diamantquadern, für Brás de Albuquerque, den Sohn des Vizekönigs von Indien, erbaut."
+    },
+    "Q999002": {
+      "description": "Der Hauptplatz der Stadt am Ufer des Tejo, nach dem Erdbeben von 1755 an der Stelle des Königspalastes neu angelegt."
+    },
+    "Q1470414": {
+      "description": "Ein gotisches Kloster aus der Zeit um 1400; nach dem Erdbeben von 1755 blieben seine Schiffe ohne Dach, und heute befindet sich hier ein archäologisches Museum."
+    },
+    "Q637590": {
+      "description": "Ein 1873 vollendeter Triumphbogen zum Gedenken an den Wiederaufbau der Stadt nach dem Erdbeben von 1755."
+    },
+    "Q168001": {
+      "description": "Ein gusseiserner Aufzugsturm von 1902, von Raoul Mesnier du Ponsard geschaffen; er verbindet die Straßen der Baixa mit dem Largo do Carmo."
+    },
+    "Q431458": {
+      "description": "Ein Bahnhof von 1890 im neomanuelinischen Stil mit Hufeisenbögen an der Fassade, nach einem Entwurf von José Luís Monteiro erbaut."
+    },
+    "Q116125": {
+      "description": "Ein klassizistisches Theater am Rossio-Platz nach einem Entwurf von Fortunato Lodi, 1846 eröffnet."
+    },
+    "Q99636": {
+      "description": "Eine 1885 eröffnete Standseilbahn; sie verbindet den Praça dos Restauradores mit dem Viertel Bairro Alto."
+    },
+    "Q1092450": {
+      "description": "Ein Kino an der Avenida da Liberdade nach einem Entwurf von Fernando Silva, 1950 eröffnet."
+    },
+    "Q1977280": {
+      "description": "Die Kirche eines Dominikanerklosters des 13. Jahrhunderts; hier begann im April 1506 das Massaker an den „Neuchristen“, den zwangsgetauften Juden, dem Tausende Menschen zum Opfer fielen."
+    },
+    "Q1805938": {
+      "description": "Der Platz an der Kirche São Domingos, an dem 2008 ein Mahnmal für die Opfer des Pogroms von 1506 eröffnet wurde."
+    },
+    "Q3113484": {
+      "description": "Die Hauptsynagoge Lissabons im byzantinischen Stil, Anfang des 20. Jahrhunderts erbaut; die erste in Portugal offen errichtete Synagoge seit der Vertreibung der Juden Ende des 15. Jahrhunderts."
+    },
+    "Q1441255": {
+      "description": "Eine Kathedrale des 12. Jahrhunderts mit romanischen Formen, später im gotischen und barocken Stil umgebaut; sie steht auf dem Hügel über der Ribeira."
+    },
+    "Q5047957": {
+      "description": "Ein Haus des 14. Jahrhunderts, in dem der Überlieferung nach Heinrich der Seefahrer geboren wurde; heute befindet sich hier ein Geschichtsarchiv."
+    },
+    "Q1371109": {
+      "description": "Ein klassizistischer Palast, ab 1842 an der Stelle eines abgebrannten Klosters erbaut; berühmt für den Arabischen Saal."
+    },
+    "Q1549939": {
+      "description": "Eine gotische Kirche des 14. und 15. Jahrhunderts, deren Innenraum mit barockem Schnitzwerk und reicher Vergoldung bedeckt ist."
+    },
+    "Q54802080": {
+      "description": "Eine Barockkirche mit einem rund 75 Meter hohen Turm, im 18. Jahrhundert von Nicolau Nasoni erbaut; die wichtigste Vertikale der Stadt."
+    },
+    "Q10300891": {
+      "description": "Eine Rokokokirche des 18. Jahrhunderts; die Seitenfassade ist mit Azulejos vom Anfang des 20. Jahrhunderts bedeckt."
+    },
+    "Q1322447": {
+      "description": "Eine zweistöckige eiserne Bogenbrücke über den Douro, 1886 eröffnet; nach einem Entwurf von Théophile Seyrig, einem Weggefährten Eiffels, erbaut."
+    },
+    "Q579250": {
+      "description": "Ein Bahnhof vom Anfang des 20. Jahrhunderts nach einem Entwurf von José Marques da Silva; die Eingangshalle ist mit Azulejo-Tafeln mit historischen Szenen geschmückt."
+    },
+    "Q3408689": {
+      "description": "Eine 1906 eröffnete Buchhandlung in einem neugotischen Gebäude mit einer Holztreppe und einer Decke aus Buntglas."
+    },
+    "Q3208239": {
+      "description": "Ein 1921 eröffnetes Café mit Interieurs im Art-nouveau-Stil und Stuckdekor."
+    },
+    "Q10328805": {
+      "description": "Eine Markthalle mit klassizistischer Fassade vom Anfang des 20. Jahrhunderts; nach dem Umbau 2022 wieder eröffnet."
+    },
+    "Q74474538": {
+      "description": "Ein Heichal, ein Schrein für die Torarollen, der mit dem alten jüdischen Viertel von Porto verbunden ist; als Denkmal von öffentlichem Interesse geschützt."
+    },
+    "Q9672205": {
+      "description": "Das Gebäude des Berufungsgerichts und Gefängnisses vom Ende des 18. Jahrhunderts an dem Platz, der früher Campo do Olival hieß, am Rand des ehemaligen jüdischen Viertels. Ein Nationaldenkmal; heute befindet sich hier das Portugiesische Zentrum für Fotografie."
+    },
+    "Q1140204": {
+      "description": "Eine Synagoge von 1938 in strengen modernistischen Formen; gilt als eine der größten Synagogen der Iberischen Halbinsel."
+    },
+    "Q810080": {
+      "description": "Eine der ältesten Kirchen Mailands, im 4. Jahrhundert gegründet; vor ihr stehen römische Säulen."
+    },
+    "Q1071570": {
+      "description": "Eine vom Bischof Ambrosius im 4. Jahrhundert gegründete Basilika; das heutige romanische Gebäude entstand im 11. und 12. Jahrhundert."
+    },
+    "Q244952": {
+      "description": "Eine Kirche mit Kloster des 15. Jahrhunderts; im Refektorium befindet sich das „Abendmahl“ von Leonardo da Vinci, Ende des 15. Jahrhunderts gemalt."
+    },
+    "Q23354": {
+      "description": "Eine im 14. Jahrhundert von den Visconti errichtete und im 15. Jahrhundert von den Sforza umgebaute Burg; heute beherbergt sie die städtischen Museen."
+    },
+    "Q5471": {
+      "description": "Ein Opernhaus, 1778 nach einem Entwurf von Giuseppe Piermarini eröffnet; eine der wichtigsten Opernbühnen der Welt."
+    },
+    "Q18068": {
+      "description": "Eine gotische Kathedrale, deren Bau 1386 begann und sich über Jahrhunderte hinzog; die Fassade wurde Anfang des 19. Jahrhunderts vollendet."
+    },
+    "Q1156274": {
+      "description": "Ein Turm von 1958, vom Büro BBPR erbaut; seine nach oben breiter werdende Form erinnert an mittelalterliche Wehrtürme."
+    },
+    "Q51112": {
+      "description": "Eine Passage mit Glaskuppel, von Giuseppe Mengoni entworfen und 1867 eröffnet."
+    },
+    "Q2525507": {
+      "description": "Eine Villa der 1930er Jahre von Piero Portaluppi im Geist des Rationalismus; heute ein Museum."
+    },
+    "Q920809": {
+      "description": "Ein Wolkenkratzer, 1956 bis 1960 nach einem Entwurf von Gio Ponti erbaut; eines der Symbole des Italiens der Nachkriegszeit."
+    },
+    "Q801193": {
+      "description": "Ein monumentaler Bahnhof, 1931 nach einem Entwurf von Ulisse Stacchini eröffnet."
+    },
+    "Q2501413": {
+      "description": "Zwei Wohntürme von Stefano Boeri, bis 2014 erbaut; auf ihren Balkonen wurden Hunderte Bäume gepflanzt."
+    },
+    "Q3961354": {
+      "description": "Die Hauptsynagoge der Stadt, 1892 nach einem Entwurf von Luca Beltrami erbaut."
+    },
+    "Q3382248": {
+      "description": "Der Platz am Mailänder Dom; am 12. Dezember 1969 forderte eine Explosion in einem Bankgebäude an diesem Platz 17 Menschenleben."
+    },
+    "Q3661254": {
+      "description": "Ein 2015 eröffnetes Gebäude, das Organisationen vereint, die die Erinnerung an den Widerstand und an die Deportationen bewahren."
+    },
+    "Q3854475": {
+      "description": "Eine Gedenkstätte auf den unterirdischen Gleisen des Hauptbahnhofs, von denen in den Jahren 1943 und 1944 Züge mit Deportierten abfuhren; 2013 eröffnet."
+    },
+    "Q191739": {
+      "description": "Die Kathedrale, 1296 von Arnolfo di Cambio begonnen; die 1436 vollendete Kuppel Brunelleschis wurde zum Symbol der Stadt."
+    },
+    "Q860816": {
+      "description": "Ein Gebäude des 14. Jahrhunderts, das als Getreidemarkt diente und später zur Kirche wurde; in den Nischen standen Statuen der Zunftpatrone von Donatello und Ghiberti."
+    },
+    "Q271928": {
+      "description": "Das um 1299 von Arnolfo di Cambio erbaute Rathaus; gekrönt von einem rund 94 Meter hohen Turm."
+    },
+    "Q51252": {
+      "description": "Ein Palast, ab 1560 nach einem Entwurf von Giorgio Vasari für die städtischen Magistrate erbaut; heute eine der ältesten Gemäldegalerien der Welt."
+    },
+    "Q208633": {
+      "description": "Eine steinerne Brücke, im 14. Jahrhundert umgebaut; seit dem Ende des 16. Jahrhunderts handeln auf ihr Juweliere."
+    },
+    "Q29286": {
+      "description": "Ein im 15. Jahrhundert für den Bankier Luca Pitti begonnener und später zur Residenz der Medici gewordener Palast; heute befinden sich hier Museen."
+    },
+    "Q800761": {
+      "description": "Ein Bahnhof von 1934, von der Gruppe um Giovanni Michelucci erbaut; ein Beispiel des italienischen Rationalismus."
+    },
+    "Q51175": {
+      "description": "Eine Dominikanerkirche des 13. bis 15. Jahrhunderts; die Marmorfassade im Geist der Frührenaissance vollendete Leon Battista Alberti 1470."
+    },
+    "Q923702": {
+      "description": "Ein Palazzo aus der Mitte des 15. Jahrhunderts nach einem Entwurf von Leon Battista Alberti, einer der ersten Florentiner Paläste mit einer durch antike Ordnungen gegliederten Fassade."
+    },
+    "Q573881": {
+      "description": "Eine Kirche, in den 1420er Jahren nach einem Entwurf von Filippo Brunelleschi umgebaut; die Pfarrkirche der Familie Medici."
+    },
+    "Q911047": {
+      "description": "Ein Palast, 1444 bis 1460 von Michelozzo für die Medici erbaut; ein Beispiel des Florentiner Stadtpalazzo."
+    },
+    "Q1257947": {
+      "description": "Ein Findelhaus, ab 1419 nach einem Entwurf von Brunelleschi erbaut; sein Portikus gilt als eines der ersten Beispiele der Renaissancearchitektur."
+    },
+    "Q3676981": {
+      "description": "Ein monumentaler jüdischer Friedhof, 1777 gegründet."
+    },
+    "Q1283790": {
+      "description": "Ein in den 1880er Jahren an der Stelle des alten Marktes und des seit 1571 bestehenden Ghettos angelegter Platz; in der Mitte steht die Colonna dell'Abbondanza."
+    },
+    "Q1548456": {
+      "description": "Die Hauptsynagoge der Stadt im maurischen Stil, 1874 bis 1882 nach einem Entwurf von Marco Treves erbaut; hier befindet sich auch das Jüdische Museum."
+    },
+    "Q224961": {
+      "description": "Eine riesige gotische Backsteinbasilika des 13. bis 15. Jahrhunderts; in ihr befinden sich Tizians „Mariä Himmelfahrt“ und das Grab des Malers."
+    },
+    "Q52505": {
+      "description": "Eine steinerne Brücke über den Canal Grande, 1588 bis 1591 von Antonio da Ponte erbaut."
+    },
+    "Q172988": {
+      "description": "Eine Kirche im byzantinischen Stil, im 9. Jahrhundert zur Aufbewahrung der Reliquien des heiligen Markus gegründet; das heutige Gebäude wurde ab dem 11. Jahrhundert errichtet und ist mit Mosaiken geschmückt."
+    },
+    "Q754194": {
+      "description": "Der Glockenturm der Basilika, rund 98 Meter hoch; nach dem Einsturz von 1902 wurde er neu aufgebaut und 1912 eröffnet."
+    },
+    "Q189883": {
+      "description": "Der Sitz der Dogen und der Regierung der Republik; ein gotischer Palast mit Arkaden aus dem 14. und 15. Jahrhundert."
+    },
+    "Q52517": {
+      "description": "Eine geschlossene Brücke vom Anfang des 17. Jahrhunderts, die den Dogenpalast mit dem Gefängnis verband."
+    },
+    "Q52501": {
+      "description": "Eine Fußgängerbrücke von Santiago Calatrava über den Canal Grande, 2008 eröffnet."
+    },
+    "Q801567": {
+      "description": "Das heutige Bahnhofsgebäude wurde 1954 eröffnet und im Geist der italienischen Moderne gestaltet."
+    },
+    "Q52508": {
+      "description": "Eine steinerne Brücke über den Canal Grande, 1934 an der Stelle einer metallenen Brücke des 19. Jahrhunderts erbaut."
+    },
+    "Q1259067": {
+      "description": "Ein Gebäude des 16. Jahrhunderts, in dem deutsche Kaufleute handelten; 2016 vom Büro OMA von Rem Koolhaas zu einem Einkaufszentrum mit Dachterrasse umgebaut."
+    },
+    "Q907964": {
+      "description": "Ein Palazzo des 18. Jahrhunderts, 2006 von Tadao Ando zu einem Museum für zeitgenössische Kunst umgebaut."
+    },
+    "Q52509": {
+      "description": "Eine Holzbrücke über den Canal Grande, 1933 anstelle einer metallenen Brücke des 19. Jahrhunderts erbaut."
+    },
+    "Q649030": {
+      "description": "Das Viertel, in dem die venezianischen Juden seit 1516 wohnen mussten; von seinem Namen leitet sich das Wort „Ghetto“ ab."
+    },
+    "Q17347510": {
+      "description": "Ein 1954 gegründetes Museum; es enthält Kultgegenstände und Bücher, und Führungen gehen in die alten Synagogen des Ghettos."
+    },
+    "Q12051106": {
+      "description": "Die älteste der Synagogen des Ghettos, 1528 von einer Gemeinde deutscher Herkunft gegründet."
+    },
+    "Q28035407": {
+      "description": "Eine Synagoge von 1532, eine der fünf „Schulen“ des Ghettos; Teil des Führungsrundgangs des Jüdischen Museums."
+    },
+    "Q62259167": {
+      "description": "Eine Synagoge von 1538, für die Gemeinde der östlichen (levantinischen) Juden im Viertel Ghetto Vecchio erbaut."
+    },
+    "Q18288315": {
+      "description": "Ein Küstenfort aus der Neuzeit zum Schutz der Küste von Sanremo."
+    },
+    "Q55672100": {
+      "description": "Ein im 16. Jahrhundert entstandener Palast; heute befindet sich hier das Stadtmuseum."
+    },
+    "Q2942785": {
+      "description": "Eine romanische Kathedrale des 12. Jahrhunderts mit gotischen und barocken Ergänzungen; dem heiligen Syrus geweiht, dem Schutzpatron der Stadt."
+    },
+    "Q141444886": {
+      "description": "Die Altstadt am Berghang: ein Labyrinth aus schmalen Treppen, Bögen und überdachten Durchgängen; der Name bedeutet „Tannenzapfen“."
+    },
+    "Q3949764": {
+      "description": "Ein Barockheiligtum von 1630 auf dem Gipfel des Hügels über La Pigna; von der Terrasse davor sieht man die ganze Stadt und das Meer."
+    },
+    "Q1826299": {
+      "description": "Eine orthodoxe Kirche im neurussischen Stil, Anfang der 1910er Jahre nach einem Entwurf von Alexei Schtschussew für die russische Kolonie der Stadt erbaut."
+    },
+    "Q2699028": {
+      "description": "Das Casinogebäude von 1905 im Jugendstil, nach einem Entwurf des französischen Architekten Eugène Ferret erbaut."
+    },
+    "Q1871404": {
+      "description": "Ein Theater und Kino, 1953 eröffnet; seit 1977 Austragungsort des Musikfestivals."
+    },
+    "Q55671697": {
+      "description": "Eine Villa vom Ende des 19. Jahrhunderts, umgeben von einem Garten, der für Besucher geöffnet ist."
+    },
+    "Q55348831": {
+      "description": "Die Villa, in der Alfred Nobel seit Anfang der 1890er Jahre lebte und 1896 starb; heute ein Museum."
+    },
+    "Q686548": {
+      "description": "Ein ehemaliger Palastkomplex der bayerischen Herzöge, Kurfürsten und Könige; seit dem 14. Jahrhundert erbaut, mit zahlreichen Höfen, Sälen und Museen."
+    },
+    "Q167193": {
+      "description": "Die Kathedrale des Erzbistums München und Freising, Ende des 15. Jahrhunderts aus Backstein erbaut; ihre beiden Türme mit den Kuppeln wurden zum Wahrzeichen der Stadt."
+    },
+    "Q152979": {
+      "description": "Ein neugotisches Rathaus am Marienplatz, in der zweiten Hälfte des 19. Jahrhunderts erbaut; auf dem Turm befindet sich das berühmte Glockenspiel."
+    },
+    "Q707645": {
+      "description": "Die älteste Pfarrkirche der Stadt auf dem Petersbergl; von ihrem Turm, dem „Alten Peter“, bietet sich ein Blick auf die Altstadt."
+    },
+    "Q686629": {
+      "description": "Ein Lebensmittelmarkt unter freiem Himmel im Stadtzentrum; an dieser Stelle wird seit Anfang des 19. Jahrhunderts gehandelt."
+    },
+    "Q260660": {
+      "description": "Ein Stadttor des 14. Jahrhunderts, eines der wenigen erhaltenen Tore der mittelalterlichen Münchner Stadtmauer; im Turm befindet sich heute ein Museum."
+    },
+    "Q822301": {
+      "description": "Ein monumentales Tor am Königsplatz, Mitte des 19. Jahrhunderts von Leo von Klenze im Geist des griechischen Klassizismus erbaut."
+    },
+    "Q162077": {
+      "description": "Ein Museum für antike Skulptur von Leo von Klenze, 1830 eröffnet; eines der ersten öffentlichen Museen Deutschlands."
+    },
+    "Q250195": {
+      "description": "Ein Museum für Kunst, Architektur und Design des 20. und 21. Jahrhunderts, 2002 nach einem Entwurf von Stephan Braunfels eröffnet."
+    },
+    "Q254294": {
+      "description": "Ein Triumphbogen aus der Mitte des 19. Jahrhunderts an der Leopoldstraße, der den römischen Konstantinsbogen nachbildet; eine Inschrift erinnert an die Zerstörungen des Krieges und mahnt zum Frieden."
+    },
+    "Q697782": {
+      "description": "Ein Ausstellungsgebäude im monumentalen Stil der 1930er Jahre, nach einem Entwurf von Paul Ludwig Troost erbaut; heute befindet sich hier ein Museum für zeitgenössische Kunst."
+    },
+    "Q161751": {
+      "description": "Die Hauptsynagoge Münchens, 2006 geweiht; der Name „Ohel Jakob“ bedeutet „Zelt Jakobs“."
+    },
+    "Q320903": {
+      "description": "Ein Museum zur Geschichte und Kultur der Münchner Juden, 2007 in einem modernen Gebäude am St.-Jakobs-Platz eröffnet."
+    },
+    "Q15124929": {
+      "description": "Ein Platz im Zentrum Münchens mit einem Mahnmal für die Opfer des Nationalsozialismus, das an die Verbrechen des NS-Regimes erinnert."
+    },
+    "Q1961427": {
+      "description": "Ein 2015 eröffnetes Dokumentationszentrum am Ort des ehemaligen „Braunen Hauses“, der Parteizentrale der NSDAP; es erzählt von der Entstehung und den Folgen des Nationalsozialismus."
+    },
+    "Q535443": {
+      "description": "Eine der fünf Hauptkirchen Hamburgs; die Gemeinde besteht seit dem 12. Jahrhundert, das heutige Gebäude wurde nach dem Großen Brand von 1842 errichtet."
+    },
+    "Q3987": {
+      "description": "Ein Rathaus im Stil der Neorenaissance, 1886 bis 1897 erbaut; heute tagen hier das Parlament und der Senat des Stadtstaates Hamburg."
+    },
+    "Q425622": {
+      "description": "Eine durch die Bombardierung von 1943 zerstörte Kirche; ihr hoher Turm und die Mauerreste sind als Mahnmal für die Opfer von Krieg und Diktatur erhalten."
+    },
+    "Q661881": {
+      "description": "Der größte Lagerhauskomplex der Welt auf Holzpfählen, seit den 1880er Jahren aus rotem Backstein erbaut; gehört zum UNESCO-Welterbe."
+    },
+    "Q674472": {
+      "description": "Die Hauptkirche Hamburgs im Stil des Barock mit Kupferturm; das heutige Gebäude wurde in der zweiten Hälfte des 18. Jahrhunderts erbaut und nach dem Brand von 1906 wiederhergestellt."
+    },
+    "Q169542": {
+      "description": "Ein großes Kunstmuseum; sein Hauptgebäude wurde 1869 eröffnet, später kamen mehrere Gebäudeteile hinzu."
+    },
+    "Q6456": {
+      "description": "Ein Hauptbahnhof mit großer Glashalle, 1906 eröffnet; einer der meistfrequentierten Bahnhöfe Deutschlands."
+    },
+    "Q2801439": {
+      "description": "Eines der größten Kontorhäuser des Kontorhausviertels, 1927 bis 1943 erbaut; die Fassaden aus dunklem Klinker sind mit Skulpturen geschmückt."
+    },
+    "Q542783": {
+      "description": "Ein Kontorhaus der 1920er Jahre des Architekten Fritz Höger aus dunklem Klinker; die spitze Ecke des Gebäudes erinnert an den Bug eines Schiffes. Gehört zum UNESCO-Welterbe."
+    },
+    "Q673223": {
+      "description": "Ein 2017 eröffnetes Konzerthaus nach einem Entwurf des Büros Herzog & de Meuron; der gläserne Aufbau steht auf einem Backsteinspeicher der 1960er Jahre."
+    },
+    "Q2375432": {
+      "description": "Eine aktive Synagoge im Stadtteil Eimsbüttel, eines der Zentren der jüdischen Gemeinde des heutigen Hamburg."
+    },
+    "Q894009": {
+      "description": "Hier stand die Hauptsynagoge des Grindelviertels, 1906 erbaut und 1938 bis 1939 zerstört; auf dem Platz ist der Umriss des Gebäudes nachgezeichnet."
+    },
+    "Q1598945": {
+      "description": "Das Gebäude einer jüdischen Mädchenschule von 1884, die 1942 von den nationalsozialistischen Behörden geschlossen wurde. Heute befindet sich hier ein Gedenk- und Bildungsort."
+    },
+    "Q206101": {
+      "description": "Ein Schloss im Stil der niederländischen Renaissance, Anfang des 17. Jahrhunderts von König Christian IV. erbaut; hier werden die Kronjuwelen aufbewahrt."
+    },
+    "Q1140534": {
+      "description": "Ein Turm des 17. Jahrhunderts, unter Christian IV. als Sternwarte erbaut; nach oben führt keine Treppe, sondern eine flache spiralförmige Rampe."
+    },
+    "Q1451811": {
+      "description": "Die Hauptkirche Kopenhagens; das heutige klassizistische Gebäude wurde von Christian Frederik Hansen nach der Bombardierung der Stadt 1807 errichtet."
+    },
+    "Q940733": {
+      "description": "Ein Palast auf der Insel Slotsholmen, in dem heute das Parlament und der Oberste Gerichtshof Dänemarks tagen; das heutige Gebäude wurde Anfang des 20. Jahrhunderts erbaut."
+    },
+    "Q326528": {
+      "description": "Ein Börsengebäude der 1620er Jahre im Stil der niederländischen Renaissance; bekannt für den Turmhelm aus vier ineinander verschlungenen Drachenschwänzen."
+    },
+    "Q943946": {
+      "description": "Ein in den 1670er Jahren ausgehobener Kanal mit Uferpromenade, umgeben von bunten Häusern des 17. und 18. Jahrhunderts; einst war dies ein Handelshafen."
+    },
+    "Q1495052": {
+      "description": "Ein Bahnhof nach einem Entwurf von Heinrich Wenck, 1911 eröffnet; über der Wartehalle erhebt sich ein hohes hölzernes Gewölbe."
+    },
+    "Q2010247": {
+      "description": "Ein Rathaus aus rotem Backstein, 1892 bis 1905 von Martin Nyrop im Geist der Nationalromantik erbaut; sein Turm ist einer der höchsten Punkte des Zentrums."
+    },
+    "Q3434214": {
+      "description": "Ein Gebäude am Hafenufer, in dem das Dänische Architekturzentrum arbeitet; 2018 nach einem Entwurf des Büros OMA eröffnet."
+    },
+    "Q1142174": {
+      "description": "Der moderne Anbau der Königlichen Bibliothek, 1999 eröffnet; mit schwarzem Granit und Glas verkleidet und direkt am Wasser gelegen."
+    },
+    "Q4568402": {
+      "description": "Ein Theatergebäude am Hafenufer, 2008 nach einem Entwurf des Büros Lundgaard & Tranberg erbaut."
+    },
+    "Q838297": {
+      "description": "Ein Opernhaus, 2005 nach einem Entwurf von Henning Larsen eröffnet; das weit auskragende Dach ragt über das Ufer der Insel Holmen hinaus."
+    },
+    "Q872947": {
+      "description": "Ein Museum im ehemaligen königlichen Zeughaus; die Innengestaltung wurde von Daniel Libeskind entworfen und 2004 eröffnet."
+    },
+    "Q4346882": {
+      "description": "Die Hauptsynagoge Kopenhagens, 1833 nach einem Entwurf von Gustav Friedrich Hetsch erbaut."
+    },
+    "Q3432853": {
+      "description": "Ein Museum im Churchillparken, das der Besatzung Dänemarks und der Widerstandsbewegung gewidmet ist; es erzählt unter anderem von der Rettung der dänischen Juden im Jahr 1943."
+    },
+    "Q750444": {
+      "description": "Die Residenz der schwedischen Monarchen, nach dem Brand von 1697 im Barockstil erbaut; eines der größten noch genutzten Königsschlösser Europas."
+    },
+    "Q1133075": {
+      "description": "Die Domkirche von Stockholm, im 13. Jahrhundert gegründet, in der Krönungen und königliche Hochzeiten stattfinden; sie bewahrt die Skulptur „Sankt Georg und der Drache“ von 1489."
+    },
+    "Q3048023": {
+      "description": "Ein alter Platz im Zentrum der Altstadt, auf dem sich 1520 das „Stockholmer Blutbad“ ereignete; umgeben von Häusern des 18. Jahrhunderts."
+    },
+    "Q1547268": {
+      "description": "Das Gebäude des Ritterhauses, 1641 bis 1674 im Stil des niederländischen Barock erbaut."
+    },
+    "Q657118": {
+      "description": "Eine Kirche des 13. Jahrhunderts auf der Insel Riddarholmen, die zur Grabstätte der schwedischen Könige wurde; der durchbrochene gusseiserne Turmhelm wurde im 19. Jahrhundert hinzugefügt."
+    },
+    "Q648483": {
+      "description": "Ein Rathaus aus rotem Backstein am Ufer des Mälarsees, 1911 bis 1923 von Ragnar Östberg erbaut; hier findet das Bankett zu Ehren der Nobelpreisträger statt."
+    },
+    "Q204298": {
+      "description": "Ein Kulturzentrum am Sergels torg, 1974 nach einem Entwurf von Peter Celsing eröffnet; die Glasfassade wurde Teil des modernistischen Bildes des Zentrums."
+    },
+    "Q653773": {
+      "description": "Ein Konzertsaal mit einem Portikus aus zehn Säulen, 1926 nach einem Entwurf von Ivar Tengbom erbaut; hier werden die Nobelpreise überreicht."
+    },
+    "Q2688028": {
+      "description": "Die beiden ersten Hochhäuser Stockholms, Mitte der 1920er Jahre an der Kungsgatan im neoklassizistischen Stil erbaut."
+    },
+    "Q1246991": {
+      "description": "Die Bibliothek von Gunnar Asplund, 1928 erbaut; der zylindrische Lesesaal wurde zum Symbol des schwedischen Funktionalismus."
+    },
+    "Q684827": {
+      "description": "Das Museum erzählt vom Leben der jüdischen Gemeinde Schwedens, die Ende des 18. Jahrhunderts das Recht erhielt, sich im Land niederzulassen."
+    },
+    "Q619484": {
+      "description": "Eine Synagoge, 1870 im maurischen Stil nach einem Entwurf von Fredrik Wilhelm Scholander erbaut."
+    },
+    "Q10649682": {
+      "description": "Der Platz ist nach dem schwedischen Diplomaten Raoul Wallenberg benannt, der 1944 Tausende ungarische Juden rettete."
+    },
+    "Q644464": {
+      "description": "Eine mittelalterliche Festung vom Ende des 13. Jahrhunderts, später zu einem Renaissanceschloss umgebaut; heute befinden sich auf ihrem Gelände Museen, und es finden Staatszeremonien statt."
+    },
+    "Q1063209": {
+      "description": "Die Hauptkirche Oslos, 1697 geweiht; die Decke des Kirchenschiffs wurde im 20. Jahrhundert von Hugo Lous Mohr bemalt."
+    },
+    "Q109016": {
+      "description": "Das Parlamentsgebäude Norwegens, in den 1860er Jahren nach einem Entwurf von Emil Victor Langlet erbaut."
+    },
+    "Q565382": {
+      "description": "Das Nationaltheater, 1899 eröffnet; das Gebäude im Stil des Neobarock steht neben der Hauptstraße der Stadt."
+    },
+    "Q863932": {
+      "description": "Die Residenz des Königs von Norwegen, 1825 bis 1849 im klassizistischen Stil erbaut; sie ist von einem Schlosspark umgeben."
+    },
+    "Q373850": {
+      "description": "Ein Gebäude aus rotem Backstein, von 1931 bis 1950 erbaut; hier findet die Verleihung des Friedensnobelpreises statt."
+    },
+    "Q941120": {
+      "description": "Das Nobel-Friedenszentrum, 2005 im Gebäude des ehemaligen Westbahnhofs von 1872 eröffnet."
+    },
+    "Q1410317": {
+      "description": "Der Hauptbahnhof von Oslo, dessen heutiges Gebäude 1980 in Betrieb genommen wurde; der wichtigste Eisenbahnknotenpunkt des Landes."
+    },
+    "Q43280": {
+      "description": "Das Opernhaus von 2008 nach einem Entwurf des Büros Snøhetta; das geneigte Marmordach senkt sich zum Wasser hinab und ist begehbar."
+    },
+    "Q844926": {
+      "description": "Das Munch-Museum in Bjørvika, 2021 nach einem Entwurf des spanischen Büros Estudio Herreros eröffnet; das hohe Gebäude mit geneigtem Turm steht am Fjord."
+    },
+    "Q745748": {
+      "description": "Eine aktive Synagoge in der Bergstien, 1920 für die jüdische Gemeinde der Hauptstadt erbaut."
+    },
+    "Q6189888": {
+      "description": "Ein Museum im Gebäude einer ehemaligen Synagoge in der Calmeyers gate; es erzählt von der Geschichte der Juden in Norwegen."
+    },
+    "Q1781522": {
+      "description": "Ein Museum auf dem Gelände der Festung Akershus, das der Besatzung Norwegens und der Widerstandsbewegung in den Jahren 1940 bis 1945 gewidmet ist."
+    },
+    "Q738015": {
+      "description": "Ein weißer lutherischer Dom im klassizistischen Stil nach einem Entwurf von Carl Ludwig Engel, 1852 vollendet; die wichtigste Dominante der Stadt."
+    },
+    "Q3129969": {
+      "description": "Das ehemalige Senatsgebäude am Senatsplatz, 1818 bis 1822 von Carl Engel erbaut; heute arbeitet hier die finnische Regierung."
+    },
+    "Q490622": {
+      "description": "Eines der ältesten Steingebäude im Zentrum Helsinkis, in den 1750er Jahren für den Kaufmann Johan Sederholm erbaut."
+    },
+    "Q608346": {
+      "description": "Ein Palast am Ufer, Anfang des 19. Jahrhunderts als Haus eines Kaufmanns erbaut; heute für offizielle Empfänge des finnischen Präsidenten genutzt."
+    },
+    "Q541933": {
+      "description": "Ein Marktplatz am Hafen, auf dem seit der Zeit des Russischen Kaiserreichs gehandelt wird; von hier fahren die Fähren zur Festung Suomenlinna."
+    },
+    "Q1355001": {
+      "description": "Eine orthodoxe Kathedrale von 1868 aus rotem Backstein mit goldenen Kuppeln auf der Halbinsel Katajanokka; eine der größten orthodoxen Kirchen Westeuropas."
+    },
+    "Q1044613": {
+      "description": "Ein Bahnhof nach einem Entwurf von Eliel Saarinen, 1919 eröffnet; am Eingang stehen Granitfiguren mit kugelförmigen Leuchten."
+    },
+    "Q630304": {
+      "description": "Ein funktionalistisches Gebäude aus Glas und Beton, 1936 erbaut; heute befinden sich hier Cafés, Geschäfte und Ausstellungsräume."
+    },
+    "Q1633361": {
+      "description": "Ein Museum für zeitgenössische Kunst, 1998 nach einem Entwurf des amerikanischen Architekten Steven Holl eröffnet."
+    },
+    "Q18659999": {
+      "description": "Die Zentralbibliothek, 2018 nach einem Entwurf des Büros ALA Architects eröffnet; ein Gebäude mit Holzfassade und offenen Räumen."
+    },
+    "Q2744984": {
+      "description": "Das Parlamentsgebäude, 1931 nach einem Entwurf von Johan Sigfrid Sirén erbaut; die Fassade aus rotem Granit ist mit einer Kolonnade geschmückt."
+    },
+    "Q1142522": {
+      "description": "Eine Konzerthalle von 1971 nach einem Entwurf von Alvar Aalto; die Fassade ist mit weißem italienischem Marmor verkleidet."
+    },
+    "Q859010": {
+      "description": "Die Burg auf dem Domberg Toompea, in der heute das estnische Parlament tagt; an ihrer Mauer steht der Turm Pikk Hermann."
+    },
+    "Q568214": {
+      "description": "Eine orthodoxe Kathedrale mit fünf Kuppeln, 1894 bis 1900 gegenüber der Burg erbaut."
+    },
+    "Q914562": {
+      "description": "Ein Artillerieturm des 15. Jahrhunderts; sein niederdeutscher Name bedeutet „Guck in die Küche“."
+    },
+    "Q613788": {
+      "description": "Die gotische Nikolaikirche des 13. bis 15. Jahrhunderts; heute befindet sich hier ein Museum für Kirchenkunst mit einem Fragment des „Totentanzes“ von Bernt Notke."
+    },
+    "Q904057": {
+      "description": "Das einzige erhaltene gotische Rathaus Nordeuropas, Anfang des 15. Jahrhunderts erbaut; auf der Turmspitze steht die Figur des Alten Thomas."
+    },
+    "Q12378759": {
+      "description": "Die Türme eines Tores aus dem 14. Jahrhundert, Reste der Stadtbefestigung, durch die man von der Viru-Straße her in die Altstadt gelangt."
+    },
+    "Q1810907": {
+      "description": "Ein Konzert- und Sportkomplex aus Kalkstein und Beton, zu den Olympischen Spielen 1980 erbaut, bei denen in Tallinn die Segelwettbewerbe stattfanden."
+    },
+    "Q18523881": {
+      "description": "Ein Viertel ehemaliger Fabrikgebäude des 19. Jahrhunderts, umgebaut und durch moderne Bebauung ergänzt."
+    },
+    "Q11704264": {
+      "description": "Das Theatergebäude von 1913 nach einem Entwurf der finnischen Architekten Armas Lindgren und Wivi Lönn; im nordischen Jugendstil. Hier arbeitet die Nationaloper."
+    },
+    "Q18625817": {
+      "description": "Ein Ausstellungsgebäude im Stil des Funktionalismus, 1934 nach einem Entwurf von Edgar Johan Kuusik erbaut."
+    },
+    "Q3136517": {
+      "description": "Eine neugotische lutherische Kirche am Freiheitsplatz, in den 1860er Jahren erbaut."
+    },
+    "Q2304576": {
+      "description": "Die 2007 eröffnete Synagoge, die erste in Tallinn seit dem Zweiten Weltkrieg; das Zentrum der jüdischen Gemeinde der Stadt."
+    },
+    "Q625590": {
+      "description": "Das Museum erzählt von der Geschichte Estlands in den Jahren 1940 bis 1991, als das Land unter der Herrschaft der UdSSR und des nationalsozialistischen Deutschlands stand."
+    },
+    "Q5401903": {
+      "description": "Eine Seefestung des 19. Jahrhunderts, später ein Gefängnis, das unter mehreren Regimes in Betrieb war; heute ein Ort der Erinnerung an die Opfer der Repressionen."
+    },
+    "Q10987378": {
+      "description": "Der Hügel über der Limmat mit einem Lindenplatz, der Überlieferung nach an der Stelle eines römischen Kastells; von hier öffnet sich der Blick auf die Altstadt."
+    },
+    "Q690687": {
+      "description": "Die älteste Kirche Zürichs; an ihrem Turm befindet sich das größte Kirchenzifferblatt Europas mit einem Durchmesser von etwa 8,7 Metern."
+    },
+    "Q690944": {
+      "description": "Eine Kirche an der Stelle einer Frauenabtei des 9. Jahrhunderts; bekannt für die Glasfenster von Marc Chagall von 1970."
+    },
+    "Q477189": {
+      "description": "Eine spätgotische Kirche des 15. Jahrhunderts am Ufer der Limmat; einst stand sie auf einer Insel mitten im Fluss."
+    },
+    "Q684948": {
+      "description": "Eine romanische Kirche mit zwei Türmen, die mit dem Beginn der Reformation verbunden ist: Hier predigte ab 1519 Ulrich Zwingli."
+    },
+    "Q9315546": {
+      "description": "Das Rathausgebäude im Stil der Spätrenaissance am Ufer, 1694 bis 1698 erbaut; hier tagt das Kantonsparlament."
+    },
+    "Q691896": {
+      "description": "Das Schweizerische Nationalmuseum in einem Gebäude, das einem Schloss ähnelt, 1898 von Gustav Gull erbaut; 2016 wurde ein moderner Anbau hinzugefügt."
+    },
+    "Q224494": {
+      "description": "Der Hauptbahnhof, 1871 eröffnet; in der Halle hängt die Skulptur „Schutzengel“ von Niki de Saint Phalle."
+    },
+    "Q685038": {
+      "description": "Ein Kunstmuseum; das Gebäude von Karl Moser von 1910 wurde durch einen Anbau von David Chipperfield ergänzt, der 2021 eröffnet wurde."
+    },
+    "Q670406": {
+      "description": "Ein Opernhaus im Stil der Neorenaissance, 1890 bis 1891 nach einem Entwurf des Büros Fellner & Helmer erbaut."
+    },
+    "Q673228": {
+      "description": "Ein Bahnhof von 1990 nach einem Entwurf von Santiago Calatrava mit wellenförmigen Stahlkonstruktionen."
+    },
+    "Q1123019": {
+      "description": "Die Überreste des riesigen Tempels des Olympischen Zeus: Der Bau begann im 6. Jahrhundert v. Chr. und wurde unter Kaiser Hadrian im 2. Jahrhundert n. Chr. vollendet."
+    },
+    "Q421084": {
+      "description": "Ein 2009 am Fuß der Akropolis eröffnetes Museum, das Funde vom heiligen Felsen bewahrt; das Gebäude wurde nach einem Entwurf von Bernard Tschumi erbaut."
+    },
+    "Q131013": {
+      "description": "Der Felsen mit einem Tempelkomplex des 5. Jahrhunderts v. Chr. aus Parthenon, Erechtheion und Propyläen; UNESCO-Welterbe."
+    },
+    "Q395367": {
+      "description": "Das Zentrum des öffentlichen Lebens im antiken Athen, wo sich die Volksversammlung traf und Handel getrieben wurde; der Hephaistos-Tempel ist gut erhalten."
+    },
+    "Q372717": {
+      "description": "Ein achteckiger Marmorturm des 1. Jahrhunderts v. Chr. mit einer Wasseruhr; an den Wänden sind die Winde dargestellt und Sonnenuhren eingemeißelt."
+    },
+    "Q208811": {
+      "description": "Ein Stadion aus weißem Marmor, für die ersten modernen Olympischen Spiele 1896 an der Stelle des antiken wiederhergestellt."
+    },
+    "Q147478": {
+      "description": "Eine Ausstellungshalle im Nationalgarten, 1888 nach einem Entwurf von Theophil Hansen mit Mitteln von Evangelos Zappas erbaut."
+    },
+    "Q477089": {
+      "description": "Das Gebäude des ehemaligen Königspalastes, 1836 bis 1843 nach einem Entwurf von Friedrich von Gärtner erbaut; seit 1934 arbeitet hier das griechische Parlament."
+    },
+    "Q1658537": {
+      "description": "Ein Stadtpalais, 1878 bis 1880 für Heinrich Schliemann nach einem Entwurf von Ernst Ziller erbaut; heute befindet sich hier das Numismatische Museum."
+    },
+    "Q19363322": {
+      "description": "Ein Gebäude, 1858 bis 1874 nach einem Entwurf von François Boulanger erbaut; hier tagte das griechische Parlament, und heute befindet sich hier das Nationale Historische Museum."
+    },
+    "Q755348": {
+      "description": "Ein Ensemble klassizistischer Gebäude der Akademie, der Universität und der Nationalbibliothek in der Panepistimiou-Straße, im 19. Jahrhundert nach Entwürfen der Brüder Hansen geschaffen."
+    },
+    "Q2376970": {
+      "description": "Der Barockpalast des Magnaten Jan Klemens Branicki, im 18. Jahrhundert umgebaut; wegen seiner Pracht wird er das „Versailles von Podlachien“ genannt."
+    },
+    "Q11811306": {
+      "description": "Der Park beim Branicki-Palast mit Alleen und Gartenpavillons, im 18. Jahrhundert angelegt."
+    },
+    "Q9167749": {
+      "description": "Die katholische Hauptkirche der Stadt, ein Komplex aus einer alten Kirche vom Anfang des 17. Jahrhunderts und einem Neubau vom Anfang des 20. Jahrhunderts."
+    },
+    "Q9324457": {
+      "description": "Der Hauptplatz der Stadt, nach Tadeusz Kościuszko benannt; in seiner Mitte steht das barocke Rathaus."
+    },
+    "Q3894621": {
+      "description": "Ein spätbarockes Rathaus des 18. Jahrhunderts am Marktplatz; heute befindet sich hier das Museum von Podlachien."
+    },
+    "Q9339035": {
+      "description": "Eine orthodoxe Kathedrale, 1843 bis 1846 erbaut; die Hauptkirche der Diözese Białystok und Danzig."
+    },
+    "Q2053935": {
+      "description": "Eine Kirche als Denkmal der Unabhängigkeit, 1927 bis 1946 nach einem Entwurf von Oskar Sosnowski im Geist der Moderne erbaut."
+    },
+    "Q11798515": {
+      "description": "Das moderne Gebäude der Oper und Philharmonie, eine der größten Kultureinrichtungen im Nordosten Polens."
+    },
+    "Q11823323": {
+      "description": "Ein Denkmal für den Schöpfer der Sprache Esperanto, Ludwik Zamenhof, der 1859 in Białystok in einer jüdischen Familie geboren wurde."
+    },
+    "Q1548430": {
+      "description": "Die Große Synagoge in der Suraska-Straße wurde im Juni 1941 von deutschen Truppen zusammen mit den in ihr Zuflucht suchenden Menschen niedergebrannt; an ihrer Stelle steht ein Denkmal."
+    },
+    "Q702654": {
+      "description": "Das Ghettoviertel, das die Deutschen 1941 für mehr als 40.000 Juden einrichteten; im August 1943 aufgelöst."
+    }
+  }
+}
