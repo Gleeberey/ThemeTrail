@@ -318,3 +318,62 @@ test.describe('ThemeTrail favorites (mock API)', () => {
     await expect(page.getByText(/В избранном пока ничего нет/)).toBeVisible()
   })
 })
+
+test.describe('ThemeTrail custom route builder (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('user builds, saves and reopens a custom route', async ({ page }) => {
+    await page.goto('/builder')
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Свой маршрут' }),
+    ).toBeVisible()
+
+    for (const place of [
+      'Кафедральный собор',
+      'Башня Гедимина',
+      'Вильнюсский университет',
+    ]) {
+      await page
+        .getByRole('button', { name: `Добавить «${place}» в маршрут` })
+        .click()
+    }
+
+    const stops = page
+      .getByRole('list', { name: 'Выбранные остановки' })
+      .getByRole('listitem')
+    await expect(stops).toHaveCount(3)
+    await expect(page).toHaveURL(/\/builder\?places=\d+,\d+,\d+&mode=walking/)
+
+    // Reorder with the keyboard-accessible buttons.
+    await page
+      .getByRole('button', { name: 'Поднять «Вильнюсский университет» выше' })
+      .click()
+    await expect(stops.nth(1)).toContainText('Вильнюсский университет')
+
+    // The computed line (not a straight approximation) and the statistics.
+    const map = page.getByRole('region', {
+      name: 'Интерактивная карта маршрута',
+    })
+    await expect(map.locator('.route-marker')).toHaveCount(3)
+    await expect(map.locator('path.route-line-path')).toHaveCount(1)
+    await expect(page.getByText(/^Всего: /)).toBeVisible()
+    await expect(page.getByText(/^До следующей остановки: /)).toHaveCount(2)
+
+    await page.getByLabel('Название маршрута').fill('Мой день')
+    await page.getByRole('button', { name: 'Сохранить маршрут' }).click()
+    await expect(page.getByText('Маршрут «Мой день» сохранён.')).toBeVisible()
+
+    await page.goto('/builder')
+    await expect(stops).toHaveCount(0)
+    await page
+      .getByRole('button', { name: 'Открыть маршрут «Мой день»' })
+      .click()
+    await expect(stops).toHaveCount(3)
+    await expect(stops.nth(1)).toContainText('Вильнюсский университет')
+    await expect(map.locator('path.route-line-path')).toHaveCount(1)
+  })
+})

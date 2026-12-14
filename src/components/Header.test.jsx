@@ -26,4 +26,17 @@ describe('Header favorites link', () => {
       '2',
     )
   })
+
+  it('links to the route builder', () => {
+    render(
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Конструктор' })).toHaveAttribute(
+      'href',
+      '/builder',
+    )
+  })
 })

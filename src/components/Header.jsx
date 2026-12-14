@@ -28,6 +28,11 @@ function Header() {
 
           <a href="/#themes">{t('header.themes')}</a>
 
+          <Link to="/builder" className="header-builder">
+            <Icon name="route" />
+            <span className="header-builder-label">{t('header.builder')}</span>
+          </Link>
+
           <Link to="/favorites" className="header-favorites">
             <Icon name="heart" />
             <span className="header-favorites-label">
