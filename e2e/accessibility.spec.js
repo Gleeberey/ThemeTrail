@@ -73,10 +73,16 @@ test.describe('Accessibility (axe-core, WCAG 2.1 AA)', () => {
 
   test('skip link is the first focusable element', async ({ page }) => {
     await page.goto('/routes')
-    await page.keyboard.press('Tab')
+    // Wait until the app has rendered (the mock service worker starts first);
+    // pressing Tab earlier would focus nothing on a slow machine.
+    await expect(
+      page.getByRole('list', { name: 'Маршруты' }).getByRole('link'),
+    ).toHaveCount(3)
     const skip = page.getByRole('link', {
       name: 'Перейти к основному содержимому',
     })
+    await expect(skip).toBeAttached()
+    await page.keyboard.press('Tab')
     await expect(skip).toBeFocused()
     await expect(skip).toBeInViewport()
     await page.keyboard.press('Enter')
