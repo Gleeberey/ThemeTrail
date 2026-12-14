@@ -1,3 +1,5 @@
+using ThemeTrail.Api.Localization;
+using ThemeTrail.Api.Routing;
 using ThemeTrail.Api.Weather;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
@@ -35,11 +37,16 @@ builder.AddThemeTrailTelemetry();
 
 // Register application services.
 // Catalog read services are wrapped by a Redis read-through cache when Redis:ConnectionString is set.
+// The content language comes from the ?lang= query parameter (Russian by default).
+builder.Services.AddContentLanguage();
 builder.Services.AddCatalogServices(builder.Configuration);
 builder.Services.AddScoped<IRecommendationService, RecommendationService>();
 
 // Weather of the selected city (Open-Meteo, cached in Redis when it is configured).
 builder.Services.AddWeather(builder.Configuration);
+
+// Directions for walking, cycling and driving (FOSSGIS OSRM, throttled, cached in Redis when it is configured).
+builder.Services.AddTravelRouting(builder.Configuration);
 
 // RabbitMQ publisher/consumer (only when RabbitMq:Host is set) and the protected admin endpoint.
 builder.Services.AddCatalogMessaging(builder.Configuration);

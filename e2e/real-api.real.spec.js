@@ -6,7 +6,8 @@ test.describe('ThemeTrail against the real API', () => {
   test('city selector and catalogue show seeded data', async ({ page }) => {
     await page.goto('/routes')
 
-    await expect(page.getByLabel('Город')).toContainText('Vilnius')
+    // The Russian interface shows localised city names (displayName).
+    await expect(page.getByLabel('Город')).toContainText('Вильнюс')
 
     const cards = page.getByRole('list', { name: 'Маршруты' }).getByRole('link')
     await expect(cards.first()).toBeVisible()
@@ -18,7 +19,7 @@ test.describe('ThemeTrail against the real API', () => {
   }) => {
     await page.goto('/routes')
     // The catalogue lists the routes of the selected city.
-    await page.getByLabel('Город').selectOption({ label: 'Vilnius' })
+    await page.getByLabel('Город').selectOption({ label: 'Вильнюс' })
     await page.getByLabel('Поиск маршрута').fill('Острой брамы')
 
     const cards = page.getByRole('list', { name: 'Маршруты' }).getByRole('link')

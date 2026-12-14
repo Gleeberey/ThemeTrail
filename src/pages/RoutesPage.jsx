@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 import '../App.css'
 
 import Header from '../components/Header'
@@ -10,11 +11,21 @@ import LoadingState from '../components/LoadingState'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getRoutes, getThemes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
+import FavoriteButton from '../components/FavoriteButton'
+import RouteCard from '../components/RouteCard'
+import { useFavoritesStore } from '../store/favoritesStore'
+import {
+  DISTANCE_RANGES,
+  DURATION_RANGES,
+  filterRoutesByRanges,
+  findRange,
+} from '../utils/routeFilters'
 
 const SEARCH_DEBOUNCE_MS = 300
 const SORT_VALUES = ['id', 'title', 'title-desc']
 
 function RoutesPage() {
+  const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const cityId = useRoutePreferencesStore((state) => state.cityId)
@@ -24,6 +35,15 @@ function RoutesPage() {
   const themeId = searchParams.get('theme') ?? ''
   const sortParam = searchParams.get('sort')
   const sortOrder = SORT_VALUES.includes(sortParam) ? sortParam : 'id'
+  const onlyFavorites = searchParams.get('favorites') === '1'
+  // Unknown values in a hand-edited URL mean "any".
+  const distance = findRange(DISTANCE_RANGES, searchParams.get('distance'))
+    ? searchParams.get('distance')
+    : ''
+  const duration = findRange(DURATION_RANGES, searchParams.get('duration'))
+    ? searchParams.get('duration')
+    : ''
+  const favoriteIds = useFavoritesStore((state) => state.routeIds)
 
   // The input updates immediately; the URL (and the request) follows later.
   const [searchInput, setSearchInput] = useState(urlSearch)
@@ -45,6 +65,17 @@ function RoutesPage() {
       },
       { replace: true },
     )
+  }
+
+  function resetFilters() {
+    setSearchInput('')
+    updateParams({
+      q: '',
+      theme: '',
+      distance: '',
+      duration: '',
+      favorites: '',
+    })
   }
 
   const commitSearch = useEffectEvent((value) => updateParams({ q: value }))
@@ -79,7 +110,15 @@ function RoutesPage() {
   )
 
   const routes = routesQuery.data
-  const hasFilters = Boolean(urlSearch || themeId)
+    ? filterRoutesByRanges(
+        onlyFavorites
+          ? routesQuery.data.filter((route) => favoriteIds.includes(route.id))
+          : routesQuery.data,
+        { distance, duration },
+      )
+    : routesQuery.data
+  const hasFilters = Boolean(urlSearch || themeId || distance || duration)
+  const hasAnyFilter = hasFilters || onlyFavorites
   const isLoading =
     routesQuery.isLoading ||
     (cityId === null && citiesStatus !== 'error' && citiesStatus !== 'loaded')
@@ -94,9 +133,9 @@ function RoutesPage() {
             <div>
               <span className="route-label">THEMETRAIL ROUTES</span>
 
-              <h1 className="page-title">Тематические маршруты</h1>
+              <h1 className="page-title">{t('routes.title')}</h1>
 
-              <p>Найдите маршрут по интересующей теме и откройте его точки.</p>
+              <p>{t('routes.subtitle')}</p>
             </div>
           </div>
 
@@ -110,14 +149,29 @@ function RoutesPage() {
             themes={themesQuery.data ?? []}
             themeId={themeId}
             onThemeChange={(value) => updateParams({ theme: value })}
+            onlyFavorites={onlyFavorites}
+            onFavoritesChange={(value) =>
+              updateParams({ favorites: value ? '1' : '' })
+            }
+            distance={distance}
+            onDistanceChange={(value) => updateParams({ distance: value })}
+            duration={duration}
+            onDurationChange={(value) => updateParams({ duration: value })}
+            onReset={hasAnyFilter ? resetFilters : undefined}
           />
 
-          {isLoading && <LoadingState>Загрузка маршрутов...</LoadingState>}
+          <p className="route-count" role="status">
+            {!isLoading && !routesQuery.error && routes?.length > 0
+              ? t('routes.found', { count: routes.length })
+              : ''}
+          </p>
+
+          {isLoading && <LoadingState>{t('routes.loading')}</LoadingState>}
 
           {!isLoading && routesQuery.error && (
             <ErrorState
               error={routesQuery.error}
-              notFoundMessage="Маршруты не найдены."
+              notFoundMessage={t('routes.notFound')}
               onRetry={routesQuery.reload}
             />
           )}
@@ -133,31 +187,27 @@ function RoutesPage() {
 
           {!isLoading && !routesQuery.error && routes?.length === 0 && (
             <div className="empty-state" role="status">
-              {hasFilters
-                ? 'По вашему запросу маршруты не найдены.'
-                : 'Маршруты пока не найдены.'}
+              {onlyFavorites && !hasFilters
+                ? t('routes.noFavorites')
+                : hasFilters
+                  ? t('routes.noMatch')
+                  : t('routes.empty')}
             </div>
           )}
 
           {!isLoading && !routesQuery.error && routes?.length > 0 && (
-            <ul className="themes-grid route-list" aria-label="Маршруты">
+            <ul
+              className="themes-grid route-list"
+              aria-label={t('routes.listLabel')}
+            >
               {routes.map((route) => (
-                <li key={route.id}>
-                  <Link to={`/routes/${route.id}`} className="theme-card">
-                    <div className="theme-content">
-                      <h2 className="route-card-title">{route.title}</h2>
-
-                      <p>{route.description}</p>
-
-                      <div className="theme-status">
-                        {route.places.length} мест
-                        {route.durationMinutes
-                          ? ` · ${route.durationMinutes} мин`
-                          : ''}
-                      </div>
-                    </div>
-                  </Link>
-                </li>
+                <RouteCard
+                  key={route.id}
+                  route={route}
+                  action={
+                    <FavoriteButton routeId={route.id} title={route.title} />
+                  }
+                />
               ))}
             </ul>
           )}

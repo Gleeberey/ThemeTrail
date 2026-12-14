@@ -68,4 +68,31 @@ test.describe('Responsive layout', () => {
     await page.getByRole('button', { name: '2. Башня Гедимина' }).tap()
     await expect(page.locator('.leaflet-popup')).toContainText('Башня Гедимина')
   })
+
+  for (const width of [360, 412]) {
+    test(`no horizontal overflow at ${width}px and new buttons are touch sized`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      for (const path of [
+        '/',
+        '/routes',
+        '/routes/1',
+        '/builder?places=1,2,3',
+        '/favorites',
+      ]) {
+        await page.goto(path)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        await expectNoHorizontalOverflow(page)
+      }
+
+      await page.goto('/routes/1')
+      await expect(page.locator('.route-marker')).toHaveCount(4)
+      for (const name of ['Поделиться', 'Скачать GPX', 'Во весь экран']) {
+        const box = await page.getByRole('button', { name }).boundingBox()
+        expect(box.height).toBeGreaterThanOrEqual(44)
+        expect(box.width).toBeGreaterThanOrEqual(44)
+      }
+    })
+  }
 })

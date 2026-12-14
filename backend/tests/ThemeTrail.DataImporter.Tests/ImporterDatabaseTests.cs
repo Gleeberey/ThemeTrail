@@ -18,12 +18,13 @@ public sealed class ImporterDatabase : IAsyncLifetime
 
     private static readonly string[] Migrations =
         ["migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql", "migrations/003_route_walking_path.sql",
-         "migrations/005_city_profile.sql"];
+         "migrations/005_city_profile.sql", "migrations/006_content_translations.sql"];
 
     private static readonly string[] MigrationTests =
         [
             "migrations/001_multi_city_enrichment_tests.sql", "migrations/002_importer_role_tests.sql",
             "migrations/003_route_walking_path_tests.sql", "migrations/005_city_profile_tests.sql",
+            "migrations/006_content_translations_tests.sql",
         ];
 
     private readonly PostgreSqlContainer _container =

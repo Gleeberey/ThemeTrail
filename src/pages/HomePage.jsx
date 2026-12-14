@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
+import DescriptionText from '../components/DescriptionText'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RoutePlannerForm from '../components/RoutePlannerForm'
@@ -8,19 +10,18 @@ import ThemeSelector from '../components/ThemeSelector'
 import WeatherWidget from '../components/WeatherWidget'
 import PlaceCard from '../components/PlaceCard'
 import ImageAttribution from '../components/ImageAttribution'
+import GeolocationMessage from '../components/GeolocationMessage'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import Icon from '../components/Icon'
+import { useFormatters } from '../hooks/useFormatters'
+import { useGeolocation } from '../hooks/useGeolocation'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getRoutes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
-import { getCityNameForms, pluralizePlaces } from '../utils/cityNames'
-import {
-  formatDistance,
-  formatDuration,
-  getRouteStats,
-  orderPlaces,
-} from '../utils/routeMap'
+import { getLocalizedCityForms, pluralizePlaces } from '../utils/cityNames'
+import { FAR_CITY_METERS, nearestCity } from '../utils/geo'
+import { getRouteStats, orderPlaces } from '../utils/routeMap'
 import '../App.css'
 
 /** Theme card model built from a route of the selected city. */
@@ -36,7 +37,11 @@ function toThemeCard(route) {
 }
 
 function HomeHero({ city, heroRoute }) {
-  const names = getCityNameForms(city?.name, city?.nameRu)
+  const { t, i18n } = useTranslation()
+  const names = getLocalizedCityForms(
+    city,
+    i18n.resolvedLanguage ?? i18n.language,
+  )
   // The city's own photo when the catalog has one, otherwise the cover of its history route.
   const hero = city?.imageUrl
     ? {
@@ -48,7 +53,12 @@ function HomeHero({ city, heroRoute }) {
       ? {
           url: heroRoute.imageUrl,
           attribution: heroRoute.imageAttribution,
-          alt: names ? `${names.nominative}: ${heroRoute.title}` : '',
+          alt: names
+            ? t('home.heroAlt', {
+                city: names.nominative,
+                title: heroRoute.title,
+              })
+            : '',
         }
       : null
 
@@ -57,27 +67,33 @@ function HomeHero({ city, heroRoute }) {
       <div className="hero-content">
         <span className="eyebrow">
           <i />
-          ГОРОД · ТЕМА · ПРОГУЛКА
+          {t('home.eyebrow')}
         </span>
 
         <h1>
-          {names ? `Откройте ${names.accusative}` : 'Откройте город'}
+          {names
+            ? t('home.heroTitle', { city: names.accusative })
+            : t('home.heroTitleNoCity')}
           <br />
-          по-новому
+          {t('home.heroTitleSuffix')}
         </h1>
 
         <p>
-          У каждого города — много историй. Выберите тему и познакомьтесь{' '}
-          {names ? `с ${names.instrumental}` : 'с городом'} через места, которые
-          её рассказывают.
+          {names
+            ? t('home.heroText', { city: names.instrumental })
+            : t('home.heroTextNoCity')}
         </p>
 
         {city?.description && (
-          <p className="hero-city-description">{city.description}</p>
+          <DescriptionText
+            item={city}
+            text={city.description}
+            className="hero-city-description"
+          />
         )}
 
         <a href="#themes" className="hero-button">
-          Найти свой маршрут
+          {t('home.findRoute')}
           <Icon name="arrow" />
         </a>
       </div>
@@ -101,7 +117,7 @@ function HomeHero({ city, heroRoute }) {
         {names && (
           <div className="hero-badge">
             <Icon name="pin" />
-            {names.nominative} — город, который хочется узнать
+            {t('home.badge', { city: names.nominative })}
           </div>
         )}
       </div>
@@ -109,7 +125,66 @@ function HomeHero({ city, heroRoute }) {
   )
 }
 
+/** Locates the user on request and selects the nearest catalogue city. */
+function NearestCityAction() {
+  const { t, language, distance: formatDistance } = useFormatters()
+  const cities = useRoutePreferencesStore((state) => state.cities)
+  const setCityId = useRoutePreferencesStore((state) => state.setCityId)
+  const geo = useGeolocation()
+  const nearest = useMemo(
+    () => nearestCity(geo.position, cities),
+    [geo.position, cities],
+  )
+  const nearestId = nearest?.city.id
+
+  // A new fix (new position object) selects the city again, even the same one.
+  useEffect(() => {
+    if (nearestId != null) setCityId(nearestId)
+  }, [geo.position, nearestId, setCityId])
+
+  const cityName = nearest
+    ? (getLocalizedCityForms(nearest.city, language)?.nominative ??
+      nearest.city.name)
+    : ''
+
+  return (
+    <div className="locate-section">
+      <div className="locate-controls">
+        <button
+          type="button"
+          className="locate-button"
+          onClick={geo.locate}
+          disabled={geo.status === 'locating'}
+        >
+          {t('geo.nearestCity')}
+        </button>
+        <span className="route-map-note locate-privacy">
+          {t('geo.privacy')}
+        </span>
+      </div>
+      <GeolocationMessage status={geo.status} />
+      {geo.status === 'located' && (
+        <p className="route-map-note" role="status">
+          {nearest
+            ? nearest.distance > FAR_CITY_METERS
+              ? t('geo.nearestCityFar', {
+                  city: cityName,
+                  distance: formatDistance(nearest.distance),
+                })
+              : t('geo.nearestCityResult', { city: cityName })
+            : t('geo.unavailable')}
+        </p>
+      )}
+    </div>
+  )
+}
+
 function SelectedRoute({ route }) {
+  const {
+    t,
+    distance: formatDistance,
+    duration: formatDuration,
+  } = useFormatters()
   const places = useMemo(() => orderPlaces(route.places), [route])
   const { distanceMeters, durationMinutes } = getRouteStats(route, null)
   const distance = formatDistance(distanceMeters)
@@ -119,18 +194,18 @@ function SelectedRoute({ route }) {
     <>
       <div className="route-header">
         <div>
-          <span className="route-label">ВАШ МАРШРУТ</span>
+          <span className="route-label">{t('home.yourRoute')}</span>
 
           <h2>{route.title}</h2>
 
-          <p>{route.description}</p>
+          <DescriptionText item={route} text={route.description} />
         </div>
 
         <span className="walking-pill">
           <Icon name="walk" />
-          Пешком
+          {t('travelMode.walking')}
           <span>·</span>
-          {pluralizePlaces(places.length)}
+          {pluralizePlaces(t, places.length)}
           {distance && (
             <>
               <span>·</span>
@@ -153,18 +228,18 @@ function SelectedRoute({ route }) {
           ))}
         </ol>
       ) : (
-        <div className="empty-state">В этом маршруте пока нет мест.</div>
+        <div className="empty-state">{t('route.noPlaces')}</div>
       )}
 
       <div className="route-open-link">
         <Link to={`/routes/${route.id}`} className="hero-button">
-          Открыть маршрут на карте
+          {t('home.openOnMap')}
           <Icon name="arrow" />
         </Link>
 
         <p className="route-hint">
           <Icon name="walk" />
-          Следуйте по порядку — от первого места к последнему
+          {t('home.hint')}
         </p>
       </div>
     </>
@@ -172,6 +247,8 @@ function SelectedRoute({ route }) {
 }
 
 function HomePage() {
+  const { t, i18n } = useTranslation()
+  const language = i18n.resolvedLanguage ?? i18n.language
   const cityId = useRoutePreferencesStore((state) => state.cityId)
   const cities = useRoutePreferencesStore((state) => state.cities)
   const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
@@ -217,11 +294,13 @@ function HomePage() {
       <main className="container" id="main" tabIndex={-1}>
         <HomeHero city={city} heroRoute={showContent ? heroRoute : null} />
 
+        <NearestCityAction />
+
         {city && (
           <WeatherWidget
             key={city.id}
             cityId={city.id}
-            cityName={getCityNameForms(city.name, city.nameRu)?.nominative}
+            cityName={getLocalizedCityForms(city, language)?.nominative}
           />
         )}
 
@@ -232,7 +311,7 @@ function HomePage() {
           />
         )}
 
-        {isLoading && <LoadingState>Загрузка маршрутов города...</LoadingState>}
+        {isLoading && <LoadingState>{t('home.loading')}</LoadingState>}
 
         {!isLoading && routesQuery.error && (
           <ErrorState error={routesQuery.error} onRetry={routesQuery.reload} />
@@ -247,7 +326,7 @@ function HomePage() {
             />
           ) : (
             <div className="empty-state" role="status">
-              Для этого города пока нет маршрутов.
+              {t('home.noRoutes')}
             </div>
           ))}
 

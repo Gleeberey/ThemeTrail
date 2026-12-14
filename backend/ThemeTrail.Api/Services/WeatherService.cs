@@ -81,8 +81,9 @@ public sealed class WeatherService(
                 WeatherCodes.Describe(h.WeatherCode), WeatherCodes.Kind(h.WeatherCode), h.IsDay))
             .ToList();
 
+        var adviceCode = WalkingAdvice.CodeFor(c, forecast.Hourly);
         return new WeatherDto(
             cityId, forecast.Timezone, forecast.UtcOffsetSeconds, current, hourly,
-            WalkingAdvice.For(c, forecast.Hourly), fetchedAtUtc, Source);
+            WalkingAdvice.Text(adviceCode), fetchedAtUtc, Source, adviceCode);
     }
 }

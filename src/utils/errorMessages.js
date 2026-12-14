@@ -1,24 +1,23 @@
 /**
- * Maps an API error to a user-facing Russian message.
+ * Maps an API error to a user-facing message in the current language.
  * @param {{ status?: number, message?: string }} error
- * @param {string} [notFoundMessage]
+ * @param {import('i18next').TFunction} t
+ * @param {string} [notFoundMessage] Already translated message for a 404.
  */
-export function getErrorMessage(error, notFoundMessage = 'Не найдено.') {
+export function getErrorMessage(error, t, notFoundMessage) {
   switch (error?.status) {
     case 400:
-      return 'Проверьте введённые данные.'
+      return t('errors.badRequest')
     case 401:
-      return 'Не удалось загрузить данные: требуется авторизация.'
+      return t('errors.unauthorized')
     case 403:
-      return 'У вас нет доступа к этим данным.'
+      return t('errors.forbidden')
     case 404:
-      return notFoundMessage
+      return notFoundMessage ?? t('errors.notFound')
     case 0:
-      return 'Не удалось подключиться к серверу. Проверьте соединение.'
+      return t('errors.network')
     default:
-      return error?.status >= 500
-        ? 'На сервере произошла ошибка. Попробуйте позже.'
-        : 'Не удалось загрузить данные. Попробуйте позже.'
+      return error?.status >= 500 ? t('errors.server') : t('errors.generic')
   }
 }
 
@@ -27,26 +26,30 @@ export function isRetryable(error) {
   return error?.status === 0 || error?.status >= 500
 }
 
-const FIELD_MESSAGES = {
-  cityid: 'Выберите город из списка.',
-  preferredthemeids: 'Выберите от 1 до 10 разных тем для рекомендаций.',
-  limit: 'Количество маршрутов должно быть от 1 до 20.',
-  search: 'Запрос поиска слишком длинный или содержит недопустимые символы.',
-  sort: 'Выбран неподдерживаемый порядок сортировки.',
-  themeid: 'Выбрана некорректная тема.',
-}
+const FIELDS = [
+  'cityid',
+  'preferredthemeids',
+  'limit',
+  'search',
+  'sort',
+  'themeid',
+]
 
 /**
  * Converts the `errors` object of a 400 Problem Details response into unique
- * Russian messages. Unknown fields fall back to a generic message.
+ * messages in the current language. Unknown fields fall back to a generic
+ * message.
  * @param {Record<string, string[]>} [errors]
+ * @param {import('i18next').TFunction} t
  * @returns {string[]}
  */
-export function getValidationMessages(errors = {}) {
-  const messages = Object.keys(errors).map(
-    (field) =>
-      FIELD_MESSAGES[field.toLowerCase()] ?? 'Проверьте введённые данные.',
-  )
+export function getValidationMessages(errors = {}, t) {
+  const messages = Object.keys(errors).map((field) => {
+    const key = field.toLowerCase()
+    return FIELDS.includes(key)
+      ? t(`errors.fields.${key}`)
+      : t('errors.badRequest')
+  })
 
   return [...new Set(messages)]
 }

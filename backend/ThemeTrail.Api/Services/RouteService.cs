@@ -1,8 +1,9 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using RouteEntity = ThemeTrail.Api.Models.Route;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.DTOs;
-using RouteEntity = ThemeTrail.Api.Models.Route;
+using ThemeTrail.Api.Localization;
 
 namespace ThemeTrail.Api.Services;
 
@@ -20,15 +21,18 @@ public interface IRouteService
 public class RouteService : IRouteService
 {
     private readonly ThemeTrailDbContext _context;
+    private readonly string _language;
 
-    public RouteService(ThemeTrailDbContext context)
+    public RouteService(ThemeTrailDbContext context, IContentLanguage? language = null)
     {
         _context = context;
+        _language = (language ?? FixedContentLanguage.Base).Code;
     }
 
-    private static IQueryable<RouteDto> ProjectRoutes(
+    private IQueryable<RouteDto> ProjectRoutes(
         IQueryable<RouteEntity> query)
     {
+        var language = _language;
         return query.Select(route => new RouteDto(
             route.Id,
             route.CityId,
@@ -36,9 +40,12 @@ public class RouteService : IRouteService
             route.ThemeId,
             route.Theme.Slug,
             route.Slug,
-            route.Title,
-            route.Subtitle,
-            route.Description,
+            route.Translations.Where(t => t.Locale == language).Select(t => t.Title).FirstOrDefault() ?? route.Title,
+            route.Translations.Any(t => t.Locale == language)
+                ? route.Translations.Where(t => t.Locale == language).Select(t => t.Subtitle).FirstOrDefault()
+                : route.Subtitle,
+            route.Translations.Where(t => t.Locale == language).Select(t => t.Description).FirstOrDefault()
+                ?? route.Description,
             route.Theme.Icon,
             route.ImageUrl,
             route.DurationMinutes,
@@ -54,8 +61,14 @@ public class RouteService : IRouteService
                 .OrderBy(routePlace => routePlace.VisitOrder)
                 .Select(routePlace => new RoutePlaceDto(
                     routePlace.Place.Id,
-                    routePlace.Place.Name,
-                    routePlace.Place.Description,
+                    routePlace.Place.Translations.Where(t => t.Locale == language).Select(t => t.Name).FirstOrDefault()
+                        ?? (language == ContentLanguages.Base
+                            ? null
+                            : routePlace.Place.Translations
+                                .Where(t => t.Locale == ContentLanguages.NameFallback).Select(t => t.Name).FirstOrDefault())
+                        ?? routePlace.Place.Name,
+                    routePlace.Place.Translations.Where(t => t.Locale == language).Select(t => t.Description).FirstOrDefault()
+                        ?? routePlace.Place.Description,
                     routePlace.Place.Address,
                     routePlace.Place.ImageUrl,
                     routePlace.Place.ImageAlt,
@@ -70,8 +83,13 @@ public class RouteService : IRouteService
                             routePlace.Place.ImageAuthor,
                             routePlace.Place.ImageLicense,
                             routePlace.Place.ImageLicenseUrl,
-                            routePlace.Place.ImageSourceUrl)))
-                .ToList()));
+                            routePlace.Place.ImageSourceUrl),
+                    routePlace.Place.Translations.Any(t => t.Locale == language && t.Description != null)
+                        ? language
+                        : ContentLanguages.Base))
+                .ToList(),
+            null,
+            route.Translations.Any(t => t.Locale == language) ? language : ContentLanguages.Base));
     }
 
     public async Task<IReadOnlyList<RouteDto>> GetRoutesAsync(
@@ -104,7 +122,14 @@ public class RouteService : IRouteService
 
             var pattern = $"%{search}%";
 
+            var language = _language;
             query = query.Where(route =>
+                route.Translations.Any(t => t.Locale == language &&
+                    (EF.Functions.ILike(t.Title, pattern, "!") ||
+                     EF.Functions.ILike(t.Description, pattern, "!") ||
+                     (t.Subtitle != null && EF.Functions.ILike(t.Subtitle, pattern, "!")))) ||
+                route.RoutePlaces.Any(routePlace => routePlace.Place.Translations.Any(t =>
+                    t.Locale == language && t.Name != null && EF.Functions.ILike(t.Name, pattern, "!"))) ||
                 EF.Functions.ILike(
                     route.Title, pattern, "!") ||
                 EF.Functions.ILike(
@@ -117,15 +142,16 @@ public class RouteService : IRouteService
                         routePlace.Place.Name, pattern, "!")));
         }
 
-        // Apply sorting.
+        // Apply sorting by the title shown in the requested language.
+        var sortLanguage = _language;
         query = parameters.Sort switch
         {
             "title" => query
-                .OrderBy(route => route.Title)
+                .OrderBy(route => route.Translations.Where(t => t.Locale == sortLanguage).Select(t => t.Title).FirstOrDefault() ?? route.Title)
                 .ThenBy(route => route.Id),
 
             "title-desc" => query
-                .OrderByDescending(route => route.Title)
+                .OrderByDescending(route => route.Translations.Where(t => t.Locale == sortLanguage).Select(t => t.Title).FirstOrDefault() ?? route.Title)
                 .ThenBy(route => route.Id),
 
             _ => query.OrderBy(route => route.Id)

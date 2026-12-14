@@ -160,13 +160,63 @@ test.describe('ThemeTrail route map (mock API)', () => {
     )
   })
 
+  test('shows the user location and the nearest stop after an explicit click', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['geolocation'])
+    await context.setGeolocation({
+      latitude: 54.6872,
+      longitude: 25.2797,
+      accuracy: 50,
+    })
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    await expect(page.locator('.user-marker')).toHaveCount(0)
+
+    await page
+      .getByRole('button', { name: 'Показать моё местоположение' })
+      .click()
+
+    await expect(
+      page.getByText(/Ближайшая остановка: .+ по прямой/),
+    ).toBeVisible()
+    await expect(page.getByLabel('Ваше местоположение')).toBeVisible()
+    await expect(page.locator('.user-marker')).toHaveCount(1)
+    await expect(page.locator('path.user-accuracy')).toHaveCount(1)
+  })
+
   test('route without a path shows a dashed approximate line', async ({
     page,
   }) => {
+    // The mock answers 503 for walking directions of a route without a path.
     await page.goto('/routes/2')
 
     await expect(page.locator('path.route-line-approximate')).toHaveCount(1)
     await expect(page.getByText(/приблизительная прямая/)).toBeVisible()
+  })
+
+  test('switching the travel mode redraws the route and keeps the places', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.getByText(/^Пешеходный маршрут\./)).toBeVisible()
+
+    await page.getByRole('radio', { name: 'Авто' }).check()
+
+    await expect(page).toHaveURL(/\/routes\/1\?mode=driving$/)
+    await expect(page.getByRole('radio', { name: 'Авто' })).toBeChecked()
+    await expect(page.getByText(/без учёта пробок/)).toBeVisible()
+    await expect(page.locator('path.route-line-path')).toHaveCount(1)
+    await expect(page.locator('path.route-line-foot')).toHaveCount(1)
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    await expect(page.getByText(/Подъезда к месту нет/)).toBeVisible()
+
+    // Keyboard: arrow keys move between the radio options.
+    await page.getByRole('radio', { name: 'Авто' }).focus()
+    await page.keyboard.press('ArrowLeft')
+    await expect(page.getByRole('radio', { name: 'Велосипед' })).toBeChecked()
+    await expect(page.getByText(/^Велосипедный маршрут\./)).toBeVisible()
   })
 })
 
@@ -228,5 +278,169 @@ test.describe('Home page follows the city selected in the header (mock API)', ()
       .getByRole('listitem')
       .first()
     await expect(first).toContainText('Рига')
+  })
+})
+
+test.describe('ThemeTrail favorites (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('a favorite route persists after reload and can be removed', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await page
+      .getByRole('button', {
+        name: /Добавить «Исторический Вильнюс» в избранное/,
+      })
+      .click()
+
+    await page
+      .getByRole('link', { name: /Избранное/ })
+      .first()
+      .click()
+    await expect(page).toHaveURL(/\/favorites$/)
+
+    const list = page.getByRole('list', { name: 'Избранные маршруты' })
+    await expect(list).toContainText('Исторический Вильнюс')
+
+    await page.reload()
+    await expect(list).toContainText('Исторический Вильнюс')
+
+    await page
+      .getByRole('button', {
+        name: /Убрать «Исторический Вильнюс» из избранного/,
+      })
+      .click()
+    await expect(page.getByText(/В избранном пока ничего нет/)).toBeVisible()
+  })
+})
+
+test.describe('ThemeTrail custom route builder (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('user builds, saves and reopens a custom route', async ({ page }) => {
+    await page.goto('/builder')
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Свой маршрут' }),
+    ).toBeVisible()
+
+    for (const place of [
+      'Кафедральный собор',
+      'Башня Гедимина',
+      'Вильнюсский университет',
+    ]) {
+      await page
+        .getByRole('button', { name: `Добавить «${place}» в маршрут` })
+        .click()
+    }
+
+    const stops = page
+      .getByRole('list', { name: 'Выбранные остановки' })
+      .getByRole('listitem')
+    await expect(stops).toHaveCount(3)
+    await expect(page).toHaveURL(/\/builder\?places=\d+,\d+,\d+&mode=walking/)
+
+    // Reorder with the keyboard-accessible buttons.
+    await page
+      .getByRole('button', { name: 'Поднять «Вильнюсский университет» выше' })
+      .click()
+    await expect(stops.nth(1)).toContainText('Вильнюсский университет')
+
+    // The computed line (not a straight approximation) and the statistics.
+    const map = page.getByRole('region', {
+      name: 'Интерактивная карта маршрута',
+    })
+    await expect(map.locator('.route-marker')).toHaveCount(3)
+    await expect(map.locator('path.route-line-path')).toHaveCount(1)
+    await expect(page.getByText(/^Всего: /)).toBeVisible()
+    await expect(page.getByText(/^До следующей остановки: /)).toHaveCount(2)
+
+    await page.getByLabel('Название маршрута').fill('Мой день')
+    await page.getByRole('button', { name: 'Сохранить маршрут' }).click()
+    await expect(page.getByText('Маршрут «Мой день» сохранён.')).toBeVisible()
+
+    await page.goto('/builder')
+    await expect(stops).toHaveCount(0)
+    await page
+      .getByRole('button', { name: 'Открыть маршрут «Мой день»' })
+      .click()
+    await expect(stops).toHaveCount(3)
+    await expect(stops.nth(1)).toContainText('Вильнюсский университет')
+    await expect(map.locator('path.route-line-path')).toHaveCount(1)
+  })
+})
+
+test.describe('ThemeTrail catalogue filters, GPX and fullscreen (mock API)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*.tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
+  })
+
+  test('distance filter narrows the catalogue, is kept in the URL and can be reset', async ({
+    page,
+  }) => {
+    await page.goto('/routes')
+    const cards = page.getByRole('list', { name: 'Маршруты' }).getByRole('link')
+    await expect(cards).toHaveCount(3)
+    await expect(page.getByText('Найдено 3 маршрута')).toBeVisible()
+
+    await page.getByLabel('Расстояние').selectOption('2-4')
+    await expect(page).toHaveURL(/distance=2-4/)
+    await expect(cards).toHaveCount(1)
+    await expect(page.getByText('Найден 1 маршрут')).toBeVisible()
+
+    await page.getByRole('button', { name: 'Сбросить фильтры' }).click()
+    await expect(page).not.toHaveURL(/distance=/)
+    await expect(cards).toHaveCount(3)
+  })
+
+  test('route page downloads a GPX file with the stops and a track', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+
+    const downloadPromise = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Скачать GPX' }).click()
+    const download = await downloadPromise
+
+    expect(download.suggestedFilename()).toMatch(/\.gpx$/)
+    const path = await download.path()
+    const { readFile } = await import('node:fs/promises')
+    const xml = await readFile(path, 'utf8')
+    expect(xml).toContain('<trkpt')
+    expect(xml).toContain('Кафедральный собор')
+    expect(xml).toContain('Башня Гедимина')
+  })
+
+  test('map full screen toggle changes its state and keeps focus', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+
+    const toggle = page.getByRole('button', { name: 'Во весь экран' })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await toggle.click()
+
+    const exit = page.getByRole('button', {
+      name: 'Выйти из полноэкранного режима',
+    })
+    await expect(exit).toHaveAttribute('aria-pressed', 'true')
+    await expect(exit).toBeFocused()
+
+    await exit.click()
+    await expect(
+      page.getByRole('button', { name: 'Во весь экран' }),
+    ).toHaveAttribute('aria-pressed', 'false')
   })
 })

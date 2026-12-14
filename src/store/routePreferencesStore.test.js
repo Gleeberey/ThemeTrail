@@ -2,6 +2,7 @@ import { HttpResponse, http } from 'msw'
 import { describe, expect, it } from 'vitest'
 
 import { problemDetails } from '../mocks/fixtures'
+import { setContentLanguage } from '../services/apiClient'
 import { server } from '../mocks/server'
 import { useRoutePreferencesStore } from './routePreferencesStore'
 
@@ -70,6 +71,45 @@ describe('routePreferencesStore', () => {
 
     await store().loadCities({ force: true })
     expect(calls()).toBe(2)
+  })
+
+  it('reloads the cities in a new interface language and ignores a stale answer', async () => {
+    const languages = []
+    server.use(
+      http.get('*/api/cities', ({ request }) => {
+        const lang = new URL(request.url).searchParams.get('lang') ?? 'ru'
+        languages.push(lang)
+        return HttpResponse.json([
+          {
+            id: 1,
+            name: 'Vilnius',
+            countryCode: 'LT',
+            displayName: `Vilnius-${lang}`,
+          },
+        ])
+      }),
+    )
+
+    try {
+      await store().loadCities()
+      setContentLanguage('en')
+      const english = store().loadCities()
+      // A second call in the same language while loading does nothing.
+      await store().loadCities()
+      await english
+      expect(store().cities[0].displayName).toBe('Vilnius-en')
+      expect(store().citiesLanguage).toBe('en')
+
+      // An answer that arrives after the language changed again is dropped.
+      const stale = store().loadCities({ force: true })
+      setContentLanguage('ru')
+      useRoutePreferencesStore.setState({ citiesLanguage: 'ru' })
+      await stale
+      expect(store().cities[0].displayName).toBe('Vilnius-en')
+      expect(languages).toEqual(['ru', 'en', 'en'])
+    } finally {
+      setContentLanguage('ru')
+    }
   })
 
   it('reports an error status when the request fails and can retry', async () => {

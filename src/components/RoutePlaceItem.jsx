@@ -1,6 +1,8 @@
 import { forwardRef } from 'react'
 
+import { useFormatters } from '../hooks/useFormatters'
 import { hasCoordinates } from '../utils/routeMap'
+import DescriptionText from './DescriptionText'
 import Icon from './Icon'
 import ImageAttribution from './ImageAttribution'
 
@@ -9,10 +11,15 @@ import ImageAttribution from './ImageAttribution'
  * synchronised with the map marker by the parent.
  */
 const RoutePlaceItem = forwardRef(function RoutePlaceItem(
-  { place, selected, onSelect },
+  { place, leg, stop, mode, selected, onSelect },
   ref,
 ) {
+  const { t, distance, duration } = useFormatters()
   const onMap = hasCoordinates(place)
+  const legDistance = leg
+    ? (distance(leg.distanceMeters) ?? t('units.meters', { value: 0 }))
+    : null
+  const legDuration = leg ? duration(leg.durationSeconds / 60) : null
 
   return (
     <li
@@ -57,14 +64,40 @@ const RoutePlaceItem = forwardRef(function RoutePlaceItem(
         )}
         <ImageAttribution attribution={place.imageAttribution} />
 
-        <p>{place.description}</p>
+        <DescriptionText item={place} text={place.description} />
 
         <div className="place-address">
           <Icon name="pin" />
           {place.address}
         </div>
 
-        {!onMap && <p className="route-stop-note">нет координат</p>}
+        {!onMap && (
+          <p className="route-stop-note">{t('common.noCoordinates')}</p>
+        )}
+
+        {stop?.finishOnFoot && (
+          <p className="route-stop-note route-stop-foot">
+            {t('route.footFinish', {
+              reason:
+                mode === 'driving'
+                  ? t('route.noAccess')
+                  : t('route.limitedAccess'),
+              distance: distance(stop.walkingDistanceMeters) ?? '',
+            })}
+          </p>
+        )}
+
+        {leg && (
+          <p className="route-stop-leg">
+            <Icon name="arrow" />
+            {legDuration
+              ? t('route.nextLegWithDuration', {
+                  distance: legDistance,
+                  duration: legDuration,
+                })
+              : t('route.nextLeg', { distance: legDistance })}
+          </p>
+        )}
 
         {place.sourceUrl && (
           <a
@@ -73,7 +106,7 @@ const RoutePlaceItem = forwardRef(function RoutePlaceItem(
             target="_blank"
             rel="noopener noreferrer"
           >
-            Источник
+            {t('common.source')}
           </a>
         )}
       </div>

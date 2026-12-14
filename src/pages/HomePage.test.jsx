@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   cities,
@@ -197,5 +197,77 @@ describe('HomePage', () => {
     await waitFor(() =>
       expect(document.querySelector('.places-grid')).toBeNull(),
     )
+  })
+})
+
+describe('HomePage nearest city', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  function stubPosition(latitude, longitude) {
+    const getCurrentPosition = vi.fn((ok) =>
+      ok({ coords: { latitude, longitude, accuracy: 50 } }),
+    )
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      geolocation: { getCurrentPosition },
+    })
+    return getCurrentPosition
+  }
+
+  function withCoordinates() {
+    server.use(
+      http.get('*/api/cities', () =>
+        HttpResponse.json([
+          { ...cities[0], latitude: 54.6872, longitude: 25.2797 },
+          cities[1],
+        ]),
+      ),
+    )
+  }
+
+  it('selects the nearest city only after the button is pressed', async () => {
+    const user = userEvent.setup()
+    const getCurrentPosition = stubPosition(56.95, 24.11)
+    withCoordinates()
+    renderHome()
+    await waitForRoute(vilniusRoutes[0])
+    expect(getCurrentPosition).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: 'Ближайший город' }))
+
+    expect(await screen.findByText('Ближайший город: Рига')).toBeInTheDocument()
+    await waitFor(() => expect(heading1()).toHaveTextContent('Откройте Ригу'))
+  })
+
+  it('still selects a far city but says how far it is', async () => {
+    const user = userEvent.setup()
+    stubPosition(40.4168, -3.7038)
+    withCoordinates()
+    renderHome()
+    await waitForRoute(vilniusRoutes[0])
+
+    await user.click(screen.getByRole('button', { name: 'Ближайший город' }))
+
+    expect(
+      await screen.findByText(/Ближайший город в каталоге — .+ \(.+ от вас\)/),
+    ).toBeInTheDocument()
+  })
+
+  it('shows a message when location is denied', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      geolocation: { getCurrentPosition: (ok, fail) => fail({ code: 1 }) },
+    })
+    renderHome()
+    await waitForRoute(vilniusRoutes[0])
+
+    await user.click(screen.getByRole('button', { name: 'Ближайший город' }))
+
+    expect(
+      await screen.findByText(/Доступ к местоположению заблокирован/),
+    ).toBeInTheDocument()
   })
 })

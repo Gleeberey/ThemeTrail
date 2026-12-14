@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import { routes as allRoutes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
+import { useFavoritesStore } from '../store/favoritesStore'
 import RoutesPage from './RoutesPage'
 
 // The catalogue opens with the first city (Vilnius) selected.
@@ -162,5 +163,88 @@ describe('RoutesPage', () => {
     expect(
       screen.getByRole('button', { name: 'Повторить' }),
     ).toBeInTheDocument()
+  })
+
+  it('filters to favorites, mirrors it in the URL and toggles favorites from cards', async () => {
+    const user = userEvent.setup()
+    useFavoritesStore.setState({ routeIds: [routes[1].id] })
+    renderCatalog()
+    await screen.findByRole('list', { name: 'Маршруты' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Только избранное' }))
+
+    await waitFor(() => expect(titles()).toEqual([routes[1].title]))
+    expect(screen.getByTestId('search')).toHaveTextContent('favorites=1')
+
+    await user.click(
+      screen.getByRole('button', {
+        name: `Убрать «${routes[1].title}» из избранного`,
+      }),
+    )
+    expect(
+      await screen.findByText('В этом городе пока нет избранных маршрутов.'),
+    ).toBeInTheDocument()
+  })
+
+  it('opens with the favorites filter from the URL', async () => {
+    useFavoritesStore.setState({ routeIds: [routes[0].id] })
+    renderCatalog('/routes?favorites=1')
+
+    await screen.findByRole('list', { name: 'Маршруты' })
+    expect(titles()).toEqual([routes[0].title])
+    expect(
+      screen.getByRole('checkbox', { name: 'Только избранное' }),
+    ).toBeChecked()
+  })
+
+  describe('distance and duration filters', () => {
+    it('filters by distance, mirrors it in the URL and announces the count', async () => {
+      const user = userEvent.setup()
+      renderCatalog()
+      await screen.findByRole('list', { name: 'Маршруты' })
+      expect(screen.getByText('Найдено 3 маршрута')).toBeInTheDocument()
+
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '2-4')
+
+      await waitFor(() => expect(titles()).toEqual([routes[1].title]))
+      expect(screen.getByTestId('search')).toHaveTextContent('?distance=2-4')
+      expect(screen.getByText('Найден 1 маршрут')).toBeInTheDocument()
+    })
+
+    it('combines distance, duration and theme; routes without values only match "any"', async () => {
+      const user = userEvent.setup()
+      renderCatalog('/routes?distance=0-2&duration=0-45')
+
+      expect(
+        await screen.findByText(/Ничего не найдено|не найден/i),
+      ).toBeInTheDocument()
+
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '')
+      await user.selectOptions(screen.getByLabelText('Длительность'), '90-')
+      await waitFor(() => expect(titles()).toEqual([routes[2].title]))
+
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '4-6')
+      await waitFor(() => expect(titles()).toEqual([routes[2].title]))
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '2-4')
+      await waitFor(() =>
+        expect(screen.queryByRole('list', { name: 'Маршруты' })).toBeNull(),
+      )
+    })
+
+    it('ignores unknown URL values and resets every filter', async () => {
+      const user = userEvent.setup()
+      renderCatalog('/routes?distance=zzz&duration=45-90&q=')
+      await waitFor(() => expect(titles()).toEqual([routes[1].title]))
+      expect(screen.getByLabelText('Расстояние')).toHaveValue('')
+
+      await user.click(screen.getByRole('button', { name: 'Сбросить фильтры' }))
+
+      await waitFor(() => expect(titles()).toHaveLength(3))
+      expect(screen.getByTestId('search')).toHaveTextContent(/^$/)
+      expect(screen.getByLabelText('Поиск маршрута')).toHaveFocus()
+      expect(
+        screen.queryByRole('button', { name: 'Сбросить фильтры' }),
+      ).toBeNull()
+    })
   })
 })

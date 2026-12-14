@@ -106,25 +106,137 @@ export function getBounds(positions) {
   ]
 }
 
-/** @param {number | null | undefined} meters */
-export function formatDistance(meters) {
-  if (!isFiniteNumber(meters) || meters <= 0) return null
-  if (meters < 1000) return `${Math.round(meters)} м`
-
-  const km = Math.round(meters / 100) / 10
-  return `${String(km).replace('.', ',')} км`
+/** @param {number} value @param {string} language */
+function formatNumber(value, language) {
+  return new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(
+    value,
+  )
 }
 
-/** @param {number | null | undefined} minutes */
-export function formatDuration(minutes) {
+/**
+ * Distance as "850 m" or "2.1 km" in the given language.
+ * @param {number | null | undefined} meters
+ * @param {import('i18next').TFunction} t
+ * @param {string} language
+ */
+export function formatDistance(meters, t, language) {
+  if (!isFiniteNumber(meters) || meters <= 0) return null
+  if (meters < 1000) {
+    return t('units.meters', {
+      value: formatNumber(Math.round(meters), language),
+    })
+  }
+
+  // Tenths matter on a walk; from 100 km on they are noise.
+  const km =
+    meters >= 100_000
+      ? Math.round(meters / 1000)
+      : Math.round(meters / 100) / 10
+  return t('units.kilometers', { value: formatNumber(km, language) })
+}
+
+/**
+ * Duration as "31 min" or "1 h 5 min" in the given language.
+ * @param {number | null | undefined} minutes
+ * @param {import('i18next').TFunction} t
+ * @param {string} language
+ */
+export function formatDuration(minutes, t, language) {
   if (!isFiniteNumber(minutes) || minutes <= 0) return null
 
   const total = Math.round(minutes)
-  if (total < 60) return `${total} мин`
+  if (total < 60) {
+    return t('units.minutes', { value: formatNumber(total, language) })
+  }
 
   const hours = Math.floor(total / 60)
   const rest = total % 60
-  return rest === 0 ? `${hours} ч` : `${hours} ч ${rest} мин`
+  return rest === 0
+    ? t('units.hours', { value: formatNumber(hours, language) })
+    : t('units.hoursMinutes', {
+        hours: formatNumber(hours, language),
+        minutes: formatNumber(rest, language),
+      })
+}
+
+/**
+ * Line, statistics and status of the map for a travel mode.
+ *
+ * - Computed directions are always preferred.
+ * - Walking falls back to the stored walking path of the catalog (or the
+ *   approximate dashed line) while directions load or when they fail.
+ * - Cycling and driving never fall back to another mode's path or to a
+ *   straight line: only the stops are shown until a real route is available.
+ *
+ * @param {{ mode: string, directions: any, directionsError: any,
+ *   isLoading: boolean, route: any, mappablePlaces: any[] }} input
+ */
+export function chooseModeView({
+  mode,
+  directions,
+  directionsError,
+  isLoading,
+  route,
+  mappablePlaces,
+}) {
+  const computed = sanitizePathCoordinates(directions?.coordinates)
+  if (directions && computed.length >= 2) {
+    return {
+      line: { kind: 'path', positions: computed },
+      distanceMeters: directions.distanceMeters,
+      durationMinutes: directions.durationSeconds / 60,
+      status: 'computed',
+    }
+  }
+
+  const status = isLoading
+    ? 'loading'
+    : directionsError?.status === 404
+      ? 'no-route'
+      : directionsError
+        ? 'unavailable'
+        : 'loading'
+
+  if (mode === 'walking') {
+    const stats = getRouteStats(route, route?.path)
+    return {
+      line: choosePolyline(route?.path, mappablePlaces),
+      ...stats,
+      status,
+    }
+  }
+
+  return {
+    line: { kind: 'none', positions: [] },
+    distanceMeters: null,
+    durationMinutes: null,
+    status,
+  }
+}
+
+/**
+ * Dashed "finish on foot" links from the point where a bike or car route
+ * reaches the network to the place itself (straight line, labelled as such).
+ *
+ * @returns {{ placeId: number, positions: LatLng[], meters: number }[]}
+ */
+export function getFootLinks(directions, mappablePlaces) {
+  if (!directions?.stops) return []
+  const byId = new Map(mappablePlaces.map((place) => [place.id, place]))
+
+  return directions.stops
+    .filter((stop) => stop.finishOnFoot && byId.has(stop.placeId))
+    .filter((stop) =>
+      isValidLatLng(stop.accessPoint?.[0], stop.accessPoint?.[1]),
+    )
+    .map((stop) => {
+      const place = byId.get(stop.placeId)
+      return {
+        placeId: stop.placeId,
+        positions: [stop.accessPoint, [place.latitude, place.longitude]],
+        meters: stop.walkingDistanceMeters,
+      }
+    })
 }
 
 /** Prefers the values of the walking path over the route-level estimates. */

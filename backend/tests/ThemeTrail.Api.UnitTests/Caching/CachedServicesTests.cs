@@ -7,6 +7,7 @@ using NSubstitute;
 using StackExchange.Redis;
 using ThemeTrail.Api.Caching;
 using ThemeTrail.Api.DTOs;
+using ThemeTrail.Api.Localization;
 using ThemeTrail.Api.Services;
 
 namespace ThemeTrail.Api.UnitTests.Caching;
@@ -42,7 +43,7 @@ public class CachedServicesTests
         var result = await new CachedCityService(inner, _cache).GetCitiesAsync(CancellationToken.None);
 
         Assert.Same(cities, result);
-        Assert.Equal([(CacheScopes.Global, "cities")], _cache.Requests);
+        Assert.Equal([(CacheScopes.Global, "cities:lang:ru")], _cache.Requests);
     }
 
     [Fact]
@@ -57,7 +58,7 @@ public class CachedServicesTests
         var theme = await service.GetThemeBySlugAsync("history", CancellationToken.None);
 
         Assert.Equal(1, theme!.Id);
-        Assert.Equal([(CacheScopes.Global, "themes"), (CacheScopes.Global, "theme:history")], _cache.Requests);
+        Assert.Equal([(CacheScopes.Global, "themes:lang:ru"), (CacheScopes.Global, "theme:history:lang:ru")], _cache.Requests);
     }
 
     [Fact]
@@ -71,7 +72,7 @@ public class CachedServicesTests
         await service.GetPlacesAsync(null, CancellationToken.None);
         await service.GetPlaceByIdAsync(5, CancellationToken.None);
 
-        Assert.Equal([(CacheScopes.City(3), "places"), (CacheScopes.Global, "places")], _cache.Requests);
+        Assert.Equal([(CacheScopes.City(3), "places:lang:ru"), (CacheScopes.Global, "places:lang:ru")], _cache.Requests);
         await inner.Received(1).GetPlaceByIdAsync(5, Arg.Any<CancellationToken>());
     }
 
@@ -90,12 +91,36 @@ public class CachedServicesTests
 
         Assert.Equal(
             [
-                (CacheScopes.City(2), "routes:t3:stitle"),
-                (CacheScopes.Global, "routes:t-:sid"),
-                (CacheScopes.Global, "route:9")
+                (CacheScopes.City(2), "routes:t3:stitle:lang:ru"),
+                (CacheScopes.Global, "routes:t-:sid:lang:ru"),
+                (CacheScopes.Global, "route:9:lang:ru")
             ],
             _cache.Requests);
         await inner.Received(3).GetRoutesAsync(Arg.Any<RouteQueryParameters>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task EveryEntry_IsStoredPerContentLanguage()
+    {
+        var language = new FixedContentLanguage("de");
+        var cities = Substitute.For<ICityService>();
+        cities.GetCitiesAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var themes = Substitute.For<IThemeService>();
+        themes.GetThemesAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var places = Substitute.For<IPlaceService>();
+        places.GetPlacesAsync(Arg.Any<int?>(), Arg.Any<CancellationToken>()).Returns([]);
+        var routes = Substitute.For<IRouteService>();
+        routes.GetRoutesAsync(Arg.Any<RouteQueryParameters>(), Arg.Any<CancellationToken>()).Returns([]);
+
+        await new CachedCityService(cities, _cache, language).GetCitiesAsync(CancellationToken.None);
+        await new CachedThemeService(themes, _cache, language).GetThemesAsync(CancellationToken.None);
+        await new CachedThemeService(themes, _cache, language).GetThemeBySlugAsync("history", CancellationToken.None);
+        await new CachedPlaceService(places, _cache, language).GetPlacesAsync(1, CancellationToken.None);
+        await new CachedRouteService(routes, _cache, language).GetRoutesAsync(new RouteQueryParameters(), CancellationToken.None);
+        await new CachedRouteService(routes, _cache, language).GetRouteByIdAsync(4, CancellationToken.None);
+
+        Assert.All(_cache.Requests, request => Assert.EndsWith(":lang:de", request.Name));
+        Assert.Equal(6, _cache.Requests.Count);
     }
 
     [Fact]

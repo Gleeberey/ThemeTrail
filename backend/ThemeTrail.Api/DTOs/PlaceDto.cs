@@ -13,5 +13,6 @@ public record PlaceDto(
     string? ImageAlt,
     string? SourceUrl,
     string? WikidataId,
-    ImageAttributionDto? ImageAttribution
+    ImageAttributionDto? ImageAttribution,
+    string ContentLocale = "ru"
 );

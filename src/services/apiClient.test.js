@@ -1,9 +1,15 @@
 import { HttpResponse, http } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import { problemDetails } from '../mocks/fixtures'
 import { server } from '../mocks/server'
-import { ApiError, apiRequest, buildQuery, isAbortError } from './apiClient'
+import {
+  ApiError,
+  apiRequest,
+  buildQuery,
+  isAbortError,
+  setContentLanguage,
+} from './apiClient'
 
 describe('apiRequest', () => {
   it('returns parsed JSON and sends a JSON body with POST', async () => {
@@ -112,5 +118,39 @@ describe('buildQuery', () => {
       buildQuery({ cityId: 1, search: 'собор', sort: '', themeId: undefined }),
     ).toBe(`?cityId=1&search=${encodeURIComponent('собор')}`)
     expect(buildQuery({})).toBe('')
+  })
+})
+
+describe('content language', () => {
+  async function requestedUrl(path) {
+    let url
+    server.use(
+      http.get('*/api/echo', ({ request }) => {
+        url = new URL(request.url)
+        return HttpResponse.json({})
+      }),
+    )
+    await apiRequest(path)
+    return url
+  }
+
+  afterEach(() => setContentLanguage('ru'))
+
+  it('does not send lang for Russian', async () => {
+    setContentLanguage('ru')
+    expect((await requestedUrl('/api/echo')).searchParams.has('lang')).toBe(
+      false,
+    )
+  })
+
+  it('appends lang=en for English, with or without a query string', async () => {
+    setContentLanguage('en')
+    expect((await requestedUrl('/api/echo')).searchParams.get('lang')).toBe(
+      'en',
+    )
+
+    const url = await requestedUrl('/api/echo?cityId=1')
+    expect(url.searchParams.get('lang')).toBe('en')
+    expect(url.searchParams.get('cityId')).toBe('1')
   })
 })

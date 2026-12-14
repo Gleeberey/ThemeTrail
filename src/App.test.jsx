@@ -30,6 +30,20 @@ describe('App routing', () => {
     ).toBeInTheDocument()
   })
 
+  it('has a skip link as the first focusable element that focuses the main content', async () => {
+    const user = userEvent.setup()
+    renderAt('/about')
+
+    await user.tab()
+    const skip = screen.getByRole('link', {
+      name: 'Перейти к основному содержимому',
+    })
+    expect(skip).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    expect(document.getElementById('main')).toHaveFocus()
+  })
+
   it('renders the about page at /about', () => {
     renderAt('/about')
 

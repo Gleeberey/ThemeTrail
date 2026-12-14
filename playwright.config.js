@@ -62,7 +62,9 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
-  use: { trace: 'on-first-retry' },
+  // The existing scenarios describe the Russian interface; a test can still
+  // pick another language through the switcher.
+  use: { trace: 'on-first-retry', locale: 'ru-RU' },
   webServer: webServers,
   projects,
 })

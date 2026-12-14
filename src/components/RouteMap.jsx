@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import L from 'leaflet'
+import { useTranslation } from 'react-i18next'
 import {
+  Circle,
   MapContainer,
   Marker,
   Polyline,
@@ -12,7 +14,10 @@ import {
 import 'leaflet/dist/leaflet.css'
 import './RouteMap.css'
 
+import { useFullscreen } from '../hooks/useFullscreen'
+import { NEAR_ROUTE_METERS, nearestPlace } from '../utils/geo'
 import { getBounds, truncateText } from '../utils/routeMap'
+import DescriptionText from './DescriptionText'
 import ImageAttribution from './ImageAttribution'
 
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
@@ -25,6 +30,13 @@ function prefersReducedMotion() {
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
   )
 }
+
+const userIcon = L.divIcon({
+  className: 'user-marker',
+  html: '<span></span>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
 
 const iconCache = new Map()
 
@@ -44,10 +56,19 @@ function createNumberIcon(number, selected) {
   return icon
 }
 
-function labelMarker(marker, place) {
+function labelMarker(marker, place, t) {
   marker
     ?.getElement()
-    ?.setAttribute('aria-label', `Точка ${place.number}: ${place.name}`)
+    ?.setAttribute(
+      'aria-label',
+      t('map.marker', { number: place.number, name: place.name }),
+    )
+}
+
+function labelUser(marker, t) {
+  const element = marker?.getElement()
+  element?.setAttribute('role', 'img')
+  element?.setAttribute('aria-label', t('geo.userLocation'))
 }
 
 /** Fits the map to all stops and the drawn line whenever they change. */
@@ -61,6 +82,20 @@ function FitBounds({ positions }) {
       map.fitBounds(bounds, { padding: [32, 32], maxZoom: 16, animate: false })
     }
   }, [map, key])
+
+  return null
+}
+
+/** Hands the Leaflet map to the parent (for invalidateSize after resizing). */
+function MapHandle({ mapRef }) {
+  const map = useMap()
+
+  useEffect(() => {
+    mapRef.current = map
+    return () => {
+      mapRef.current = null
+    }
+  }, [map, mapRef])
 
   return null
 }
@@ -89,6 +124,8 @@ function SelectionSync({ places, selectedId, markerRefs }) {
 }
 
 function PlacePopup({ place }) {
+  const { t } = useTranslation()
+
   return (
     <div className="route-popup">
       <strong className="route-popup-title">
@@ -106,10 +143,10 @@ function PlacePopup({ place }) {
         />
       )}
       <ImageAttribution attribution={place.imageAttribution} />
-      <p>{truncateText(place.description)}</p>
+      <DescriptionText item={place} text={truncateText(place.description)} />
       {place.sourceUrl && (
         <a href={place.sourceUrl} target="_blank" rel="noopener noreferrer">
-          Источник
+          {t('common.source')}
         </a>
       )}
     </div>
@@ -120,13 +157,40 @@ function PlacePopup({ place }) {
  * @param {Object} props
  * @param {Array} props.places Mappable places (with `number`) in visit order.
  * @param {{ kind: string, positions: number[][] }} props.line
+ * @param {{ placeId: number, positions: number[][], meters: number }[]} [props.footLinks]
+ *   Straight "finish on foot" links from the network to a place.
+ * @param {{ lat: number, lon: number, accuracy: number } | null} [props.userPosition]
  * @param {number | null} props.selectedId
  * @param {(id: number | null) => void} props.onSelect
  */
-function RouteMap({ places, line, selectedId, onSelect }) {
+function RouteMap({
+  places,
+  line,
+  footLinks = [],
+  userPosition = null,
+  selectedId,
+  onSelect,
+}) {
+  const { t } = useTranslation()
   const markerRefs = useRef(new Map())
   const selectedRef = useRef(selectedId)
   const reducedMotion = prefersReducedMotion()
+  const containerRef = useRef(null)
+  const toggleRef = useRef(null)
+  const mapRef = useRef(null)
+  const fullscreen = useFullscreen(containerRef)
+  const wasActive = useRef(false)
+
+  // The container changed size: Leaflet must re-measure it. Focus stays on
+  // the toggle (the browser may move it when fullscreen is left with Escape).
+  useEffect(() => {
+    if (wasActive.current === fullscreen.active) return
+    wasActive.current = fullscreen.active
+    mapRef.current?.invalidateSize()
+    toggleRef.current?.focus()
+    const timer = setTimeout(() => mapRef.current?.invalidateSize(), 250)
+    return () => clearTimeout(timer)
+  }, [fullscreen.active])
 
   // Layout effect: must be current before SelectionSync opens a popup, whose
   // popupclose handler of the previous marker reads this ref.
@@ -140,24 +204,41 @@ function RouteMap({ places, line, selectedId, onSelect }) {
   // marker `add` handler below labels them, this effect keeps labels current.
   useEffect(() => {
     for (const place of places) {
-      labelMarker(markerRefs.current.get(place.id), place)
+      labelMarker(markerRefs.current.get(place.id), place, t)
     }
   })
+
+  const userNearby = useMemo(() => {
+    const nearest = nearestPlace(userPosition, places)
+    return nearest !== null && nearest.distance <= NEAR_ROUTE_METERS
+  }, [userPosition, places])
 
   const boundsPositions = useMemo(
     () => [
       ...places.map((p) => [p.latitude, p.longitude]),
       ...(line.kind === 'path' ? line.positions : []),
+      ...footLinks.flatMap((link) => link.positions),
+      ...(userNearby ? [[userPosition.lat, userPosition.lon]] : []),
     ],
-    [places, line],
+    [places, line, footLinks, userNearby, userPosition],
   )
 
   return (
     <div
-      className="route-map"
+      ref={containerRef}
+      className={`route-map${fullscreen.expanded ? ' is-expanded' : ''}`}
       role="region"
-      aria-label="Интерактивная карта маршрута"
+      aria-label={t('map.label')}
     >
+      <button
+        ref={toggleRef}
+        type="button"
+        className="map-fullscreen-toggle"
+        aria-pressed={fullscreen.active}
+        onClick={fullscreen.toggle}
+      >
+        {fullscreen.active ? t('map.exitFullscreen') : t('map.fullscreen')}
+      </button>
       <MapContainer
         center={[places[0].latitude, places[0].longitude]}
         zoom={14}
@@ -175,6 +256,7 @@ function RouteMap({ places, line, selectedId, onSelect }) {
           maxZoom={19}
           referrerPolicy="strict-origin-when-cross-origin"
         />
+        <MapHandle mapRef={mapRef} />
         <FitBounds positions={boundsPositions} />
 
         {line.kind !== 'none' && (
@@ -194,6 +276,20 @@ function RouteMap({ places, line, selectedId, onSelect }) {
           />
         )}
 
+        {footLinks.map((link) => (
+          <Polyline
+            key={`foot-${link.placeId}`}
+            positions={link.positions}
+            pathOptions={{
+              color: '#a0662f',
+              weight: 3,
+              opacity: 0.9,
+              dashArray: '4 6',
+            }}
+            className="route-line-foot"
+          />
+        ))}
+
         {places.map((place) => (
           <Marker
             key={place.id}
@@ -205,7 +301,7 @@ function RouteMap({ places, line, selectedId, onSelect }) {
               else markerRefs.current.delete(place.id)
             }}
             eventHandlers={{
-              add: (event) => labelMarker(event.target, place),
+              add: (event) => labelMarker(event.target, place, t),
               click: () => onSelect(place.id),
               popupclose: () => {
                 if (selectedRef.current === place.id) onSelect(null)
@@ -217,6 +313,34 @@ function RouteMap({ places, line, selectedId, onSelect }) {
             </Popup>
           </Marker>
         ))}
+
+        {userPosition && (
+          <>
+            {userPosition.accuracy > 0 && (
+              <Circle
+                center={[userPosition.lat, userPosition.lon]}
+                radius={userPosition.accuracy}
+                pathOptions={{
+                  color: '#1d4ed8',
+                  weight: 1,
+                  fillOpacity: 0.12,
+                }}
+                interactive={false}
+                className="user-accuracy"
+              />
+            )}
+            <Marker
+              position={[userPosition.lat, userPosition.lon]}
+              icon={userIcon}
+              title={t('geo.userLocation')}
+              keyboard={false}
+              zIndexOffset={1000}
+              eventHandlers={{
+                add: (event) => labelUser(event.target, t),
+              }}
+            />
+          </>
+        )}
 
         <SelectionSync
           places={places}

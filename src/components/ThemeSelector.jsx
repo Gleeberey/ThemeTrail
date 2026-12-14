@@ -1,16 +1,20 @@
+import { useTranslation } from 'react-i18next'
+
 import Icon from './Icon'
 import { pluralizePlaces } from '../utils/cityNames'
 
 function ThemeSelector({ themes, selectedTheme, onSelectTheme }) {
+  const { t } = useTranslation()
+
   return (
     <section id="themes" className="themes-section">
       <div className="section-heading">
         <div>
-          <h2>Выберите тему маршрута</h2>
-          <p>Три взгляда на один город. С чего начнём?</p>
+          <h2>{t('themes.title')}</h2>
+          <p>{t('themes.subtitle')}</p>
         </div>
 
-        <span className="section-number">01 — Выбор темы</span>
+        <span className="section-number">{t('themes.number')}</span>
       </div>
 
       <div className="themes-grid">
@@ -44,12 +48,14 @@ function ThemeSelector({ themes, selectedTheme, onSelectTheme }) {
                   {selected ? (
                     <>
                       <Icon name="check" />
-                      Выбранный маршрут
+                      {t('themes.selected')}
                     </>
                   ) : theme.placeCount != null ? (
-                    `${pluralizePlaces(theme.placeCount)} · Пеший маршрут`
+                    t('themes.cardMeta', {
+                      places: pluralizePlaces(t, theme.placeCount),
+                    })
                   ) : (
-                    'Пеший маршрут'
+                    t('themes.walkingRoute')
                   )}
                 </span>
               </div>
