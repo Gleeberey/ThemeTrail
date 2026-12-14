@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { HttpResponse, http } from 'msw'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
@@ -10,8 +10,14 @@ import RoutePage from './RoutePage'
 // Leaflet needs real layout, so the map is replaced by a stub that exposes the
 // props contract; the real map is covered by the Playwright test.
 vi.mock('../components/RouteMap', () => ({
-  default: ({ places, line, selectedId, onSelect }) => (
-    <div role="region" aria-label="Карта (заглушка)" data-line={line.kind}>
+  default: ({ places, line, footLinks = [], selectedId, onSelect }) => (
+    <div
+      role="region"
+      aria-label="Карта (заглушка)"
+      data-line={line.kind}
+      data-points={line.positions.length}
+      data-foot-links={footLinks.length}
+    >
       {places.map((place) => (
         <button
           key={place.id}
@@ -34,6 +40,14 @@ function renderRoutePage(path) {
         <Route path="/routes/:routeId" element={<RoutePage />} />
       </Routes>
     </MemoryRouter>,
+  )
+}
+
+function directionsFailWith(status, message = 'Request failed') {
+  server.use(
+    http.get('*/api/routes/:id/directions', () =>
+      HttpResponse.json(problemDetails(status, message), { status }),
+    ),
   )
 }
 
@@ -160,7 +174,8 @@ describe('RoutePage', () => {
   })
 
   describe('map', () => {
-    it('renders a marker per place with coordinates, the path and its attribution', async () => {
+    it('falls back to the stored walking path when directions are unavailable', async () => {
+      directionsFailWith(503, 'Directions are temporarily unavailable.')
       renderRoutePage('/routes/1')
 
       const map = await screen.findByRole('region', {
@@ -168,21 +183,26 @@ describe('RoutePage', () => {
       })
       expect(within(map).getAllByRole('button')).toHaveLength(4)
       expect(map).toHaveAttribute('data-line', 'path')
-      expect(screen.getByText(/Routing © FOSSGIS \/ OSRM/)).toBeInTheDocument()
+      expect(
+        await screen.findByText(/Routing © FOSSGIS \/ OSRM/),
+      ).toBeInTheDocument()
       // Path values win over route values.
       expect(screen.getByText('1,5 км')).toBeInTheDocument()
       expect(screen.getByText('22 мин')).toBeInTheDocument()
       expect(routePaths[1].distanceMeters).toBe(1480)
     })
 
-    it('draws an approximate line and labels it when the path is null', async () => {
+    it('draws an approximate line and labels it when the path is null and directions fail', async () => {
+      directionsFailWith(503)
       renderRoutePage('/routes/2')
 
       const map = await screen.findByRole('region', {
         name: 'Карта (заглушка)',
       })
+      expect(
+        await screen.findByText(/приблизительная прямая/),
+      ).toBeInTheDocument()
       expect(map).toHaveAttribute('data-line', 'approximate')
-      expect(screen.getByText(/приблизительная прямая/)).toBeInTheDocument()
       expect(screen.queryByText(/FOSSGIS/)).not.toBeInTheDocument()
     })
 
@@ -266,5 +286,143 @@ describe('RoutePage', () => {
         screen.queryByRole('region', { name: 'Карта (заглушка)' }),
       ).not.toBeInTheDocument()
     })
+  })
+})
+
+describe('RoutePage travel modes', () => {
+  function captureDirections() {
+    const requested = []
+    server.events.on('request:start', ({ request }) => {
+      if (request.url.includes('/directions')) requested.push(request.url)
+    })
+    return requested
+  }
+
+  it('shows computed walking directions by default with legs between stops', async () => {
+    renderRoutePage('/routes/1')
+
+    expect(await screen.findByText(/^Пешеходный маршрут\./)).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Пешком' })).toBeChecked()
+    expect(screen.getAllByText(/До следующей точки/).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/без учёта пробок/)).not.toBeInTheDocument()
+  })
+
+  it('switches to driving, requests the car profile and keeps the places', async () => {
+    const user = (await import('@testing-library/user-event')).default.setup()
+    const requested = captureDirections()
+    renderRoutePage('/routes/1')
+    await screen.findByText(/^Пешеходный маршрут\./)
+
+    await user.click(screen.getByRole('radio', { name: 'Авто' }))
+
+    expect(await screen.findByText(/без учёта пробок/)).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Авто' })).toBeChecked()
+    expect(requested.at(-1)).toMatch(
+      /\/api\/routes\/1\/directions\?mode=driving$/,
+    )
+    // The mock marks the second stop as "finish on foot".
+    expect(screen.getByText(/Подъезда к месту нет/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('region', { name: 'Карта (заглушка)' }),
+    ).toHaveAttribute('data-foot-links', '1')
+    expect(
+      within(screen.getByRole('list', { name: 'Места маршрута' })).getAllByRole(
+        'listitem',
+      ),
+    ).toHaveLength(routes[0].places.length)
+  })
+
+  it('opens the mode from the URL and ignores unknown modes', async () => {
+    const requested = captureDirections()
+    renderRoutePage('/routes/1?mode=cycling')
+    expect(
+      await screen.findByText(/^Велосипедный маршрут\./),
+    ).toBeInTheDocument()
+    expect(requested.at(-1)).toMatch(/mode=cycling$/)
+  })
+
+  it('falls back to walking for an unknown mode in the URL', async () => {
+    renderRoutePage('/routes/1?mode=helicopter')
+    expect(await screen.findByText(/^Пешеходный маршрут\./)).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Пешком' })).toBeChecked()
+  })
+
+  it('explains a missing route and draws no line instead of a straight one', async () => {
+    directionsFailWith(
+      404,
+      'No driving route connects the places of this route.',
+    )
+    renderRoutePage('/routes/1?mode=driving')
+
+    expect(
+      await screen.findByText(
+        /Автомобильный маршрут между этими местами не найден/,
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('region', { name: 'Карта (заглушка)' }),
+    ).toHaveAttribute('data-line', 'none')
+    expect(
+      screen.queryByRole('button', { name: 'Повторить' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('reports an unavailable provider and retries on request', async () => {
+    const user = (await import('@testing-library/user-event')).default.setup()
+    directionsFailWith(503)
+    renderRoutePage('/routes/1?mode=cycling')
+
+    expect(
+      await screen.findByText(/сервис маршрутизации временно недоступен/),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('region', { name: 'Карта (заглушка)' }),
+    ).toHaveAttribute('data-line', 'none')
+
+    server.resetHandlers()
+    await user.click(screen.getByRole('button', { name: 'Повторить' }))
+    expect(
+      await screen.findByText(/^Велосипедный маршрут\./),
+    ).toBeInTheDocument()
+  })
+
+  it('shows the last selected mode when an older answer arrives later', async () => {
+    const user = (await import('@testing-library/user-event')).default.setup()
+    let releaseWalking
+    const walkingGate = new Promise((resolve) => {
+      releaseWalking = resolve
+    })
+    server.use(
+      http.get('*/api/routes/:id/directions', async ({ request }) => {
+        const mode = new URL(request.url).searchParams.get('mode') ?? 'walking'
+        if (mode === 'walking') await walkingGate
+        return HttpResponse.json({
+          routeId: 1,
+          mode,
+          distanceMeters: mode === 'walking' ? 1000 : 9000,
+          durationSeconds: 600,
+          coordinates: [
+            [54.68, 25.28],
+            [54.69, 25.29],
+          ],
+          legs: [],
+          stops: [],
+          skippedPlaces: 0,
+          trafficAware: false,
+          provider: 'FOSSGIS OSRM',
+          attribution: 'Routing © FOSSGIS / OSRM',
+        })
+      }),
+    )
+    renderRoutePage('/routes/1')
+    await screen.findByRole('region', { name: 'Карта (заглушка)' })
+
+    await user.click(screen.getByRole('radio', { name: 'Велосипед' }))
+    expect(await screen.findByText('9 км')).toBeInTheDocument()
+
+    await act(async () => releaseWalking())
+    expect(screen.getByText('9 км')).toBeInTheDocument()
+    expect(screen.queryByText('1 км')).not.toBeInTheDocument()
+    expect(screen.getByText(/^Велосипедный маршрут\./)).toBeInTheDocument()
   })
 })

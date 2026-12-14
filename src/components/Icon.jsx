@@ -14,6 +14,23 @@ function Icon({ name, className = '' }) {
       </>
     ),
 
+    bike: (
+      <>
+        <circle cx="6" cy="16" r="3.5" />
+        <circle cx="18" cy="16" r="3.5" />
+        <path d="M6 16l4-7h5l3 7M10 9 8.5 6H6.5M12 16l3-7M14 6h2" />
+      </>
+    ),
+
+    car: (
+      <>
+        <path d="M5 16V12l2-5h10l2 5v4H5Z" />
+        <path d="M5 12h14M5 16v2M19 16v2" />
+        <circle cx="8.5" cy="14" r=".5" />
+        <circle cx="15.5" cy="14" r=".5" />
+      </>
+    ),
+
     arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
 
     check: <path d="m5 12 4 4L19 6" />,

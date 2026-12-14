@@ -1,6 +1,10 @@
 import { forwardRef } from 'react'
 
-import { hasCoordinates } from '../utils/routeMap'
+import {
+  formatDistance,
+  formatDuration,
+  hasCoordinates,
+} from '../utils/routeMap'
 import Icon from './Icon'
 import ImageAttribution from './ImageAttribution'
 
@@ -9,7 +13,7 @@ import ImageAttribution from './ImageAttribution'
  * synchronised with the map marker by the parent.
  */
 const RoutePlaceItem = forwardRef(function RoutePlaceItem(
-  { place, selected, onSelect },
+  { place, leg, stop, mode, selected, onSelect },
   ref,
 ) {
   const onMap = hasCoordinates(place)
@@ -65,6 +69,25 @@ const RoutePlaceItem = forwardRef(function RoutePlaceItem(
         </div>
 
         {!onMap && <p className="route-stop-note">нет координат</p>}
+
+        {stop?.finishOnFoot && (
+          <p className="route-stop-note route-stop-foot">
+            {mode === 'driving'
+              ? 'Подъезда к месту нет'
+              : 'Подъезд к месту ограничен'}
+            : последние ~{formatDistance(stop.walkingDistanceMeters)} пешком (по
+            прямой).
+          </p>
+        )}
+
+        {leg && (
+          <p className="route-stop-leg">
+            <Icon name="arrow" />
+            До следующей точки: {formatDistance(leg.distanceMeters) ?? '0 м'}
+            {formatDuration(leg.durationSeconds / 60) &&
+              `, ~${formatDuration(leg.durationSeconds / 60)}`}
+          </p>
+        )}
 
         {place.sourceUrl && (
           <a
