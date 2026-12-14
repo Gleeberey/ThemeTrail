@@ -1569,3 +1569,64 @@ main:focus {
     right: 9px;
   }
 }
+
+/* User geolocation (route page and home page) */
+.locate-controls {
+  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.locate-privacy {
+  margin: 0;
+}
+
+.locate-button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--primary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.locate-button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.locate-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.locate-button:focus-visible,
+.link-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.user-marker span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1d4ed8;
+  box-shadow: 0 0 0 2px #1d4ed8;
+}
+
+@media (max-width: 620px) {
+  .locate-button {
+    width: 100%;
+    padding: 10px 14px;
+  }
+}
+
+.locate-section {
+  margin: 16px 0;
+}

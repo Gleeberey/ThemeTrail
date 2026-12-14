@@ -1,7 +1,8 @@
 import { act, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { problemDetails, routePaths, routes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
@@ -10,13 +11,21 @@ import RoutePage from './RoutePage'
 // Leaflet needs real layout, so the map is replaced by a stub that exposes the
 // props contract; the real map is covered by the Playwright test.
 vi.mock('../components/RouteMap', () => ({
-  default: ({ places, line, footLinks = [], selectedId, onSelect }) => (
+  default: ({
+    places,
+    line,
+    footLinks = [],
+    userPosition,
+    selectedId,
+    onSelect,
+  }) => (
     <div
       role="region"
       aria-label="Карта (заглушка)"
       data-line={line.kind}
       data-points={line.positions.length}
       data-foot-links={footLinks.length}
+      data-user={userPosition ? `${userPosition.lat},${userPosition.lon}` : ''}
     >
       {places.map((place) => (
         <button
@@ -424,5 +433,108 @@ describe('RoutePage travel modes', () => {
     expect(screen.getByText('9 км')).toBeInTheDocument()
     expect(screen.queryByText('1 км')).not.toBeInTheDocument()
     expect(screen.getByText(/^Велосипедный маршрут\./)).toBeInTheDocument()
+  })
+})
+
+describe('RoutePage geolocation', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  function stubGeolocation(result) {
+    const getCurrentPosition = vi.fn((ok, fail) => {
+      if (result.error) fail({ code: result.error })
+      else ok({ coords: { ...result, accuracy: 25 } })
+    })
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      geolocation: { getCurrentPosition },
+    })
+    return getCurrentPosition
+  }
+
+  const locateButton = () =>
+    screen.findByRole('button', { name: 'Показать моё местоположение' })
+
+  it('does not ask for the position on load', async () => {
+    const getCurrentPosition = stubGeolocation({
+      latitude: 54.6872,
+      longitude: 25.2797,
+    })
+    renderRoutePage('/routes/1')
+    await locateButton()
+    expect(getCurrentPosition).not.toHaveBeenCalled()
+    expect(screen.getByText(/никуда не отправляется/)).toBeInTheDocument()
+  })
+
+  it('shows the nearest stop, selects it on click and hides the location', async () => {
+    const user = userEvent.setup()
+    stubGeolocation({ latitude: 54.6858, longitude: 25.2879 })
+    renderRoutePage('/routes/1')
+
+    await user.click(await locateButton())
+
+    const first = routes[0].places[0].name
+    const button = await screen.findByRole('button', { name: first })
+    expect(button.closest('p')).toHaveTextContent(
+      /Ближайшая остановка: .+, ~\d+ м по прямой/,
+    )
+    expect(screen.getByRole('region', { name: /заглушка/ })).toHaveAttribute(
+      'data-user',
+      '54.6858,25.2879',
+    )
+
+    await user.click(button)
+    expect(
+      document.querySelector('.route-stop[aria-current="true"]'),
+    ).toHaveTextContent(first)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Скрыть моё местоположение' }),
+    )
+    expect(screen.queryByText(/Ближайшая остановка/)).toBeNull()
+    expect(screen.getByRole('region', { name: /заглушка/ })).toHaveAttribute(
+      'data-user',
+      '',
+    )
+  })
+
+  it('notes how far the user is from a distant route', async () => {
+    const user = userEvent.setup()
+    stubGeolocation({ latitude: 56.9475, longitude: 24.1069 })
+    renderRoutePage('/routes/1')
+
+    await user.click(await locateButton())
+
+    expect(
+      await screen.findByText(/Вы находитесь в \d+ км от этого маршрута/),
+    ).toBeInTheDocument()
+  })
+
+  it.each([
+    [1, /Разрешите его для этого сайта в настройках браузера/],
+    [2, /Не удалось определить местоположение/],
+    [3, /заняло слишком много времени/],
+  ])('explains geolocation error %i', async (code, message) => {
+    const user = userEvent.setup()
+    stubGeolocation({ error: code })
+    renderRoutePage('/routes/1')
+
+    await user.click(await locateButton())
+
+    expect(await screen.findByText(message)).toBeInTheDocument()
+    expect(screen.queryByText(/Ближайшая остановка/)).toBeNull()
+  })
+
+  it('explains that geolocation is unsupported', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal('navigator', { ...navigator, geolocation: undefined })
+    renderRoutePage('/routes/1')
+
+    await user.click(await locateButton())
+
+    expect(
+      await screen.findByText(/не поддерживает геолокацию/),
+    ).toBeInTheDocument()
   })
 })

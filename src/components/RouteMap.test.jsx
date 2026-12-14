@@ -89,6 +89,23 @@ describe('RouteMap', () => {
     )
   })
 
+  it('adds an unnumbered, labelled user marker and an accuracy circle', () => {
+    renderMap({ userPosition: { lat: 54.686, lon: 25.288, accuracy: 40 } })
+
+    expect([...markers()].map((m) => m.textContent)).toEqual(['1', '2'])
+    expect(
+      document.querySelector('.user-marker[aria-label="Ваше местоположение"]'),
+    ).toBeInTheDocument()
+    expect(document.querySelectorAll('path.user-accuracy')).toHaveLength(1)
+  })
+
+  it('still renders when the user is far from the route', () => {
+    renderMap({ userPosition: { lat: 40, lon: -3, accuracy: 0 } })
+
+    expect(document.querySelector('.user-marker')).toBeInTheDocument()
+    expect(document.querySelector('path.user-accuracy')).toBeNull()
+  })
+
   it.each([
     ['path', 'route-line-path'],
     ['approximate', 'route-line-approximate'],

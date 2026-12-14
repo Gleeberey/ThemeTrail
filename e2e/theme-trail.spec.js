@@ -160,6 +160,32 @@ test.describe('ThemeTrail route map (mock API)', () => {
     )
   })
 
+  test('shows the user location and the nearest stop after an explicit click', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['geolocation'])
+    await context.setGeolocation({
+      latitude: 54.6872,
+      longitude: 25.2797,
+      accuracy: 50,
+    })
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    await expect(page.locator('.user-marker')).toHaveCount(0)
+
+    await page
+      .getByRole('button', { name: 'Показать моё местоположение' })
+      .click()
+
+    await expect(
+      page.getByText(/Ближайшая остановка: .+ по прямой/),
+    ).toBeVisible()
+    await expect(page.getByLabel('Ваше местоположение')).toBeVisible()
+    await expect(page.locator('.user-marker')).toHaveCount(1)
+    await expect(page.locator('path.user-accuracy')).toHaveCount(1)
+  })
+
   test('route without a path shows a dashed approximate line', async ({
     page,
   }) => {

@@ -10,14 +10,17 @@ import ThemeSelector from '../components/ThemeSelector'
 import WeatherWidget from '../components/WeatherWidget'
 import PlaceCard from '../components/PlaceCard'
 import ImageAttribution from '../components/ImageAttribution'
+import GeolocationMessage from '../components/GeolocationMessage'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import Icon from '../components/Icon'
 import { useFormatters } from '../hooks/useFormatters'
+import { useGeolocation } from '../hooks/useGeolocation'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getRoutes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
 import { getLocalizedCityForms, pluralizePlaces } from '../utils/cityNames'
+import { FAR_CITY_METERS, nearestCity } from '../utils/geo'
 import { getRouteStats, orderPlaces } from '../utils/routeMap'
 import '../App.css'
 
@@ -119,6 +122,60 @@ function HomeHero({ city, heroRoute }) {
         )}
       </div>
     </section>
+  )
+}
+
+/** Locates the user on request and selects the nearest catalogue city. */
+function NearestCityAction() {
+  const { t, language, distance: formatDistance } = useFormatters()
+  const cities = useRoutePreferencesStore((state) => state.cities)
+  const setCityId = useRoutePreferencesStore((state) => state.setCityId)
+  const geo = useGeolocation()
+  const nearest = useMemo(
+    () => nearestCity(geo.position, cities),
+    [geo.position, cities],
+  )
+  const nearestId = nearest?.city.id
+
+  // A new fix (new position object) selects the city again, even the same one.
+  useEffect(() => {
+    if (nearestId != null) setCityId(nearestId)
+  }, [geo.position, nearestId, setCityId])
+
+  const cityName = nearest
+    ? (getLocalizedCityForms(nearest.city, language)?.nominative ??
+      nearest.city.name)
+    : ''
+
+  return (
+    <div className="locate-section">
+      <div className="locate-controls">
+        <button
+          type="button"
+          className="locate-button"
+          onClick={geo.locate}
+          disabled={geo.status === 'locating'}
+        >
+          {t('geo.nearestCity')}
+        </button>
+        <span className="route-map-note locate-privacy">
+          {t('geo.privacy')}
+        </span>
+      </div>
+      <GeolocationMessage status={geo.status} />
+      {geo.status === 'located' && (
+        <p className="route-map-note" role="status">
+          {nearest
+            ? nearest.distance > FAR_CITY_METERS
+              ? t('geo.nearestCityFar', {
+                  city: cityName,
+                  distance: formatDistance(nearest.distance),
+                })
+              : t('geo.nearestCityResult', { city: cityName })
+            : t('geo.unavailable')}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -236,6 +293,8 @@ function HomePage() {
 
       <main className="container" id="main" tabIndex={-1}>
         <HomeHero city={city} heroRoute={showContent ? heroRoute : null} />
+
+        <NearestCityAction />
 
         {city && (
           <WeatherWidget

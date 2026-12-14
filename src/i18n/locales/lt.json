@@ -226,5 +226,22 @@
     "title": "Apie ThemeTrail",
     "text": "ThemeTrail yra interneto programa teminiams pėsčiųjų maršrutams. Ji padeda keliautojams pažinti miestą pagal jų pomėgius sudarytais maršrutais.",
     "back": "Grįžti į ThemeTrail"
+  },
+  "geo": {
+    "showMyLocation": "Rodyti mano vietą",
+    "hideMyLocation": "Slėpti mano vietą",
+    "locating": "Nustatoma jūsų vieta…",
+    "privacy": "Jūsų vieta naudojama tik šioje naršyklėje ir niekur nesiunčiama.",
+    "userLocation": "Jūsų vieta",
+    "denied": "Prieiga prie vietos užblokuota. Leiskite ją šiai svetainei naršyklės nustatymuose (paprastai piktograma šalia adreso juostos) ir bandykite dar kartą.",
+    "unavailable": "Nepavyko nustatyti jūsų vietos. Patikrinkite, ar įjungtos vietos paslaugos, ir bandykite dar kartą.",
+    "timeout": "Vietos nustatymas užtruko per ilgai. Bandykite dar kartą.",
+    "unsupported": "Jūsų naršyklė nepalaiko vietos nustatymo arba puslapis nepateikiamas saugiu ryšiu.",
+    "nearestStopBefore": "Artimiausias sustojimas:",
+    "nearestStopAfter": ", ~{{distance}} tiesia linija",
+    "farFromRoute": "Esate {{distance}} atstumu nuo šio maršruto",
+    "nearestCity": "Artimiausias miestas",
+    "nearestCityResult": "Artimiausias miestas: {{city}}",
+    "nearestCityFar": "Artimiausias miestas kataloge yra {{city}} ({{distance}} nuo jūsų)"
   }
 }

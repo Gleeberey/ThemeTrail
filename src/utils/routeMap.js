@@ -127,7 +127,11 @@ export function formatDistance(meters, t, language) {
     })
   }
 
-  const km = Math.round(meters / 100) / 10
+  // Tenths matter on a walk; from 100 km on they are noise.
+  const km =
+    meters >= 100_000
+      ? Math.round(meters / 1000)
+      : Math.round(meters / 100) / 10
   return t('units.kilometers', { value: formatNumber(km, language) })
 }
 

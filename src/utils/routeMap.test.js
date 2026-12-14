@@ -358,3 +358,13 @@ describe('normalizeTravelMode', () => {
     expect(normalizeTravelMode(null)).toBe('walking')
   })
 })
+
+describe('formatDistance for long distances', () => {
+  it('rounds to whole kilometres from 100 km on', () => {
+    const t = (key, { value }) => `${value} ${key}`
+    expect(formatDistance(5_356_512, t, 'ru')).toBe(
+      '5\u00a0357 units.kilometers',
+    )
+    expect(formatDistance(99_940, t, 'en')).toBe('99.9 units.kilometers')
+  })
+})

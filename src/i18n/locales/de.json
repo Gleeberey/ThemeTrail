@@ -226,5 +226,22 @@
     "title": "Über ThemeTrail",
     "text": "ThemeTrail ist eine Webanwendung für thematische Spazierrouten. Sie hilft Reisenden, eine Stadt anhand strukturierter Routen zu entdecken, die zu ihren Interessen passen.",
     "back": "Zurück zu ThemeTrail"
+  },
+  "geo": {
+    "showMyLocation": "Meinen Standort anzeigen",
+    "hideMyLocation": "Meinen Standort ausblenden",
+    "locating": "Standort wird ermittelt…",
+    "privacy": "Dein Standort wird nur in diesem Browser verwendet und nirgendwohin gesendet.",
+    "userLocation": "Dein Standort",
+    "denied": "Der Standortzugriff ist blockiert. Erlaube ihn für diese Seite in den Browsereinstellungen (meist das Symbol neben der Adressleiste) und versuche es erneut.",
+    "unavailable": "Dein Standort konnte nicht ermittelt werden. Prüfe, ob die Ortungsdienste aktiviert sind, und versuche es erneut.",
+    "timeout": "Die Standortermittlung hat zu lange gedauert. Bitte versuche es erneut.",
+    "unsupported": "Dein Browser unterstützt keine Standortermittlung oder die Seite wird nicht über eine sichere Verbindung geliefert.",
+    "nearestStopBefore": "Nächste Station:",
+    "nearestStopAfter": ", ~{{distance}} Luftlinie",
+    "farFromRoute": "Du bist {{distance}} von dieser Route entfernt",
+    "nearestCity": "Nächste Stadt",
+    "nearestCityResult": "Nächste Stadt: {{city}}",
+    "nearestCityFar": "Die nächste Stadt im Katalog ist {{city}} ({{distance}} entfernt)"
   }
 }
