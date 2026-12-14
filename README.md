@@ -18,8 +18,8 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 706 backend tests (unit + Testcontainers integration), 179 Vitest tests, 22 Playwright tests, Postman suite, k6 load test |
-| Code coverage | Backend: 95.6 % lines, 89.7 % branches · Frontend: 96.3 % lines, 88.0 % branches (CI gate: 80 %) |
+| Automated tests | 741 backend tests (unit + Testcontainers integration), 287 Vitest tests, 36 Playwright tests, Postman suite, k6 load test |
+| Code coverage | Backend: 95.7 % lines, 89.9 % branches · Frontend: 97.7 % lines, 91.2 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
 | Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
 
@@ -39,6 +39,13 @@ Figures were measured on December 14, 2026 (see [Software Testing](#software-tes
 - Travel mode switch on the route page (walking, cycling, driving): the route, distance, time and the leg
   to the next stop are recomputed for the chosen mode; places that a bike or car cannot reach are marked
   "finish on foot". The mode is kept in the URL (`?mode=driving`).
+- "Show my location" on route pages (nearest stop with its straight-line distance) and "Nearest city" on the home
+  page. The position is requested only on an explicit action and never leaves the browser.
+- Favourite routes kept in the browser (localStorage), with a /favorites page and an "Only favorites" filter.
+- Custom route builder (/builder): pick 2 to 12 places of a city, order them, see the computed route for the chosen
+  travel mode, share the link and save routes in the browser. Backed by `GET /api/places/directions?ids=&mode=`.
+- Full-screen maps, distance and duration filters in the catalogue, sharing (Web Share API or copied link) and
+  GPX 1.1 export with the stops as waypoints and only a computed or stored path as the track.
 - Route recommendations ranked by the selected themes, available time and walking preference.
 - Place cards with photographs from Wikimedia Commons, each with author, licence and source link.
 - Loading, empty and error states; a global error boundary; accessible markup (WCAG 2.1 AA checks with axe-core).
@@ -122,6 +129,7 @@ Layered ASP.NET Core API (controllers → services → EF Core) in [`backend/The
 | `GET /api/places`, `GET /api/places/{id}` | Places |
 | `POST /api/routes/recommendations` | Ranked route recommendations |
 | `GET /api/weather?cityId=` | Current weather and hourly forecast of a city (Open-Meteo, cached) |
+| `GET /api/places/directions?ids=&mode=` | Route through 2 to 12 places of one city in the given order (FOSSGIS OSRM, cached) |
 | `GET /api/routes/{id}/directions?mode=` | Route through the stops for `walking` (default), `cycling` or `driving` (FOSSGIS OSRM, cached) |
 | `POST /api/admin/catalog/{cityId}/refresh` | Asynchronous catalogue refresh (requires `X-Admin-Key`, rate-limited) |
 | `GET /health/live`, `GET /health/ready` | Liveness and readiness |
@@ -302,13 +310,13 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 
 | Suite | Tool | Location | Last result |
 | --- | --- | --- | --- |
-| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 293 passed |
-| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 170 passed |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 313 passed |
+| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 185 passed |
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
 | Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 188 passed |
 | SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
-| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 179 passed |
-| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 16 desktop + 6 mobile/tablet passed |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 287 passed |
+| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 26 desktop + 10 mobile/tablet passed |
 | API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 24 requests, 107 assertions passed |
 | Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis (Dec 7, ten-city catalogue) |
 
@@ -330,8 +338,8 @@ Docker must be running for the backend integration tests (Testcontainers).
 
 | Component | Lines | Branches | Tool |
 | --- | --- | --- | --- |
-| Backend (all projects, merged) | 95.6 % | 89.7 % | Coverlet + ReportGenerator |
-| Frontend | 96.3 % | 88.0 % | Vitest (v8) |
+| Backend (all projects, merged) | 95.7 % | 89.9 % | Coverlet + ReportGenerator |
+| Frontend | 97.7 % | 91.2 % | Vitest (v8) |
 
 CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
 `backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
