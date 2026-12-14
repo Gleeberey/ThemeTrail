@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { getContentLanguage } from '../services/apiClient'
 import { getCities } from '../services/routeService'
 
 const defaultPreferences = {
@@ -14,23 +15,33 @@ export const useRoutePreferencesStore = create((set, get) => ({
   cityId: null,
   cities: [],
   citiesStatus: 'idle', // idle | loading | loaded | error
+  // Language of the loaded city names: another interface language reloads them.
+  citiesLanguage: null,
 
   ...defaultPreferences,
 
   setCityId: (cityId) => set({ cityId }),
 
-  /** Loads cities once; the first city becomes the default selection. */
+  /** Loads cities once per language; the first city becomes the default selection. */
   loadCities: async ({ force = false } = {}) => {
-    const { citiesStatus } = get()
+    const { citiesStatus, citiesLanguage } = get()
+    const language = getContentLanguage()
 
-    if (!force && (citiesStatus === 'loading' || citiesStatus === 'loaded')) {
+    if (
+      !force &&
+      citiesLanguage === language &&
+      (citiesStatus === 'loading' || citiesStatus === 'loaded')
+    ) {
       return
     }
 
-    set({ citiesStatus: 'loading' })
+    // Keep the current list visible while names in the new language load.
+    set({ citiesStatus: 'loading', citiesLanguage: language })
 
     try {
       const cities = await getCities()
+      // A newer request (another language) owns the state now.
+      if (get().citiesLanguage !== language) return
       const { cityId } = get()
       const isValid = cities.some((city) => city.id === cityId)
 
@@ -40,7 +51,7 @@ export const useRoutePreferencesStore = create((set, get) => ({
         cityId: isValid ? cityId : (cities[0]?.id ?? null),
       })
     } catch {
-      set({ citiesStatus: 'error' })
+      if (get().citiesLanguage === language) set({ citiesStatus: 'error' })
     }
   },
 

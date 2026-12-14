@@ -54,13 +54,28 @@ export function getCityNameForms(name, nameRu) {
   return { nominative, accusative, instrumental }
 }
 
-/** Russian plural of "место" for a count: 1 место, 3 места, 5 мест. */
-export function pluralizePlaces(count) {
-  const mod10 = count % 10
-  const mod100 = count % 100
+/**
+ * Forms of a city name for the interface language. Russian keeps its
+ * grammatical cases; other languages use the localized name of the API
+ * (`displayName`, falling back to `name`) in every form, because their
+ * sentences are phrased so that no case is needed.
+ *
+ * @param {{ name?: string, nameRu?: string | null, displayName?: string | null } | null | undefined} city
+ * @param {string} language
+ */
+export function getLocalizedCityForms(city, language) {
+  if (!city?.name) return null
+  if (language === 'ru') return getCityNameForms(city.name, city.nameRu)
 
-  if (mod10 === 1 && mod100 !== 11) return `${count} место`
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-    return `${count} места`
-  return `${count} мест`
+  const name = city.displayName ?? city.name
+  return { nominative: name, accusative: name, instrumental: name }
+}
+
+/**
+ * "3 places" in the current language (plural rules come from the locale).
+ * @param {import('i18next').TFunction} t
+ * @param {number} count
+ */
+export function pluralizePlaces(t, count) {
+  return t('common.places', { count })
 }

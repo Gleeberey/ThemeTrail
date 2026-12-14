@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import {
@@ -7,11 +8,12 @@ import {
 } from '../utils/errorMessages'
 
 function ErrorState({ error, notFoundMessage, onRetry, backTo }) {
-  const fieldErrors = getValidationMessages(error.errors)
+  const { t } = useTranslation()
+  const fieldErrors = getValidationMessages(error.errors, t)
 
   return (
     <div className="empty-state error-state" role="alert">
-      <p>{getErrorMessage(error, notFoundMessage)}</p>
+      <p>{getErrorMessage(error, t, notFoundMessage)}</p>
 
       {error.status === 400 && fieldErrors.length > 0 && (
         <ul className="error-list">
@@ -24,7 +26,7 @@ function ErrorState({ error, notFoundMessage, onRetry, backTo }) {
       <div className="error-actions">
         {onRetry && isRetryable(error) && (
           <button type="button" className="hero-button" onClick={onRetry}>
-            Повторить
+            {t('common.retry')}
           </button>
         )}
 

@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import DescriptionText from './DescriptionText'
 import Icon from './Icon'
 import ImageAttribution from './ImageAttribution'
 
 function PlaceImage({ place, className, lazy = false }) {
+  const { t } = useTranslation()
+
   if (!place.imageUrl) {
     return (
       <div
         className={`${className} place-image-placeholder`}
         role="img"
-        aria-label={place.imageAlt || `Фото: ${place.name} (нет изображения)`}
+        aria-label={place.imageAlt || t('common.noImage', { name: place.name })}
       >
         <Icon name="pin" />
       </div>
@@ -26,6 +31,7 @@ function PlaceImage({ place, className, lazy = false }) {
 }
 
 function PlaceCard({ place, index }) {
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   const closeButtonRef = useRef(null)
   const cardRef = useRef(null)
@@ -84,7 +90,7 @@ function PlaceCard({ place, index }) {
           <div className="place-content">
             <h3>{place.name}</h3>
 
-            <p>{place.description}</p>
+            <DescriptionText item={place} text={place.description} />
 
             <div className="place-address">
               <Icon name="pin" />
@@ -111,7 +117,7 @@ function PlaceCard({ place, index }) {
               type="button"
               className="place-modal-close"
               onClick={() => setIsOpen(false)}
-              aria-label="Закрыть"
+              aria-label={t('common.close')}
             >
               ×
             </button>
@@ -125,7 +131,7 @@ function PlaceCard({ place, index }) {
 
               <h2>{place.name}</h2>
 
-              <p>{place.description}</p>
+              <DescriptionText item={place} text={place.description} />
 
               <div className="place-modal-address">
                 <Icon name="pin" />

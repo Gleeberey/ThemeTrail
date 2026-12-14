@@ -1,0 +1,230 @@
+{
+  "common": {
+    "retry": "Spróbuj ponownie",
+    "close": "Zamknij",
+    "noImage": "Zdjęcie: {{name}} (brak obrazu)",
+    "photo": "Zdjęcie: {{author}}",
+    "authorUnknown": "autor nieznany",
+    "photoSource": "źródło zdjęcia",
+    "source": "Źródło",
+    "noCoordinates": "brak współrzędnych",
+    "places_one": "{{count}} miejsce",
+    "places_few": "{{count}} miejsca",
+    "places_many": "{{count}} miejsc",
+    "places_other": "{{count}} miejsca",
+    "percent": "{{value}}%",
+    "originalLanguageNote": "Opis dostępny tylko po rosyjsku"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "kilometers": "{{value}} km",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} godz.",
+    "hoursMinutes": "{{hours}} godz. {{minutes}} min"
+  },
+  "language": {
+    "label": "Język interfejsu"
+  },
+  "header": {
+    "navLabel": "Nawigacja główna",
+    "routes": "Trasy",
+    "themes": "Trasy tematyczne"
+  },
+  "city": {
+    "label": "Miasto",
+    "loading": "Ładowanie...",
+    "loadFailed": "Nie udało się załadować miast. Spróbuj ponownie"
+  },
+  "footer": {
+    "project": "Praca dyplomowa",
+    "tagline": "Odkrywaj miasto krok po kroku."
+  },
+  "errorBoundary": {
+    "title": "Coś poszło nie tak",
+    "message": "Wystąpił nieoczekiwany błąd aplikacji. Spróbuj odświeżyć stronę.",
+    "reload": "Odśwież stronę"
+  },
+  "errors": {
+    "badRequest": "Sprawdź wprowadzone dane.",
+    "unauthorized": "Nie udało się załadować danych: wymagana jest autoryzacja.",
+    "forbidden": "Nie masz dostępu do tych danych.",
+    "notFound": "Nie znaleziono.",
+    "network": "Nie udało się połączyć z serwerem. Sprawdź połączenie.",
+    "server": "Wystąpił błąd serwera. Spróbuj później.",
+    "generic": "Nie udało się załadować danych. Spróbuj później.",
+    "fields": {
+      "cityid": "Wybierz miasto z listy.",
+      "preferredthemeids": "Wybierz od 1 do 10 różnych tematów do rekomendacji.",
+      "limit": "Liczba tras musi mieścić się w zakresie od 1 do 20.",
+      "search": "Zapytanie jest zbyt długie lub zawiera niedozwolone znaki.",
+      "sort": "Wybrano nieobsługiwany sposób sortowania.",
+      "themeid": "Wybrano nieprawidłowy temat."
+    }
+  },
+  "home": {
+    "eyebrow": "MIASTO · TEMAT · SPACER",
+    "heroTitle": "Odkryj miasto: {{city}}",
+    "heroTitleNoCity": "Odkryj miasto",
+    "heroTitleSuffix": "na nowo",
+    "heroText": "Każde miasto ma wiele historii. Wybierz temat i poznaj miasto — {{city}} — poprzez miejsca, które je opowiadają.",
+    "heroTextNoCity": "Każde miasto ma wiele historii. Wybierz temat i poznaj miasto poprzez miejsca, które je opowiadają.",
+    "heroAlt": "{{city}}: {{title}}",
+    "findRoute": "Znajdź swoją trasę",
+    "badge": "{{city}} — miasto, które warto poznać",
+    "yourRoute": "TWOJA TRASA",
+    "openOnMap": "Otwórz trasę na mapie",
+    "hint": "Idź po kolei — od pierwszego miejsca do ostatniego",
+    "loading": "Ładowanie tras miasta...",
+    "noRoutes": "Dla tego miasta nie ma jeszcze tras."
+  },
+  "themes": {
+    "title": "Wybierz temat trasy",
+    "subtitle": "Trzy spojrzenia na jedno miasto. Od czego zaczniemy?",
+    "number": "01 — Wybór tematu",
+    "selected": "Wybrana trasa",
+    "walkingRoute": "Trasa piesza",
+    "cardMeta": "{{places}} · Trasa piesza"
+  },
+  "planner": {
+    "title": "Zaplanuj spacer",
+    "subtitle": "Podaj punkt początkowy i żądany czas trwania trasy.",
+    "number": "02 — Parametry",
+    "startPoint": "Punkt początkowy",
+    "startPointPlaceholder": "Na przykład rynek główny",
+    "duration": "Czas trwania",
+    "durations": {
+      "60": "1 godzina",
+      "90": "1,5 godziny",
+      "120": "2 godziny",
+      "150": "2,5 godziny",
+      "180": "3 godziny"
+    },
+    "extraThemes": "Dodatkowe tematy",
+    "apply": "Zastosuj parametry",
+    "saved": "Parametry zapisane. Trasa zostanie obliczona od punktu „{{startPoint}}” na około {{duration}} minut.",
+    "loading": "Dobieramy trasy...",
+    "empty": "Nie znaleziono odpowiednich tras. Spróbuj wybrać inne tematy.",
+    "results": "Polecane trasy",
+    "resultsLabel": "Rekomendacje",
+    "resultMeta": "— {{city}}, {{places}}",
+    "startPointRequired": "Podaj punkt początkowy trasy.",
+    "startPointShort": "Wpisz dokładniejszą nazwę miejsca.",
+    "durationRange": "Czas trwania musi mieścić się w zakresie od 60 do 180 minut."
+  },
+  "routes": {
+    "title": "Trasy tematyczne",
+    "subtitle": "Znajdź trasę według interesującego Cię tematu i poznaj jej punkty.",
+    "search": "Szukaj trasy",
+    "searchPlaceholder": "Na przykład katedra",
+    "theme": "Temat",
+    "allThemes": "Wszystkie tematy",
+    "sort": "Sortowanie",
+    "sortDefault": "Domyślnie",
+    "sortTitleAsc": "Nazwa A–Z",
+    "sortTitleDesc": "Nazwa Z–A",
+    "loading": "Ładowanie tras...",
+    "notFound": "Nie znaleziono tras.",
+    "noMatch": "Nie znaleziono tras pasujących do zapytania.",
+    "empty": "Nie znaleziono jeszcze żadnych tras.",
+    "listLabel": "Trasy"
+  },
+  "route": {
+    "label": "TRASA TEMATYCZNA",
+    "loading": "Ładowanie trasy...",
+    "notFound": "Nie znaleziono trasy.",
+    "backToRoutes": "Wróć do tras",
+    "allRoutes": "Wszystkie trasy",
+    "loadingMap": "Ładowanie mapy...",
+    "calculating": "Obliczanie trasy…",
+    "modeName": {
+      "walking": "Trasa piesza",
+      "cycling": "Trasa rowerowa",
+      "driving": "Trasa samochodowa"
+    },
+    "drivingNote": "Czas jest szacunkiem profilu trasowania bez uwzględnienia korków.",
+    "footNote": "Linią przerywaną pokazano odcinki, które trzeba przejść pieszo (w linii prostej).",
+    "noRoute": "Nie znaleziono trasy między tymi miejscami ({{mode}}): część z nich jest niedostępna tym środkiem transportu. Na mapie widać tylko punkty.",
+    "routingUnavailable": "Nie udało się obliczyć trasy: usługa wyznaczania tras jest chwilowo niedostępna. Na mapie widać tylko punkty.",
+    "approximate": "Linia przerywana to przybliżona prosta między punktami, a nie rzeczywista ścieżka piesza.",
+    "noCoordinates": "Miejsca na tej trasie nie mają współrzędnych, więc mapa jest niedostępna.",
+    "stopsLabel": "Miejsca na trasie",
+    "noPlaces": "Na tej trasie nie ma jeszcze miejsc.",
+    "noAccess": "Brak dojazdu do miejsca",
+    "limitedAccess": "Dojazd do miejsca jest ograniczony",
+    "footFinish": "{{reason}}: ostatnie ~{{distance}} pieszo (w linii prostej).",
+    "nextLeg": "Do następnego punktu: {{distance}}",
+    "nextLegWithDuration": "Do następnego punktu: {{distance}}, ~{{duration}}"
+  },
+  "map": {
+    "label": "Interaktywna mapa trasy",
+    "marker": "Punkt {{number}}: {{name}}"
+  },
+  "travelMode": {
+    "label": "Sposób poruszania się",
+    "walking": "Pieszo",
+    "cycling": "Rower",
+    "driving": "Samochód"
+  },
+  "weather": {
+    "title": "Pogoda",
+    "titleCity": "Pogoda: {{city}}",
+    "loading": "Ładujemy pogodę…",
+    "unavailable": "Pogoda jest teraz niedostępna. Trasy i mapa działają jak zwykle.",
+    "retryLabel": "Spróbuj ponownie załadować pogodę",
+    "celsius": "stopni Celsjusza",
+    "feelsLike": "Odczuwalna",
+    "precipitation": "Opady",
+    "wind": "Wiatr",
+    "windValue": "{{value}} km/h",
+    "hourly": "Prognoza godzinowa",
+    "disclaimer": "To wskazówka oparta na prognozie, a nie gwarancja bezpieczeństwa.",
+    "updatedAt": "Zaktualizowano o {{time}} czasu lokalnego",
+    "advice": {
+      "thunderstorm": "Spodziewana burza: spacer lepiej przełożyć lub trzymać się blisko schronienia.",
+      "snow": "Możliwy śnieg: wybierz nieśliskie obuwie i ciepłe ubranie.",
+      "precipitation": "Prawdopodobne opady: weź parasol lub nieprzemakalną kurtkę.",
+      "strong-wind": "Silny wiatr: uważaj na mostach i otwartych placach.",
+      "very-cold": "Bardzo zimno: ubierz się cieplej i zaplanuj przystanki w pomieszczeniach.",
+      "hot": "Gorąco: zabierz wodę i wybieraj zacienione ulice.",
+      "fog": "Mgła: widoczność może być ograniczona.",
+      "good": "W najbliższych godzinach nie spodziewamy się opadów: dobry czas na spacer."
+    },
+    "codes": {
+      "0": "Bezchmurnie",
+      "1": "Przeważnie bezchmurnie",
+      "2": "Częściowe zachmurzenie",
+      "3": "Pochmurno",
+      "45": "Mgła",
+      "48": "Mgła szronowa",
+      "51": "Słaba mżawka",
+      "53": "Mżawka",
+      "55": "Silna mżawka",
+      "56": "Słaba marznąca mżawka",
+      "57": "Silna marznąca mżawka",
+      "61": "Słaby deszcz",
+      "63": "Deszcz",
+      "65": "Silny deszcz",
+      "66": "Słaby marznący deszcz",
+      "67": "Silny marznący deszcz",
+      "71": "Słaby śnieg",
+      "73": "Śnieg",
+      "75": "Silne opady śniegu",
+      "77": "Ziarna śnieżne",
+      "80": "Słabe przelotne opady deszczu",
+      "81": "Przelotne opady deszczu",
+      "82": "Silne przelotne opady deszczu",
+      "85": "Słabe przelotne opady śniegu",
+      "86": "Silne przelotne opady śniegu",
+      "95": "Burza",
+      "96": "Burza z drobnym gradem",
+      "97": "Silna burza",
+      "99": "Burza z silnym gradem"
+    }
+  },
+  "about": {
+    "eyebrow": "O PROJEKCIE",
+    "title": "O ThemeTrail",
+    "text": "ThemeTrail to aplikacja internetowa z tematycznymi trasami spacerowymi. Pomaga podróżnym poznać miasto dzięki uporządkowanym trasom dopasowanym do ich zainteresowań.",
+    "back": "Wróć do ThemeTrail"
+  }
+}

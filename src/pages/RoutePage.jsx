@@ -1,18 +1,19 @@
 import { lazy, Suspense, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import '../App.css'
+import DescriptionText from '../components/DescriptionText'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import RoutePlaceItem from '../components/RoutePlaceItem'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import TravelModeSwitch from '../components/TravelModeSwitch'
+import { useFormatters } from '../hooks/useFormatters'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getDirections, getRoute } from '../services/routeService'
 import {
   chooseModeView,
-  formatDistance,
-  formatDuration,
   getFootLinks,
   getMappablePlaces,
   orderPlaces,
@@ -20,7 +21,7 @@ import {
 import { normalizeTravelMode } from '../utils/travelModes'
 
 import WeatherWidget from '../components/WeatherWidget'
-import { getCityNameForms } from '../utils/cityNames'
+import { getLocalizedCityForms, pluralizePlaces } from '../utils/cityNames'
 
 // Leaflet and its CSS are loaded only when a route with coordinates is opened.
 const RouteMap = lazy(() => import('../components/RouteMap'))
@@ -29,22 +30,16 @@ function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
-const MODE_NAMES = {
-  walking: 'Пешеходный маршрут',
-  cycling: 'Велосипедный маршрут',
-  driving: 'Автомобильный маршрут',
-}
-
 /** Status line under the map: what is drawn, its source and its limits. */
 function RouteModeNote({ mode, view, directions, route, footLinks, onRetry }) {
+  const { t } = useTranslation()
+  const modeName = t(`route.modeName.${mode}`)
+
   if (view.status === 'computed') {
     return (
       <p className="route-map-note" role="status">
-        {MODE_NAMES[mode]}.{' '}
-        {mode === 'driving' &&
-          'Время — оценка профиля маршрутизации без учёта пробок. '}
-        {footLinks.length > 0 &&
-          'Пунктиром показаны участки, которые нужно пройти пешком (по прямой). '}
+        {modeName}. {mode === 'driving' && `${t('route.drivingNote')} `}
+        {footLinks.length > 0 && `${t('route.footNote')} `}
         {directions.attribution}
       </p>
     )
@@ -53,7 +48,7 @@ function RouteModeNote({ mode, view, directions, route, footLinks, onRetry }) {
   if (view.status === 'loading') {
     return (
       <p className="route-map-note" role="status">
-        Расчёт маршрута…
+        {t('route.calculating')}
       </p>
     )
   }
@@ -62,7 +57,7 @@ function RouteModeNote({ mode, view, directions, route, footLinks, onRetry }) {
     // The stored walking path of the catalog is shown instead.
     return route?.path ? (
       <p className="route-map-note" role="status">
-        {MODE_NAMES.walking}. {route.path.attribution}
+        {t('route.modeName.walking')}. {route.path.attribution}
       </p>
     ) : null
   }
@@ -70,11 +65,11 @@ function RouteModeNote({ mode, view, directions, route, footLinks, onRetry }) {
   return (
     <p className="route-map-note route-map-note-warning" role="status">
       {view.status === 'no-route'
-        ? `${MODE_NAMES[mode]} между этими местами не найден: часть из них недоступна для этого способа передвижения. На карте показаны только точки.`
-        : 'Не удалось рассчитать маршрут: сервис маршрутизации временно недоступен. На карте показаны только точки.'}{' '}
+        ? t('route.noRoute', { mode: modeName })
+        : t('route.routingUnavailable')}{' '}
       {view.status === 'unavailable' && (
         <button type="button" className="link-button" onClick={onRetry}>
-          Повторить
+          {t('common.retry')}
         </button>
       )}
     </p>
@@ -82,6 +77,12 @@ function RouteModeNote({ mode, view, directions, route, footLinks, onRetry }) {
 }
 
 function RoutePage() {
+  const {
+    t,
+    language,
+    distance: formatDistance,
+    duration: formatDuration,
+  } = useFormatters()
   const { routeId } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const urlMode = normalizeTravelMode(searchParams.get('mode'))
@@ -181,14 +182,14 @@ function RoutePage() {
 
       <main className="container" id="main" tabIndex={-1}>
         <section className="route-section">
-          {isLoading && <LoadingState>Загрузка маршрута...</LoadingState>}
+          {isLoading && <LoadingState>{t('route.loading')}</LoadingState>}
 
           {!isLoading && error && (
             <ErrorState
               error={error}
-              notFoundMessage="Маршрут не найден."
+              notFoundMessage={t('route.notFound')}
               onRetry={reload}
-              backTo={{ to: '/routes', label: 'Вернуться к маршрутам' }}
+              backTo={{ to: '/routes', label: t('route.backToRoutes') }}
             />
           )}
 
@@ -196,15 +197,15 @@ function RoutePage() {
             <>
               <div className="route-header">
                 <div>
-                  <span className="route-label">ТЕМАТИЧЕСКИЙ МАРШРУТ</span>
+                  <span className="route-label">{t('route.label')}</span>
 
                   <h1>{route.title}</h1>
 
-                  <p>{route.description}</p>
+                  <DescriptionText item={route} text={route.description} />
 
                   <div className="route-meta">
                     <span>{route.cityName}</span>
-                    <span>{places.length} мест</span>
+                    <span>{pluralizePlaces(t, places.length)}</span>
                     {distance && <span>{distance}</span>}
                     {duration && <span>{duration}</span>}
                   </div>
@@ -220,7 +221,7 @@ function RoutePage() {
                       <>
                         <Suspense
                           fallback={
-                            <LoadingState>Загрузка карты...</LoadingState>
+                            <LoadingState>{t('route.loadingMap')}</LoadingState>
                           }
                         >
                           <RouteMap
@@ -242,30 +243,33 @@ function RoutePage() {
                         />
                         {line.kind === 'approximate' && (
                           <p className="route-map-note">
-                            Пунктир — приблизительная прямая между точками, а не
-                            реальный пешеходный путь.
+                            {t('route.approximate')}
                           </p>
                         )}
                       </>
                     ) : (
                       <div className="empty-state">
-                        У мест этого маршрута нет координат, поэтому карта
-                        недоступна.
+                        {t('route.noCoordinates')}
                       </div>
                     )}
 
                     <WeatherWidget
                       cityId={route.cityId}
                       cityName={
-                        getCityNameForms(route.cityName)?.nominative ??
-                        route.cityName
+                        getLocalizedCityForms(
+                          { name: route.cityName },
+                          language,
+                        )?.nominative ?? route.cityName
                       }
                       hours={4}
                       compact
                     />
                   </div>
 
-                  <ol className="route-stops" aria-label="Места маршрута">
+                  <ol
+                    className="route-stops"
+                    aria-label={t('route.stopsLabel')}
+                  >
                     {places.map((place) => (
                       <RoutePlaceItem
                         key={place.id}
@@ -284,14 +288,12 @@ function RoutePage() {
                   </ol>
                 </div>
               ) : (
-                <div className="empty-state">
-                  В этом маршруте пока нет мест.
-                </div>
+                <div className="empty-state">{t('route.noPlaces')}</div>
               )}
 
               <div style={{ marginTop: '32px' }}>
                 <Link to="/routes" className="hero-button">
-                  Все маршруты
+                  {t('route.allRoutes')}
                 </Link>
               </div>
             </>

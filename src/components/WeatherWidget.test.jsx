@@ -1,7 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+
+import i18n from '../i18n'
 
 import { problemDetails, weatherFixture } from '../mocks/fixtures'
 import { server } from '../mocks/server'
@@ -131,5 +133,41 @@ describe('WeatherWidget', () => {
     await screen.findByText('Пасмурно')
 
     expect(requested).toEqual([1, 2])
+  })
+
+  describe('in English', () => {
+    afterEach(() => i18n.changeLanguage('ru'))
+
+    it('translates descriptions and advice by their codes', async () => {
+      await i18n.changeLanguage('en')
+      serveWeather()
+      render(<WeatherWidget cityId={1} cityName="Vilnius" hours={2} />)
+
+      expect(await screen.findByText('Overcast')).toBeInTheDocument()
+      const widget = screen.getByRole('region', { name: 'Weather: Vilnius' })
+      expect(widget).toHaveTextContent('Feels like')
+      expect(widget).toHaveTextContent('Wind14 km/h')
+      expect(widget).toHaveTextContent('Snow is possible: wear non-slip shoes')
+      expect(widget).toHaveTextContent('Updated at 05:05 PM local time')
+      expect(widget).not.toHaveTextContent('Пасмурно')
+      expect(widget).not.toHaveTextContent('Возможен снег')
+    })
+
+    it('falls back to the API texts for unknown codes', async () => {
+      await i18n.changeLanguage('en')
+      serveWeather((cityId) => {
+        const data = weatherFixture(cityId)
+        return {
+          ...data,
+          current: { ...data.current, weatherCode: 1234, description: 'Radar' },
+          walkingAdviceCode: 'unknown-code',
+          walkingAdvice: 'Original advice',
+        }
+      })
+      render(<WeatherWidget cityId={1} cityName="Vilnius" />)
+
+      expect(await screen.findByText('Radar')).toBeInTheDocument()
+      expect(screen.getByText(/Original advice/)).toBeInTheDocument()
+    })
   })
 })

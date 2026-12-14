@@ -106,25 +106,53 @@ export function getBounds(positions) {
   ]
 }
 
-/** @param {number | null | undefined} meters */
-export function formatDistance(meters) {
-  if (!isFiniteNumber(meters) || meters <= 0) return null
-  if (meters < 1000) return `${Math.round(meters)} м`
-
-  const km = Math.round(meters / 100) / 10
-  return `${String(km).replace('.', ',')} км`
+/** @param {number} value @param {string} language */
+function formatNumber(value, language) {
+  return new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(
+    value,
+  )
 }
 
-/** @param {number | null | undefined} minutes */
-export function formatDuration(minutes) {
+/**
+ * Distance as "850 m" or "2.1 km" in the given language.
+ * @param {number | null | undefined} meters
+ * @param {import('i18next').TFunction} t
+ * @param {string} language
+ */
+export function formatDistance(meters, t, language) {
+  if (!isFiniteNumber(meters) || meters <= 0) return null
+  if (meters < 1000) {
+    return t('units.meters', {
+      value: formatNumber(Math.round(meters), language),
+    })
+  }
+
+  const km = Math.round(meters / 100) / 10
+  return t('units.kilometers', { value: formatNumber(km, language) })
+}
+
+/**
+ * Duration as "31 min" or "1 h 5 min" in the given language.
+ * @param {number | null | undefined} minutes
+ * @param {import('i18next').TFunction} t
+ * @param {string} language
+ */
+export function formatDuration(minutes, t, language) {
   if (!isFiniteNumber(minutes) || minutes <= 0) return null
 
   const total = Math.round(minutes)
-  if (total < 60) return `${total} мин`
+  if (total < 60) {
+    return t('units.minutes', { value: formatNumber(total, language) })
+  }
 
   const hours = Math.floor(total / 60)
   const rest = total % 60
-  return rest === 0 ? `${hours} ч` : `${hours} ч ${rest} мин`
+  return rest === 0
+    ? t('units.hours', { value: formatNumber(hours, language) })
+    : t('units.hoursMinutes', {
+        hours: formatNumber(hours, language),
+        minutes: formatNumber(rest, language),
+      })
 }
 
 /**

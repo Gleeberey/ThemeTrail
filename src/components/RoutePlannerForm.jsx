@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import ErrorState from './ErrorState'
@@ -7,9 +8,11 @@ import { useApiQuery } from '../hooks/useApiQuery'
 import { isAbortError } from '../services/apiClient'
 import { getRecommendations, getThemes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
-import { getCityNameForms, pluralizePlaces } from '../utils/cityNames'
+import { getLocalizedCityForms, pluralizePlaces } from '../utils/cityNames'
 
 function RoutePlannerForm() {
+  const { t, i18n } = useTranslation()
+  const language = i18n.resolvedLanguage ?? i18n.language
   const duration = useRoutePreferencesStore((state) => state.duration)
   const startPoint = useRoutePreferencesStore((state) => state.startPoint)
   const cityId = useRoutePreferencesStore((state) => state.cityId)
@@ -106,13 +109,13 @@ function RoutePlannerForm() {
     const newErrors = {}
 
     if (!startPoint.trim()) {
-      newErrors.startPoint = 'Укажите стартовую точку маршрута.'
+      newErrors.startPoint = t('planner.startPointRequired')
     } else if (startPoint.trim().length < 3) {
-      newErrors.startPoint = 'Введите более точное название места.'
+      newErrors.startPoint = t('planner.startPointShort')
     }
 
     if (duration < 60 || duration > 180) {
-      newErrors.duration = 'Продолжительность должна быть от 60 до 180 минут.'
+      newErrors.duration = t('planner.durationRange')
     }
 
     setErrors(newErrors)
@@ -138,22 +141,22 @@ function RoutePlannerForm() {
     <section className="planner-section">
       <div className="section-heading">
         <div>
-          <h2>Настройте прогулку</h2>
-          <p>Укажите стартовую точку и желаемую продолжительность маршрута.</p>
+          <h2>{t('planner.title')}</h2>
+          <p>{t('planner.subtitle')}</p>
         </div>
 
-        <span className="section-number">02 — Параметры</span>
+        <span className="section-number">{t('planner.number')}</span>
       </div>
 
       <form className="planner-form" onSubmit={handleSubmit}>
         <div className="planner-field">
-          <label htmlFor="startPoint">Стартовая точка</label>
+          <label htmlFor="startPoint">{t('planner.startPoint')}</label>
 
           <input
             id="startPoint"
             type="text"
             value={startPoint}
-            placeholder="Например, главная площадь"
+            placeholder={t('planner.startPointPlaceholder')}
             onChange={(event) => {
               setStartPoint(event.target.value)
               resetResult()
@@ -166,7 +169,7 @@ function RoutePlannerForm() {
         </div>
 
         <div className="planner-field">
-          <label htmlFor="duration">Продолжительность</label>
+          <label htmlFor="duration">{t('planner.duration')}</label>
 
           <select
             id="duration"
@@ -176,11 +179,11 @@ function RoutePlannerForm() {
               resetResult()
             }}
           >
-            <option value={60}>1 час</option>
-            <option value={90}>1,5 часа</option>
-            <option value={120}>2 часа</option>
-            <option value={150}>2,5 часа</option>
-            <option value={180}>3 часа</option>
+            <option value={60}>{t('planner.durations.60')}</option>
+            <option value={90}>{t('planner.durations.90')}</option>
+            <option value={120}>{t('planner.durations.120')}</option>
+            <option value={150}>{t('planner.durations.150')}</option>
+            <option value={180}>{t('planner.durations.180')}</option>
           </select>
 
           {errors.duration && (
@@ -190,7 +193,7 @@ function RoutePlannerForm() {
 
         {apiThemes.length > 1 && (
           <fieldset className="planner-field planner-themes">
-            <legend>Дополнительные темы</legend>
+            <legend>{t('planner.extraThemes')}</legend>
 
             {apiThemes
               .filter((theme) => theme.slug !== primarySlug)
@@ -212,19 +215,18 @@ function RoutePlannerForm() {
           className="hero-button"
           disabled={status === 'loading' || isPreparing}
         >
-          Применить параметры
+          {t('planner.apply')}
         </button>
       </form>
 
       {isSubmitted && (
         <div className="form-success" aria-live="polite">
-          Параметры сохранены. Маршрут будет рассчитан от точки «{startPoint}»
-          примерно на {duration} минут.
+          {t('planner.saved', { startPoint, duration })}
         </div>
       )}
 
       {status === 'loading' && (
-        <LoadingState>Подбираем маршруты...</LoadingState>
+        <LoadingState>{t('planner.loading')}</LoadingState>
       )}
 
       {status === 'error' && requestError && (
@@ -233,15 +235,15 @@ function RoutePlannerForm() {
 
       {status === 'success' && recommendations.length === 0 && (
         <div className="empty-state" role="status">
-          Подходящих маршрутов не найдено. Попробуйте выбрать другие темы.
+          {t('planner.empty')}
         </div>
       )}
 
       {status === 'success' && recommendations.length > 0 && (
         <div className="planner-results">
-          <h3>Рекомендуемые маршруты</h3>
+          <h3>{t('planner.results')}</h3>
 
-          <ol aria-label="Рекомендации">
+          <ol aria-label={t('planner.resultsLabel')}>
             {recommendations.map(({ preferenceRank, route }) => (
               <li key={route.id}>
                 <Link to={`/routes/${route.id}`}>
@@ -249,8 +251,12 @@ function RoutePlannerForm() {
                 </Link>
                 <span>
                   {' '}
-                  — {getCityNameForms(route.cityName)?.nominative},{' '}
-                  {pluralizePlaces(route.places.length)}
+                  {t('planner.resultMeta', {
+                    city:
+                      getLocalizedCityForms({ name: route.cityName }, language)
+                        ?.nominative ?? route.cityName,
+                    places: pluralizePlaces(t, route.places.length),
+                  })}
                 </span>
               </li>
             ))}

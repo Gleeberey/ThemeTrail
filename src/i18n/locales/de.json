@@ -1,0 +1,230 @@
+{
+  "common": {
+    "retry": "Erneut versuchen",
+    "close": "Schließen",
+    "noImage": "Foto: {{name}} (kein Bild)",
+    "photo": "Foto: {{author}}",
+    "authorUnknown": "Urheber nicht angegeben",
+    "photoSource": "Fotoquelle",
+    "source": "Quelle",
+    "noCoordinates": "keine Koordinaten",
+    "places_one": "{{count}} Ort",
+    "places_few": "{{count}} Orte",
+    "places_many": "{{count}} Orte",
+    "places_other": "{{count}} Orte",
+    "percent": "{{value}} %",
+    "originalLanguageNote": "Beschreibung nur auf Russisch verfügbar"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "kilometers": "{{value}} km",
+    "minutes": "{{value}} Min.",
+    "hours": "{{value}} Std.",
+    "hoursMinutes": "{{hours}} Std. {{minutes}} Min."
+  },
+  "language": {
+    "label": "Sprache der Oberfläche"
+  },
+  "header": {
+    "navLabel": "Hauptnavigation",
+    "routes": "Routen",
+    "themes": "Themenrouten"
+  },
+  "city": {
+    "label": "Stadt",
+    "loading": "Wird geladen...",
+    "loadFailed": "Die Städte konnten nicht geladen werden. Erneut versuchen"
+  },
+  "footer": {
+    "project": "Abschlussarbeit",
+    "tagline": "Entdecken Sie die Stadt Schritt für Schritt."
+  },
+  "errorBoundary": {
+    "title": "Etwas ist schiefgelaufen",
+    "message": "Es ist ein unerwarteter Anwendungsfehler aufgetreten. Versuchen Sie, die Seite neu zu laden.",
+    "reload": "Seite neu laden"
+  },
+  "errors": {
+    "badRequest": "Bitte überprüfen Sie Ihre Eingaben.",
+    "unauthorized": "Die Daten konnten nicht geladen werden: Anmeldung erforderlich.",
+    "forbidden": "Sie haben keinen Zugriff auf diese Daten.",
+    "notFound": "Nicht gefunden.",
+    "network": "Verbindung zum Server fehlgeschlagen. Prüfen Sie Ihre Internetverbindung.",
+    "server": "Auf dem Server ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.",
+    "generic": "Die Daten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+    "fields": {
+      "cityid": "Wählen Sie eine Stadt aus der Liste.",
+      "preferredthemeids": "Wählen Sie für die Empfehlungen 1 bis 10 verschiedene Themen aus.",
+      "limit": "Die Anzahl der Routen muss zwischen 1 und 20 liegen.",
+      "search": "Die Suchanfrage ist zu lang oder enthält unzulässige Zeichen.",
+      "sort": "Es wurde eine nicht unterstützte Sortierung gewählt.",
+      "themeid": "Es wurde ein ungültiges Thema gewählt."
+    }
+  },
+  "home": {
+    "eyebrow": "STADT · THEMA · SPAZIERGANG",
+    "heroTitle": "Entdecken Sie {{city}}",
+    "heroTitleNoCity": "Entdecken Sie die Stadt",
+    "heroTitleSuffix": "neu",
+    "heroText": "Jede Stadt hat viele Geschichten. Wählen Sie ein Thema und lernen Sie {{city}} durch die Orte kennen, die sie erzählen.",
+    "heroTextNoCity": "Jede Stadt hat viele Geschichten. Wählen Sie ein Thema und lernen Sie die Stadt durch die Orte kennen, die sie erzählen.",
+    "heroAlt": "{{city}}: {{title}}",
+    "findRoute": "Meine Route finden",
+    "badge": "{{city}} — eine Stadt, die man kennenlernen möchte",
+    "yourRoute": "IHRE ROUTE",
+    "openOnMap": "Route auf der Karte öffnen",
+    "hint": "Folgen Sie der Reihenfolge — vom ersten bis zum letzten Ort",
+    "loading": "Routen der Stadt werden geladen...",
+    "noRoutes": "Für diese Stadt gibt es noch keine Routen."
+  },
+  "themes": {
+    "title": "Wählen Sie ein Routenthema",
+    "subtitle": "Drei Blickwinkel auf eine Stadt. Womit beginnen wir?",
+    "number": "01 — Themenauswahl",
+    "selected": "Ausgewählte Route",
+    "walkingRoute": "Fußroute",
+    "cardMeta": "{{places}} · Fußroute"
+  },
+  "planner": {
+    "title": "Spaziergang planen",
+    "subtitle": "Geben Sie einen Startpunkt und die gewünschte Dauer der Route an.",
+    "number": "02 — Einstellungen",
+    "startPoint": "Startpunkt",
+    "startPointPlaceholder": "Zum Beispiel der Hauptplatz",
+    "duration": "Dauer",
+    "durations": {
+      "60": "1 Stunde",
+      "90": "1,5 Stunden",
+      "120": "2 Stunden",
+      "150": "2,5 Stunden",
+      "180": "3 Stunden"
+    },
+    "extraThemes": "Weitere Themen",
+    "apply": "Einstellungen übernehmen",
+    "saved": "Einstellungen gespeichert. Die Route wird ab „{{startPoint}}“ für etwa {{duration}} Minuten berechnet.",
+    "loading": "Routen werden ausgewählt...",
+    "empty": "Keine passenden Routen gefunden. Versuchen Sie, andere Themen zu wählen.",
+    "results": "Empfohlene Routen",
+    "resultsLabel": "Empfehlungen",
+    "resultMeta": "— {{city}}, {{places}}",
+    "startPointRequired": "Geben Sie den Startpunkt der Route an.",
+    "startPointShort": "Geben Sie einen genaueren Ortsnamen ein.",
+    "durationRange": "Die Dauer muss zwischen 60 und 180 Minuten liegen."
+  },
+  "routes": {
+    "title": "Themenrouten",
+    "subtitle": "Finden Sie eine Route zu einem Thema, das Sie interessiert, und entdecken Sie ihre Stationen.",
+    "search": "Route suchen",
+    "searchPlaceholder": "Zum Beispiel Kathedrale",
+    "theme": "Thema",
+    "allThemes": "Alle Themen",
+    "sort": "Sortierung",
+    "sortDefault": "Standard",
+    "sortTitleAsc": "Name A–Z",
+    "sortTitleDesc": "Name Z–A",
+    "loading": "Routen werden geladen...",
+    "notFound": "Keine Routen gefunden.",
+    "noMatch": "Zu Ihrer Suche wurden keine Routen gefunden.",
+    "empty": "Noch keine Routen gefunden.",
+    "listLabel": "Routen"
+  },
+  "route": {
+    "label": "THEMENROUTE",
+    "loading": "Route wird geladen...",
+    "notFound": "Route nicht gefunden.",
+    "backToRoutes": "Zurück zu den Routen",
+    "allRoutes": "Alle Routen",
+    "loadingMap": "Karte wird geladen...",
+    "calculating": "Route wird berechnet…",
+    "modeName": {
+      "walking": "Fußroute",
+      "cycling": "Radroute",
+      "driving": "Autoroute"
+    },
+    "drivingNote": "Die Zeit ist eine Schätzung des Routingprofils ohne Berücksichtigung von Staus.",
+    "footNote": "Gestrichelt dargestellt sind Abschnitte, die zu Fuß zurückgelegt werden müssen (Luftlinie).",
+    "noRoute": "Zwischen diesen Orten wurde keine Route gefunden ({{mode}}): Einige davon sind auf diese Weise nicht erreichbar. Auf der Karte werden nur die Punkte angezeigt.",
+    "routingUnavailable": "Die Route konnte nicht berechnet werden: Der Routingdienst ist vorübergehend nicht verfügbar. Auf der Karte werden nur die Punkte angezeigt.",
+    "approximate": "Die gestrichelte Linie ist eine ungefähre Gerade zwischen den Punkten, kein tatsächlicher Fußweg.",
+    "noCoordinates": "Die Orte dieser Route haben keine Koordinaten, daher ist die Karte nicht verfügbar.",
+    "stopsLabel": "Orte der Route",
+    "noPlaces": "Diese Route enthält noch keine Orte.",
+    "noAccess": "Keine Zufahrt zum Ort",
+    "limitedAccess": "Zufahrt zum Ort eingeschränkt",
+    "footFinish": "{{reason}}: die letzten ~{{distance}} zu Fuß (Luftlinie).",
+    "nextLeg": "Zum nächsten Punkt: {{distance}}",
+    "nextLegWithDuration": "Zum nächsten Punkt: {{distance}}, ~{{duration}}"
+  },
+  "map": {
+    "label": "Interaktive Routenkarte",
+    "marker": "Punkt {{number}}: {{name}}"
+  },
+  "travelMode": {
+    "label": "Fortbewegungsart",
+    "walking": "Zu Fuß",
+    "cycling": "Fahrrad",
+    "driving": "Auto"
+  },
+  "weather": {
+    "title": "Wetter",
+    "titleCity": "Wetter: {{city}}",
+    "loading": "Wetter wird geladen…",
+    "unavailable": "Das Wetter ist derzeit nicht verfügbar. Routen und Karte funktionieren wie gewohnt.",
+    "retryLabel": "Wetter erneut laden",
+    "celsius": "Grad Celsius",
+    "feelsLike": "Gefühlt",
+    "precipitation": "Niederschlag",
+    "wind": "Wind",
+    "windValue": "{{value}} km/h",
+    "hourly": "Stündliche Vorhersage",
+    "disclaimer": "Dies ist ein Hinweis auf Grundlage der Vorhersage, keine Sicherheitsgarantie.",
+    "updatedAt": "Aktualisiert um {{time}} Ortszeit",
+    "advice": {
+      "thunderstorm": "Gewitter erwartet: Verschieben Sie den Spaziergang besser oder bleiben Sie in der Nähe eines Unterstands.",
+      "snow": "Schnee möglich: Wählen Sie rutschfeste Schuhe und warme Kleidung.",
+      "precipitation": "Niederschlag wahrscheinlich: Nehmen Sie einen Regenschirm oder eine wasserdichte Jacke mit.",
+      "strong-wind": "Starker Wind: Seien Sie vorsichtig auf Brücken und offenen Plätzen.",
+      "very-cold": "Sehr kalt: Ziehen Sie sich warm an und planen Sie Pausen in Innenräumen ein.",
+      "hot": "Heiß: Nehmen Sie Wasser mit und wählen Sie schattige Straßen.",
+      "fog": "Nebel: Die Sicht kann eingeschränkt sein.",
+      "good": "In den nächsten Stunden ist kein Niederschlag zu erwarten: gutes Wetter für einen Spaziergang."
+    },
+    "codes": {
+      "0": "Klar",
+      "1": "Überwiegend klar",
+      "2": "Teilweise bewölkt",
+      "3": "Bedeckt",
+      "45": "Nebel",
+      "48": "Reifnebel",
+      "51": "Leichter Nieselregen",
+      "53": "Nieselregen",
+      "55": "Starker Nieselregen",
+      "56": "Leichter gefrierender Nieselregen",
+      "57": "Starker gefrierender Nieselregen",
+      "61": "Leichter Regen",
+      "63": "Regen",
+      "65": "Starker Regen",
+      "66": "Leichter gefrierender Regen",
+      "67": "Starker gefrierender Regen",
+      "71": "Leichter Schneefall",
+      "73": "Schneefall",
+      "75": "Starker Schneefall",
+      "77": "Schneegriesel",
+      "80": "Leichte Regenschauer",
+      "81": "Regenschauer",
+      "82": "Heftige Regenschauer",
+      "85": "Leichte Schneeschauer",
+      "86": "Starke Schneeschauer",
+      "95": "Gewitter",
+      "96": "Gewitter mit leichtem Hagel",
+      "97": "Schweres Gewitter",
+      "99": "Gewitter mit starkem Hagel"
+    }
+  },
+  "about": {
+    "eyebrow": "ÜBER UNS",
+    "title": "Über ThemeTrail",
+    "text": "ThemeTrail ist eine Webanwendung für thematische Spazierrouten. Sie hilft Reisenden, eine Stadt anhand strukturierter Routen zu entdecken, die zu ihren Interessen passen.",
+    "back": "Zurück zu ThemeTrail"
+  }
+}

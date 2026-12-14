@@ -1,5 +1,7 @@
 import { Component } from 'react'
 
+import i18n from '../i18n'
+
 class ErrorBoundary extends Component {
   constructor(props) {
     super(props)
@@ -25,24 +27,24 @@ class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      // A class component cannot use hooks; the fallback reads the current language directly.
+      const t = i18n.t.bind(i18n)
+
       return (
         <div className="app-error">
           <div className="app-error-card">
             <span className="route-label">THEMETRAIL</span>
 
-            <h1>Что-то пошло не так</h1>
+            <h1>{t('errorBoundary.title')}</h1>
 
-            <p>
-              Произошла непредвиденная ошибка приложения. Попробуйте
-              перезагрузить страницу.
-            </p>
+            <p>{t('errorBoundary.message')}</p>
 
             <button
               type="button"
               className="hero-button"
               onClick={this.handleReload}
             >
-              Перезагрузить страницу
+              {t('errorBoundary.reload')}
             </button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import '../App.css'
 
@@ -10,11 +11,14 @@ import LoadingState from '../components/LoadingState'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { getRoutes, getThemes } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
+import DescriptionText from '../components/DescriptionText'
+import { pluralizePlaces } from '../utils/cityNames'
 
 const SEARCH_DEBOUNCE_MS = 300
 const SORT_VALUES = ['id', 'title', 'title-desc']
 
 function RoutesPage() {
+  const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const cityId = useRoutePreferencesStore((state) => state.cityId)
@@ -94,9 +98,9 @@ function RoutesPage() {
             <div>
               <span className="route-label">THEMETRAIL ROUTES</span>
 
-              <h1 className="page-title">Тематические маршруты</h1>
+              <h1 className="page-title">{t('routes.title')}</h1>
 
-              <p>Найдите маршрут по интересующей теме и откройте его точки.</p>
+              <p>{t('routes.subtitle')}</p>
             </div>
           </div>
 
@@ -112,12 +116,12 @@ function RoutesPage() {
             onThemeChange={(value) => updateParams({ theme: value })}
           />
 
-          {isLoading && <LoadingState>Загрузка маршрутов...</LoadingState>}
+          {isLoading && <LoadingState>{t('routes.loading')}</LoadingState>}
 
           {!isLoading && routesQuery.error && (
             <ErrorState
               error={routesQuery.error}
-              notFoundMessage="Маршруты не найдены."
+              notFoundMessage={t('routes.notFound')}
               onRetry={routesQuery.reload}
             />
           )}
@@ -133,26 +137,27 @@ function RoutesPage() {
 
           {!isLoading && !routesQuery.error && routes?.length === 0 && (
             <div className="empty-state" role="status">
-              {hasFilters
-                ? 'По вашему запросу маршруты не найдены.'
-                : 'Маршруты пока не найдены.'}
+              {hasFilters ? t('routes.noMatch') : t('routes.empty')}
             </div>
           )}
 
           {!isLoading && !routesQuery.error && routes?.length > 0 && (
-            <ul className="themes-grid route-list" aria-label="Маршруты">
+            <ul
+              className="themes-grid route-list"
+              aria-label={t('routes.listLabel')}
+            >
               {routes.map((route) => (
                 <li key={route.id}>
                   <Link to={`/routes/${route.id}`} className="theme-card">
                     <div className="theme-content">
                       <h2 className="route-card-title">{route.title}</h2>
 
-                      <p>{route.description}</p>
+                      <DescriptionText item={route} text={route.description} />
 
                       <div className="theme-status">
-                        {route.places.length} мест
+                        {pluralizePlaces(t, route.places.length)}
                         {route.durationMinutes
-                          ? ` · ${route.durationMinutes} мин`
+                          ? ` · ${t('units.minutes', { value: route.durationMinutes })}`
                           : ''}
                       </div>
                     </div>

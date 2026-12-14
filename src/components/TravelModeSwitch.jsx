@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { TRAVEL_MODES } from '../utils/travelModes'
 import Icon from './Icon'
 
@@ -9,9 +11,11 @@ import Icon from './Icon'
  *   disabled?: boolean }} props
  */
 function TravelModeSwitch({ value, onChange, disabled = false }) {
+  const { t } = useTranslation()
+
   return (
     <fieldset className="travel-mode-switch" disabled={disabled}>
-      <legend className="visually-hidden">Способ передвижения</legend>
+      <legend className="visually-hidden">{t('travelMode.label')}</legend>
       {TRAVEL_MODES.map((mode) => (
         <label
           key={mode.id}
@@ -25,7 +29,7 @@ function TravelModeSwitch({ value, onChange, disabled = false }) {
             onChange={() => onChange(mode.id)}
           />
           <Icon name={mode.icon} />
-          <span>{mode.label}</span>
+          <span>{t(mode.labelKey)}</span>
         </label>
       ))}
     </fieldset>

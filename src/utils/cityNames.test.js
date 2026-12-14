@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { getCityNameForms, pluralizePlaces } from './cityNames'
+import i18n from '../i18n'
+import {
+  getCityNameForms,
+  getLocalizedCityForms,
+  pluralizePlaces,
+} from './cityNames'
 
 describe('getCityNameForms', () => {
   it('returns the Russian cases of a known city', () => {
@@ -54,6 +59,31 @@ describe('pluralizePlaces', () => {
     [22, '22 места'],
     [0, '0 мест'],
   ])('%i → %s', (count, expected) => {
-    expect(pluralizePlaces(count)).toBe(expected)
+    expect(pluralizePlaces(i18n.t, count)).toBe(expected)
+  })
+})
+
+describe('getLocalizedCityForms', () => {
+  it('keeps the Russian cases for Russian', () => {
+    expect(getLocalizedCityForms({ name: 'Prague' }, 'ru')?.accusative).toBe(
+      'Прагу',
+    )
+  })
+
+  it('uses the localized API name in every form for other languages', () => {
+    expect(
+      getLocalizedCityForms({ name: 'Prague', displayName: 'Praha' }, 'pl'),
+    ).toEqual({
+      nominative: 'Praha',
+      accusative: 'Praha',
+      instrumental: 'Praha',
+    })
+    expect(getLocalizedCityForms({ name: 'Prague' }, 'en')?.nominative).toBe(
+      'Prague',
+    )
+  })
+
+  it('returns null without a city', () => {
+    expect(getLocalizedCityForms(undefined, 'en')).toBeNull()
   })
 })

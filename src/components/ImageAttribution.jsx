@@ -1,15 +1,19 @@
+import { useTranslation } from 'react-i18next'
+
 /**
  * Author, license and source of an image. Required by CC BY / CC BY-SA, so it
  * is rendered next to every image that carries attribution data.
  */
 function ImageAttribution({ attribution, className = 'image-attribution' }) {
+  const { t } = useTranslation()
+
   if (!attribution) return null
 
   const { author, license, licenseUrl, sourceUrl } = attribution
 
   return (
     <small className={className}>
-      Фото: {author || 'автор не указан'}
+      {t('common.photo', { author: author || t('common.authorUnknown') })}
       {license && (
         <>
           {', '}
@@ -26,7 +30,7 @@ function ImageAttribution({ attribution, className = 'image-attribution' }) {
         <>
           {' · '}
           <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
-            источник фото
+            {t('common.photoSource')}
           </a>
         </>
       )}

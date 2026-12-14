@@ -1,0 +1,230 @@
+{
+  "common": {
+    "retry": "Bandyti dar kartą",
+    "close": "Uždaryti",
+    "noImage": "Nuotrauka: {{name}} (nėra paveikslėlio)",
+    "photo": "Nuotrauka: {{author}}",
+    "authorUnknown": "autorius nenurodytas",
+    "photoSource": "nuotraukos šaltinis",
+    "source": "Šaltinis",
+    "noCoordinates": "nėra koordinačių",
+    "places_one": "{{count}} vieta",
+    "places_few": "{{count}} vietos",
+    "places_many": "{{count}} vietos",
+    "places_other": "{{count}} vietų",
+    "percent": "{{value}}%",
+    "originalLanguageNote": "Aprašymas pateiktas tik rusų kalba"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "kilometers": "{{value}} km",
+    "minutes": "{{value}} min.",
+    "hours": "{{value}} val.",
+    "hoursMinutes": "{{hours}} val. {{minutes}} min."
+  },
+  "language": {
+    "label": "Sąsajos kalba"
+  },
+  "header": {
+    "navLabel": "Pagrindinė naršymo juosta",
+    "routes": "Maršrutai",
+    "themes": "Teminiai maršrutai"
+  },
+  "city": {
+    "label": "Miestas",
+    "loading": "Kraunama...",
+    "loadFailed": "Nepavyko įkelti miestų. Bandyti dar kartą"
+  },
+  "footer": {
+    "project": "Baigiamasis darbas",
+    "tagline": "Atraskite miestą žingsnis po žingsnio."
+  },
+  "errorBoundary": {
+    "title": "Kažkas nutiko ne taip",
+    "message": "Įvyko netikėta programos klaida. Pabandykite perkrauti puslapį.",
+    "reload": "Perkrauti puslapį"
+  },
+  "errors": {
+    "badRequest": "Patikrinkite įvestus duomenis.",
+    "unauthorized": "Nepavyko įkelti duomenų: reikalingas prisijungimas.",
+    "forbidden": "Neturite prieigos prie šių duomenų.",
+    "notFound": "Nerasta.",
+    "network": "Nepavyko prisijungti prie serverio. Patikrinkite ryšį.",
+    "server": "Įvyko serverio klaida. Pabandykite vėliau.",
+    "generic": "Nepavyko įkelti duomenų. Pabandykite vėliau.",
+    "fields": {
+      "cityid": "Pasirinkite miestą iš sąrašo.",
+      "preferredthemeids": "Rekomendacijoms pasirinkite nuo 1 iki 10 skirtingų temų.",
+      "limit": "Maršrutų skaičius turi būti nuo 1 iki 20.",
+      "search": "Paieškos užklausa per ilga arba turi netinkamų simbolių.",
+      "sort": "Pasirinkta nepalaikoma rūšiavimo tvarka.",
+      "themeid": "Pasirinkta netinkama tema."
+    }
+  },
+  "home": {
+    "eyebrow": "MIESTAS · TEMA · PASIVAIKŠČIOJIMAS",
+    "heroTitle": "Atraskite miestą: {{city}}",
+    "heroTitleNoCity": "Atraskite miestą",
+    "heroTitleSuffix": "naujai",
+    "heroText": "Kiekvienas miestas turi daug istorijų. Pasirinkite temą ir pažinkite miestą — {{city}} — per vietas, kurios jas pasakoja.",
+    "heroTextNoCity": "Kiekvienas miestas turi daug istorijų. Pasirinkite temą ir pažinkite miestą per vietas, kurios jas pasakoja.",
+    "heroAlt": "{{city}}: {{title}}",
+    "findRoute": "Rasti savo maršrutą",
+    "badge": "{{city}} — miestas, kurį norisi pažinti",
+    "yourRoute": "JŪSŲ MARŠRUTAS",
+    "openOnMap": "Atidaryti maršrutą žemėlapyje",
+    "hint": "Eikite iš eilės — nuo pirmos vietos iki paskutinės",
+    "loading": "Kraunami miesto maršrutai...",
+    "noRoutes": "Šiam miestui maršrutų kol kas nėra."
+  },
+  "themes": {
+    "title": "Pasirinkite maršruto temą",
+    "subtitle": "Trys žvilgsniai į vieną miestą. Nuo ko pradėsime?",
+    "number": "01 — Temos pasirinkimas",
+    "selected": "Pasirinktas maršrutas",
+    "walkingRoute": "Pėsčiųjų maršrutas",
+    "cardMeta": "{{places}} · Pėsčiųjų maršrutas"
+  },
+  "planner": {
+    "title": "Suplanuokite pasivaikščiojimą",
+    "subtitle": "Nurodykite pradžios tašką ir norimą maršruto trukmę.",
+    "number": "02 — Parametrai",
+    "startPoint": "Pradžios taškas",
+    "startPointPlaceholder": "Pavyzdžiui, pagrindinė aikštė",
+    "duration": "Trukmė",
+    "durations": {
+      "60": "1 valanda",
+      "90": "1,5 valandos",
+      "120": "2 valandos",
+      "150": "2,5 valandos",
+      "180": "3 valandos"
+    },
+    "extraThemes": "Papildomos temos",
+    "apply": "Taikyti parametrus",
+    "saved": "Parametrai išsaugoti. Maršrutas bus apskaičiuotas nuo taško „{{startPoint}}“ maždaug {{duration}} min.",
+    "loading": "Renkame maršrutus...",
+    "empty": "Tinkamų maršrutų nerasta. Pabandykite pasirinkti kitas temas.",
+    "results": "Rekomenduojami maršrutai",
+    "resultsLabel": "Rekomendacijos",
+    "resultMeta": "— {{city}}, {{places}}",
+    "startPointRequired": "Nurodykite maršruto pradžios tašką.",
+    "startPointShort": "Įveskite tikslesnį vietos pavadinimą.",
+    "durationRange": "Trukmė turi būti nuo 60 iki 180 minučių."
+  },
+  "routes": {
+    "title": "Teminiai maršrutai",
+    "subtitle": "Raskite maršrutą pagal dominančią temą ir apžiūrėkite jo vietas.",
+    "search": "Maršruto paieška",
+    "searchPlaceholder": "Pavyzdžiui, katedra",
+    "theme": "Tema",
+    "allThemes": "Visos temos",
+    "sort": "Rūšiavimas",
+    "sortDefault": "Numatytasis",
+    "sortTitleAsc": "Pavadinimas A–Z",
+    "sortTitleDesc": "Pavadinimas Z–A",
+    "loading": "Kraunami maršrutai...",
+    "notFound": "Maršrutų nerasta.",
+    "noMatch": "Pagal jūsų užklausą maršrutų nerasta.",
+    "empty": "Maršrutų kol kas nerasta.",
+    "listLabel": "Maršrutai"
+  },
+  "route": {
+    "label": "TEMINIS MARŠRUTAS",
+    "loading": "Kraunamas maršrutas...",
+    "notFound": "Maršrutas nerastas.",
+    "backToRoutes": "Grįžti prie maršrutų",
+    "allRoutes": "Visi maršrutai",
+    "loadingMap": "Kraunamas žemėlapis...",
+    "calculating": "Skaičiuojamas maršrutas…",
+    "modeName": {
+      "walking": "Pėsčiųjų maršrutas",
+      "cycling": "Dviračių maršrutas",
+      "driving": "Automobilių maršrutas"
+    },
+    "drivingNote": "Laikas yra maršrutų profilio įvertis be eismo spūsčių.",
+    "footNote": "Punktyru parodyti ruožai, kuriuos reikia nueiti pėsčiomis (tiesia linija).",
+    "noRoute": "Tarp šių vietų maršruto nerasta ({{mode}}): dalis jų šiuo būdu nepasiekiamos. Žemėlapyje rodomi tik taškai.",
+    "routingUnavailable": "Nepavyko apskaičiuoti maršruto: maršrutų paslauga laikinai nepasiekiama. Žemėlapyje rodomi tik taškai.",
+    "approximate": "Punktyras — apytikslė tiesi linija tarp taškų, o ne tikras pėsčiųjų kelias.",
+    "noCoordinates": "Šio maršruto vietos neturi koordinačių, todėl žemėlapis nepasiekiamas.",
+    "stopsLabel": "Maršruto vietos",
+    "noPlaces": "Šiame maršrute vietų kol kas nėra.",
+    "noAccess": "Privažiuoti prie vietos negalima",
+    "limitedAccess": "Privažiavimas prie vietos ribotas",
+    "footFinish": "{{reason}}: paskutinius ~{{distance}} reikia eiti pėsčiomis (tiesia linija).",
+    "nextLeg": "Iki kito taško: {{distance}}",
+    "nextLegWithDuration": "Iki kito taško: {{distance}}, ~{{duration}}"
+  },
+  "map": {
+    "label": "Interaktyvus maršruto žemėlapis",
+    "marker": "Taškas {{number}}: {{name}}"
+  },
+  "travelMode": {
+    "label": "Judėjimo būdas",
+    "walking": "Pėsčiomis",
+    "cycling": "Dviratis",
+    "driving": "Automobilis"
+  },
+  "weather": {
+    "title": "Orai",
+    "titleCity": "Orai: {{city}}",
+    "loading": "Kraunami orai…",
+    "unavailable": "Orų duomenų šiuo metu nėra. Maršrutai ir žemėlapis veikia kaip įprasta.",
+    "retryLabel": "Bandyti įkelti orus dar kartą",
+    "celsius": "Celsijaus laipsniais",
+    "feelsLike": "Jaučiasi kaip",
+    "precipitation": "Krituliai",
+    "wind": "Vėjas",
+    "windValue": "{{value}} km/val.",
+    "hourly": "Prognozė pagal valandas",
+    "disclaimer": "Tai prognozės užuomina, o ne saugumo garantija.",
+    "updatedAt": "Atnaujinta {{time}} vietos laiku",
+    "advice": {
+      "thunderstorm": "Tikėtina perkūnija: pasivaikščiojimą geriau atidėti arba likti arti pastogės.",
+      "snow": "Galimas sniegas: rinkitės neslidžius batus ir šiltus drabužius.",
+      "precipitation": "Tikėtini krituliai: pasiimkite skėtį arba neperšlampamą striukę.",
+      "strong-wind": "Stiprus vėjas: būkite atsargūs ant tiltų ir atvirose aikštėse.",
+      "very-cold": "Labai šalta: apsirenkite šilčiau ir planuokite sustojimus patalpose.",
+      "hot": "Karšta: pasiimkite vandens ir rinkitės šešėlingas gatves.",
+      "fog": "Rūkas: matomumas gali būti ribotas.",
+      "good": "Artimiausiomis valandomis kritulių nenumatoma: gera proga pasivaikščioti."
+    },
+    "codes": {
+      "0": "Giedra",
+      "1": "Daugiausia giedra",
+      "2": "Mažai debesuota",
+      "3": "Apsiniaukę",
+      "45": "Rūkas",
+      "48": "Šerkšno rūkas",
+      "51": "Lengva dulksna",
+      "53": "Dulksna",
+      "55": "Stipri dulksna",
+      "56": "Lengva ledinė dulksna",
+      "57": "Stipri ledinė dulksna",
+      "61": "Nedidelis lietus",
+      "63": "Lietus",
+      "65": "Smarkus lietus",
+      "66": "Lengvas ledinis lietus",
+      "67": "Smarkus ledinis lietus",
+      "71": "Nedidelis sniegas",
+      "73": "Sniegas",
+      "75": "Smarkus snygis",
+      "77": "Sniego kruopos",
+      "80": "Nedidelis liūtis",
+      "81": "Liūtis",
+      "82": "Smarki liūtis",
+      "85": "Nedidelis sniego liūtis",
+      "86": "Smarki sniego liūtis",
+      "95": "Perkūnija",
+      "96": "Perkūnija su nedideliais krušos gabalais",
+      "97": "Smarki perkūnija",
+      "99": "Perkūnija su stipria kruša"
+    }
+  },
+  "about": {
+    "eyebrow": "APIE",
+    "title": "Apie ThemeTrail",
+    "text": "ThemeTrail yra interneto programa teminiams pėsčiųjų maršrutams. Ji padeda keliautojams pažinti miestą pagal jų pomėgius sudarytais maršrutais.",
+    "back": "Grįžti į ThemeTrail"
+  }
+}
