@@ -194,6 +194,7 @@ export function weatherFixture(cityId, overrides = {}) {
         kind,
       }),
     ),
+    walkingAdviceCode: 'snow',
     walkingAdvice:
       'Возможен снег: выбирайте нескользкую обувь и тёплую одежду.',
     fetchedAtUtc: '2026-12-09T15:05:00Z',

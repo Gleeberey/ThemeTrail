@@ -1,0 +1,1793 @@
+{
+  "locale": "lt",
+  "source": "ai-assisted",
+  "themes": {
+    "history": {
+      "name": "Istorija",
+      "description": "Istorinis miesto centras: katedros, pilys, aikštės ir vietos, nuo kurių prasidėjo miesto gyvenimas"
+    },
+    "architecture": {
+      "name": "Architektūra",
+      "description": "Išskirtiniai skirtingų epochų pastatai: nuo baroko ir moderno iki XX amžiaus modernizmo"
+    },
+    "heritage": {
+      "name": "Paveldas ir atmintis",
+      "description": "Žydų paveldas, memorialai ir istorinės atminties vietos"
+    }
+  },
+  "cities": {
+    "Q216": {
+      "description": "Lietuvos sostinė, pirmą kartą rašytiniuose šaltiniuose paminėta 1323 m. didžiojo kunigaikščio Gedimino laiškuose. Senamiestis, viena didžiausių išlikusių viduramžių centrų Šiaurės Europoje, įtrauktas į UNESCO Pasaulio paveldo sąrašą. 1579 m. čia įkurtas universitetas, o centro veidą lemia gotika, baroko ir klasicizmo stiliai."
+    },
+    "Q270": {
+      "description": "Lenkijos sostinė prie Vyslos, XVI ir XVII amžių sandūroje valdant Zigmantui III tapusi karalių rezidencija. Antrojo pasaulinio karo metais miesto centras buvo beveik visiškai sugriautas, o vėliau Senamiestis atstatytas pagal išlikusius brėžinius ir paveikslus; jis įtrauktas į UNESCO sąrašą. Šiandien Varšuvoje dera atstatyti kvartalai, pokario statyba ir moderni dangoraižiai."
+    },
+    "Q31487": {
+      "description": "Buvusi Lenkijos sostinė, kurios Vavelio kalvoje stovėjo karalių rezidencija. Istorinis centras su Pagrindine turgaus aikšte 1978 m. pateko į pirmąjį UNESCO Pasaulio paveldo sąrašą. Mieste veikia 1364 m. įkurtas Jogailaičių universitetas."
+    },
+    "Q1085": {
+      "description": "Čekijos sostinė prie Vltavos, istorinis Bohemijos centras ir Šventosios Romos imperijos imperatorių rezidencija. Istorinis centras su Prahos pilimi, Karlo tiltu ir Senamiesčio aikšte įtrauktas į UNESCO sąrašą. Mieste išliko romaninio, gotikos, renesanso ir baroko laikotarpių pastatų, taip pat čekiško moderno statinių."
+    },
+    "Q64": {
+      "description": "Vokietijos sostinė, nuo 1871 m. vieningos valstybės sostinė, o 1949–1990 m. padalyta į Rytų ir Vakarų Berlyną. Muziejų sala prie Špryjos upės įtraukta į UNESCO Pasaulio paveldo sąrašą, kaip ir 1910–1930 m. Berlyno modernizmo gyvenamieji kompleksai. Šiandien miestas žinomas muziejais, XX amžiaus architektūra ir Berlyno sienos pėdsakais."
+    },
+    "Q1741": {
+      "description": "Austrijos sostinė prie Dunojaus, buvusi Habsburgų dinastijos rezidencija ir imperijos centras. Istorinis centras su Šv. Stepono katedra, Hofburgu ir Ringštrase įrašytas į UNESCO Pasaulio paveldo sąrašą; miestas garsus muzikos tradicijomis ir Vienos kavinėmis."
+    },
+    "Q1781": {
+      "description": "Vengrijos sostinė, 1873 m. susidariusi sujungus Budą, Peštą ir Óbudą Dunojaus krantuose. Krantinės su pilimi, parlamentu ir tiltais įtrauktos į UNESCO Pasaulio paveldo sąrašą, o miestas žinomas terminėmis pirtimis ir moderno epochos pastatais."
+    },
+    "Q1773": {
+      "description": "Latvijos sostinė Daugavos krante netoli Baltijos jūros, įkurta 1201 m. Senoji Ryga išsaugojo Hanzos miesto užstatymą, o Alberto gatvės apylinkių kvartalai sudaro vieną didžiausių Europoje jugendo stiliaus ansamblių."
+    },
+    "Q220": {
+      "description": "Italijos sostinė, pasak padavimo, 753 m. pr. Kr. įkurta ant septynių kalvų prie Tibro. Mieste išliko Koliziejus, Romos forumas ir Panteonas, o jo ribų viduje yra atskira valstybė – Vatikanas."
+    },
+    "Q90": {
+      "description": "Prancūzijos sostinė Senos krantuose, vienas didžiausių Europos kultūros centrų. Sitė sala su Dievo Motinos katedra davė miestui pradžią, o Eifelio bokštas, Luvras ir barono Osmano laikų bulvarai nulėmė jo dabartinį veidą."
+    },
+    "Q727": {
+      "description": "Nyderlandų sostinė, XIII amžiuje išaugusi iš žvejų gyvenvietės prie užtvankos Amstelio upėje. XVII amžiuje, Aukso amžiuje, miestas tapo vienu didžiausių pasaulio prekybos centrų, tuomet buvo nutiestas ir į UNESCO Pasaulio paveldo sąrašą įtrauktas kanalų pusratis. Šiandien Amsterdamas žinomas muziejais, siaurais plytų namais prie krantinių ir įpročiu važinėti dviračiu."
+    },
+    "Q239": {
+      "description": "Belgijos sostinė ir vienas pagrindinių Europos Sąjungos centrų, išaugęs aplink viduramžių gyvenvietę prie Senos upės. Istorinis miesto branduolys – Grand Place su cechų namais, įtraukta į UNESCO Pasaulio paveldo sąrašą. XIX ir XX amžių sandūroje Briuselyje susiformavo modernas: čia dirbo Viktoras Horta, kurio keturi namai įrašyti į UNESCO sąrašą."
+    },
+    "Q1492": {
+      "description": "Katalonijos sostinė Viduržemio jūros pakrantėje, romėnų įkurta kaip kolonija Barsino. Viduramžių miesto branduolys – Gotikinis kvartalas, o XIX amžiaus pabaigoje – XX amžiaus pradžioje Barselona išsiplėtė Eišamplės rajonu ir tapo Katalonijos moderno centru. Čia dirbo Antoni Gaudí ir Lluísas Domènechas i Montaneris, kai kurie jų statiniai įtraukti į UNESCO sąrašą."
+    },
+    "Q2807": {
+      "description": "Ispanijos sostinė Iberijos pusiasalio centre, maždaug 650 metrų aukštyje. Nuolatine sostine Madridas tapo 1561 m. valdant Pilypui II, o istorinis centras išsaugojo Habsburgų ir Burbonų laikų aikštes bei rūmus. XX amžiaus pradžioje pagrindinė miesto gatvė – Gran Via – buvo užstatyta eklektikos ir art deco stiliaus pastatais."
+    },
+    "Q597": {
+      "description": "Portugalijos sostinė Težo upės estuaro krante, vienas seniausių Vakarų Europos miestų. 1755 m. žemės drebėjimas sugriovė didelę centro dalį, o Baišos kvartalas buvo atstatytas iš naujo pagal markizo de Pombalo reguliarų planą. Virš miesto iškilusios kalvos su Šv. Jurgio pilimi ir Alfamos kvartalu."
+    },
+    "Q36433": {
+      "description": "Miestas šiaurės Portugalijoje prie Douro upės žiočių, davęs pavadinimą portveinui. Istorinis centras su Ribeiros kvartalu, Liudviko I tiltas ir šlaitai virš upės įtraukti į UNESCO Pasaulio paveldo sąrašą. Porto žinomas baroko bažnyčiomis su bokštais, azulejo plytelėmis fasaduose ir São Bento stotimi."
+    },
+    "Q490": {
+      "description": "Didžiausias Lombardijos miestas ir Šiaurės Italijos verslo centras. Viduramžiais Milanui vadovavo Viskontiai ir Sforcos, o naujaisiais laikais jis priklausė Habsburgų valdoms. Mieste yra Milano katedra, La Scalos teatras ir Leonardo da Vinci „Paskutinė vakarienė“; šiandien Milanas žinomas ir madomis bei dizainu."
+    },
+    "Q2044": {
+      "description": "Toskanos sostinė, vienas pagrindinių XV–XVI amžių Italijos Renesanso centrų. Ilgą laiką miestą valdė Medičių bankininkų namai, kurių globojami dirbo Brunelleschi, Botticelli ir Mikelandželas. Florencijos istorinis centras įtrauktas į UNESCO Pasaulio paveldo sąrašą."
+    },
+    "Q641": {
+      "description": "Miestas Adrijos jūros lagūnoje, išsidėstęs daugiau nei šimte nedidelių salų ir kertamas kanalų tinklo. Beveik tūkstantmetį, iki 1797 m., Venecija buvo nepriklausomos respublikos, kontroliavusios Viduržemio jūros prekybos kelius, sostinė. Miestas ir jo lagūna įtraukti į UNESCO Pasaulio paveldo sąrašą."
+    },
+    "Q33962": {
+      "description": "Miestas Ligūrijos jūros pakrantėje netoli Prancūzijos sienos, žinomas kaip Italijos Gėlių Rivjeros centras. XIX amžiaus pabaigoje – XX amžiaus pradžioje čia žiemodavo pasiturintys svečiai iš Rusijos ir kitų šalių, palikę vilas ir stačiatikių bažnyčią. Nuo 1951 m. San Remo vyksta muzikos festivalis, o 1905 m. kazino pastate vis dar veikia lošimų salės."
+    },
+    "Q1726": {
+      "description": "Bavarijos sostinė ir trečias pagal dydį Vokietijos miestas. Istorinis centras su Marienplatzu ir gotikinėmis bažnyčiomis derinasi su Kunstarealo muziejų kvartalu ir 1972 m. žaidynėms pastatytu Olimpiniu parku. Miestas žinomas alaus daryklomis, Oktoberfesto švente ir stambiais universitetais."
+    },
+    "Q1055": {
+      "description": "Antras pagal dydį Vokietijos miestas ir vienas didžiausių Europos jūrų uostų. Hanzos praeitis išliko Špeicherštato sandėlių rajone ir Kontorhauzų kontorų namuose, o naujuoju miesto simboliu tapo Elbos filharmonija."
+    },
+    "Q1748": {
+      "description": "Danijos sostinė, išsidėsčiusi Zelandijos ir Amageno salose prie Estersundo sąsiaurio. Karališkieji rūmai, spalvingi Nyhavno namai ir šiuolaikinė krantinių architektūra daro ją vienu patogiausių pasivaikščiojimams pėsčiomis Šiaurės Europos miestų."
+    },
+    "Q1754": {
+      "description": "Švedijos sostinė, išsidėsčiusi salose ten, kur Melareno ežeras įteka į Baltijos jūrą. XIII amžiuje įkurtas Senamiestis Gamla Stanas išsaugojo viduramžių planą, o Rotušė ir Koncertų namai – klasikiniai XX amžiaus Švedijos architektūros pavyzdžiai."
+    },
+    "Q585": {
+      "description": "Norvegijos sostinė, įsikūrusi Oslo fiordo gilumoje. Viduramžių Akershuso tvirtovė, Karališkieji rūmai ir Nobelio taikos premijos įteikimas Rotušėje susiję su valstybės istorija, o naujasis Bjørvikos kvartalas keičia krantinės veidą."
+    },
+    "Q1757": {
+      "description": "Suomijos sostinė Suomijos įlankos krante, 1550 m. įkurta karaliaus Gustavo Vazos. Neoklasicistinį branduolį aplink Senato aikštę XIX amžiaus pirmoje pusėje sukūrė Carlas Ludvigas Engelis, o XX amžiuje miestas tapo Suomijos modernizmo centru."
+    },
+    "Q1770": {
+      "description": "Estijos sostinė Suomijos įlankos krante, pirmą kartą paminėta XII amžiuje. Senamiestis su miesto siena ir siauromis gatvelėmis išsaugojo viduramžių Hanzos uosto vaizdą ir įtrauktas į UNESCO Pasaulio paveldo sąrašą."
+    },
+    "Q72": {
+      "description": "Didžiausias Šveicarijos miestas, išsidėstęs Ciuricho ežero krante, ten, kur ištekėja Limato upė. Senamiestis su romaninėmis ir gotikinėmis bažnyčiomis kaimynystėje su bankų kvartalu ir muziejais, o 1916 m. čia atsirado dadaizmo judėjimas."
+    },
+    "Q1524": {
+      "description": "Graikijos sostinė, vienas seniausių pasaulio miestų; jo istorija siekia apie tris tūkstančius metų. Virš šiuolaikinio miesto kyla Akropolis, o aplink Atėnų agorą ir Plakos rajone greta stovi antikos griuvėsiai, Bizantijos bažnyčios ir XIX amžiaus neoklasicistiniai pastatai."
+    },
+    "Q761": {
+      "description": "Didžiausias šiaurės rytų Lenkijos miestas ir Palenkės vaivadijos sostinė. Centro veidą nulėmė XVIII amžiaus Branickių rūmai ir lenkų, žydų, baltarusių bei stačiatikių bendruomenių kaimynystė; Balstogėje gimė esperanto kalbos kūrėjas Liudvikas Zamenhofas."
+    }
+  },
+  "routes": {
+    "Q216/history": {
+      "title": "Istorinis Vilnius: nuo Gedimino kalno iki Aušros vartų",
+      "subtitle": "Per amžius ir Senamiesčio gatveles",
+      "description": "Maršrutas veda nuo bokšto Gedimino kalne pagrindinėmis Senamiesčio gatvėmis. Pamatysite katedrą, gotikinę bažnyčią, seniausią regiono universitetą, rotušę ir miesto vartus su garbinama koplyčia."
+    },
+    "Q216/architecture": {
+      "title": "XX amžiaus architektūra Vilniuje: nuo Seimo iki Neries",
+      "subtitle": "Naujas žvilgsnis į pažįstamą miestą",
+      "description": "Pasivaikščiojimas po XX amžiaus antrosios pusės pastatus ir per tiltą, kuris buvo epochų kaitos liudininkas. Maršrutas parodo Vilnių, retai patenkantį į Senamiesčio vadovus."
+    },
+    "Q216/heritage": {
+      "title": "Vilniaus žydų paveldas: Šiaurės Jeruzalė",
+      "subtitle": "Atmintis, kultūra ir žmonių istorijos",
+      "description": "Vilnius ilgą laiką buvo vadinamas Šiaurės Jeruzale dėl savo mokslininkų ir religinio gyvenimo. Maršrutas jungia vienintelę veikiančią sinagogą, sugriautų pastatų vietas ir XVIII amžiaus mąstytojo paminklą."
+    },
+    "Q270/history": {
+      "title": "Istorinis Varšuvos centras: nuo Barbakano iki Karališkosios pilies",
+      "subtitle": "Senamiestis, atstatytas po karo",
+      "description": "Maršrutas eina Varšuvos Senamiesčiu: nuo gynybinio Barbakano iki turgaus aikštės, katedros ir Pilies aikštės. Beveik viskas čia buvo iš naujo atstatyta po Antrojo pasaulinio karo sunaikinimų."
+    },
+    "Q270/architecture": {
+      "title": "XX amžiaus architektūra Varšuvoje: nuo Konstitucijos aikštės iki dangoraižių",
+      "subtitle": "Nuo socialistinio realizmo iki šiuolaikinių bokštų",
+      "description": "Maršrutas parodo, kaip Varšuva keitėsi XX amžiaus antroje pusėje ir šiais laikais: monumentali 1950-ųjų statyba, modernizmo epochos stotis ir šiuolaikiniai aukštybiniai pastatai."
+    },
+    "Q270/heritage": {
+      "title": "Varšuvos žydų paveldas ir atmintis: nuo Nožykų sinagogos iki geto",
+      "subtitle": "Prieškarinės bendruomenės pėdsakai ir atminties vietos",
+      "description": "Iki karo Varšuva buvo vienas didžiausių Europos žydų centrų. Maršrutas jungia vienintelę išlikusią prieškarinę sinagogą, muziejų ir atminimo vietas, susijusias su geto istorija."
+    },
+    "Q31487/history": {
+      "title": "Istorinis Krokuva: nuo Vavelio iki Turgaus aikštės",
+      "subtitle": "Karališkasis miestas ir jo universitetas",
+      "description": "Maršrutas veda nuo karališkosios Vavelio kalvos iki seniausių universiteto pastatų ir pagrindinės viduramžių miesto aikštės. Čia sutelkti Lenkijos valstybingumo simboliai."
+    },
+    "Q31487/architecture": {
+      "title": "Krokuvos architektūra: nuo gotikos iki šiuolaikinių muziejų",
+      "subtitle": "Gotika ir drąsūs XX–XXI amžių sprendimai",
+      "description": "Maršrutas sugretina skirtingas Krokuvos architektūros epochas: gotikinę baziliką ir miesto vartus, brutalistinį parodų paviljoną ir šiuolaikinius muziejus."
+    },
+    "Q31487/heritage": {
+      "title": "Krokuvos žydų paveldas: Kazimieržas ir Podgužė",
+      "subtitle": "Nuo senųjų sinagogų iki geto atminties",
+      "description": "Maršrutas eina istoriniu žydų kvartalu Kazimieržu ir baigiasi Podgužėje, kur karo metais buvo getas. Čia greta stovi sinagogos, senosios kapinės ir atminties muziejai."
+    },
+    "Q1085/history": {
+      "title": "Istorinis Prahos centras: nuo Pilies iki Senamiesčio aikštės",
+      "subtitle": "Karališkasis kelias per tiltą",
+      "description": "Maršrutas atkartoja senąjį kelią nuo Prahos pilies per Karlo tiltą į Senąjį miestą. Praeisite pro gotikinę katedrą, viduramžių tiltą ir senovinį laikrodį."
+    },
+    "Q1085/architecture": {
+      "title": "Prahos architektūra: nuo neorenesanso iki Šokančio namo",
+      "subtitle": "Modernas, modernizmas ir šiuolaikiniai akcentai",
+      "description": "Maršrutas parodo XIX amžiaus pabaigos – XX amžiaus Prahą: teatrą Vltavos krante, moderno pavyzdžius, stotį ir šiuolaikinius pastatus, pakeitusius miesto siluetą."
+    },
+    "Q1085/heritage": {
+      "title": "Prahos žydų paveldas: Josefovas",
+      "subtitle": "Seniausios Europos sinagogos ir kapinės",
+      "description": "Maršrutas apima buvusį žydų kvartalą Josefovą. Čia išliko skirtingų epochų sinagogos, nacizmo aukų memorialas ir senosios kapinės."
+    },
+    "Q64/history": {
+      "title": "Istorinis Berlyno centras: nuo Reichstago iki Nikolaikirche",
+      "subtitle": "Sostinė Špryjos krantuose",
+      "description": "Maršrutas jungia Berlyno simbolius: parlamento pastatą, Brandenburgo vartus, atkurtus miesto rūmus, katedrą ir seniausią kvartalą aplink Šv. Mikalojaus bažnyčią."
+    },
+    "Q64/architecture": {
+      "title": "Berlyno architektūra: nuo Scharouno ir Miesso iki Fernsehturmo",
+      "subtitle": "Modernizmas Vakarų ir Rytų Berlyne",
+      "description": "Maršrutas parodo, kaip vakarinė ir rytinė miesto dalys statė savo centrus: Kulturforumo muziejų ir koncertų pastatai, istorinė aikštė, televizijos bokštas ir 1950-ųjų prospektas."
+    },
+    "Q64/heritage": {
+      "title": "Berlyno atmintis ir paveldas: nuo memorialo iki Žydų muziejaus",
+      "subtitle": "Vietos, primenančios sunkius istorijos puslapius",
+      "description": "Maršrute – memorialinės erdvės ir muziejai Berlyno centre, skirti nacizmo aukoms ir padalytam miestui. Tai rimtas pasivaikščiojimas, skirtas apgalvotam lankymui."
+    },
+    "Q1741/history": {
+      "title": "Imperatoriškoji Viena: nuo Stephansdomo iki Votivkirche",
+      "subtitle": "Habsburgų rezidencija ir Ringštrasė",
+      "description": "Maršrutas veda nuo gotikinės katedros miesto širdyje iki imperatoriaus rūmų ir XIX amžiuje pastatytų Ringštrasės pastatų."
+    },
+    "Q1741/architecture": {
+      "title": "Vienos architektūra: nuo baroko iki secesijos",
+      "subtitle": "Barokas, istorizmas ir ankstyvasis modernizmas",
+      "description": "Maršrutas jungia griežto moderno stiliaus pastatą, operos teatrą, baroko šventovę ir du Vienos secesijos šedevrus."
+    },
+    "Q1741/heritage": {
+      "title": "Vienos žydų paveldas: nuo Stadttempelio iki Judenplaco",
+      "subtitle": "Sinagoga, muziejus ir memorialas senamiestyje",
+      "description": "Nedidelis maršrutas po Vienos centrą: veikianti sinagoga, istorinė aikštė, Holokausto aukų memorialas ir Žydų muziejus."
+    },
+    "Q1781/history": {
+      "title": "Istorinis Budapeštas: nuo Žvejų bastijos iki Parlamento",
+      "subtitle": "Pilies kalva ir tiltai per Dunojų",
+      "description": "Maršrutas prasideda Pilies kalvoje Budoje, leidžiasi prie Grandininio tilto ir baigiasi Pešte prie Parlamento pastato Dunojaus krante."
+    },
+    "Q1781/architecture": {
+      "title": "Budapešto architektūra: nuo stoties iki Gellérto pirčių",
+      "subtitle": "Neorenesansas ir vengriškas modernas",
+      "description": "Maršrutas parodo, kaip Budapeštas buvo statomas XIX–XX amžių sandūroje: stotis su metaline danga, operos teatras, moderno stiliaus rūmai ir pirtys."
+    },
+    "Q1781/heritage": {
+      "title": "Budapešto žydų paveldas: Erzsébetváros ir krantinė",
+      "subtitle": "Sinagogos, muziejus ir paminklas Dunojaus krante",
+      "description": "Maršrutas eina buvusiu Budapešto žydų kvartalu. Čia išliko didelės sinagogos ir nacizmo bei diktatūros laikotarpio atminties vietos."
+    },
+    "Q1773/history": {
+      "title": "Istorinis Rygos centras: nuo Rygos pilies iki Laisvės paminklo",
+      "subtitle": "Hanzos miestas prie Daugavos",
+      "description": "Maršrutas jungia pagrindines Senosios Rygos istorines vietas: pilį, katedrą, viduramžių namus, gynybinį bokštą ir nepriklausomybės paminklą."
+    },
+    "Q1773/architecture": {
+      "title": "Rygos architektūra: nuo moderno iki Stalino aukštybinių",
+      "subtitle": "Jugendo stilius ir sovietiniai ansambliai",
+      "description": "Rygoje yra vienas geriausių Europoje moderno ansamblių. Maršrutas jį derina su operos teatru, stačiatikių katedra, Mokslų akademijos pastatu ir Centrine turgavykle."
+    },
+    "Q1773/heritage": {
+      "title": "Rygos atmintis ir žydų paveldas",
+      "subtitle": "Sinagogos ir Okupacijos muziejus",
+      "description": "Nedidelis maršrutas po Rygos atminties vietas: XX amžiaus istorijos muziejus, veikianti sinagoga ir 1941 m. sugriautos sinagogos vieta."
+    },
+    "Q220/history": {
+      "title": "Antikinė Roma: nuo Koliziejaus iki Panteono",
+      "subtitle": "Imperijos širdis",
+      "description": "Maršrutas eina pagrindiniais antikinės Romos paminklais: arena, triumfo arka, forumu, Kapitolijumi ir visų dievų šventykla."
+    },
+    "Q220/architecture": {
+      "title": "Romos architektūra: baroko aikštės ir fontanai",
+      "subtitle": "Nuo Borromini iki Salvi",
+      "description": "Maršrutas po baroko Romą: nuo Borromini bažnyčios ir Navonos aikštės iki Viktoro Emanuelio II paminklo, Trevi fontano ir Ispanijos laiptų."
+    },
+    "Q220/heritage": {
+      "title": "Žydų Roma: nuo Oktavijos portiko iki Tibro salos",
+      "subtitle": "Seniausia Europos žydų bendruomenė",
+      "description": "Maršrutas po kvartalą, kuriame nuo XVI amžiaus buvo Romos getas. Jis eina pro antikos griuvėsius, sinagogą su muziejumi ir salą Tibre."
+    },
+    "Q90/history": {
+      "title": "Istorinis Paryžius: Sitė sala ir Luvras",
+      "subtitle": "Nuo gotikos iki karališkųjų rūmų",
+      "description": "Maršrutas po Paryžiaus lopšį: salą Senoje su gotikiniais pastatais, seniausią miesto tiltą ir buvusius karališkuosius rūmus."
+    },
+    "Q90/architecture": {
+      "title": "Paryžiaus architektūra: nuo Garnier operos iki Arabų pasaulio instituto",
+      "subtitle": "Nuo XIX amžiaus eklektikos iki aukštųjų technologijų pastatų",
+      "description": "Maršrutas parodo kontrastą tarp Antrosios imperijos eklektikos ir drąsių XX amžiaus antrosios pusės pastatų."
+    },
+    "Q90/heritage": {
+      "title": "Paryžiaus žydų paveldas ir atmintis: Marė kvartalas",
+      "subtitle": "Rosiers gatvė, muziejai ir memorialai",
+      "description": "Maršrutas po Marė – istorinį Paryžiaus žydų kvartalą – ir deportuotųjų memorialą Sitė saloje."
+    },
+    "Q727/history": {
+      "title": "Istorinis Amsterdamas: nuo Begijinų kiemelio iki Montelbaanstoren",
+      "subtitle": "Kanalai, bažnyčios ir Damo aikštė",
+      "description": "Maršrutas veda nuo ramaus Begijinų kiemelio į Damo aikštę su karališkaisiais rūmais ir Naująja bažnyčia, vėliau per Senąją bažnyčią ir Svėrimo rūmus iki Montelbaanstoren bokšto, likusio nuo miesto įtvirtinimų."
+    },
+    "Q727/architecture": {
+      "title": "Amsterdamo architektūra: nuo Centrinės stoties iki Concertgebouw",
+      "subtitle": "Neorenesansas, Amsterdamo mokykla ir art deco",
+      "description": "Maršrutas parodo, kaip keitėsi Amsterdamo veidas nuo XIX amžiaus pabaigos iki XX amžiaus pradžios: Cuyperso plytų neogotika, Berlage'o birža, Amsterdamo mokyklos pastatas ir art deco stiliaus kino teatras."
+    },
+    "Q727/heritage": {
+      "title": "Amsterdamo atmintis ir žydų paveldas",
+      "subtitle": "Anos Frank namai ir žydų kvartalas",
+      "description": "Maršrutas sieja Antrojo pasaulinio karo ir miesto žydų istorijos atminties vietas: nacionalinį paminklą, Anos Frank namus, Portugalų sinagogą, Žydų muziejų, buvusį teatrą – deportacijų punktą – ir Pasipriešinimo muziejų."
+    },
+    "Q239/history": {
+      "title": "Istorinis Briuselis: nuo Manneken Pis iki Sablono",
+      "subtitle": "Nuo Grand Place iki Karališkosios aikštės",
+      "description": "Maršrutas eina Briuselio istoriniu centru: garsi statula, pagrindinė aikštė su rotuše, gotikinė katedra, karališkieji rūmai, klasicistinė Karališkoji aikštė ir Sablono bažnyčia."
+    },
+    "Q239/architecture": {
+      "title": "Briuselio architektūra: nuo eklektikos iki Viktoro Hortos",
+      "subtitle": "Birža, pasažas ir modernas",
+      "description": "Pasivaikščiojimas nuo biržos ir Šv. Huberto pasažo prie milžiniškų Teisingumo rūmų, o vėliau į Saint-Gilles – prie Belgijos art nouveau kūrėjo Viktoro Hortos namų."
+    },
+    "Q239/heritage": {
+      "title": "Briuselio žydų paveldas ir atminties vietos",
+      "subtitle": "Sinagoga, muziejus ir Holokausto aukų memorialas",
+      "description": "Nedidelis maršrutas po Belgijos žydų istoriją: nacionalinis nacistinės okupacijos aukų memorialas, pagrindinė miesto sinagoga ir žydų bendruomenės muziejus prie Sablono."
+    },
+    "Q1492/history": {
+      "title": "Istorinis Barselonos centras: nuo Drassanes iki Santa Maria del Mar",
+      "subtitle": "Gotikinis kvartalas ir Ribera",
+      "description": "Maršrutas veda nuo viduramžių karališkųjų laivų statyklų per Karališkąją aikštę ir Generalitato rūmus prie romėnų šventyklos, katedros ir Santa Maria del Mar bazilikos."
+    },
+    "Q1492/architecture": {
+      "title": "Barselonos architektūra: Gaudí ir Katalonijos modernas",
+      "subtitle": "Nuo Sant Pau ligoninės iki Muzikos rūmų",
+      "description": "Maršrutas po pagrindinius Katalonijos moderno statinius: Domènecho i Montanerio ligoninę, Šventosios Šeimos šventovę, du Gaudí namus Paseo de Gracia ir Katalonijos muzikos rūmus."
+    },
+    "Q1492/heritage": {
+      "title": "Barselonos žydų kvartalas ir atminties vietos",
+      "subtitle": "Nuo Borno iki Marlet gatvės",
+      "description": "Maršrutas jungia senosios Barselonos atminties vietas: atminties centrą 1714 m. kvartalo griuvėsiuose, aikštę su 1938 m. bombardavimo žymėmis ir viduramžių žydų kvartalą El Call su pagrindine sinagoga."
+    },
+    "Q2807/history": {
+      "title": "Istorinis Madridas: nuo Debodo šventyklos iki Puerta del Sol",
+      "subtitle": "Habsburgų Madrido rūmai ir aikštės",
+      "description": "Pasivaikščiojimas nuo Egipto šventyklos parke per Karališkuosius rūmus ir Almudenos katedrą prie senamiesčio aikščių – Plaza de la Villa, Plaza Mayor ir Puerta del Sol."
+    },
+    "Q2807/architecture": {
+      "title": "Madrido architektūra: Gran Via ir XX amžiaus pradžios rūmai",
+      "subtitle": "Eklektika, beaux-arts ir pirmieji dangoraižiai",
+      "description": "Maršrutas po XIX amžiaus pabaigos – XX amžiaus pastatus: pokario dangoraižį Ispanijos aikštėje, „Telefónica“ pastatą ir „Metropolis“ Gran Via gatvėje, Ispanijos banką, Cibelės rūmus ir Nacionalinę biblioteką."
+    },
+    "Q597/history": {
+      "title": "Istorinė Lisabona: nuo pilies iki Praça do Comércio",
+      "subtitle": "Kalvos, katedra ir aikštė prie upės",
+      "description": "Maršrutas leidžiasi nuo Šv. Jurgio pilies prie katedros ir Casa dos Bicos, išeina į pagrindinę aikštę prie upės ir baigiasi tarp 1755 m. žemės drebėjimo apgriauto Carmo vienuolyno griuvėsių."
+    },
+    "Q597/architecture": {
+      "title": "Lisabonos XIX–XX amžių architektūra",
+      "subtitle": "Geležis, neomanuelinis stilius ir art deco",
+      "description": "Maršrutas po Baišą ir apylinkes: triumfo arka, ketaus Santa Justa liftas, Rossio stotis, Nacionalinis teatras, Glória funikulierius ir 1950 m. kino teatras."
+    },
+    "Q597/heritage": {
+      "title": "Lisabonos žydų paveldas ir atmintis",
+      "subtitle": "1506 m. pogromas ir Shaare Tikva sinagoga",
+      "description": "Trumpas maršrutas po vietas, susijusias su Lisabonos žydų istorija: bažnyčią ir aikštę, kur prasidėjo 1506 m. pogromas, bei pagrindinę miesto sinagogą."
+    },
+    "Q36433/history": {
+      "title": "Istorinis Porto: nuo Sé katedros iki Clérigos bokšto",
+      "subtitle": "Ribeira ir baroko bažnyčios",
+      "description": "Maršrutas eina senuoju Porto: romaninė-gotikinė katedra kalvoje, princo Henriko namai, Biržos rūmai, Šv. Pranciškaus bažnyčia, Clérigos bokštas ir Carmo bažnyčia."
+    },
+    "Q36433/architecture": {
+      "title": "Porto architektūra: nuo Liudviko I tilto iki Bolhão turgaus",
+      "subtitle": "Geležis, azulejo ir art nouveau",
+      "description": "Maršrutas po XIX amžiaus pabaigos – XX amžiaus pradžios statinius: geležinį tiltą, stotį su azulejo plytelių paveikslu, neogotikinį knygyną, art nouveau dvasios kavinę ir turgų su neoklasicistiniu fasadu."
+    },
+    "Q36433/heritage": {
+      "title": "Porto žydų paveldas",
+      "subtitle": "Nuo buvusio žydų kvartalo Olival iki Kadoorie sinagogos",
+      "description": "Maršrutas Porto žydų bendruomenės pėdsakais: Toros skrynia buvusiame žydų kvartale, teismo ir kalėjimo pastatas gretimoje aikštėje ir 1938 m. Kadoorie sinagoga, aplink kurią atgimė XX amžiaus bendruomenė."
+    },
+    "Q490/history": {
+      "title": "Istorinis Milanas: nuo San Lorenzo iki Duomo",
+      "subtitle": "Nuo romėnų kolonų iki La Scalos",
+      "description": "Maršrutas jungia seniausias ir žinomiausias Milano vietas: San Lorenzo ir Sant'Ambrogio bazilikas, bažnyčią su „Paskutine vakariene“, Sforcų pilį, La Scalos teatrą ir pagrindinę miesto katedrą."
+    },
+    "Q490/architecture": {
+      "title": "Milano architektūra: nuo Galerijos iki Vertikalaus miško",
+      "subtitle": "XIX–XXI amžiai: pasažas, racionalizmas, dangoraižiai",
+      "description": "Maršrutas parodo, kaip keitėsi Milano architektūra nuo XIX amžiaus: Viktoro Emanuelio II pasažas, Velascos bokštas, racionalizmo stiliaus vila, Pirelli dangoraižis, Centrinė stotis ir Vertikalaus miško gyvenamieji bokštai."
+    },
+    "Q490/heritage": {
+      "title": "Milano žydų paveldas ir atminties vietos",
+      "subtitle": "Sinagoga, Fontanos aikštė ir Šoa memorialas",
+      "description": "Maršrutas po žydų bendruomenės ir XX amžiaus atminties vietas: Centrinė sinagoga, Fontanos aikštė, Atminties namai ir Šoa memorialas po žeme esančiuose stoties keliuose."
+    },
+    "Q2044/history": {
+      "title": "Istorinis Florencijos centras: nuo Duomo iki Palazzo Pitti",
+      "subtitle": "Nuo katedros iki Medičių rūmų",
+      "description": "Trumpas pasivaikščiojimas po Florencijos širdį: katedra su Brunelleschi kupolu, Orsanmicheles bažnyčia, Palazzo Vecchio, Uffizi galerija, Ponte Vecchio ir Pitti rūmai kitame Arno krante."
+    },
+    "Q2044/architecture": {
+      "title": "Florencijos architektūra: nuo Brunelleschi iki 1930-ųjų stoties",
+      "subtitle": "Renesansas ir racionalizmas",
+      "description": "Maršrutas po pastatus, nulėmusius Florencijos veidą: 1934 m. racionalistinė stotis, Alberti fasadas, Rucellai rūmai, Brunelleschi bažnyčia, Medičių rūmai ir pirmieji „renesansiniai“ radinių namai."
+    },
+    "Q2044/heritage": {
+      "title": "Florencijos žydų paveldas",
+      "subtitle": "Kapinės, buvęs getas ir Didžioji sinagoga",
+      "description": "Maršrutas po Florencijos žydų istoriją: senosios 1777 m. kapinės, Respublikos aikštė buvusio geto vietoje ir Didžioji sinagoga maurų stiliumi."
+    },
+    "Q641/history": {
+      "title": "Istorinis Venecijos centras: nuo Frari bažnyčios iki Atodūsių tilto",
+      "subtitle": "Dožų respublika",
+      "description": "Maršrutas kerta Venecija iš vakarų į rytus: nuo gotikinės Frari bazilikos prie Rialto tilto, o paskui prie katedros, varpinės ir rūmų Šv. Morkaus aikštėje bei Atodūsių tilto."
+    },
+    "Q641/architecture": {
+      "title": "Šiuolaikinė Venecijos architektūra: tiltai, stotis ir rekonstrukcijos",
+      "subtitle": "Nuo Santa Lucia iki Akademijos tilto",
+      "description": "Maršrutas po XX–XXI amžių Venecija: Calatravos tiltas, 1954 m. stotis, Scalzi tiltas, Koolhaaso perstatyta Fondaco dei Tedeschi prekybos namai, Tadao Ando Palazzo Grassi muziejus ir medinis Akademijos tiltas."
+    },
+    "Q641/heritage": {
+      "title": "Venecijos getas ir žydų paveldas",
+      "subtitle": "Pirmasis pasaulyje getas",
+      "description": "Maršrutas po Cannaregio kvartalą, kuriame nuo 1516 m. privalėjo gyventi Venecijos žydai: Campo di Ghetto Nuovo, Žydų muziejus ir trys sinagogos."
+    },
+    "Q33962/history": {
+      "title": "Istorinis San Remo: nuo forto iki Madonna della Costa šventovės",
+      "subtitle": "La Pigna senamiestis",
+      "description": "Maršrutas eina nuo pakrantės forto per miesto muziejų ir katedrą į La Pignos kvartalą ir kyla prie baroko šventovės virš senamiesčio."
+    },
+    "Q33962/architecture": {
+      "title": "San Remo architektūra: nuo kazino iki Nobelio vilos",
+      "subtitle": "Rusų bažnyčia, modernas ir Rivjeros vilos",
+      "description": "Maršrutas po XIX amžiaus pabaigos – XX amžiaus statinius: stačiatikių bažnyčia neorusišku stiliumi, moderno epochos kazino, Ariston teatras ir dvi vilos Corso Cavallotti krantinėje."
+    },
+    "Q1726/history": {
+      "title": "Istorinis Miuncheno centras: nuo Rezidencijos iki Izaro vartų",
+      "subtitle": "Bavarijos sostinė aplink Marienplatzą",
+      "description": "Maršrutas eina Miuncheno Senamiesčiu: nuo Bavarijos valdovų rezidencijos prie pagrindinės katedros, rotušės, seniausios parapijos bažnyčios ir turgaus. Baigiasi jis prie viduramžių miesto vartų Izaro krante."
+    },
+    "Q1726/architecture": {
+      "title": "Miuncheno architektūra: nuo Königsplatzo klasicizmo iki XXI amžiaus muziejaus",
+      "subtitle": "Muziejų kvartalas ir triumfo arka",
+      "description": "Maršrutas eina Kunstarealu ir jo apylinkėmis: Liudviko I laikų klasicistiniai statiniai, triumfo arka Leopoldstrasse, monumentalus 1930-ųjų pastatas ir XXI amžiaus pradžios muziejus."
+    },
+    "Q1726/heritage": {
+      "title": "Miuncheno žydų paveldas ir atminties vietos",
+      "subtitle": "Sinagoga, muziejus ir dokumentacijos centras",
+      "description": "Maršrutas jungia šiuolaikinį žydų centrą Sankt-Jakobs-Platze su vietomis, pasakojančiomis apie Miunchene gimusį nacionalsocializmo laikotarpį: atminties aikšte ir dokumentacijos centru."
+    },
+    "Q1055/history": {
+      "title": "Istorinis Hamburgas: nuo Šv. Petro bažnyčios iki Michaelio",
+      "subtitle": "Hanzos miestas prie Elbės",
+      "description": "Maršrutas eina senuoju Hamburgo centru: nuo Šv. Petro bažnyčios prie rotušės, Šv. Mikalojaus bažnyčios likučių ir sandėlių miesto Speicherstadto. Baigiasi jis prie pagrindinės miesto bažnyčios – Šv. Mykolo."
+    },
+    "Q1055/architecture": {
+      "title": "Hamburgo architektūra: nuo Kunsthalle iki Elbos filharmonijos",
+      "subtitle": "Plytų ekspresionizmas ir šiuolaikiniai simboliai",
+      "description": "Maršrutas parodo, kaip keitėsi Hamburgo veidas nuo XIX amžiaus pabaigos iki mūsų dienų: istorizmo epochos muziejus ir stotis, 1920-ųjų tamsių plytų kontorų namai ir koncertų salė krantinėje."
+    },
+    "Q1055/heritage": {
+      "title": "Hamburgo žydų paveldas: Grindelio kvartalas ir Sankt Pauli",
+      "subtitle": "Veikianti sinagoga, sugriautos sinagogos vieta ir mergaičių mokykla",
+      "description": "Maršrutas eina vietomis, susijusiomis su Hamburgo žydų gyvenimu: nuo veikiančios sinagogos Hohe Weide gatvėje prie aikštės, kurioje stovėjo po 1938 m. sugriauta Bornplatzo sinagoga, ir prie žydų mergaičių mokyklos pastato, tapusio memorialu."
+    },
+    "Q1748/history": {
+      "title": "Istorinė Kopenhaga: nuo Rosenborgo iki Nyhavno",
+      "subtitle": "Karališkosios pilys ir senasis uostas",
+      "description": "Maršrutas eina Kopenhagos centru: nuo karališkosios Rosenborgo pilies prie Apvaliojo bokšto, katedros, Christiansborgo rūmų, senosios biržos ir Nyhavno krantinės."
+    },
+    "Q1748/architecture": {
+      "title": "Kopenhagos architektūra: nuo stoties iki operos",
+      "subtitle": "Danų dizainas krantinėje",
+      "description": "Maršrutas sugretina XX amžiaus pradžios nacionalinį romantizmą ir šiuolaikinę architektūrą: nuo Centrinės stoties ir rotušės iki krantinės, kurioje įsikūrė biblioteka, teatras ir opera."
+    },
+    "Q1748/heritage": {
+      "title": "Kopenhagos žydų paveldas ir atmintis",
+      "subtitle": "Muziejus, sinagoga ir pasipriešinimas",
+      "description": "Nedidelis maršrutas po Danijos žydų istorijos vietas: muziejų, pagrindinę sinagogą ir Pasipriešinimo judėjimo muziejų, su kuriuo susijęs ir 1943 m. Danijos žydų išgelbėjimas."
+    },
+    "Q1754/history": {
+      "title": "Istorinis Stokholmas: nuo Karališkųjų rūmų iki Riddarholmeno",
+      "subtitle": "Gamla Stanas – senamiestis salose",
+      "description": "Maršrutas eina Senamiesčiu Stadsholmeno saloje ir gretimame Riddarholmene: nuo karališkųjų rūmų prie katedros, pagrindinės aikštės ir bajorų rūmų."
+    },
+    "Q1754/architecture": {
+      "title": "Stokholmo architektūra: nuo rotušės iki Asplundo bibliotekos",
+      "subtitle": "Nacionalinis romantizmas ir modernizmas",
+      "description": "Maršrutas sugretina XX amžiaus Švedijos architektūros etapus: rotušės nacionalinį romantizmą, 1920-ųjų neoklasicizmą, miesto bibliotekos funkcionalizmą ir 1960–1970-ųjų modernistinį centro perstatymą."
+    },
+    "Q1754/heritage": {
+      "title": "Stokholmo žydų paveldas: nuo Gamla Stano iki Norrmalmo",
+      "subtitle": "Muziejus, sinagoga ir Wallenbergo atminimas",
+      "description": "Maršrutas jungia Žydų muziejų Senamiestyje, Didžiąją sinagogą ir Raoulio Wallenbergo aikštę – Švedijos diplomato, 1944 m. gelbėjusio Budapešto žydus, vardu pavadintą vietą."
+    },
+    "Q585/history": {
+      "title": "Istorinis Oslas: nuo Akershuso tvirtovės iki Karališkųjų rūmų",
+      "subtitle": "Sostinė fiordo krante",
+      "description": "Maršrutas veda nuo viduramžių tvirtovės fiordo krante centrinėmis Oslo gatvėmis – prie katedros, Stortingo, Nacionalinio teatro ir Karališkųjų rūmų."
+    },
+    "Q585/architecture": {
+      "title": "Oslo architektūra: nuo rotušės iki Operos",
+      "subtitle": "Nuo funkcionalizmo iki ateities krantinės",
+      "description": "Maršrutas parodo XX–XXI amžių Oslą: XX amžiaus vidurio rotušę, buvusią stotį, tapusią muziejumi, pagrindinę stotį ir naująją Bjørvikos krantinės statybą."
+    },
+    "Q585/heritage": {
+      "title": "Oslo žydų paveldas ir atmintis",
+      "subtitle": "Sinagoga, žydų muziejus ir Akershuso tvirtovė",
+      "description": "Maršrutas pasakoja apie Norvegijos žydų istoriją: nuo veikiančios sinagogos prie žydų muziejaus buvusios sinagogos pastate ir Pasipriešinimo muziejaus Akershuso tvirtovėje, kuriame rodoma 1940–1945 m. okupacijos istorija."
+    },
+    "Q1757/history": {
+      "title": "Istorinis Helsinkis: nuo Senato aikštės iki Uspenskio katedros",
+      "subtitle": "Neoklasicistinis centras prie Suomijos įlankos",
+      "description": "Maršrutas eina istoriniu Helsinkio branduoliu: nuo liuteronų katedros ir Senato aikštės pastatų prie prezidento rūmų, turgaus aikštės ir stačiatikių katedros Katajanokkos kyšulyje."
+    },
+    "Q1757/architecture": {
+      "title": "Helsinkio architektūra: nuo Saarineno stoties iki Finlandia rūmų",
+      "subtitle": "Nacionalinis romantizmas, funkcionalizmas, šiuolaikiškumas",
+      "description": "Maršrutas eina naujuoju Helsinkio centru: XX amžiaus pradžios stotis, 1930-ųjų stiklo rūmai, šiuolaikinio meno muziejus, Oodi biblioteka, parlamento pastatas ir Alvaro Aalto koncertų salė."
+    },
+    "Q1770/history": {
+      "title": "Istorinis Talinas: nuo Toompea iki Viru vartų",
+      "subtitle": "Viduramžių Hanzos miestas",
+      "description": "Maršrutas eina Talino Senamiesčiu: nuo pilies ir katedros Toompea kalvoje žemyn prie Kiek in de Kök bokšto, Niguliste bažnyčios, rotušės ir miesto vartų."
+    },
+    "Q1770/architecture": {
+      "title": "Talino architektūra: nuo Linnahalle iki teatro „Estonia“",
+      "subtitle": "Nuo neogotikos iki olimpinio paveldo",
+      "description": "Maršrutas parodo XIX–XX amžių Taliną: buvusį 1980 m. koncertų ir sporto kompleksą, Rotermanno pramoninį kvartalą, teatrą „Estonia“, 1930-ųjų dailės salę ir Šv. Jono bažnyčią Laisvės aikštėje."
+    },
+    "Q1770/heritage": {
+      "title": "Talino žydų paveldas ir atmintis",
+      "subtitle": "Sinagoga ir okupacijos muziejai",
+      "description": "Maršrutas jungia šiuolaikinę Talino sinagogą su vietomis, pasakojančiomis apie sovietų okupaciją ir represijas Estijoje: Vabamu muziejumi ir buvusiu Patarei kalėjimu."
+    },
+    "Q72/history": {
+      "title": "Istorinis Ciurichas: nuo Lindenhofo iki Grossmünsterio",
+      "subtitle": "Senamiestis prie Limato upės",
+      "description": "Maršrutas eina Ciuricho Senamiesčiu: nuo Lindenhofo kalvos prie Šv. Petro ir Fraumünsterio bažnyčių, o paskui palei Limatą – prie Wasserkirche, Grossmünsterio ir rotušės."
+    },
+    "Q72/architecture": {
+      "title": "Ciuricho architektūra: nuo Landesmuseum iki Stadelhoferio stoties",
+      "subtitle": "Nuo istorizmo iki Calatravos",
+      "description": "Maršrutas parodo skirtingas Ciuricho architektūros epochas: muziejų-pilį ir XIX amžiaus pagrindinę stotį, XX amžiaus pradžios Kunsthaus, Fellnerio ir Helmerio operos teatrą bei Santiago Calatravos stotį."
+    },
+    "Q1524/history": {
+      "title": "Istorinės Atėnos: nuo Olimpiono iki Atėnų agoros",
+      "subtitle": "Antikinis miestas po Akropoliu",
+      "description": "Maršrutas eina antikiniu Atėnų centru: nuo Dzeuso Olimpiečio šventyklos prie Akropolio ir muziejaus, o paskui prie Atėnų agoros ir Vėjų bokšto."
+    },
+    "Q1524/architecture": {
+      "title": "Neoklasicistinės Atėnos: nuo Panatenajų iki Atėnų trilogijos",
+      "subtitle": "XIX amžiaus architektūra",
+      "description": "Maršrutas parodo, kaip XIX amžiuje buvo kuriama nauja Graikijos sostinė: marmurinis stadionas, parodų salė, karališkieji rūmai, Schliemanno rūmai, Senasis parlamentas ir pastatų ansamblis Panepistimiu gatvėje."
+    },
+    "Q761/history": {
+      "title": "Istorinė Balstogė: nuo Branickių rūmų iki Kosciuškos turgaus aikštės",
+      "subtitle": "„Palenkės Versalis“ ir senasis centras",
+      "description": "Maršrutas prasideda prie Branickių rūmų – XVIII amžiaus magnatų rezidencijos – ir per parką veda prie katedros, turgaus aikštės ir rotušės."
+    },
+    "Q761/architecture": {
+      "title": "Balstogės architektūra: nuo stačiatikių katedros iki operos",
+      "subtitle": "Bažnyčios ir nauji pastatai",
+      "description": "Trumpas maršrutas po XIX–XXI amžių pastatus: stačiatikių katedra, modernistinė bažnyčia-nepriklausomybės paminklas ir šiuolaikinis Palenkės operos pastatas."
+    },
+    "Q761/heritage": {
+      "title": "Balstogės žydų paveldas: esperanto gimtinė",
+      "subtitle": "Sinagoga, getas ir Zamenhofo atminimas",
+      "description": "Iki karo žydai sudarė didelę Balstogės gyventojų dalį. Maršrutas eina atminties vietomis: Liudviko Zamenhofo paminklas, sudegintos Didžiosios sinagogos vieta ir geto rajonas."
+    }
+  },
+  "places": {
+    "Q1497616": {
+      "description": "Vienintelis išlikęs Aukštutinės pilies bokštas Gedimino kalne. Iš jo aikštelės atsiveria vaizdas į raudonus Senamiesčio stogus ir Neries slėnį."
+    },
+    "Q1281237": {
+      "description": "Pagrindinė šalies katedra su klasicistiniu XVIII amžiaus pabaigos fasadu ir atskirai stovinčia varpine Katedros aikštėje."
+    },
+    "Q937290": {
+      "description": "Raudonų plytų bažnyčia, pastatyta XV ir XVI amžių sandūroje, vienas gražiausių vėlyvosios gotikos pavyzdžių Lietuvoje."
+    },
+    "Q658192": {
+      "description": "1579 m. kaip jėzuitų akademija įkurtas universitetas. Jo kiemai ir galerijos formavosi kelis šimtmečius."
+    },
+    "Q1257109": {
+      "description": "Klasicistinis rotušės pastatas aikštėje, kurioje šimtmečius vyko miesto prekyba ir visuomeninis gyvenimas."
+    },
+    "Q937212": {
+      "description": "Vieninteliai išlikę miesto vartai su koplyčia, kurioje saugomas garbinamas Dievo Motinos paveikslas."
+    },
+    "Q3331436": {
+      "description": "Parlamento pastatas Gedimino prospekte, pastatytas sovietmečiu ir tapęs svarbių 1991 m. įvykių vieta."
+    },
+    "Q12118147": {
+      "description": "Operos teatro pastatas prie upės su dideliais stiklo paviršiais ir erdviais fojė, būdingas 1970-ųjų architektūrai."
+    },
+    "Q2029084": {
+      "description": "Tiltas per Nerį, jungiantis centrą su Šnipiškių rajonu. Sovietmečio skulptūrų grupės ant jo buvo nuimtos 2015 m."
+    },
+    "Q18405651": {
+      "description": "Parodų pastatas Konstitucijos prospekte, pastatytas 1980 m. ir pritaikytas dailės muziejui."
+    },
+    "Q7931195": {
+      "description": "1970-ųjų pradžios sporto ir koncertų statinys Neries krante, žinomas drąsia pakabinamo stogo konstrukcija."
+    },
+    "Q1076328": {
+      "description": "1903 m. atidaryta sinagoga. Tai vienintelis Vilniuje išlikęs prieškarinis sinagogos pastatas, kuriame vis dar vyksta pamaldos."
+    },
+    "Q115472976": {
+      "description": "Gatvė netoli senojo centro, susijusi su miesto žydų bendruomenės istorija."
+    },
+    "Q1548437": {
+      "description": "Vieta, kurioje stovėjo Didžioji sinagoga – žydų kvartalo dvasinis centras, sugriautas XX amžiuje."
+    },
+    "Q110475464": {
+      "description": "Paminklas Vilniaus Gaonui Eliahui ben Šlomo Zalmanui, XVIII amžiaus rabinui ir mokslininkui."
+    },
+    "Q1108269": {
+      "description": "XVI amžiaus plytų gynybinis statinys prie įėjimo į Senamiestį, miesto įtvirtinimų dalis."
+    },
+    "Q2712497": {
+      "description": "Centrinė Senamiesčio aikštė su siaurais spalvotais namais, atkurtais po karo."
+    },
+    "Q648754": {
+      "description": "Gotikinė Senamiesčio šventovė, susijusi su svarbiomis Lenkijos istorijos ceremonijomis ir atkurta po 1944 m."
+    },
+    "Q958585": {
+      "description": "Pilies aikštėje XVII amžiuje karaliaus Zigmanto III Vazos garbei pastatyta kolona."
+    },
+    "Q756098": {
+      "description": "Buvusi karalių rezidencija ir muziejus. Dabartinė pilis atkurta 1970–1980 m. pagal išlikusią medžiagą."
+    },
+    "Q5164150": {
+      "description": "Aikštė su 1950-ųjų gyvenamųjų pastatų ansambliu socialistinio klasicizmo stiliumi."
+    },
+    "Q167566": {
+      "description": "Miesto centre 1950-aisiais pastatytas aukštybinis pastatas, iki šiol vienas pagrindinių Varšuvos orientyrų."
+    },
+    "Q693034": {
+      "description": "1970-ųjų vidurio stotis su didele stiklo sale, būdingas modernistinės architektūros pavyzdys."
+    },
+    "Q1357866": {
+      "description": "Šiuolaikinis biurų dangoraižis Europos aikštėje, įkūnijantis naująjį sostinės verslo centro veidą."
+    },
+    "Q2915221": {
+      "description": "XIX amžiaus pabaigos sinagoga, vienintelė Varšuvoje karą pergyvenusi ir vis dar veikianti."
+    },
+    "Q429069": {
+      "description": "Lenkijos žydų istorijos muziejus, įsikūręs buvusio geto vietoje ir pasakojantis apie jų tūkstantmetę istoriją."
+    },
+    "Q429007": {
+      "description": "1948 m. paminklas prieš muziejų, skirtas Varšuvos geto sukilimo dalyviams."
+    },
+    "Q633284": {
+      "description": "Memorialas vietoje, iš kurios 1942 m. traukiniai buvo siunčiami į mirties stovyklas."
+    },
+    "Q18820": {
+      "description": "Karališkoji pilis kalvoje virš Vyslos, kelis šimtmečius buvusi Lenkijos monarchų rezidencija."
+    },
+    "Q638519": {
+      "description": "Katedra Vavelyje, kurioje buvo karūnuojami ir laidojami Lenkijos karaliai."
+    },
+    "Q919596": {
+      "description": "Seniausias Jogailaičių universiteto pastatas su gotikiniu kiemeliu, šiandien – muziejus."
+    },
+    "Q770631": {
+      "description": "Viena didžiausių Europos viduramžių miesto aikščių, Krokuvos visuomeninio gyvenimo centras."
+    },
+    "Q1072350": {
+      "description": "Prekybos eilės Turgaus aikštės viduryje, kuriose buvo parduodami audiniai ir kitos prekės."
+    },
+    "Q1143171": {
+      "description": "Gotikinė bažnyčia prie aikštės su dviem skirtingais bokštais ir Vito Stvošo medžio altoriumi."
+    },
+    "Q11787222": {
+      "description": "Šiuolaikinio meno muziejus Zabłocie rajone, šalia buvusio Schindlerio fabriko; naujas pastatas derinamas su istoriniais korpusais."
+    },
+    "Q2084317": {
+      "description": "XIV amžiaus gotikinė bazilika Kazimieže, įkurta karaliaus Kazimiero Didžiojo; jos aukšta nava ypač įspūdinga."
+    },
+    "Q572206": {
+      "description": "Japonų meno muziejus Vyslos krante, atidarytas 1990-aisiais pagal japonų architekto Aratos Isozakio projektą."
+    },
+    "Q11699302": {
+      "description": "1960-ųjų parodų paviljonas Szczepańskio aikštėje, brutalistinės architektūros pavyzdys istorinėje aplinkoje."
+    },
+    "Q1363724": {
+      "description": "Gotikiniai miesto įtvirtinimų vartai, šiaurinis įėjimas į Senamiestį."
+    },
+    "Q598951": {
+      "description": "XVI amžiaus sinagoga su sale antrame aukšte; šiandien joje vyksta parodos ir renginiai."
+    },
+    "Q3502453": {
+      "description": "Viena seniausių Lenkijoje išlikusių sinagogų, šiandien čia veikia Krokuvos žydų istorijos ir tradicijų muziejus."
+    },
+    "Q3618": {
+      "description": "Nedidelė veikianti XVI amžiaus sinagoga su kapinėmis, kuriose išliko senovinių antkapių."
+    },
+    "Q5101454": {
+      "description": "Vaistinė buvusiame gete, kurios savininkas okupacijos metais padėjo kaimynams; dabar tai muziejus."
+    },
+    "Q286522": {
+      "description": "Buvusio fabriko pastatas Podgužėje, kuriame šiandien veikia muziejus apie Krokuvą okupacijos metais."
+    },
+    "Q193369": {
+      "description": "Didžiulis pilies kompleksas virš Vltavos upės, šimtmečius buvęs Čekijos valdovų valdžios centras."
+    },
+    "Q5949": {
+      "description": "Gotikinė katedra Pilies teritorijoje, kurios statyba užtruko daugelį dešimtmečių."
+    },
+    "Q204871": {
+      "description": "XIV amžiaus akmeninis tiltas per Vltavą su statulų galerija, pastatytas Karolio IV nurodymu."
+    },
+    "Q729370": {
+      "description": "Viduramžių laikrodis Senamiesčio aikštės rotušėje, prie kurio kas valandą susirenka žiūrovai."
+    },
+    "Q421678": {
+      "description": "Pagrindinė Senojo Miesto aikštė, apsupta gotikinių ir baroko pastatų."
+    },
+    "Q244816": {
+      "description": "Neįprastas pastatas krantinėje, pastatytas 1990-aisiais; jo lenktos formos vadinamos šokančia pora."
+    },
+    "Q732697": {
+      "description": "Teatras Vltavos krantinėje, XIX amžiuje pastatytas kaip tautinio atgimimo simbolis."
+    },
+    "Q2334312": {
+      "description": "XX amžiaus pradžios moderno stiliaus pastatas su turtingai dekoruotomis salėmis ir koncertų sale."
+    },
+    "Q751174": {
+      "description": "Pagrindinė Prahos stotis su XX amžiaus pradžios moderno stiliaus sale."
+    },
+    "Q1413217": {
+      "description": "Televizijos bokštas Žižkovo kalvoje, XX amžiaus pabaigoje pastatytas kaip drąsus aukštųjų technologijų stiliaus pavyzdys."
+    },
+    "Q990003": {
+      "description": "XIX amžiaus sinagoga su maurų stiliaus interjeru ir turtinga dekoracija."
+    },
+    "Q443107": {
+      "description": "XIII amžiaus gotikinė sinagoga, viena seniausių veikiančių Europoje."
+    },
+    "Q599211": {
+      "description": "Sinagoga, kurios sienose užrašyti dešimčių tūkstančių nacizmo metais žuvusių Bohemijos ir Moravijos žydų vardai."
+    },
+    "Q438026": {
+      "description": "XV–XVIII amžių kapinės su tūkstančiais keliais sluoksniais išdėstytų antkapių."
+    },
+    "Q517766": {
+      "description": "XVI amžiuje pastatyta ir XIX amžiuje perstatyta sinagoga; šiandien joje veikia paroda apie žydų istoriją Čekijoje."
+    },
+    "Q151897": {
+      "description": "XIX amžiaus pabaigos Vokietijos parlamento pastatas, 1999 m. papildytas stikliniu kupolu su panoramine apžvalgos aikštele."
+    },
+    "Q82425": {
+      "description": "XVIII amžiaus pabaigos klasicistiniai vartai, tapę miesto ir šalies susivienijimo simboliu."
+    },
+    "Q20196262": {
+      "description": "Muziejų kompleksas atkurtame miesto rūmų pastate, atidarytas 2020-aisiais."
+    },
+    "Q154563": {
+      "description": "Didelė protestantų katedra Muziejų saloje su dideliu XX amžiaus pradžios kupolu."
+    },
+    "Q679052": {
+      "description": "Bažnyčia, davusi pavadinimą seniausiam Berlyno kvartalui; pastatyta viduramžiais ir vėliau atkurta."
+    },
+    "Q32653910": {
+      "description": "1960-ųjų koncertų salė asimetrinių formų, pastatyta pagal Hanso Scharouno projektą."
+    },
+    "Q32659772": {
+      "description": "1960-ųjų šiuolaikinio meno muziejus pagal Miesso van der Rohe projektą – skaidrus paviljonas po plokščiu stogu."
+    },
+    "Q170103": {
+      "description": "Aikštė su koncertų sale ir dviem simetriškai išdėstytomis XVIII amžiaus katedromis."
+    },
+    "Q151356": {
+      "description": "1960-ųjų pabaigos televizijos bokštas Alexanderplatze, aukščiausias Berlyno statinys."
+    },
+    "Q683226": {
+      "description": "Platus 1950-ųjų bulvaras socialistinio klasicizmo dvasia su monumentaliais gyvenamaisiais namais."
+    },
+    "Q160700": {
+      "description": "2005 m. memorialas: įvairaus aukščio betoninių blokų laukas miesto centre."
+    },
+    "Q819081": {
+      "description": "Dokumentacijos centras ir paroda vietoje, kur stovėjo buvę nacių represinių organų pastatai."
+    },
+    "Q68689": {
+      "description": "Buvęs pasienio kontrolės punktas ties okupacinių zonų riba Šaltojo karo metais."
+    },
+    "Q157003": {
+      "description": "Vokietijos žydų istorijos ir kultūros muziejus; Daniel Libeskindo suprojektuotas pastatas atidarytas 2001 m."
+    },
+    "Q5943": {
+      "description": "Gotikinė katedra miesto centre su aukštu pietiniu bokštu ir margu čerpių stogu."
+    },
+    "Q46242": {
+      "description": "Rūmų kompleksas, kuriame gyveno Habsburgai; šiandien čia yra prezidento rezidencija ir muziejai."
+    },
+    "Q702121": {
+      "description": "Neogrėjų stiliaus parlamento pastatas, 1880-aisiais pastatytas Ringštrasėje."
+    },
+    "Q686468": {
+      "description": "XIX amžiaus pabaigos neogotikinė rotušė su aukštu centriniu bokštu."
+    },
+    "Q254476": {
+      "description": "Neogotikinė šventovė, pastatyta imperatoriaus išsigelbėjimo nuo pasikėsinimo 1853 m. atminimui."
+    },
+    "Q694760": {
+      "description": "Adolfo Loos pastatas Michaelerplatze, 1911 m. sukėlęs ginčų dėl dekoro stokos fasade."
+    },
+    "Q209937": {
+      "description": "XIX amžiaus operos teatras Ringštrasėje, vienas pagrindinių miesto muzikos adresų."
+    },
+    "Q408847": {
+      "description": "XVIII amžiaus baroko šventovė su dideliu kupolu ir dviem kolonomis portiko šonuose."
+    },
+    "Q265129": {
+      "description": "1898 m. parodų paviljonas su auksiniu lapų kupolu, Vienos secesijos manifestas."
+    },
+    "Q19951120": {
+      "description": "XIX amžiaus pabaigos Otto Wagnerio gyvenamasis namas su fasadu, papuoštu gėlių ornamentu iš keramikos plytelių."
+    },
+    "Q253663": {
+      "description": "XIX amžiaus pradžios sinagoga, įstatyta į gyvenamųjų namų kiemą, todėl 1938 m. išliko."
+    },
+    "Q390730": {
+      "description": "Nedidelė aikštė senojoje miesto dalyje, susijusi su viduramžių žydų bendruomenės istorija."
+    },
+    "Q869983": {
+      "description": "2000 m. memorialas „bibliotekos“ su uždarytomis knygomis pavidalu, skirtas žuvusiems Austrijos žydams atminti."
+    },
+    "Q1716827": {
+      "description": "Muziejus istoriniuose rūmuose, pasakojantis apie žydų gyvenimą ir istoriją Vienoje."
+    },
+    "Q493117": {
+      "description": "Apžvalgos terasa su neoromaniško stiliaus bokšteliais, pastatyta XIX–XX amžių sandūroje."
+    },
+    "Q493133": {
+      "description": "Šventovė Pilies kalvoje su spalvotu čerpių stogu, Vengrijos karalių karūnavimo vieta."
+    },
+    "Q46313": {
+      "description": "Rūmų kompleksas kalvoje virš Dunojaus, daug kartų griautas ir perstatytas."
+    },
+    "Q465534": {
+      "description": "Pirmasis nuolatinis tiltas tarp Budos ir Pešto, atidarytas XIX amžiaus viduryje."
+    },
+    "Q11819": {
+      "description": "Neogotikinio stiliaus Parlamento pastatas, XIX amžiaus pabaigoje – XX amžiaus pradžioje pastatytas Dunojaus krante."
+    },
+    "Q522868": {
+      "description": "1870-ųjų stotis su didele metaline danga, pastatyta pagal su Eifelio vardu susijusios firmos projektą."
+    },
+    "Q36833": {
+      "description": "XIX amžiaus antrosios pusės operos teatras su prabangiu neorenesansiniu interjeru."
+    },
+    "Q854317": {
+      "description": "XX amžiaus pradžios rūmai Dunojaus krante, vengriško art nouveau pavyzdys."
+    },
+    "Q195344": {
+      "description": "XIX amžiaus pabaigos dengtas turgus su didele sale, spalvotu čerpių stogu ir prekybos eilėmis."
+    },
+    "Q646140": {
+      "description": "XX amžiaus pradžios moderno stiliaus pirčių kompleksas su mozaikomis ir kolonomis."
+    },
+    "Q725839": {
+      "description": "1913 m. sinagoga su ryškiais moderno stiliaus ornamentais."
+    },
+    "Q569083": {
+      "description": "1870-ųjų sinagoga maurų stiliumi, pastatyta pagal Otto Wagnerio projektą."
+    },
+    "Q754397": {
+      "description": "Viena didžiausių Europos sinagogų, pastatyta XIX amžiaus viduryje."
+    },
+    "Q372376": {
+      "description": "Muziejus Andrássy prospekte, skirtas fašistinės ir komunistinės diktatūros laikotarpiams."
+    },
+    "Q473811": {
+      "description": "2005 m. paminklas: metalinių batų eilės Dunojaus krantinėje čia sušaudytiems žmonėms atminti."
+    },
+    "Q322183": {
+      "description": "Pilis Daugavos krante, įkurta XIV amžiuje; šiandien joje yra prezidento rezidencija ir muziejai."
+    },
+    "Q282196": {
+      "description": "Trys viduramžių namai Mazā Pils gatvėje, seniausias miesto gyvenamųjų pastatų ansamblis."
+    },
+    "Q1133059": {
+      "description": "Didžiausia Baltijos šalių viduramžių katedra su vargonais ir turtinga istorija."
+    },
+    "Q186097": {
+      "description": "XIV amžiaus gynybinių įtvirtinimų bokštas, kuriame šiandien yra karo muziejus."
+    },
+    "Q337179": {
+      "description": "1935 m. paminklas miesto centre, Latvijos nepriklausomybės simbolis."
+    },
+    "Q2687278": {
+      "description": "Gatvė, užstatyta XX amžiaus pradžios moderno stiliaus pastatais; fasadų dekoras – pagrindinis jos privalumas."
+    },
+    "Q555773": {
+      "description": "Operos teatras bulvare, viena pagrindinių Latvijos scenų."
+    },
+    "Q1550015": {
+      "description": "XIX amžiaus stačiatikių katedra neobizantišku stiliumi su auksiniais kupolais."
+    },
+    "Q1615464": {
+      "description": "1950-ųjų aukštybinis pastatas su apžvalgos aikštele, vienas ryškių Stalino laikų architektūros pavyzdžių."
+    },
+    "Q190670": {
+      "description": "Turgus buvusiuose dirižablių angaruose, vienas didžiausių Europoje."
+    },
+    "Q1586390": {
+      "description": "Muziejus, pasakojantis apie Latvijos okupacijos laikotarpį XX amžiuje."
+    },
+    "Q1846214": {
+      "description": "Vienintelė Rygoje išlikusi prieškarinė sinagoga, veikianti ir šiandien."
+    },
+    "Q1846204": {
+      "description": "Didžiosios sinagogos, sudegintos 1941 m., vieta; čia pastatytas memorialas."
+    },
+    "Q10285": {
+      "description": "80 m. po Kr. atidarytas amfiteatras, kuriame vyko gladiatorių kovos ir reginiai."
+    },
+    "Q5786": {
+      "description": "IV amžiaus pradžios triumfo arka, pastatyta imperatoriaus Konstantino pergalei pagerbti."
+    },
+    "Q180212": {
+      "description": "Aikštė su šventyklų, bazilikų ir triumfo arkų griuvėsiais – senovės Romos visuomeninio gyvenimo centras."
+    },
+    "Q34921": {
+      "description": "Aikštė Kapitolijaus kalvoje, XVI amžiuje suprojektuota Mikelandželo."
+    },
+    "Q99309": {
+      "description": "II amžiaus šventykla su milžinišku kupolu ir apvalia anga viduryje, išlikusi beveik visa."
+    },
+    "Q1324617": {
+      "description": "XVII amžiaus bažnyčia su neįprasta spiraline kupolo viršūne pagal Borromini projektą."
+    },
+    "Q463400": {
+      "description": "Ovali aikštė senovės stadiono vietoje su fontanais, tarp kurių – Keturių upių fontanas."
+    },
+    "Q506234": {
+      "description": "Monumentalus XX amžiaus pradžios baltojo marmuro memorialas miesto centre."
+    },
+    "Q185382": {
+      "description": "XVIII amžiaus baroko fontanas, įstatytas į rūmų fasadą."
+    },
+    "Q848072": {
+      "description": "Monumentalūs XVIII amžiaus laiptai, jungiantys Ispanijos aikštę su bažnyčia kalvoje."
+    },
+    "Q659138": {
+      "description": "Senovinis I amžiaus pr. Kr. teatras, vėliau paverstas gyvenamaisiais rūmais."
+    },
+    "Q1241207": {
+      "description": "Antikinis portikas, viduramžiais buvęs įėjimu į geto rajoną."
+    },
+    "Q1548485": {
+      "description": "XX amžiaus pradžios pagrindinė miesto sinagoga su būdingu kvadratiniu kupolu."
+    },
+    "Q6756984": {
+      "description": "Muziejus prie sinagogos su ritualinių daiktų kolekcija ir dokumentais apie bendruomenės istoriją."
+    },
+    "Q545404": {
+      "description": "Nedidelė sala Tibre, su krantais sujungta senoviniais tiltais."
+    },
+    "Q2981": {
+      "description": "XII–XIV amžių gotikinė katedra Sitė saloje, nukentėjusi per 2019 m. gaisrą ir vėl atidaryta."
+    },
+    "Q193193": {
+      "description": "XIII amžiaus karališkoji koplyčia, žinoma vitražais, dengiančiais beveik visas sienas."
+    },
+    "Q138101": {
+      "description": "Buvę karališkieji rūmai, revoliucijos metais naudoti kaip kalėjimas."
+    },
+    "Q335277": {
+      "description": "Seniausias išlikęs Paryžiaus tiltas, baigtas 1607 m."
+    },
+    "Q19675": {
+      "description": "Buvusi karalių rezidencija, nuo 1793 m. – muziejus su viena didžiausių pasaulyje kolekcijų."
+    },
+    "Q187840": {
+      "description": "1870-ųjų operos teatras su prabangiu dekoru ir iškilminga laiptine."
+    },
+    "Q13397": {
+      "description": "1989 m. stiklinė piramidė Luvro kieme pagal I. M. Pei projektą."
+    },
+    "Q178065": {
+      "description": "1970-ųjų kultūros centras su į išorę iškeltais vamzdžiais ir laiptais."
+    },
+    "Q640968": {
+      "description": "Paryžiaus rotušė neorenesansiniu stiliumi, atkurta po 1871 m. gaisro."
+    },
+    "Q860166": {
+      "description": "1980-ųjų pastatas su šviesą reguliuojančiu fasadu pagal Jeano Nouvel projektą."
+    },
+    "Q3176233": {
+      "description": "Gatvė Marė kvartalo širdyje, nuo seno susijusi su žydų bendruomene."
+    },
+    "Q977732": {
+      "description": "Muziejus istoriniame dvare, skirtas žydų kultūrai ir menui."
+    },
+    "Q479218": {
+      "description": "Memorialas ir muziejus, skirti Holokausto aukoms."
+    },
+    "Q3333162": {
+      "description": "Požeminis memorialas Sitė salos gale, skirtas okupacijos metais deportuotiems žmonėms."
+    },
+    "Q1629214": {
+      "description": "Ramus vidinis kiemas su XVII–XVIII amžių namais, viduramžiais įkurtas begijinų bendruomenei; jo gilumoje išliko vienas seniausių miesto medinių namų."
+    },
+    "Q1056152": {
+      "description": "Olandiško baroko stiliaus miesto rotušės pastatas, pastatytas pagal Jacobo van Campeno projektą ir užbaigtas 1665 m.; vėliau paverstas karališkaisiais rūmais."
+    },
+    "Q1419675": {
+      "description": "XV amžiaus pradžios gotikinė bažnyčia Damo aikštėje, kurioje vyksta Nyderlandų monarchų inauguracijos ceremonijos; šiandien čia parodų salė."
+    },
+    "Q623558": {
+      "description": "Seniausias išlikęs miesto pastatas, pašventintas XIV amžiaus pradžioje; bažnyčioje palaidota Rembrandto žmona Saskia van Uylenburgh."
+    },
+    "Q2466999": {
+      "description": "Buvę XV amžiaus pabaigos miesto vartai, vėliau tapę Svėrimo rūmais; pastate buvo anatomijos teatras, kuriame Rembrandtas nutapė „Daktaro Tulpo anatomijos pamoką“."
+    },
+    "Q1946061": {
+      "description": "XVI amžiaus pradžios gynybinis bokštas kanalo krante, vėliau vainikuotas smaile pagal architekto Hendricko de Keyserio projektą."
+    },
+    "Q50719": {
+      "description": "1889 m. Pierso Cuyperso suprojektuota stotis neorenesanso ir neogotikos dvasia, pastatyta dirbtinėse salose IJ įlankos akvatorijoje."
+    },
+    "Q2078885": {
+      "description": "1913–1916 m. laivybos bendrovių pastatas, laikomas pirmuoju Amsterdamo mokyklos pastatu; jį kūrė Johanas van der Mey, Michelis de Klerkas ir Piet Kramer. Šiandien čia viešbutis."
+    },
+    "Q851200": {
+      "description": "Hendriko Berlage'o prekių biržos pastatas, pastatytas 1898–1903 m.; griežtas plytų fasadas be nereikalingo dekoro tapo svarbiu žingsniu modernizmo link."
+    },
+    "Q599272": {
+      "description": "Kino teatras, atidarytas 1921 m. Abrahamo Tuschinskio užsakymu; fasadas ir interjerai derina art deco bei Amsterdamo mokyklos formas."
+    },
+    "Q190804": {
+      "description": "Nacionalinio muziejaus pastatas, pastatytas Pierso Cuyperso ir atidarytas 1885 m.; jo išvaizdoje susimaišo neogotika ir neorenesansas."
+    },
+    "Q849957": {
+      "description": "Neoklasicistinio stiliaus koncertų salė, atidaryta 1888 m. ir išgarsėjusi pagrindinės salės akustika."
+    },
+    "Q473851": {
+      "description": "Antrojo pasaulinio karo aukų paminklas, 1956 m. atidengtas Damo aikštėje; projekto autorius – architektas Johannesas Oudas."
+    },
+    "Q165366": {
+      "description": "Namas prie kanalo, kuriame 1942–1944 m. slapstėsi Franków šeima; muziejus čia atidarytas 1960 m."
+    },
+    "Q1853707": {
+      "description": "Sefardų bendruomenės sinagoga, pašventinta 1675 m.; viena didžiausių senųjų Europos sinagogų."
+    },
+    "Q702726": {
+      "description": "Nyderlandų žydų istorijos ir kultūros muziejus, įkurtas 1932 m.; šiandien įsikūręs buvusių sinagogų komplekse šalia Portugalų sinagogos."
+    },
+    "Q2206529": {
+      "description": "Buvęs teatras, per kurį 1942–1943 m. į deportaciją buvo išsiųsta dešimtys tūkstančių Amsterdamo žydų; šiandien čia memorialas ir muziejus."
+    },
+    "Q828307": {
+      "description": "Muziejus, skirtas Nyderlandų pasipriešinimui vokiečių okupacijos metais 1940–1945 m.; įkurtas 1985 m."
+    },
+    "Q152072": {
+      "description": "Bronzinė fontano berniuko statula, Jérôme'o Duquesnoy vyresniojo darbas, pastatyta 1619 m.; vienas miesto simbolių."
+    },
+    "Q215429": {
+      "description": "Pagrindinė miesto aikštė, apsupta XVII amžiaus cechų namų ir gotikinės rotušės; įtraukta į UNESCO Pasaulio paveldo sąrašą."
+    },
+    "Q269654": {
+      "description": "Gotikinė katedra, statyta nuo XIII amžiaus ir skirta šventiesiems Mykolui ir Gudulai, Briuselio globėjams."
+    },
+    "Q635307": {
+      "description": "Oficialūs Belgijos karalių rūmai Rūmų aikštėje; dabartinį pavidalą pastatas įgijo XIX amžiuje – XX amžiaus pradžioje."
+    },
+    "Q1049313": {
+      "description": "XVIII amžiaus klasicistinio ansamblio aikštė, sukurta sudegusių Brabanto kunigaikščių rūmų vietoje; viduryje stovi Gotfrydo Bujoniečio paminklas."
+    },
+    "Q2002492": {
+      "description": "XV–XVI amžių vėlyvoji gotika; bažnyčia žinoma vitražais ir Thurn und Taxis giminės koplyčia."
+    },
+    "Q28485845": {
+      "description": "Eklektikos dvasios biržos pastatas, pastatytas 1868–1873 m. pagal Léono Suys projektą."
+    },
+    "Q1491935": {
+      "description": "Dengta prekybos galerija, atidaryta 1847 m. pagal Jeano-Pierre'o Cluysenaaro projektą; viena pirmųjų Europoje."
+    },
+    "Q1131318": {
+      "description": "Muziejus užima buvusią „Old England“ universalinę parduotuvę (1899 m.) – lengvą plieno ir stiklo moderno stiliaus pastatą, pastatytą pagal Paulo Saintenoy projektą."
+    },
+    "Q850537": {
+      "description": "Monumentalus teismo pastatas, 1866–1883 m. pastatytas Josepho Poelaerto; vienas didžiausių XIX amžiaus pastatų pasaulyje."
+    },
+    "Q1995367": {
+      "description": "Muziejus Viktoro Hortos name ir dirbtuvėje, kuriuos architektas 1898–1901 m. pastatė sau."
+    },
+    "Q1881679": {
+      "description": "1893–1894 m. Viktoro Hortos dvaras, laikomas vienu pirmųjų art nouveau stiliaus pastatų; įtrauktas į UNESCO sąrašą."
+    },
+    "Q42414319": {
+      "description": "Memorialas Anderlechte, skirtas nacių okupacijos metais nužudytiems Belgijos žydams; pirmasis akmuo padėtas 1964 m."
+    },
+    "Q2447775": {
+      "description": "Pagrindinė Briuselio sinagoga, 1875 m. pastatyta neoromaniškuoju stiliumi."
+    },
+    "Q1165167": {
+      "description": "1989 m. įkurtas muziejus, pasakojantis apie Belgijos žydų bendruomenės istoriją ir kultūrą; yra Sablono kvartale."
+    },
+    "Q263924": {
+      "description": "Viduramžių karališkosios laivų statyklos, įkurtos XIII amžiuje; šiandien čia įsikūręs Jūrų muziejus."
+    },
+    "Q1519964": {
+      "description": "Aikštė su arkadomis ir palmėmis, XIX amžiaus viduryje užstatyta pagal Francesc Daniel Molina projektą; žibintai – ankstyvas Antoni Gaudí darbas."
+    },
+    "Q599118": {
+      "description": "Katalonijos vyriausybės rezidencija: XV amžiaus gotikinės salės ir renesansinis fasadas Sant Jaume aikštėje, sukurtas XVII amžiaus pradžioje."
+    },
+    "Q3819019": {
+      "description": "I amžiaus pr. Kr. romėnų šventyklos kolonos, išlikusios vidiniame namo kieme Paradís gatvėje."
+    },
+    "Q17155": {
+      "description": "Gotikinė katedra, kurios statyba prasidėjo 1298 m.; fasadas ir smailė baigti XIX amžiaus pabaigoje – XX amžiaus pradžioje."
+    },
+    "Q908802": {
+      "description": "Katalonijos gotikos bazilika, 1329–1383 m. pastatyta parapijiečių – Riberos kvartalo jūrininkų ir pirklių – lėšomis."
+    },
+    "Q507282": {
+      "description": "Lluíso Domènecho i Montanerio ligoninių kompleksas, statytas XX amžiaus pradžioje; paviljonai papuošti mozaika ir keramika, įtrauktas į UNESCO sąrašą."
+    },
+    "Q48435": {
+      "description": "Šventovė pagal Antoni Gaudí projektą: statyba vyksta nuo 1882 m., Gaudí jam vadovavo nuo 1883 m. iki mirties 1926 m."
+    },
+    "Q207870": {
+      "description": "1906–1912 m. Gaudí gyvenamasis namas su banguotu akmens fasadu ir kaltiniais balkonais, žinomas kaip „La Pedrera“."
+    },
+    "Q461371": {
+      "description": "Namas Paseo de Gracia, 1904–1906 m. Gaudí perstatytas; fasadas padengtas spalvota keramika, o stogas primena drakono nugarą."
+    },
+    "Q327940": {
+      "description": "Lluíso Domènecho i Montanerio koncertų salė, pastatyta 1905–1908 m.; garsi vitražo kupolu ir keramikos dekoru."
+    },
+    "Q18695772": {
+      "description": "Kultūros centras buvusiame XIX amžiaus turgaus paviljone; po juo išliko miesto kvartalo, sugriauto po Barselonos apgulties 1714 m., griuvėsiai."
+    },
+    "Q9060949": {
+      "description": "Rami aikštė Gotikiniame kvartale; ant bažnyčios sienos liko skeveldrų pėdsakai nuo 1938 m. sausio 30 d. oro smūgio, per kurį žuvo dešimtys žmonių, daugiausia vaikų."
+    },
+    "Q3756831": {
+      "description": "Viduramžių Barselonos žydų kvartalas, gyvavęs iki 1391 m. pogromo; išliko siauros gatvelės aplink Marlet gatvę."
+    },
+    "Q2916029": {
+      "description": "Viduramžių pagrindinė Barselonos sinagoga Marlet gatvėje, istorikų aptikta XX amžiaus pabaigoje; šiandien prieinama lankytojams."
+    },
+    "Q1140249": {
+      "description": "II amžiaus pr. Kr. Egipto šventykla, 1968 m. Egipto padovanota Ispanijai ir akmuo po akmens perkelta į Madridą."
+    },
+    "Q171517": {
+      "description": "Iškilmingi Ispanijos karalių rūmai, pastatyti po 1734 m. gaisro viduramžių Alkasaro vietoje."
+    },
+    "Q849711": {
+      "description": "Katedra, pradėta statyti 1883 m. ir 1993 m. pašventinta popiežiaus Jono Pauliaus II."
+    },
+    "Q2711992": {
+      "description": "Senojo Madrido aikštė su buvusia XVII amžiaus rotuše ir XV amžiaus gotikos bei mudejaro stiliaus Lujano bokštu."
+    },
+    "Q1123493": {
+      "description": "Stačiakampė aikštė su arkadomis, pastatyta XVII amžiaus pradžioje valdant Pilypui III; dabartinis vaizdas susiformavo po 1790 m. gaisro."
+    },
+    "Q427163": {
+      "description": "Centrinė Madrido aikštė; šaligatvyje prieš Correos pastatą pažymėtas nulinis Ispanijos kelių kilometras."
+    },
+    "Q649426": {
+      "description": "1948–1953 m. Ispanijos aikštėje pastatytas dangoraižis; vienas pokario Madrido simbolių."
+    },
+    "Q2092717": {
+      "description": "1929 m. telefono bendrovės pastatas Gran Via gatvėje, vienas pirmųjų Madrido dangoraižių; pastatytas pagal Ignacio de Cárdenaso projektą."
+    },
+    "Q465250": {
+      "description": "1911 m. biurų pastatas Gran Via ir Alcalá gatvės kampe beaux-arts stiliumi; kupolą vainikuoja Pergalės skulptūra."
+    },
+    "Q4889526": {
+      "description": "Pagrindinis Ispanijos banko pastatas, 1884–1891 m. pastatytas pagal Eduardo Adaro projektą eklektišku stiliumi."
+    },
+    "Q1849031": {
+      "description": "Buvęs pagrindinis paštas (1907–1919 m.), pastatytas Antonio Palacioso ir Joaquíno Otamendi; šiandien čia Madrido merija."
+    },
+    "Q750403": {
+      "description": "Pagrindinis Nacionalinės bibliotekos pastatas Paseo de Recoletos, pastatytas XIX amžiaus antroje pusėje."
+    },
+    "Q636780": {
+      "description": "Tvirtovė kalvoje virš Alfamos: XI amžiaus maurų įtvirtinimai, 1147 m. paimti pirmojo Portugalijos karaliaus Afonso I kariuomenės."
+    },
+    "Q432290": {
+      "description": "XII amžiaus viduryje, atkovojus miestą iš maurų, pradėta statyti katedra; vėliau užbaigta gotikos ir baroko stiliais."
+    },
+    "Q2700618": {
+      "description": "1523 m. namas su akmeninių briaunų-„dyglių“ fasadu, pastatytas Brašui de Albukerkei, Indijos vicekaraliaus sūnui."
+    },
+    "Q999002": {
+      "description": "Pagrindinė miesto aikštė Težo krante, po 1755 m. žemės drebėjimo perplanuota karališkųjų rūmų vietoje."
+    },
+    "Q1470414": {
+      "description": "XIV–XV amžių sandūros gotikinis vienuolynas; po 1755 m. žemės drebėjimo jo navos liko be stogo, o šiandien čia archeologijos muziejus."
+    },
+    "Q637590": {
+      "description": "1873 m. baigta triumfo arka, skirta miesto atstatymui po 1755 m. žemės drebėjimo atminti."
+    },
+    "Q168001": {
+      "description": "1902 m. ketaus liftas-bokštas, sukurtas Raulio Mesnier'o de Ponsard'o; jungia Baišos gatves su Carmo aikšte."
+    },
+    "Q431458": {
+      "description": "1890 m. stotis neomanuelinio stiliaus su pasagos formos arkomis fasade, pastatyta pagal José Luíso Monteiro projektą."
+    },
+    "Q116125": {
+      "description": "Neoklasicistinis teatras Rossio aikštėje pagal Fortunato Lodi projektą, atidarytas 1846 m."
+    },
+    "Q99636": {
+      "description": "1885 m. atidarytas funikulierius, jungiantis Restauradores aikštę su Bairro Alto rajonu."
+    },
+    "Q1092450": {
+      "description": "Kino teatras Laisvės prospekte pagal Fernando Silvos projektą, atidarytas 1950 m."
+    },
+    "Q1977280": {
+      "description": "XIII amžiaus dominikonų vienuolyno bažnyčia; čia 1506 m. balandį prasidėjo susidorojimas su „naujaisiais krikščionimis“ – atsivertusiais žydais, nusinešęs tūkstančių gyvybių."
+    },
+    "Q1805938": {
+      "description": "Aikštė prie Šv. Dominyko bažnyčios, kurioje 2008 m. atidengtas 1506 m. pogromo aukų memorialas."
+    },
+    "Q3113484": {
+      "description": "Pagrindinė Lisabonos sinagoga bizantišku stiliumi, pastatyta XX amžiaus pradžioje; pirmoji Portugalijoje atvirai pastatyta sinagoga po žydų išvarymo XV amžiaus pabaigoje."
+    },
+    "Q1441255": {
+      "description": "XII amžiaus katedra romaninių formų, vėliau perstatyta gotikos ir baroko stiliais; stovi kalvoje virš Ribeiros."
+    },
+    "Q5047957": {
+      "description": "XIV amžiaus namas, kuriame, pasak padavimo, gimė princas Henrikas Jūrininkas; šiandien čia istorijos archyvas."
+    },
+    "Q1371109": {
+      "description": "Neoklasicistiniai rūmai, nuo 1842 m. statyti sudegusio vienuolyno vietoje; garsūs Arabų sale."
+    },
+    "Q1549939": {
+      "description": "XIV–XV amžių gotikinė bažnyčia, kurios interjeras padengtas baroko raižiniais su gausiu paauksavimu."
+    },
+    "Q54802080": {
+      "description": "Baroko bažnyčia ir maždaug 75 metrų aukščio bokštas, XVIII amžiuje pastatyti Nicolau Nasoni; pagrindinė miesto vertikalė."
+    },
+    "Q10300891": {
+      "description": "XVIII amžiaus rokoko stiliaus bažnyčia; šoninis fasadas padengtas XX amžiaus pradžios azulejo plytelėmis."
+    },
+    "Q1322447": {
+      "description": "Dviejų aukštų geležinis arkinis tiltas per Douro, atidarytas 1886 m.; pastatytas pagal Eifelio bendražygio Théophile'o Seyrigo projektą."
+    },
+    "Q579250": {
+      "description": "XX amžiaus pradžios stotis pagal José Marqueso da Silvos projektą; vestibiulis papuoštas azulejo plytelių paveikslais su istorinėmis scenomis."
+    },
+    "Q3408689": {
+      "description": "1906 m. atidarytas knygynas neogotikinio stiliaus pastate su mediniais laiptais ir vitražo lubomis."
+    },
+    "Q3208239": {
+      "description": "1921 m. atidaryta kavinė su art nouveau stiliaus interjerais ir lipdyba."
+    },
+    "Q10328805": {
+      "description": "Miesto turgus su XX amžiaus pradžios neoklasicistiniu fasadu; po rekonstrukcijos vėl atidarytas 2022 m."
+    },
+    "Q74474538": {
+      "description": "Heikhalas – Toros ritinių skrynia, susijusi su senuoju Porto žydų kvartalu; saugomas kaip visuomeninės reikšmės paminklas."
+    },
+    "Q9672205": {
+      "description": "XVIII amžiaus pabaigos apeliacinio teismo ir kalėjimo pastatas aikštėje, anksčiau vadintoje Campo do Olival, prie buvusio žydų kvartalo ribos. Nacionalinis paminklas; šiandien čia Portugalijos fotografijos centras."
+    },
+    "Q1140204": {
+      "description": "1938 m. sinagoga griežtų modernistinių formų; laikoma viena didžiausių Pirėnų pusiasalio sinagogų."
+    },
+    "Q810080": {
+      "description": "Viena seniausių Milano bažnyčių, įkurta IV amžiuje; prieš ją stovi romėnų kolonos."
+    },
+    "Q1071570": {
+      "description": "Vyskupo Ambraziejaus IV amžiuje įkurta bazilika; dabartinis romaninis pastatas susiformavo XI–XII amžiais."
+    },
+    "Q244952": {
+      "description": "XV amžiaus bažnyčia ir vienuolynas; refektoriuje yra Leonardo da Vinci „Paskutinė vakarienė“, nutapyta XV amžiaus pabaigoje."
+    },
+    "Q23354": {
+      "description": "Viskontių XIV amžiuje pastatyta ir Sforcų XV amžiuje perstatyta pilis; šiandien joje įsikūrę miesto muziejai."
+    },
+    "Q5471": {
+      "description": "Operos teatras, atidarytas 1778 m. pagal Giuseppe Piermarini projektą; viena pagrindinių pasaulio operos scenų."
+    },
+    "Q18068": {
+      "description": "Gotikinė katedra, kurios statyba prasidėjo 1386 m. ir užtruko šimtmečius; fasadas užbaigtas XIX amžiaus pradžioje."
+    },
+    "Q1156274": {
+      "description": "1958 m. bokštas, pastatytas biuro BBPR; jo į viršų platėjanti forma primena viduramžių bokštus-tvirtoves."
+    },
+    "Q51112": {
+      "description": "Pasažas su stikliniu kupolu, suprojektuotas Giuseppe Mengoni ir atidarytas 1867 m."
+    },
+    "Q2525507": {
+      "description": "1930-ųjų Piero Portaluppi vila racionalizmo dvasia; šiandien muziejus."
+    },
+    "Q920809": {
+      "description": "1956–1960 m. pagal Gio Ponti projektą pastatytas dangoraižis; vienas pokario Italijos simbolių."
+    },
+    "Q801193": {
+      "description": "Monumentali stotis, atidaryta 1931 m. pagal Ulisse Stacchini projektą."
+    },
+    "Q2501413": {
+      "description": "Du Stefano Boeri gyvenamieji bokštai, pastatyti iki 2014 m.; ant jų balkonų pasodinta šimtai medžių."
+    },
+    "Q3961354": {
+      "description": "Pagrindinė miesto sinagoga, 1892 m. pastatyta pagal Luca Beltrami projektą."
+    },
+    "Q3382248": {
+      "description": "Aikštė prie Milano katedros; 1969 m. gruodžio 12 d. bankui priklausančiame pastate šioje aikštėje įvykęs sprogimas pražudė 17 žmonių."
+    },
+    "Q3661254": {
+      "description": "2015 m. atidarytas pastatas, jungiantis Pasipriešinimo ir deportacijų atmintį saugančias organizacijas."
+    },
+    "Q3854475": {
+      "description": "Memorialas Centrinės stoties požeminiuose keliuose, iš kurių 1943–1944 m. buvo išsiunčiami traukiniai su deportuotaisiais; atidarytas 2013 m."
+    },
+    "Q191739": {
+      "description": "Katedra, 1296 m. pradėta Arnolfo di Cambio; Brunelleschi kupolas, užbaigtas 1436 m., tapo miesto simboliu."
+    },
+    "Q860816": {
+      "description": "XIV amžiaus pastatas, tarnavęs kaip grūdų turgus, o vėliau tapęs bažnyčia; nišose stovėjo Donatello ir Ghiberti sukurtos cechų globėjų statulos."
+    },
+    "Q271928": {
+      "description": "Rotušė, apie 1299 m. pastatyta Arnolfo di Cambio; vainikuota maždaug 94 metrų aukščio bokštu."
+    },
+    "Q51252": {
+      "description": "Rūmai, nuo 1560 m. statyti pagal Giorgio Vasari projektą miesto magistratams; šiandien viena seniausių pasaulio paveikslų galerijų."
+    },
+    "Q208633": {
+      "description": "XIV amžiuje perstatytas akmeninis tiltas; nuo XVI amžiaus pabaigos jame prekiauja juvelyrai."
+    },
+    "Q29286": {
+      "description": "XV amžiuje bankininkui Luca Pitti pradėti statyti rūmai, vėliau tapę Medičių rezidencija; šiandien čia muziejai."
+    },
+    "Q800761": {
+      "description": "1934 m. stotis, pastatyta Giovanni Michelucci grupės; Italijos racionalizmo pavyzdys."
+    },
+    "Q51175": {
+      "description": "XIII–XV amžių dominikonų bažnyčia; ankstyvojo Renesanso dvasios marmurinį fasadą 1470 m. užbaigė Leonas Battista Alberti."
+    },
+    "Q923702": {
+      "description": "XV amžiaus vidurio rūmai pagal Leono Battistos Alberti projektą, vieni pirmųjų Florencijos rūmų su antikiniais ordinais skaidytu fasadu."
+    },
+    "Q573881": {
+      "description": "Bažnyčia, 1420-aisiais perstatyta pagal Filippo Brunelleschi projektą; Medičių šeimos parapijos šventovė."
+    },
+    "Q911047": {
+      "description": "Michelozzo 1444–1460 m. Mediči pastatyti rūmai; Florencijos miesto palazzo pavyzdys."
+    },
+    "Q1257947": {
+      "description": "Radinių prieglauda, nuo 1419 m. statyta pagal Brunelleschi projektą; jos portikas laikomas vienu pirmųjų Renesanso architektūros pavyzdžių."
+    },
+    "Q3676981": {
+      "description": "Monumentalios žydų kapinės, įkurtos 1777 m."
+    },
+    "Q1283790": {
+      "description": "1880-aisiais sukurta aikštė senojo turgaus ir nuo 1571 m. gyvavusio geto vietoje; viduryje stovi Gausos kolona."
+    },
+    "Q1548456": {
+      "description": "Pagrindinė miesto sinagoga maurų stiliumi, 1874–1882 m. pastatyta pagal Marco Treveso projektą; čia pat yra Žydų muziejus."
+    },
+    "Q224961": {
+      "description": "Didžiulė plytų gotikinė bazilika, statyta XIII–XV amžiais; joje yra Tiziano „Marijos žengimas į dangų“ ir dailininko kapas."
+    },
+    "Q52505": {
+      "description": "Akmeninis tiltas per Didįjį kanalą, 1588–1591 m. pastatytas Antonio da Ponte."
+    },
+    "Q172988": {
+      "description": "Bizantiško stiliaus katedra, IX amžiuje įkurta šv. Morkaus relikvijoms saugoti; dabartinis pastatas statytas nuo XI amžiaus ir papuoštas mozaikomis."
+    },
+    "Q754194": {
+      "description": "Katedros varpinė, maždaug 98 metrų aukščio; po 1902 m. griūties ji buvo pastatyta iš naujo ir atidaryta 1912 m."
+    },
+    "Q189883": {
+      "description": "Dožų ir respublikos vyriausybės rezidencija; gotikiniai rūmai su arkadomis, susiformavę XIV–XV amžiais."
+    },
+    "Q52517": {
+      "description": "XVII amžiaus pradžios uždaras tiltas, jungęs Dožų rūmus su kalėjimu."
+    },
+    "Q52501": {
+      "description": "Santiago Calatravos pėsčiųjų tiltas per Didįjį kanalą, atidarytas 2008 m."
+    },
+    "Q801567": {
+      "description": "Dabartinis stoties pastatas atidarytas 1954 m. ir sukurtas Italijos modernizmo dvasia."
+    },
+    "Q52508": {
+      "description": "Akmeninis tiltas per Didįjį kanalą, 1934 m. pastatytas XIX amžiaus metalinio tilto vietoje."
+    },
+    "Q1259067": {
+      "description": "XVI amžiaus pastatas, kuriame prekiavo vokiečių pirkliai; 2016 m. Remo Koolhaaso biuro OMA rekonstruotas į prekybos centrą su terasa ant stogo."
+    },
+    "Q907964": {
+      "description": "XVIII amžiaus palazzo, 2006 m. Tadao Ando perstatytas į šiuolaikinio meno muziejų."
+    },
+    "Q52509": {
+      "description": "Medinis tiltas per Didįjį kanalą, 1933 m. pastatytas vietoje XIX amžiaus metalinio tilto."
+    },
+    "Q649030": {
+      "description": "Kvartalas, kuriame nuo 1516 m. turėjo gyventi Venecijos žydai; nuo jo pavadinimo kilo žodis „getas“."
+    },
+    "Q17347510": {
+      "description": "1954 m. įkurtas muziejus; jame surinkti kulto reikmenys ir knygos, o ekskursijos veda į senąsias geto sinagogas."
+    },
+    "Q12051106": {
+      "description": "Seniausia geto sinagoga, 1528 m. įkurta iš Vokietijos kilusių žmonių bendruomenės."
+    },
+    "Q28035407": {
+      "description": "1532 m. sinagoga, viena iš penkių geto „mokyklų“; įtraukta į Žydų muziejaus ekskursijų maršrutą."
+    },
+    "Q62259167": {
+      "description": "1538 m. sinagoga, pastatyta rytų (levantiečių) žydų bendruomenei Ghetto Vecchio kvartale."
+    },
+    "Q18288315": {
+      "description": "Pakrantės fortas, naujaisiais laikais pastatytas San Remo pakrantei ginti."
+    },
+    "Q55672100": {
+      "description": "XVI amžiuje susiformavę rūmai; šiandien čia įsikūręs miesto muziejus."
+    },
+    "Q2942785": {
+      "description": "XII amžiaus romaninė katedra su gotikos ir baroko priedais; skirta šventajam Siro, miesto globėjui."
+    },
+    "Q141444886": {
+      "description": "Senamiestis kalvos šlaite: siaurų laiptų, arkų ir dengtų perėjų labirintas; pavadinimas reiškia „kankorėžis“."
+    },
+    "Q3949764": {
+      "description": "1630 m. baroko šventovė kalvos viršūnėje virš La Pignos; nuo priešais ją esančios aikštelės matyti visas miestas ir jūra."
+    },
+    "Q1826299": {
+      "description": "Neorusiško stiliaus stačiatikių bažnyčia, 1910-ųjų pradžioje pastatyta pagal Aleksejaus Ščiuševo projektą miesto rusų kolonijai."
+    },
+    "Q2699028": {
+      "description": "1905 m. moderno stiliaus kazino pastatas, pastatytas pagal prancūzų architekto Eugène'o Ferret projektą."
+    },
+    "Q1871404": {
+      "description": "Teatras-kino teatras, atidarytas 1953 m.; nuo 1977 m. priima dainų festivalį."
+    },
+    "Q55671697": {
+      "description": "XIX amžiaus pabaigos vila, apsupta sodo, atviro lankytojams."
+    },
+    "Q55348831": {
+      "description": "Vila, kurioje nuo 1890-ųjų pradžios gyveno Alfredas Nobelis ir kurioje jis mirė 1896 m.; šiandien muziejus."
+    },
+    "Q686548": {
+      "description": "Buvęs Bavarijos kunigaikščių, kurfiurstų ir karalių rūmų kompleksas; statytas nuo XIV amžiaus ir apima daugybę kiemų, salių ir muziejų."
+    },
+    "Q167193": {
+      "description": "Miuncheno ir Freisingo arkivyskupijos katedra, XV amžiaus pabaigoje pastatyta iš plytų; du jos bokštai su kupolais tapo miesto simboliu."
+    },
+    "Q152979": {
+      "description": "Neogotikinė rotušė Marienplatze, pastatyta XIX amžiaus antroje pusėje; ant bokšto įrengtas garsus varpelių laikrodis."
+    },
+    "Q707645": {
+      "description": "Seniausia miesto parapijos bažnyčia Petersbergo kalvoje; nuo jos bokšto, praminto „Senuoju Petru“, atsiveria vaizdas į Senamiestį."
+    },
+    "Q686629": {
+      "description": "Lauko maisto produktų turgus miesto centre; prekyba šioje vietoje vyksta nuo XIX amžiaus pradžios."
+    },
+    "Q260660": {
+      "description": "XIV amžiaus miesto vartai, vieni iš nedaugelio išlikusių Miuncheno viduramžių sienos vartų; bokšte šiandien veikia muziejus."
+    },
+    "Q822301": {
+      "description": "Monumentalūs vartai Königsplatzo aikštėje, XIX amžiaus viduryje pastatyti Leo von Klenze graikiško klasicizmo dvasia."
+    },
+    "Q162077": {
+      "description": "Antikinės skulptūros muziejus pagal Leo von Klenze projektą, atidarytas 1830 m.; vienas pirmųjų Vokietijos viešųjų muziejų."
+    },
+    "Q250195": {
+      "description": "XX–XXI amžių meno, architektūros ir dizaino muziejus, 2002 m. atidarytas pagal Stephano Braunfelso projektą."
+    },
+    "Q254294": {
+      "description": "XIX amžiaus vidurio triumfo arka Leopoldstrasse, kartojanti romėnų Konstantino arką; užrašas ant jos primena karo sunaikinimus ir ragina taikai."
+    },
+    "Q697782": {
+      "description": "1930-ųjų monumentalaus stiliaus parodų pastatas, pastatytas pagal Paulio Ludwigo Troosto projektą; šiandien čia šiuolaikinio meno muziejus."
+    },
+    "Q161751": {
+      "description": "Pagrindinė Miuncheno sinagoga, pašventinta 2006 m.; pavadinimas verčiamas kaip „Jokūbo palapinė“."
+    },
+    "Q320903": {
+      "description": "Miuncheno žydų istorijos ir kultūros muziejus, 2007 m. atidarytas moderniame pastate Sankt-Jakobs-Platze."
+    },
+    "Q15124929": {
+      "description": "Aikštė Miuncheno centre su nacionalsocializmo aukų memorialu – priminimu apie nacių režimo nusikaltimus."
+    },
+    "Q1961427": {
+      "description": "2015 m. atidarytas dokumentacijos centras buvusių „Rudųjų namų“ – nacių partijos štabo – vietoje; pasakoja apie nacizmo atsiradimą ir pasekmes."
+    },
+    "Q535443": {
+      "description": "Viena iš penkių pagrindinių Hamburgo liuteronų bažnyčių; parapija gyvuoja nuo XII amžiaus, dabartinis pastatas pastatytas po didžiojo 1842 m. gaisro."
+    },
+    "Q3987": {
+      "description": "Neorenesansinė rotušė, pastatyta 1886–1897 m.; šiandien čia posėdžiauja Hamburgo žemės parlamentas ir vyriausybė."
+    },
+    "Q425622": {
+      "description": "1943 m. bombardavimų sugriauta bažnyčia; jos aukštas bokštas ir sienų griaučiai išsaugoti kaip karo ir diktatūros aukų memorialas."
+    },
+    "Q661881": {
+      "description": "Didžiausias pasaulyje sandėlių kompleksas ant medinių polių, nuo 1880-ųjų statytas iš raudonų plytų; įtrauktas į UNESCO Pasaulio paveldo sąrašą."
+    },
+    "Q674472": {
+      "description": "Pagrindinė Hamburgo baroko bažnyčia su variniu bokštu; dabartinis pastatas pastatytas XVIII amžiaus antroje pusėje ir atkurtas po 1906 m. gaisro."
+    },
+    "Q169542": {
+      "description": "Didelis dailės muziejus; jo pagrindinis pastatas atidarytas 1869 m., vėliau prie jo pridėta keletas korpusų."
+    },
+    "Q6456": {
+      "description": "Centrinė stotis su didele stiklo sale, atidaryta 1906 m.; viena judriausių Vokietijos stočių."
+    },
+    "Q2801439": {
+      "description": "Vienas didžiausių Kontorhauzų kvartalo kontorų namų, pastatytas 1927–1943 m.; tamsaus klinkerio fasadai papuošti skulptūromis."
+    },
+    "Q542783": {
+      "description": "1920-ųjų architekto Fritzo Hogerio kontorų namas iš tamsaus klinkerio; aštrus pastato kampas primena laivo prieplauką. Įtrauktas į UNESCO paveldą."
+    },
+    "Q673223": {
+      "description": "2017 m. atidaryta koncertų salė pagal biuro Herzog & de Meuron projektą; stiklinė antstatas stovi ant 1960-ųjų plytų sandėlio."
+    },
+    "Q2375432": {
+      "description": "Veikianti sinagoga Eimsbüttelio rajone – vienas šiuolaikinės Hamburgo žydų bendruomenės centrų."
+    },
+    "Q894009": {
+      "description": "Čia stovėjo pagrindinė Grindelio rajono sinagoga, pastatyta 1906 m. ir sugriauta 1938–1939 m.; aikštėje iškloti pastato kontūrai."
+    },
+    "Q1598945": {
+      "description": "1884 m. žydų mergaičių mokyklos pastatas, 1942 m. nacių valdžios uždarytas. Šiandien čia memorialinis ir švietimo centras."
+    },
+    "Q206101": {
+      "description": "Nyderlandų renesanso stiliaus pilis, XVII amžiaus pradžioje pastatyta karaliaus Christiano IV; čia saugomos karališkosios regalijos."
+    },
+    "Q1140534": {
+      "description": "XVII amžiaus bokštas, valdant Christianui IV pastatytas kaip observatorija; į viršų veda ne laiptai, o lėkšta spiralinė rampa."
+    },
+    "Q1451811": {
+      "description": "Pagrindinė Kopenhagos katedra; dabartinį klasicistinį pastatą po miesto bombardavimo 1807 m. pastatė Christianas Frederikas Hansenas."
+    },
+    "Q940733": {
+      "description": "Rūmai Slotsholmeno saloje, kuriuose šiandien posėdžiauja Danijos parlamentas ir Aukščiausiasis Teismas; dabartinis pastatas pastatytas XX amžiaus pradžioje."
+    },
+    "Q326528": {
+      "description": "1620-ųjų biržos pastatas Nyderlandų renesanso stiliumi; žinomas smaile iš keturių susipynusių drakonų uodegų."
+    },
+    "Q943946": {
+      "description": "1670-aisiais iškastas kanalas ir krantinė, apsupti įvairiaspalvių XVII–XVIII amžių namų; kadaise tai buvo prekybos uostas."
+    },
+    "Q1495052": {
+      "description": "Stotis pagal Heinricho Wenck projektą, atidaryta 1911 m.; virš laukiamojo salės kyla aukštas medinis skliautas."
+    },
+    "Q2010247": {
+      "description": "Raudonų plytų rotušė, 1892–1905 m. pastatyta Martino Nyropo nacionalinio romantizmo dvasia; jos bokštas – vienas aukščiausių centro taškų."
+    },
+    "Q3434214": {
+      "description": "Pastatas krantinėje, kuriame veikia Danijos architektūros centras; atidarytas 2018 m. pagal biuro OMA projektą."
+    },
+    "Q1142174": {
+      "description": "Šiuolaikinis Karališkosios bibliotekos korpusas, atidarytas 1999 m.; apdailintas juodu granitu ir stiklu, tiesiai išeina į vandenį."
+    },
+    "Q4568402": {
+      "description": "Teatro pastatas krantinėje, 2008 m. pastatytas pagal biuro Lundgaard & Tranberg projektą."
+    },
+    "Q838297": {
+      "description": "Operos teatras, atidarytas 2005 m. pagal Henningo Larseno projektą; plati stogo viršutinė dalis iškyla virš Holmeno salos krantinės."
+    },
+    "Q872947": {
+      "description": "Muziejus buvusiame karališkajame arsenale; interjerą suprojektavo Danielis Libeskindas, atidarytas 2004 m."
+    },
+    "Q4346882": {
+      "description": "Pagrindinė Kopenhagos sinagoga, 1833 m. pastatyta pagal Gustavo Friedricho Hetscho projektą."
+    },
+    "Q3432853": {
+      "description": "Muziejus Churchillio parke, skirtas Danijos okupacijai ir Pasipriešinimo judėjimui; pasakoja, be kita ko, apie Danijos žydų išgelbėjimą 1943 m."
+    },
+    "Q750444": {
+      "description": "Švedijos monarchų rezidencija, po 1697 m. gaisro pastatyta baroko stiliumi; vieni didžiausių Europoje veikiančių karališkųjų rūmų."
+    },
+    "Q1133075": {
+      "description": "XIII amžiuje įkurta Stokholmo katedra, kurioje vyksta karūnacijos ir karalių vestuvės; saugo 1489 m. skulptūrą „Šv. Jurgis ir slibinas“."
+    },
+    "Q3048023": {
+      "description": "Sena aikštė Senamiesčio centre, kurioje 1520 m. įvyko „Stokholmo kruvinoji pirtis“; apsupta XVIII amžiaus namų."
+    },
+    "Q1547268": {
+      "description": "Bajorų susirinkimo pastatas, 1641–1674 m. pastatytas Nyderlandų baroko stiliumi."
+    },
+    "Q657118": {
+      "description": "XIII amžiaus bažnyčia Riddarholmeno saloje, tapusi Švedijos karalių palaidojimo vieta; ažūrinė ketaus smailė pridėta XIX amžiuje."
+    },
+    "Q648483": {
+      "description": "Raudonų plytų rotušė Melareno ežero krante, 1911–1923 m. pastatyta Ragnaro Östbergo; čia vyksta Nobelio premijos laureatų pagerbimo bankietas."
+    },
+    "Q204298": {
+      "description": "Kultūros centras Sergelio aikštėje, atidarytas 1974 m. pagal Peterio Celsingo projektą; stiklinis fasadas tapo centro modernistinio veido dalimi."
+    },
+    "Q653773": {
+      "description": "Koncertų salė su dešimties kolonų portiku, 1926 m. pastatyta pagal Ivaro Tengbomo projektą; čia įteikiamos Nobelio premijos."
+    },
+    "Q2688028": {
+      "description": "Du pirmieji Stokholmo aukštybiniai bokštai, XX amžiaus 1920-ųjų viduryje pastatyti Kungsgatan gatvėje neoklasicizmo stiliumi."
+    },
+    "Q1246991": {
+      "description": "Gunnaro Asplundo biblioteka, pastatyta 1928 m.; cilindrinė skaitykla tapo Švedijos funkcionalizmo simboliu."
+    },
+    "Q684827": {
+      "description": "Muziejus pasakoja apie Švedijos žydų bendruomenės gyvenimą; žydai teisę apsigyventi šalyje gavo XVIII amžiaus pabaigoje."
+    },
+    "Q619484": {
+      "description": "1870 m. maurų stiliumi pastatyta sinagoga pagal Fredriko Wilhelmo Scholanderio projektą."
+    },
+    "Q10649682": {
+      "description": "Aikštė pavadinta Švedijos diplomato Raoulio Wallenbergo, kuris 1944 m. išgelbėjo tūkstančius Vengrijos žydų, vardu."
+    },
+    "Q644464": {
+      "description": "XIII amžiaus pabaigos viduramžių tvirtovė, vėliau perstatyta į renesanso pilį; šiandien jos teritorijoje yra muziejai ir vyksta valstybinės ceremonijos."
+    },
+    "Q1063209": {
+      "description": "Pagrindinė Oslo katedra, pašventinta 1697 m.; navos lubas XX amžiuje išpiešė Hugo Lous Mohr."
+    },
+    "Q109016": {
+      "description": "Norvegijos parlamento pastatas, 1860-aisiais pastatytas pagal Emilio Victoro Langlet projektą."
+    },
+    "Q565382": {
+      "description": "1899 m. atidarytas nacionalinis teatras; neobaroko stiliaus pastatas stovi šalia pagrindinės miesto gatvės."
+    },
+    "Q863932": {
+      "description": "Norvegijos karaliaus rezidencija, 1825–1849 m. pastatyta klasikiniu stiliumi; ją supa rūmų parkas."
+    },
+    "Q373850": {
+      "description": "Raudonų plytų pastatas, statytas 1931–1950 m.; čia vyksta Nobelio taikos premijos įteikimo ceremonija."
+    },
+    "Q941120": {
+      "description": "Taikos premijos muziejus, 2005 m. atidarytas 1872 m. buvusios Vestbanen stoties pastate."
+    },
+    "Q1410317": {
+      "description": "Oslo centrinė stotis, kurios dabartinis pastatas pradėtas eksploatuoti 1980 m.; pagrindinis šalies geležinkelio mazgas."
+    },
+    "Q43280": {
+      "description": "2008 m. operos pastatas pagal biuro Snøhetta projektą; nuožulnus marmurinis stogas leidžiasi iki vandens ir atviras pasivaikščiojimams."
+    },
+    "Q844926": {
+      "description": "Muncho muziejus Bjørvikoje, 2021 m. atidarytas pagal Ispanijos biuro Estudio Herreros projektą; aukštas pastatas su pasvirusiu bokštu stovi prie fiordo."
+    },
+    "Q745748": {
+      "description": "Veikianti sinagoga Bergstien gatvėje, 1920 m. pastatyta sostinės žydų bendruomenei."
+    },
+    "Q6189888": {
+      "description": "Muziejus buvusios sinagogos pastate Calmeyers gate; pasakoja apie Norvegijos žydų istoriją."
+    },
+    "Q1781522": {
+      "description": "Muziejus Akershuso tvirtovės teritorijoje, skirtas Norvegijos okupacijai ir Pasipriešinimo judėjimui 1940–1945 m."
+    },
+    "Q738015": {
+      "description": "Balta liuteronų katedra neoklasikiniu stiliumi pagal Carlo Ludwigo Engelio projektą, užbaigta 1852 m.; pagrindinė miesto dominantė."
+    },
+    "Q3129969": {
+      "description": "Buvęs Senato pastatas Senato aikštėje, 1818–1822 m. pastatytas Carlo Engelio; šiandien čia dirba Suomijos vyriausybė."
+    },
+    "Q490622": {
+      "description": "Vienas seniausių Helsinkio centro mūrinių pastatų, 1750-aisiais pastatytas pirkliui Johanui Sederholmui."
+    },
+    "Q608346": {
+      "description": "Rūmai prie krantinės, XIX amžiaus pradžioje pastatyti kaip pirklio namas; šiandien naudojami oficialiems Suomijos prezidento priėmimams."
+    },
+    "Q541933": {
+      "description": "Turgaus aikštė prie uosto, kurioje prekiaujama nuo Rusijos imperijos laikų; iš čia išplaukia keltai į Suomenlinnos tvirtovę."
+    },
+    "Q1355001": {
+      "description": "1868 m. raudonų plytų stačiatikių katedra su auksiniais kupolais Katajanokkos kyšulyje; viena didžiausių stačiatikių šventyklų Vakarų Europoje."
+    },
+    "Q1044613": {
+      "description": "Stotis pagal Eliel Saarineno projektą, atidaryta 1919 m.; prie įėjimo stovi granitinės figūros su rutuliais-žibintais."
+    },
+    "Q630304": {
+      "description": "Funkcionalistinis stiklo ir betono pastatas, pastatytas 1936 m.; šiandien jame kavinės, parduotuvės ir parodų erdvės."
+    },
+    "Q1633361": {
+      "description": "Šiuolaikinio meno muziejus, atidarytas 1998 m. pagal amerikiečių architekto Steveno Hollo projektą."
+    },
+    "Q18659999": {
+      "description": "Centrinė biblioteka, atidaryta 2018 m. pagal biuro ALA Architects projektą; pastatas su mediniu fasadu ir atviromis salėmis."
+    },
+    "Q2744984": {
+      "description": "Parlamento pastatas, 1931 m. pastatytas pagal Johanneso Siréno projektą; raudonojo granito fasadas papuoštas kolonada."
+    },
+    "Q1142522": {
+      "description": "1971 m. koncertų salė pagal Alvaro Aalto projektą; fasadas apkaltas baltu Italijos marmuru."
+    },
+    "Q859010": {
+      "description": "Pilis Toompea kalvoje, kurioje šiandien posėdžiauja Estijos parlamentas; prie jos sienos stovi Aukštojo Hermano bokštas."
+    },
+    "Q568214": {
+      "description": "Penkių kupolų stačiatikių katedra, 1894–1900 m. pastatyta priešais pilį."
+    },
+    "Q914562": {
+      "description": "XV amžiaus artilerijos bokštas; jo pavadinimas žemaisiais vokiečių kalba reiškia „Pažvelk į virtuvę“."
+    },
+    "Q613788": {
+      "description": "XIII–XV amžių gotikinė Šv. Mikalojaus bažnyčia; šiandien joje bažnytinio meno muziejus su Berndto Notke „Mirties šokio“ fragmentu."
+    },
+    "Q904057": {
+      "description": "Vienintelė Šiaurės Europoje išlikusi gotikinė rotušė, pastatyta XV amžiaus pradžioje; ant smailės stovi Senojo Tomo figūra."
+    },
+    "Q12378759": {
+      "description": "XIV amžiaus vartų bokštai – miesto įtvirtinimų likučiai, pro kuriuos nuo Viru gatvės patenkama į Senamiestį."
+    },
+    "Q1810907": {
+      "description": "Kalkakmenio ir betono koncertų ir sporto kompleksas, pastatytas 1980 m. olimpiadai, kai Taline vyko burlaivių varžybos."
+    },
+    "Q18523881": {
+      "description": "Buvusių XIX amžiaus fabrikų pastatų kvartalas, perstatytas ir papildytas šiuolaikine statyba."
+    },
+    "Q11704264": {
+      "description": "1913 m. teatro pastatas pagal Suomijos architektų Armaso Lindgreno ir Wivi Lönn projektą šiaurietiško moderno stiliumi. Čia dirba nacionalinė opera."
+    },
+    "Q18625817": {
+      "description": "Funkcionalizmo stiliaus parodų pastatas, 1934 m. pastatytas pagal Edgaro Johano Kuusiko projektą."
+    },
+    "Q3136517": {
+      "description": "Neogotikinė liuteronų bažnyčia Laisvės aikštėje, pastatyta 1860-aisiais."
+    },
+    "Q2304576": {
+      "description": "2007 m. atidaryta sinagoga – pirmoji Taline po Antrojo pasaulinio karo; miesto žydų bendruomenės centras."
+    },
+    "Q625590": {
+      "description": "Muziejus pasakoja apie Estijos istoriją 1940–1991 m., kai šalis buvo SSRS ir nacistinės Vokietijos valdžioje."
+    },
+    "Q5401903": {
+      "description": "XIX amžiaus jūrų tvirtovė, vėliau kalėjimas, veikęs prie kelių režimų; šiandien – represijų aukų atminimo vieta."
+    },
+    "Q10987378": {
+      "description": "Kalva virš Limato su liepų aikšte, pasak padavimo, romėnų tvirtovės vietoje; iš čia atsiveria vaizdas į Senamiestį."
+    },
+    "Q690687": {
+      "description": "Seniausia Ciuricho bažnyčia; ant jos bokšto yra didžiausias Europoje bažnyčios ciferblatas, kurio skersmuo apie 8,7 metro."
+    },
+    "Q690944": {
+      "description": "Bažnyčia IX amžiaus moterų abatijos vietoje; žinoma 1970 m. Marco Chagallo vitražais."
+    },
+    "Q477189": {
+      "description": "XV amžiaus vėlyvosios gotikos bažnyčia Limato krante; kadaise ji stovėjo saloje upės viduryje."
+    },
+    "Q684948": {
+      "description": "Romaninė bažnyčia su dviem bokštais, susijusi su Reformacijos pradžia: čia nuo 1519 m. pamokslavo Huldrychas Zwingli."
+    },
+    "Q9315546": {
+      "description": "Vėlyvojo renesanso stiliaus rotušės pastatas krantinėje, pastatytas 1694–1698 m.; čia posėdžiauja kantono parlamentas."
+    },
+    "Q691896": {
+      "description": "Šveicarijos nacionalinis muziejus pilį primenančiame pastate, 1898 m. pastatytame Gustavo Gullo; 2016 m. prie jo pridėtas šiuolaikinis korpusas."
+    },
+    "Q224494": {
+      "description": "Centrinė stotis, atidaryta 1871 m.; salėje pakabinta Niki de Saint Phalle skulptūra „Angelas sargas“."
+    },
+    "Q685038": {
+      "description": "Dailės muziejus; 1910 m. Karlo Moserio pastatas papildytas Davido Chipperfieldo korpusu, atidarytu 2021 m."
+    },
+    "Q670406": {
+      "description": "Neorenesansinio stiliaus operos pastatas, 1890–1891 m. pastatytas pagal Fellnerio ir Helmerio biuro projektą."
+    },
+    "Q673228": {
+      "description": "1990 m. stotis pagal Santiago Calatravos projektą su bangiškomis plieno konstrukcijomis."
+    },
+    "Q1123019": {
+      "description": "Milžiniškos Dzeuso Olimpiečio šventyklos likučiai: statyba prasidėjo VI amžiuje pr. Kr., o baigta imperatoriaus Adriano laikais II amžiuje po Kr."
+    },
+    "Q421084": {
+      "description": "2009 m. prie Akropolio papėdės atidarytas muziejus saugo radinius iš šventosios uolos; pastatas pastatytas pagal Bernard'o Tschumi projektą."
+    },
+    "Q131013": {
+      "description": "Uola su V amžiaus pr. Kr. šventyklų kompleksu – Partenonu, Erechtejonu ir Propilėjomis; UNESCO Pasaulio paveldo objektas."
+    },
+    "Q395367": {
+      "description": "Senovės Atėnų visuomeninio gyvenimo centras, kuriame rinkosi liaudies susirinkimas ir vyko prekyba; gerai išlikusi Hefaisto šventykla."
+    },
+    "Q372717": {
+      "description": "Aštuonkampis marmurinis I amžiaus pr. Kr. bokštas su vandens laikrodžiu; ant sienų pavaizduoti vėjai ir iškalti saulės laikrodžiai."
+    },
+    "Q208811": {
+      "description": "Baltojo marmuro stadionas, atkurtas pirmosioms šiuolaikinėms olimpinėms žaidynėms 1896 m. antikinio stadiono vietoje."
+    },
+    "Q147478": {
+      "description": "Parodų salė Nacionaliniame sode, 1888 m. pastatyta pagal Theophilo Hanseno projektą Evangelio Zappaso lėšomis."
+    },
+    "Q477089": {
+      "description": "Buvusių karališkųjų rūmų pastatas, 1836–1843 m. pastatytas pagal Friedricho von Gärtnerio projektą; nuo 1934 m. čia dirba Graikijos parlamentas."
+    },
+    "Q1658537": {
+      "description": "Dvaras, 1878–1880 m. pastatytas Heinrichui Schliemannui pagal Ernsto Zillerio projektą; šiandien čia Numizmatikos muziejus."
+    },
+    "Q19363322": {
+      "description": "1858–1874 m. pagal François Bouland projektą pastatytas pastatas; čia posėdžiavo Graikijos parlamentas, o šiandien yra Nacionalinis istorijos muziejus."
+    },
+    "Q755348": {
+      "description": "Neoklasicistinių Akademijos, universiteto ir Nacionalinės bibliotekos pastatų ansamblis Panepistimiu gatvėje, XIX amžiuje sukurtas pagal brolių Hansenų projektus."
+    },
+    "Q2376970": {
+      "description": "Baroko stiliaus magnato Jano Klemenso Branickio rūmai, perstatyti XVIII amžiuje; už prabangą vadinami „Palenkės Versaliu“."
+    },
+    "Q11811306": {
+      "description": "Parkas prie Branickių rūmų su alėjomis ir sodo paviljonais, susiformavęs XVIII amžiuje."
+    },
+    "Q9167749": {
+      "description": "Pagrindinė miesto katalikų šventovė – senosios XVII amžiaus pradžios bažnyčios ir naujojo XX amžiaus pradžios pastato kompleksas."
+    },
+    "Q9324457": {
+      "description": "Pagrindinė miesto aikštė, pavadinta Tadeuszo Kosciuškos vardu; jos viduryje stovi baroko rotušė."
+    },
+    "Q3894621": {
+      "description": "XVIII amžiaus vėlyvojo baroko rotušė turgaus aikštėje; šiandien čia įsikūręs Palenkės muziejus."
+    },
+    "Q9339035": {
+      "description": "Stačiatikių katedra, pastatyta 1843–1846 m.; pagrindinė Balstogės ir Gdansko vyskupijos bažnyčia."
+    },
+    "Q2053935": {
+      "description": "Bažnyčia-nepriklausomybės paminklas, 1927–1946 m. pastatytas pagal Oskaro Sosnowskio projektą modernizmo dvasia."
+    },
+    "Q11798515": {
+      "description": "Šiuolaikinis operos ir filharmonijos pastatas, viena didžiausių šiaurės rytų Lenkijos kultūros įstaigų."
+    },
+    "Q11823323": {
+      "description": "Paminklas esperanto kalbos kūrėjui Liudvikui Zamenhofui, 1859 m. gimusiam Balstogėje žydų šeimoje."
+    },
+    "Q1548430": {
+      "description": "Didžioji sinagoga Suraska gatvėje buvo sudeginta vokiečių kariuomenės 1941 m. birželį kartu su joje pasislėpusiais žmonėmis; jos vietoje stovi paminklas."
+    },
+    "Q702654": {
+      "description": "Vokiečių 1941 m. sukurto geto, skirto daugiau nei 40 tūkstančių žydų, rajonas; likviduotas 1943 m. rugpjūtį."
+    }
+  }
+}

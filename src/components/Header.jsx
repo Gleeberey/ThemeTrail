@@ -1,9 +1,13 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import CitySelect from './CitySelect'
 import Icon from './Icon'
+import LanguageSwitch from './LanguageSwitch'
 
 function Header() {
+  const { t } = useTranslation()
+
   return (
     <header className="header">
       <div className="container header-inner">
@@ -17,12 +21,14 @@ function Header() {
           </span>
         </Link>
 
-        <nav className="header-right" aria-label="Основная навигация">
-          <Link to="/routes">Маршруты</Link>
+        <nav className="header-right" aria-label={t('header.navLabel')}>
+          <Link to="/routes">{t('header.routes')}</Link>
 
-          <a href="/#themes">Тематические маршруты</a>
+          <a href="/#themes">{t('header.themes')}</a>
 
           <CitySelect />
+
+          <LanguageSwitch />
         </nav>
       </div>
     </header>

@@ -5,5 +5,6 @@ public record ThemeDto(
     string Slug,
     string Name,
     string? Description,
-    string? Icon
+    string? Icon,
+    string ContentLocale = "ru"
 );

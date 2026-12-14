@@ -1,0 +1,230 @@
+{
+  "common": {
+    "retry": "Retry",
+    "close": "Close",
+    "noImage": "Photo: {{name}} (no image)",
+    "photo": "Photo: {{author}}",
+    "authorUnknown": "author not specified",
+    "photoSource": "photo source",
+    "source": "Source",
+    "noCoordinates": "no coordinates",
+    "places_one": "{{count}} place",
+    "places_few": "{{count}} places",
+    "places_many": "{{count}} places",
+    "places_other": "{{count}} places",
+    "percent": "{{value}}%",
+    "originalLanguageNote": "Description available in Russian only"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "kilometers": "{{value}} km",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "language": {
+    "label": "Interface language"
+  },
+  "header": {
+    "navLabel": "Main navigation",
+    "routes": "Routes",
+    "themes": "Themed routes"
+  },
+  "city": {
+    "label": "City",
+    "loading": "Loading...",
+    "loadFailed": "Could not load the cities. Retry"
+  },
+  "footer": {
+    "project": "Diploma project",
+    "tagline": "Discover the city step by step."
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "message": "An unexpected application error occurred. Try reloading the page.",
+    "reload": "Reload the page"
+  },
+  "errors": {
+    "badRequest": "Please check the data you entered.",
+    "unauthorized": "Could not load the data: authorization is required.",
+    "forbidden": "You do not have access to this data.",
+    "notFound": "Not found.",
+    "network": "Could not connect to the server. Check your connection.",
+    "server": "A server error occurred. Please try again later.",
+    "generic": "Could not load the data. Please try again later.",
+    "fields": {
+      "cityid": "Choose a city from the list.",
+      "preferredthemeids": "Choose from 1 to 10 different themes for recommendations.",
+      "limit": "The number of routes must be between 1 and 20.",
+      "search": "The search query is too long or contains invalid characters.",
+      "sort": "An unsupported sort order was selected.",
+      "themeid": "An invalid theme was selected."
+    }
+  },
+  "home": {
+    "eyebrow": "CITY · THEME · WALK",
+    "heroTitle": "Discover {{city}}",
+    "heroTitleNoCity": "Discover the city",
+    "heroTitleSuffix": "in a new way",
+    "heroText": "Every city has many stories. Choose a theme and get to know {{city}} through the places that tell them.",
+    "heroTextNoCity": "Every city has many stories. Choose a theme and get to know the city through the places that tell them.",
+    "heroAlt": "{{city}}: {{title}}",
+    "findRoute": "Find your route",
+    "badge": "{{city}} — a city worth getting to know",
+    "yourRoute": "YOUR ROUTE",
+    "openOnMap": "Open the route on the map",
+    "hint": "Follow the order — from the first place to the last",
+    "loading": "Loading the routes of the city...",
+    "noRoutes": "There are no routes for this city yet."
+  },
+  "themes": {
+    "title": "Choose a route theme",
+    "subtitle": "Three views of one city. Where shall we start?",
+    "number": "01 — Choose a theme",
+    "selected": "Selected route",
+    "walkingRoute": "Walking route",
+    "cardMeta": "{{places}} · Walking route"
+  },
+  "planner": {
+    "title": "Plan your walk",
+    "subtitle": "Enter a starting point and the desired length of the route.",
+    "number": "02 — Settings",
+    "startPoint": "Starting point",
+    "startPointPlaceholder": "For example, the main square",
+    "duration": "Duration",
+    "durations": {
+      "60": "1 hour",
+      "90": "1.5 hours",
+      "120": "2 hours",
+      "150": "2.5 hours",
+      "180": "3 hours"
+    },
+    "extraThemes": "Additional themes",
+    "apply": "Apply settings",
+    "saved": "Settings saved. The route will be calculated from \"{{startPoint}}\" for about {{duration}} minutes.",
+    "loading": "Looking for routes...",
+    "empty": "No suitable routes found. Try choosing other themes.",
+    "results": "Recommended routes",
+    "resultsLabel": "Recommendations",
+    "resultMeta": "— {{city}}, {{places}}",
+    "startPointRequired": "Enter the starting point of the route.",
+    "startPointShort": "Enter a more precise name of the place.",
+    "durationRange": "The duration must be between 60 and 180 minutes."
+  },
+  "routes": {
+    "title": "Themed routes",
+    "subtitle": "Find a route by a topic that interests you and explore its stops.",
+    "search": "Search routes",
+    "searchPlaceholder": "For example, cathedral",
+    "theme": "Theme",
+    "allThemes": "All themes",
+    "sort": "Sort by",
+    "sortDefault": "Default",
+    "sortTitleAsc": "Title A–Z",
+    "sortTitleDesc": "Title Z–A",
+    "loading": "Loading routes...",
+    "notFound": "Routes not found.",
+    "noMatch": "No routes match your search.",
+    "empty": "No routes found yet.",
+    "listLabel": "Routes"
+  },
+  "route": {
+    "label": "THEMED ROUTE",
+    "loading": "Loading the route...",
+    "notFound": "Route not found.",
+    "backToRoutes": "Back to routes",
+    "allRoutes": "All routes",
+    "loadingMap": "Loading the map...",
+    "calculating": "Calculating the route…",
+    "modeName": {
+      "walking": "Walking route",
+      "cycling": "Cycling route",
+      "driving": "Driving route"
+    },
+    "drivingNote": "The time is an estimate of the routing profile and does not account for traffic.",
+    "footNote": "Dashed lines show sections that must be covered on foot (in a straight line).",
+    "noRoute": "No route found between these places ({{mode}}): some of them cannot be reached this way. Only the points are shown on the map.",
+    "routingUnavailable": "Could not calculate the route: the routing service is temporarily unavailable. Only the points are shown on the map.",
+    "approximate": "The dashed line is an approximate straight line between the points, not a real walking path.",
+    "noCoordinates": "The places of this route have no coordinates, so the map is unavailable.",
+    "stopsLabel": "Places on the route",
+    "noPlaces": "This route has no places yet.",
+    "noAccess": "No road access to the place",
+    "limitedAccess": "Access to the place is limited",
+    "footFinish": "{{reason}}: the last ~{{distance}} on foot (in a straight line).",
+    "nextLeg": "To the next point: {{distance}}",
+    "nextLegWithDuration": "To the next point: {{distance}}, ~{{duration}}"
+  },
+  "map": {
+    "label": "Interactive route map",
+    "marker": "Point {{number}}: {{name}}"
+  },
+  "travelMode": {
+    "label": "Mode of travel",
+    "walking": "On foot",
+    "cycling": "Bicycle",
+    "driving": "Car"
+  },
+  "weather": {
+    "title": "Weather",
+    "titleCity": "Weather: {{city}}",
+    "loading": "Loading the weather…",
+    "unavailable": "The weather is unavailable right now. Routes and the map work as usual.",
+    "retryLabel": "Retry loading the weather",
+    "celsius": "Celsius",
+    "feelsLike": "Feels like",
+    "precipitation": "Precipitation",
+    "wind": "Wind",
+    "windValue": "{{value}} km/h",
+    "hourly": "Hourly forecast",
+    "disclaimer": "This is a hint based on the forecast, not a safety guarantee.",
+    "updatedAt": "Updated at {{time}} local time",
+    "advice": {
+      "thunderstorm": "A thunderstorm is expected: better postpone the walk or stay close to shelter.",
+      "snow": "Snow is possible: wear non-slip shoes and warm clothes.",
+      "precipitation": "Precipitation is likely: take an umbrella or a waterproof jacket.",
+      "strong-wind": "Strong wind: be careful on bridges and open squares.",
+      "very-cold": "Very cold: dress warmly and plan stops indoors.",
+      "hot": "Hot: take water and choose shady streets.",
+      "fog": "Fog: visibility may be limited.",
+      "good": "No precipitation is expected in the next hours: a good time for a walk."
+    },
+    "codes": {
+      "0": "Clear sky",
+      "1": "Mainly clear",
+      "2": "Partly cloudy",
+      "3": "Overcast",
+      "45": "Fog",
+      "48": "Freezing fog",
+      "51": "Light drizzle",
+      "53": "Drizzle",
+      "55": "Heavy drizzle",
+      "56": "Light freezing drizzle",
+      "57": "Heavy freezing drizzle",
+      "61": "Light rain",
+      "63": "Rain",
+      "65": "Heavy rain",
+      "66": "Light freezing rain",
+      "67": "Heavy freezing rain",
+      "71": "Light snow",
+      "73": "Snow",
+      "75": "Heavy snowfall",
+      "77": "Snow grains",
+      "80": "Light rain showers",
+      "81": "Rain showers",
+      "82": "Heavy rain showers",
+      "85": "Light snow showers",
+      "86": "Heavy snow showers",
+      "95": "Thunderstorm",
+      "96": "Thunderstorm with light hail",
+      "97": "Severe thunderstorm",
+      "99": "Thunderstorm with heavy hail"
+    }
+  },
+  "about": {
+    "eyebrow": "ABOUT",
+    "title": "About ThemeTrail",
+    "text": "ThemeTrail is a web application for thematic walking routes. It helps travellers discover a city through structured routes based on their interests.",
+    "back": "Back to ThemeTrail"
+  }
+}

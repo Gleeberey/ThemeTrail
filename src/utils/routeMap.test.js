@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import i18n from '../i18n'
+
 import {
   chooseModeView,
   getFootLinks,
@@ -146,18 +148,26 @@ describe('getBounds', () => {
 
 describe('formatting', () => {
   it('formats distance in metres and kilometres with a decimal comma', () => {
-    expect(formatDistance(850)).toBe('850 м')
-    expect(formatDistance(2140)).toBe('2,1 км')
-    expect(formatDistance(3000)).toBe('3 км')
-    expect(formatDistance(null)).toBeNull()
-    expect(formatDistance(0)).toBeNull()
+    expect(formatDistance(850, i18n.t, 'ru')).toBe('850 м')
+    expect(formatDistance(2140, i18n.t, 'ru')).toBe('2,1 км')
+    expect(formatDistance(3000, i18n.t, 'ru')).toBe('3 км')
+    expect(formatDistance(null, i18n.t, 'ru')).toBeNull()
+    expect(formatDistance(0, i18n.t, 'ru')).toBeNull()
+  })
+
+  it('formats distance with the numbers and units of the language', () => {
+    const t = i18n.getFixedT('en')
+    expect(formatDistance(2140, t, 'en')).toBe('2.1 km')
+    expect(formatDistance(850, t, 'en')).toBe('850 m')
+    expect(formatDistance(2140, i18n.getFixedT('de'), 'de')).toBe('2,1 km')
+    expect(formatDuration(65, t, 'en')).toBe('1 h 5 min')
   })
 
   it('formats duration in minutes and hours', () => {
-    expect(formatDuration(31)).toBe('31 мин')
-    expect(formatDuration(60)).toBe('1 ч')
-    expect(formatDuration(65)).toBe('1 ч 5 мин')
-    expect(formatDuration(undefined)).toBeNull()
+    expect(formatDuration(31, i18n.t, 'ru')).toBe('31 мин')
+    expect(formatDuration(60, i18n.t, 'ru')).toBe('1 ч')
+    expect(formatDuration(65, i18n.t, 'ru')).toBe('1 ч 5 мин')
+    expect(formatDuration(undefined, i18n.t, 'ru')).toBeNull()
   })
 
   it('prefers path values over route values', () => {

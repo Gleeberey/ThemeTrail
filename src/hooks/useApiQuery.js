@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { isAbortError } from '../services/apiClient'
 
@@ -20,7 +21,9 @@ export function useApiQuery(key, fetcher) {
     error: null,
   })
 
-  const requestKey = `${key}#${reloadCount}`
+  // The content comes in the interface language: a new language is a new request.
+  const { i18n } = useTranslation()
+  const requestKey = `${key}@${i18n.language}#${reloadCount}`
   const run = useEffectEvent((signal) => fetcher(signal))
 
   useEffect(() => {

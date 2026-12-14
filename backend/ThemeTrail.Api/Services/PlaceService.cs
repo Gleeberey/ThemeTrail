@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.DTOs;
+using ThemeTrail.Api.Localization;
 using ThemeTrail.Api.Models;
 
 namespace ThemeTrail.Api.Services;
@@ -19,21 +20,31 @@ public interface IPlaceService
 public class PlaceService : IPlaceService
 {
     private readonly ThemeTrailDbContext _context;
+    private readonly string _language;
 
-    public PlaceService(ThemeTrailDbContext context)
+    public PlaceService(ThemeTrailDbContext context, IContentLanguage? language = null)
     {
         _context = context;
+        _language = (language ?? FixedContentLanguage.Base).Code;
     }
 
-    private static IQueryable<PlaceDto> ProjectPlaces(
+    private IQueryable<PlaceDto> ProjectPlaces(
         IQueryable<Place> query)
     {
+        var language = _language;
         return query.Select(place => new PlaceDto(
             place.Id,
             place.CityId,
             place.City.Name,
-            place.Name,
-            place.Description,
+            // A place without a name in the requested language is shown with its English name (Latin script
+            // reads better than Cyrillic for most visitors), and only then with the Russian one.
+            place.Translations.Where(t => t.Locale == language).Select(t => t.Name).FirstOrDefault()
+                ?? (language == ContentLanguages.Base
+                    ? null
+                    : place.Translations.Where(t => t.Locale == ContentLanguages.NameFallback).Select(t => t.Name).FirstOrDefault())
+                ?? place.Name,
+            place.Translations.Where(t => t.Locale == language).Select(t => t.Description).FirstOrDefault()
+                ?? place.Description,
             place.Address,
             place.Latitude,
             place.Longitude,
@@ -47,7 +58,10 @@ public class PlaceService : IPlaceService
                     place.ImageAuthor,
                     place.ImageLicense,
                     place.ImageLicenseUrl,
-                    place.ImageSourceUrl)));
+                    place.ImageSourceUrl),
+            place.Translations.Any(t => t.Locale == language && t.Description != null)
+                ? language
+                : ContentLanguages.Base));
     }
 
     public async Task<IReadOnlyList<PlaceDto>> GetPlacesAsync(

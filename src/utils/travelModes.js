@@ -1,8 +1,8 @@
 /** Travel modes supported by the directions API, in display order. */
 export const TRAVEL_MODES = [
-  { id: 'walking', icon: 'walk', label: 'Пешком' },
-  { id: 'cycling', icon: 'bike', label: 'Велосипед' },
-  { id: 'driving', icon: 'car', label: 'Авто' },
+  { id: 'walking', icon: 'walk', labelKey: 'travelMode.walking' },
+  { id: 'cycling', icon: 'bike', labelKey: 'travelMode.cycling' },
+  { id: 'driving', icon: 'car', labelKey: 'travelMode.driving' },
 ]
 
 export const DEFAULT_TRAVEL_MODE = 'walking'

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 function RouteFilters({
   searchQuery,
   onSearchChange,
@@ -7,30 +9,32 @@ function RouteFilters({
   themeId = '',
   onThemeChange,
 }) {
+  const { t } = useTranslation()
+
   return (
     <div className="route-filters" role="search">
       <div className="route-filter-field">
-        <label htmlFor="routeSearch">Поиск маршрута</label>
+        <label htmlFor="routeSearch">{t('routes.search')}</label>
 
         <input
           id="routeSearch"
           type="search"
           value={searchQuery}
-          placeholder="Например, собор"
+          placeholder={t('routes.searchPlaceholder')}
           onChange={(event) => onSearchChange(event.target.value)}
         />
       </div>
 
       {onThemeChange && (
         <div className="route-filter-field">
-          <label htmlFor="routeTheme">Тема</label>
+          <label htmlFor="routeTheme">{t('routes.theme')}</label>
 
           <select
             id="routeTheme"
             value={themeId}
             onChange={(event) => onThemeChange(event.target.value)}
           >
-            <option value="">Все темы</option>
+            <option value="">{t('routes.allThemes')}</option>
 
             {themes.map((theme) => (
               <option key={theme.id} value={theme.id}>
@@ -42,16 +46,16 @@ function RouteFilters({
       )}
 
       <div className="route-filter-field">
-        <label htmlFor="routeSort">Сортировка</label>
+        <label htmlFor="routeSort">{t('routes.sort')}</label>
 
         <select
           id="routeSort"
           value={sortOrder}
           onChange={(event) => onSortChange(event.target.value)}
         >
-          <option value="id">По умолчанию</option>
-          <option value="title">Название A–Z</option>
-          <option value="title-desc">Название Z–A</option>
+          <option value="id">{t('routes.sortDefault')}</option>
+          <option value="title">{t('routes.sortTitleAsc')}</option>
+          <option value="title-desc">{t('routes.sortTitleDesc')}</option>
         </select>
       </div>
     </div>

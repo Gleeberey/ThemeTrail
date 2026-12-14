@@ -1,0 +1,230 @@
+{
+  "common": {
+    "retry": "Riprova",
+    "close": "Chiudi",
+    "noImage": "Foto: {{name}} (nessuna immagine)",
+    "photo": "Foto: {{author}}",
+    "authorUnknown": "autore non indicato",
+    "photoSource": "fonte della foto",
+    "source": "Fonte",
+    "noCoordinates": "nessuna coordinata",
+    "places_one": "{{count}} luogo",
+    "places_few": "{{count}} luoghi",
+    "places_many": "{{count}} luoghi",
+    "places_other": "{{count}} luoghi",
+    "percent": "{{value}}%",
+    "originalLanguageNote": "Descrizione disponibile solo in russo"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "kilometers": "{{value}} km",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "language": {
+    "label": "Lingua dell'interfaccia"
+  },
+  "header": {
+    "navLabel": "Navigazione principale",
+    "routes": "Percorsi",
+    "themes": "Percorsi tematici"
+  },
+  "city": {
+    "label": "Città",
+    "loading": "Caricamento...",
+    "loadFailed": "Impossibile caricare le città. Riprova"
+  },
+  "footer": {
+    "project": "Progetto di diploma",
+    "tagline": "Scopri la città passo dopo passo."
+  },
+  "errorBoundary": {
+    "title": "Qualcosa è andato storto",
+    "message": "Si è verificato un errore imprevisto dell'applicazione. Prova a ricaricare la pagina.",
+    "reload": "Ricarica la pagina"
+  },
+  "errors": {
+    "badRequest": "Controlla i dati inseriti.",
+    "unauthorized": "Impossibile caricare i dati: è richiesta l'autorizzazione.",
+    "forbidden": "Non hai accesso a questi dati.",
+    "notFound": "Non trovato.",
+    "network": "Impossibile connettersi al server. Controlla la connessione.",
+    "server": "Si è verificato un errore sul server. Riprova più tardi.",
+    "generic": "Impossibile caricare i dati. Riprova più tardi.",
+    "fields": {
+      "cityid": "Scegli una città dall'elenco.",
+      "preferredthemeids": "Scegli da 1 a 10 temi diversi per i suggerimenti.",
+      "limit": "Il numero di percorsi deve essere compreso tra 1 e 20.",
+      "search": "La ricerca è troppo lunga o contiene caratteri non consentiti.",
+      "sort": "È stato scelto un ordinamento non supportato.",
+      "themeid": "È stato scelto un tema non valido."
+    }
+  },
+  "home": {
+    "eyebrow": "CITTÀ · TEMA · PASSEGGIATA",
+    "heroTitle": "Scopri {{city}}",
+    "heroTitleNoCity": "Scopri la città",
+    "heroTitleSuffix": "in un modo nuovo",
+    "heroText": "Ogni città ha molte storie. Scegli un tema e fai conoscenza con {{city}} attraverso i luoghi che le raccontano.",
+    "heroTextNoCity": "Ogni città ha molte storie. Scegli un tema e fai conoscenza con la città attraverso i luoghi che le raccontano.",
+    "heroAlt": "{{city}}: {{title}}",
+    "findRoute": "Trova il tuo percorso",
+    "badge": "{{city}} — una città che si ha voglia di conoscere",
+    "yourRoute": "IL TUO PERCORSO",
+    "openOnMap": "Apri il percorso sulla mappa",
+    "hint": "Segui l'ordine — dal primo luogo all'ultimo",
+    "loading": "Caricamento dei percorsi della città...",
+    "noRoutes": "Per questa città non ci sono ancora percorsi."
+  },
+  "themes": {
+    "title": "Scegli il tema del percorso",
+    "subtitle": "Tre sguardi su una sola città. Da dove cominciamo?",
+    "number": "01 — Scelta del tema",
+    "selected": "Percorso selezionato",
+    "walkingRoute": "Percorso a piedi",
+    "cardMeta": "{{places}} · Percorso a piedi"
+  },
+  "planner": {
+    "title": "Organizza la passeggiata",
+    "subtitle": "Indica il punto di partenza e la durata desiderata del percorso.",
+    "number": "02 — Parametri",
+    "startPoint": "Punto di partenza",
+    "startPointPlaceholder": "Ad esempio, la piazza principale",
+    "duration": "Durata",
+    "durations": {
+      "60": "1 ora",
+      "90": "1,5 ore",
+      "120": "2 ore",
+      "150": "2,5 ore",
+      "180": "3 ore"
+    },
+    "extraThemes": "Temi aggiuntivi",
+    "apply": "Applica i parametri",
+    "saved": "Parametri salvati. Il percorso sarà calcolato a partire da «{{startPoint}}» per circa {{duration}} minuti.",
+    "loading": "Selezioniamo i percorsi...",
+    "empty": "Nessun percorso adatto trovato. Prova a scegliere altri temi.",
+    "results": "Percorsi consigliati",
+    "resultsLabel": "Suggerimenti",
+    "resultMeta": "— {{city}}, {{places}}",
+    "startPointRequired": "Indica il punto di partenza del percorso.",
+    "startPointShort": "Inserisci un nome del luogo più preciso.",
+    "durationRange": "La durata deve essere compresa tra 60 e 180 minuti."
+  },
+  "routes": {
+    "title": "Percorsi tematici",
+    "subtitle": "Trova un percorso per un tema che ti interessa e scopri le sue tappe.",
+    "search": "Cerca un percorso",
+    "searchPlaceholder": "Ad esempio, cattedrale",
+    "theme": "Tema",
+    "allThemes": "Tutti i temi",
+    "sort": "Ordinamento",
+    "sortDefault": "Predefinito",
+    "sortTitleAsc": "Nome A–Z",
+    "sortTitleDesc": "Nome Z–A",
+    "loading": "Caricamento dei percorsi...",
+    "notFound": "Percorsi non trovati.",
+    "noMatch": "Nessun percorso corrisponde alla tua ricerca.",
+    "empty": "Nessun percorso trovato per ora.",
+    "listLabel": "Percorsi"
+  },
+  "route": {
+    "label": "PERCORSO TEMATICO",
+    "loading": "Caricamento del percorso...",
+    "notFound": "Percorso non trovato.",
+    "backToRoutes": "Torna ai percorsi",
+    "allRoutes": "Tutti i percorsi",
+    "loadingMap": "Caricamento della mappa...",
+    "calculating": "Calcolo del percorso…",
+    "modeName": {
+      "walking": "Percorso a piedi",
+      "cycling": "Percorso in bicicletta",
+      "driving": "Percorso in auto"
+    },
+    "drivingNote": "Il tempo è una stima del profilo di instradamento, senza tenere conto del traffico.",
+    "footNote": "Le linee tratteggiate indicano i tratti da percorrere a piedi (in linea retta).",
+    "noRoute": "Nessun percorso trovato tra questi luoghi ({{mode}}): alcuni non sono raggiungibili in questo modo. Sulla mappa sono mostrati solo i punti.",
+    "routingUnavailable": "Impossibile calcolare il percorso: il servizio di instradamento è temporaneamente non disponibile. Sulla mappa sono mostrati solo i punti.",
+    "approximate": "La linea tratteggiata è una retta approssimativa tra i punti, non un vero percorso pedonale.",
+    "noCoordinates": "I luoghi di questo percorso non hanno coordinate, quindi la mappa non è disponibile.",
+    "stopsLabel": "Luoghi del percorso",
+    "noPlaces": "Questo percorso non ha ancora luoghi.",
+    "noAccess": "Il luogo non è raggiungibile in auto",
+    "limitedAccess": "L'accesso al luogo è limitato",
+    "footFinish": "{{reason}}: gli ultimi ~{{distance}} a piedi (in linea retta).",
+    "nextLeg": "Al prossimo punto: {{distance}}",
+    "nextLegWithDuration": "Al prossimo punto: {{distance}}, ~{{duration}}"
+  },
+  "map": {
+    "label": "Mappa interattiva del percorso",
+    "marker": "Punto {{number}}: {{name}}"
+  },
+  "travelMode": {
+    "label": "Modalità di spostamento",
+    "walking": "A piedi",
+    "cycling": "Bicicletta",
+    "driving": "Auto"
+  },
+  "weather": {
+    "title": "Meteo",
+    "titleCity": "Meteo: {{city}}",
+    "loading": "Caricamento del meteo…",
+    "unavailable": "Il meteo non è al momento disponibile. I percorsi e la mappa funzionano come al solito.",
+    "retryLabel": "Riprova a caricare il meteo",
+    "celsius": "gradi Celsius",
+    "feelsLike": "Percepita",
+    "precipitation": "Precipitazioni",
+    "wind": "Vento",
+    "windValue": "{{value}} km/h",
+    "hourly": "Previsioni orarie",
+    "disclaimer": "È un suggerimento basato sulle previsioni, non una garanzia di sicurezza.",
+    "updatedAt": "Aggiornato alle {{time}} ora locale",
+    "advice": {
+      "thunderstorm": "Previsto temporale: meglio rimandare la passeggiata o restare vicino a un riparo.",
+      "snow": "Possibile neve: scegli scarpe antiscivolo e abiti caldi.",
+      "precipitation": "Precipitazioni probabili: porta un ombrello o una giacca impermeabile.",
+      "strong-wind": "Vento forte: fai attenzione sui ponti e nelle piazze aperte.",
+      "very-cold": "Molto freddo: vestiti più pesante e pianifica soste al chiuso.",
+      "hot": "Caldo: porta dell'acqua e scegli strade ombreggiate.",
+      "fog": "Nebbia: la visibilità può essere limitata.",
+      "good": "Nelle prossime ore non sono previste precipitazioni: un buon momento per passeggiare."
+    },
+    "codes": {
+      "0": "Sereno",
+      "1": "Prevalentemente sereno",
+      "2": "Parzialmente nuvoloso",
+      "3": "Coperto",
+      "45": "Nebbia",
+      "48": "Nebbia con brina",
+      "51": "Pioggerella leggera",
+      "53": "Pioggerella",
+      "55": "Pioggerella intensa",
+      "56": "Pioggerella gelata leggera",
+      "57": "Pioggerella gelata intensa",
+      "61": "Pioggia debole",
+      "63": "Pioggia",
+      "65": "Pioggia forte",
+      "66": "Pioggia gelata debole",
+      "67": "Pioggia gelata forte",
+      "71": "Neve debole",
+      "73": "Neve",
+      "75": "Forte nevicata",
+      "77": "Granelli di neve",
+      "80": "Rovescio debole",
+      "81": "Rovescio",
+      "82": "Rovescio violento",
+      "85": "Rovescio di neve debole",
+      "86": "Forte rovescio di neve",
+      "95": "Temporale",
+      "96": "Temporale con grandine debole",
+      "97": "Forte temporale",
+      "99": "Temporale con forte grandine"
+    }
+  },
+  "about": {
+    "eyebrow": "INFO",
+    "title": "Informazioni su ThemeTrail",
+    "text": "ThemeTrail è un'applicazione web per percorsi a piedi tematici. Aiuta i viaggiatori a scoprire una città attraverso percorsi strutturati in base ai loro interessi.",
+    "back": "Torna a ThemeTrail"
+  }
+}

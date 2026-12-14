@@ -20,6 +20,25 @@ export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(
   '',
 )
 
+// Language of the catalogue content. Russian is the API default, so it is not
+// sent: requests stay identical to those of earlier versions.
+let contentLanguage = 'ru'
+
+/** @param {string} language */
+export function setContentLanguage(language) {
+  contentLanguage = language
+}
+
+export function getContentLanguage() {
+  return contentLanguage
+}
+
+/** Adds ?lang= to an API path unless the language is Russian. */
+export function withContentLanguage(path) {
+  if (contentLanguage === 'ru') return path
+  return `${path}${path.includes('?') ? '&' : '?'}lang=${encodeURIComponent(contentLanguage)}`
+}
+
 /** Error thrown for every failed API call. */
 export class ApiError extends Error {
   /**
@@ -96,7 +115,7 @@ export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   let response
 
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(`${API_BASE_URL}${withContentLanguage(path)}`, {
       method,
       signal,
       headers: {

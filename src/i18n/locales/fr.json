@@ -1,0 +1,230 @@
+{
+  "common": {
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "noImage": "Photo : {{name}} (pas d'image)",
+    "photo": "Photo : {{author}}",
+    "authorUnknown": "auteur non indiqué",
+    "photoSource": "source de la photo",
+    "source": "Source",
+    "noCoordinates": "pas de coordonnées",
+    "places_one": "{{count}} lieu",
+    "places_few": "{{count}} lieux",
+    "places_many": "{{count}} lieux",
+    "places_other": "{{count}} lieux",
+    "percent": "{{value}} %",
+    "originalLanguageNote": "Description disponible uniquement en russe"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "kilometers": "{{value}} km",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "language": {
+    "label": "Langue de l'interface"
+  },
+  "header": {
+    "navLabel": "Navigation principale",
+    "routes": "Itinéraires",
+    "themes": "Itinéraires thématiques"
+  },
+  "city": {
+    "label": "Ville",
+    "loading": "Chargement...",
+    "loadFailed": "Impossible de charger les villes. Réessayer"
+  },
+  "footer": {
+    "project": "Projet de diplôme",
+    "tagline": "Découvrez la ville pas à pas."
+  },
+  "errorBoundary": {
+    "title": "Une erreur est survenue",
+    "message": "Une erreur inattendue de l'application s'est produite. Essayez de recharger la page.",
+    "reload": "Recharger la page"
+  },
+  "errors": {
+    "badRequest": "Vérifiez les données saisies.",
+    "unauthorized": "Impossible de charger les données : une authentification est requise.",
+    "forbidden": "Vous n'avez pas accès à ces données.",
+    "notFound": "Introuvable.",
+    "network": "Impossible de se connecter au serveur. Vérifiez votre connexion.",
+    "server": "Une erreur est survenue sur le serveur. Réessayez plus tard.",
+    "generic": "Impossible de charger les données. Réessayez plus tard.",
+    "fields": {
+      "cityid": "Choisissez une ville dans la liste.",
+      "preferredthemeids": "Choisissez de 1 à 10 thèmes différents pour les recommandations.",
+      "limit": "Le nombre d'itinéraires doit être compris entre 1 et 20.",
+      "search": "La recherche est trop longue ou contient des caractères non autorisés.",
+      "sort": "Un ordre de tri non pris en charge a été choisi.",
+      "themeid": "Un thème non valide a été choisi."
+    }
+  },
+  "home": {
+    "eyebrow": "VILLE · THÈME · BALADE",
+    "heroTitle": "Découvrez {{city}}",
+    "heroTitleNoCity": "Découvrez la ville",
+    "heroTitleSuffix": "autrement",
+    "heroText": "Chaque ville a de nombreuses histoires. Choisissez un thème et faites connaissance avec {{city}} à travers les lieux qui les racontent.",
+    "heroTextNoCity": "Chaque ville a de nombreuses histoires. Choisissez un thème et faites connaissance avec la ville à travers les lieux qui les racontent.",
+    "heroAlt": "{{city}} : {{title}}",
+    "findRoute": "Trouver mon itinéraire",
+    "badge": "{{city}} — une ville qui donne envie d'être découverte",
+    "yourRoute": "VOTRE ITINÉRAIRE",
+    "openOnMap": "Ouvrir l'itinéraire sur la carte",
+    "hint": "Suivez l'ordre — du premier lieu au dernier",
+    "loading": "Chargement des itinéraires de la ville...",
+    "noRoutes": "Cette ville n'a pas encore d'itinéraires."
+  },
+  "themes": {
+    "title": "Choisissez le thème de l'itinéraire",
+    "subtitle": "Trois regards sur une même ville. Par où commencer ?",
+    "number": "01 — Choix du thème",
+    "selected": "Itinéraire sélectionné",
+    "walkingRoute": "Itinéraire à pied",
+    "cardMeta": "{{places}} · Itinéraire à pied"
+  },
+  "planner": {
+    "title": "Préparez votre balade",
+    "subtitle": "Indiquez le point de départ et la durée souhaitée de l'itinéraire.",
+    "number": "02 — Paramètres",
+    "startPoint": "Point de départ",
+    "startPointPlaceholder": "Par exemple, la place principale",
+    "duration": "Durée",
+    "durations": {
+      "60": "1 heure",
+      "90": "1 h 30",
+      "120": "2 heures",
+      "150": "2 h 30",
+      "180": "3 heures"
+    },
+    "extraThemes": "Thèmes supplémentaires",
+    "apply": "Appliquer les paramètres",
+    "saved": "Paramètres enregistrés. L'itinéraire sera calculé à partir de « {{startPoint}} » pour environ {{duration}} minutes.",
+    "loading": "Recherche d'itinéraires...",
+    "empty": "Aucun itinéraire adapté trouvé. Essayez de choisir d'autres thèmes.",
+    "results": "Itinéraires recommandés",
+    "resultsLabel": "Recommandations",
+    "resultMeta": "— {{city}}, {{places}}",
+    "startPointRequired": "Indiquez le point de départ de l'itinéraire.",
+    "startPointShort": "Saisissez un nom de lieu plus précis.",
+    "durationRange": "La durée doit être comprise entre 60 et 180 minutes."
+  },
+  "routes": {
+    "title": "Itinéraires thématiques",
+    "subtitle": "Trouvez un itinéraire selon le thème qui vous intéresse et découvrez ses étapes.",
+    "search": "Rechercher un itinéraire",
+    "searchPlaceholder": "Par exemple, cathédrale",
+    "theme": "Thème",
+    "allThemes": "Tous les thèmes",
+    "sort": "Tri",
+    "sortDefault": "Par défaut",
+    "sortTitleAsc": "Nom A–Z",
+    "sortTitleDesc": "Nom Z–A",
+    "loading": "Chargement des itinéraires...",
+    "notFound": "Itinéraires introuvables.",
+    "noMatch": "Aucun itinéraire ne correspond à votre recherche.",
+    "empty": "Aucun itinéraire trouvé pour le moment.",
+    "listLabel": "Itinéraires"
+  },
+  "route": {
+    "label": "ITINÉRAIRE THÉMATIQUE",
+    "loading": "Chargement de l'itinéraire...",
+    "notFound": "Itinéraire introuvable.",
+    "backToRoutes": "Retour aux itinéraires",
+    "allRoutes": "Tous les itinéraires",
+    "loadingMap": "Chargement de la carte...",
+    "calculating": "Calcul de l'itinéraire…",
+    "modeName": {
+      "walking": "Itinéraire à pied",
+      "cycling": "Itinéraire à vélo",
+      "driving": "Itinéraire en voiture"
+    },
+    "drivingNote": "La durée est une estimation du profil de calcul d'itinéraire, sans tenir compte de la circulation.",
+    "footNote": "Les tirets indiquent les tronçons à parcourir à pied (à vol d'oiseau).",
+    "noRoute": "Aucun itinéraire trouvé entre ces lieux ({{mode}}) : certains ne sont pas accessibles de cette façon. Seuls les points sont affichés sur la carte.",
+    "routingUnavailable": "Impossible de calculer l'itinéraire : le service de calcul d'itinéraire est temporairement indisponible. Seuls les points sont affichés sur la carte.",
+    "approximate": "Les tirets représentent une ligne droite approximative entre les points, et non un véritable chemin piéton.",
+    "noCoordinates": "Les lieux de cet itinéraire n'ont pas de coordonnées, la carte est donc indisponible.",
+    "stopsLabel": "Lieux de l'itinéraire",
+    "noPlaces": "Cet itinéraire ne comporte pas encore de lieux.",
+    "noAccess": "Pas d'accès en véhicule au lieu",
+    "limitedAccess": "L'accès au lieu est limité",
+    "footFinish": "{{reason}} : les ~{{distance}} derniers à pied (à vol d'oiseau).",
+    "nextLeg": "Jusqu'au point suivant : {{distance}}",
+    "nextLegWithDuration": "Jusqu'au point suivant : {{distance}}, ~{{duration}}"
+  },
+  "map": {
+    "label": "Carte interactive de l'itinéraire",
+    "marker": "Point {{number}} : {{name}}"
+  },
+  "travelMode": {
+    "label": "Mode de déplacement",
+    "walking": "À pied",
+    "cycling": "Vélo",
+    "driving": "Voiture"
+  },
+  "weather": {
+    "title": "Météo",
+    "titleCity": "Météo : {{city}}",
+    "loading": "Chargement de la météo…",
+    "unavailable": "La météo est actuellement indisponible. Les itinéraires et la carte fonctionnent normalement.",
+    "retryLabel": "Réessayer de charger la météo",
+    "celsius": "degrés Celsius",
+    "feelsLike": "Ressenti",
+    "precipitation": "Précipitations",
+    "wind": "Vent",
+    "windValue": "{{value}} km/h",
+    "hourly": "Prévisions heure par heure",
+    "disclaimer": "Il s'agit d'une indication fondée sur les prévisions, et non d'une garantie de sécurité.",
+    "updatedAt": "Mis à jour à {{time}} heure locale",
+    "advice": {
+      "thunderstorm": "Orage attendu : mieux vaut reporter la balade ou rester près d'un abri.",
+      "snow": "Neige possible : choisissez des chaussures antidérapantes et des vêtements chauds.",
+      "precipitation": "Précipitations probables : prenez un parapluie ou un imperméable.",
+      "strong-wind": "Vent fort : soyez prudent sur les ponts et les places dégagées.",
+      "very-cold": "Très froid : habillez-vous chaudement et prévoyez des pauses à l'intérieur.",
+      "hot": "Chaud : prenez de l'eau et choisissez des rues ombragées.",
+      "fog": "Brouillard : la visibilité peut être réduite.",
+      "good": "Pas de précipitations prévues dans les prochaines heures : bon moment pour une balade."
+    },
+    "codes": {
+      "0": "Ciel dégagé",
+      "1": "Plutôt dégagé",
+      "2": "Partiellement nuageux",
+      "3": "Couvert",
+      "45": "Brouillard",
+      "48": "Brouillard givrant",
+      "51": "Bruine faible",
+      "53": "Bruine",
+      "55": "Bruine forte",
+      "56": "Bruine verglaçante faible",
+      "57": "Bruine verglaçante forte",
+      "61": "Pluie faible",
+      "63": "Pluie",
+      "65": "Pluie forte",
+      "66": "Pluie verglaçante faible",
+      "67": "Pluie verglaçante forte",
+      "71": "Neige faible",
+      "73": "Neige",
+      "75": "Forte chute de neige",
+      "77": "Grains de neige",
+      "80": "Averses faibles",
+      "81": "Averses",
+      "82": "Fortes averses",
+      "85": "Averses de neige faibles",
+      "86": "Fortes averses de neige",
+      "95": "Orage",
+      "96": "Orage avec petite grêle",
+      "97": "Orage violent",
+      "99": "Orage avec forte grêle"
+    }
+  },
+  "about": {
+    "eyebrow": "À PROPOS",
+    "title": "À propos de ThemeTrail",
+    "text": "ThemeTrail est une application web de balades thématiques à pied. Elle aide les voyageurs à découvrir une ville grâce à des itinéraires structurés selon leurs centres d'intérêt.",
+    "back": "Retour à ThemeTrail"
+  }
+}

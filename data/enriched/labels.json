@@ -1,0 +1,3434 @@
+{
+  "fetchedAtUtc": "2026-12-14T02:31:13.1945092+00:00",
+  "source": "Wikidata (CC0)",
+  "labels": {
+    "Q10285": {
+      "de": "Kolosseum",
+      "en": "Colosseum",
+      "es": "Coliseo",
+      "fr": "Colisée",
+      "it": "Colosseo",
+      "lt": "Koliziejus",
+      "pl": "Koloseum"
+    },
+    "Q10300891": {
+      "en": "Igreja do Carmo",
+      "es": "Iglesia del Carmen (Oporto)",
+      "fr": "église des Carmes"
+    },
+    "Q10328805": {
+      "de": "Markthalle Bolhão",
+      "en": "Bolhão Market",
+      "es": "Mercado de Bolhão",
+      "fr": "Mercado do Bolhão"
+    },
+    "Q1044613": {
+      "de": "Helsinki Hauptbahnhof",
+      "en": "Helsinki Central Railway Station",
+      "es": "Estación Central de Helsinki",
+      "fr": "Helsinki-centrale",
+      "it": "stazione centrale di Helsinki",
+      "pl": "Helsingin päärautatieasema"
+    },
+    "Q1049313": {
+      "en": "Place Royale - Koningsplein",
+      "es": "Place Royale",
+      "fr": "place Royale",
+      "it": "Place Royale (Bruxelles)"
+    },
+    "Q1055": {
+      "de": "Hamburg",
+      "en": "Hamburg",
+      "es": "Hamburgo",
+      "fr": "Hambourg",
+      "it": "Amburgo",
+      "lt": "Hamburgas",
+      "pl": "Hamburg"
+    },
+    "Q1056152": {
+      "de": "Paleis op de Dam",
+      "en": "Royal Palace of Amsterdam",
+      "es": "Palacio Real de Ámsterdam",
+      "fr": "palais royal d'Amsterdam",
+      "it": "Palazzo Reale",
+      "pl": "Pałac Królewski w Amsterdamie"
+    },
+    "Q1063209": {
+      "de": "Osloer Dom",
+      "en": "Oslo Cathedral",
+      "es": "Catedral del Salvador de Oslo",
+      "fr": "cathédrale d'Oslo",
+      "it": "cattedrale di Oslo",
+      "pl": "Katedra w Oslo"
+    },
+    "Q10649682": {
+      "de": "Raoul-Wallenberg-Platz",
+      "en": "Raoul Wallenbergs torg",
+      "fr": "place Raoul Wallenberg"
+    },
+    "Q1071570": {
+      "de": "Sant’Ambrogio",
+      "en": "Basilica of Sant'Ambrogio",
+      "es": "basílica de san Ambrosio",
+      "fr": "basilique Saint-Ambroise",
+      "it": "basilica di Sant'Ambrogio",
+      "pl": "Bazylika św. Ambrożego w Mediolanie"
+    },
+    "Q1072350": {
+      "de": "Krakauer Tuchhallen",
+      "en": "Sukiennice",
+      "es": "Sukiennice",
+      "fr": "Sukiennice",
+      "it": "Mercato dei tessuti",
+      "pl": "Sukiennice w Krakowie"
+    },
+    "Q1076328": {
+      "de": "Choral-Synagoge (Vilnius)",
+      "en": "Choral Synagogue of Vilnius",
+      "es": "Sinagoga Coral de Vilna",
+      "fr": "synagogue chorale de Vilnius",
+      "it": "sinagoga corale di Vilnius",
+      "lt": "Vilniaus choralinė sinagoga",
+      "pl": "Synagoga Chóralna w Wilnie"
+    },
+    "Q1085": {
+      "de": "Prag",
+      "en": "Prague",
+      "es": "Praga",
+      "fr": "Prague",
+      "it": "Praga",
+      "lt": "Praha",
+      "pl": "Praga"
+    },
+    "Q109016": {
+      "de": "Storting",
+      "en": "Stortinget",
+      "es": "Storting",
+      "fr": "Storting",
+      "it": "Storting",
+      "lt": "Stortingas",
+      "pl": "Storting"
+    },
+    "Q1092450": {
+      "de": "Cinema São Jorge",
+      "en": "Cinema São Jorge",
+      "es": "Cinema São Jorge",
+      "fr": "Cinema São Jorge",
+      "pl": "Cinema São Jorge"
+    },
+    "Q10987378": {
+      "de": "Lindenhof",
+      "en": "Lindenhof",
+      "fr": "Lindenhof",
+      "pl": "Lindenhof"
+    },
+    "Q110475464": {
+      "en": "Vilna Gaon monument"
+    },
+    "Q1108269": {
+      "de": "Barbakan (Warschau)",
+      "en": "Warsaw Barbican",
+      "es": "Barbacana de Varsovia",
+      "fr": "barbacane",
+      "it": "Barbacane di Varsavia",
+      "pl": "Barbakan w Warszawie"
+    },
+    "Q1123019": {
+      "de": "Olympieion",
+      "en": "Temple of Olympian Zeus",
+      "es": "Templo de Zeus Olímpico",
+      "fr": "Olympiéion",
+      "it": "Tempio di Zeus Olimpio",
+      "pl": "Świątynia Zeusa Olimpijskiego w Atenach"
+    },
+    "Q1123493": {
+      "de": "Plaza Major",
+      "en": "Main Square",
+      "es": "Plaza Mayor de Madrid",
+      "fr": "Plaza Mayor de Madrid",
+      "it": "plaza Mayor",
+      "lt": "Plaza Mayor",
+      "pl": "Plaza Mayor"
+    },
+    "Q1131318": {
+      "de": "Musikinstrumentenmuseum",
+      "en": "Musical Instruments Museum",
+      "es": "Museo de instrumentos musicales",
+      "fr": "musée des instruments de musique",
+      "it": "Museo degli strumenti musicali di Bruxelles"
+    },
+    "Q1133059": {
+      "de": "Dom zu Riga",
+      "en": "Riga Cathedral",
+      "es": "Catedral de Riga",
+      "fr": "cathédrale protestante de Riga",
+      "it": "cattedrale di Riga",
+      "lt": "Rygos katedra",
+      "pl": "Katedra w Rydze"
+    },
+    "Q1133075": {
+      "de": "Sankt Nikolai kyrka",
+      "en": "Storkyrkan",
+      "es": "Catedral de San Nicolás de Estocolmo",
+      "fr": "Storkyrkan",
+      "it": "Storkyrkan",
+      "lt": "Stokholmo katedra",
+      "pl": "Kościół św. Mikołaja w Sztokholmie"
+    },
+    "Q1140204": {
+      "de": "Sinagoga Kadoorie",
+      "en": "Kadoorie Synagogue",
+      "es": "Sinagoga Kadoorie",
+      "fr": "synagogue Kadoorie"
+    },
+    "Q1140249": {
+      "de": "Tempel von Debod",
+      "en": "Temple of Debod",
+      "es": "Templo de Debod",
+      "fr": "temple d'Amon",
+      "it": "Tempio di Debod",
+      "pl": "Świątynia Debod"
+    },
+    "Q1140534": {
+      "de": "Rundetaarn",
+      "en": "Rundetaarn",
+      "es": "Rundetårn",
+      "fr": "Rundetårn",
+      "it": "Rundetårn",
+      "lt": "Apvalusis bokštas Rundetaarn"
+    },
+    "Q1142174": {
+      "de": "Den Sorte Diamant",
+      "en": "Black Diamond"
+    },
+    "Q1142522": {
+      "de": "Finlandia-Halle",
+      "en": "Finlandia Hall",
+      "es": "Sala Finlandia",
+      "fr": "maison Finlandia",
+      "it": "Casa Finlandia",
+      "pl": "Finlandia Talo"
+    },
+    "Q1143171": {
+      "de": "Marienkirche",
+      "en": "St. Mary's Basilica in Kraków",
+      "es": "basílica de Santa María",
+      "fr": "basilique Sainte-Marie de Cracovie",
+      "it": "basilica di Santa Maria",
+      "lt": "Krokuvos Šv. Marijos bazilika",
+      "pl": "Kościół Archiprezbiterialny pw. Wniebowzięcia Najświętszej Marii Panny w Krakowie"
+    },
+    "Q115472976": {
+      "en": "Žemaitijos Street",
+      "lt": "Žemaitijos gatvė"
+    },
+    "Q1156274": {
+      "de": "Torre Velasca",
+      "en": "Torre Velasca",
+      "es": "Torre Velasca",
+      "fr": "tour Velasca",
+      "it": "Torre Velasca",
+      "pl": "Torre Velasca"
+    },
+    "Q116125": {
+      "de": "Teatro Nacional D. Maria II",
+      "en": "Teatro Nacional D. Maria II",
+      "es": "Teatro Nacional Doña María II",
+      "fr": "théâtre national Dona Maria II",
+      "it": "Teatro Nacional D. Maria II",
+      "pl": "Teatro Nacional D. Maria II"
+    },
+    "Q1165167": {
+      "de": "Jüdisches Museum von Belgien",
+      "en": "Jewish Museum of Belgium",
+      "es": "Museo Judío de Bélgica",
+      "fr": "musée Juif de Belgique"
+    },
+    "Q11699302": {
+      "de": "Bunkier Sztuki",
+      "en": "Bunkier Sztuki",
+      "fr": "Bunkier sztuki",
+      "pl": "Galeria Sztuki Współczesnej \"Bunkier Sztuki\""
+    },
+    "Q11704264": {
+      "de": "Theater Estonia",
+      "en": "Estonia Theatre",
+      "es": "Teatro Estonia",
+      "fr": "Opéra national d'Estonie"
+    },
+    "Q11787222": {
+      "de": "Museum für Gegenwartskunst Krakau",
+      "en": "MOCAK, Museum of Contemporary Art in Kraków",
+      "fr": "musée d'art contemporain de Cracovie",
+      "pl": "Muzeum Sztuki Współczesnej w Krakowie"
+    },
+    "Q11798515": {
+      "de": "Podlachische Oper und Philharmonie",
+      "en": "Podlachian Opera and Philharmonic Hall",
+      "pl": "Opera i Filharmonia Podlaska"
+    },
+    "Q11811306": {
+      "de": "Branicki-Garten",
+      "en": "Branickich park",
+      "pl": "Park Branickich w Białymstoku"
+    },
+    "Q11819": {
+      "de": "Parlamentsgebäude",
+      "en": "Hungarian Parliament Building",
+      "es": "Parlamento de Budapest",
+      "fr": "Parlement hongrois",
+      "it": "Parlamento di Budapest",
+      "lt": "Vengrijos parlamento pastatas",
+      "pl": "budynek parlamentu w Budapeszcie"
+    },
+    "Q11823323": {
+      "en": "Bust Ludwik Zamenhof of Białystok",
+      "pl": "Pomnik Ludwika Zamenhofa w Białymstoku"
+    },
+    "Q12051106": {
+      "de": "Deutsche Synagoge",
+      "en": "Scola Grande Tedesca",
+      "es": "Sinagoga Scola Grande Tedesca",
+      "it": "scola Grande Tedesca",
+      "pl": "Wielka Synagoga Niemiecka"
+    },
+    "Q12118147": {
+      "en": "LNOBT building",
+      "lt": "LNOBT pastatas"
+    },
+    "Q12378759": {
+      "de": "Lehmpforte",
+      "en": "Viru Gate",
+      "fr": "porte Viru"
+    },
+    "Q1241207": {
+      "de": "Portikus der Octavia",
+      "en": "Porticus Octaviae",
+      "es": "Pórtico de Octavia",
+      "fr": "Portique d'Octavie",
+      "it": "portico di Ottavia",
+      "pl": "Portyk Oktawii"
+    },
+    "Q1246991": {
+      "de": "Stadtbibliothek Stockholm",
+      "en": "Stockholm Public Library",
+      "es": "Biblioteca Pública de Estocolmo",
+      "fr": "bibliothèque publique de Stockholm",
+      "it": "Biblioteca civica di Stoccolma",
+      "pl": "Biblioteka miejska w Sztokholmie"
+    },
+    "Q1257109": {
+      "de": "Rathaus Vilnius",
+      "en": "Town Hall, Vilnius",
+      "fr": "hôtel de ville de Vilnius",
+      "it": "Municipio di Vilnius",
+      "lt": "Vilniaus rotušė",
+      "pl": "Ratusz w Wilnie"
+    },
+    "Q1257947": {
+      "de": "Ospedale degli Innocenti",
+      "en": "Hospital of Innocents",
+      "es": "Spedale degli Innocenti",
+      "fr": "Spedale degli Innocenti",
+      "it": "Spedale degli Innocenti",
+      "pl": "Szpital Niewiniątek"
+    },
+    "Q1259067": {
+      "de": "Fondaco dei Tedeschi",
+      "en": "Fondaco dei Tedeschi",
+      "es": "Fondaco dei Tedeschi",
+      "fr": "Fontego dei Tedeschi",
+      "it": "Fontego dei Tedeschi",
+      "pl": "Fondaco dei Tedeschi"
+    },
+    "Q1281237": {
+      "de": "Kathedrale St. Stanislaus",
+      "en": "Vilnius Cathedral",
+      "es": "Catedral de Vilna",
+      "fr": "cathédrale Saint-Stanislas de Vilnius",
+      "it": "cattedrale di Vilnius",
+      "lt": "Vilniaus šv. Stanislovo ir šv. Vladislovo arkikatedra bazilika",
+      "pl": "Bazylika Archikatedralna św. Stanisława i św. Władysława w Wilnie"
+    },
+    "Q1283790": {
+      "de": "Piazza della Repubblica",
+      "en": "Piazza della Repubblica",
+      "es": "Plaza de la República",
+      "fr": "piazza della Repubblica",
+      "it": "piazza della Repubblica",
+      "pl": "Piazza della Repubblica we Florencji"
+    },
+    "Q131013": {
+      "de": "Akropolis",
+      "en": "Acropolis of Athens",
+      "es": "Acrópolis de Atenas",
+      "fr": "Acropole d'Athènes",
+      "it": "acropoli di Atene",
+      "lt": "Atėnų akropolis",
+      "pl": "Akropol ateński"
+    },
+    "Q1322447": {
+      "de": "Luis I Brücke",
+      "en": "Dom Luís I Bridge",
+      "es": "puente Don Luis I",
+      "fr": "pont Dom-Luís",
+      "it": "Ponte Dom Luís I",
+      "lt": "Luišo Pirmojo tiltas",
+      "pl": "Ponte Dom Luís I"
+    },
+    "Q1324617": {
+      "de": "Sant’Ivo alla Sapienza",
+      "en": "Sant'Ivo alla Sapienza",
+      "es": "Sant'Ivo alla Sapienza",
+      "fr": "église Sant'Ivo alla Sapienza",
+      "it": "chiesa di Sant'Ivo alla Sapienza",
+      "lt": "Sant'Ivo alla Sapienza",
+      "pl": "Sant'Ivo alla Sapienza"
+    },
+    "Q13397": {
+      "de": "Glaspyramide im Innenhof des Louvre",
+      "en": "Louvre Pyramid",
+      "es": "Pirámide del Museo del Louvre",
+      "fr": "pyramide du Louvre",
+      "it": "Piramide del Louvre",
+      "lt": "Luvro piramidė",
+      "pl": "Piramida Luwru"
+    },
+    "Q1355001": {
+      "de": "Uspenski-Kathedrale",
+      "en": "Uspenski Cathedral",
+      "es": "Catedral Ortodoxa Uspenski",
+      "fr": "cathédrale Ouspenski",
+      "it": "cattedrale Uspenski",
+      "pl": "Sobór Zaśnięcia Matki Bożej w Helsinkach"
+    },
+    "Q1357866": {
+      "de": "Warsaw Spire",
+      "en": "Warsaw Spire",
+      "es": "Varsovia Spire",
+      "fr": "Warsaw Spire",
+      "it": "Warsaw Spire",
+      "pl": "Warsaw Spire"
+    },
+    "Q1363724": {
+      "de": "Florianstor",
+      "en": "St. Florian's Gate",
+      "es": "Puerta de San Florián",
+      "fr": "porte Florian",
+      "it": "Porta di San Floriano",
+      "pl": "Brama Floriańska w Krakowie"
+    },
+    "Q1371109": {
+      "de": "Palácio da Bolsa",
+      "en": "Palácio da Bolsa",
+      "es": "Palacio de la Bolsa de Oporto",
+      "fr": "palais de la Bourse",
+      "it": "Palácio da Bolsa",
+      "pl": "Palácio da Bolsa"
+    },
+    "Q138101": {
+      "de": "Conciergerie",
+      "en": "Conciergerie",
+      "es": "La Conciergerie",
+      "fr": "conciergerie de Paris",
+      "it": "Conciergerie",
+      "pl": "Conciergerie"
+    },
+    "Q1410317": {
+      "de": "Oslo Sentralstasjon",
+      "en": "Oslo Central Station",
+      "es": "Estación Central de Oslo",
+      "fr": "Oslo C",
+      "it": "stazione di Oslo Centrale",
+      "pl": "Oslo Sentralstasjon"
+    },
+    "Q1413217": {
+      "de": "Prager Fernsehturm",
+      "en": "Žižkov Television Tower",
+      "es": "Torre de Televisión de Žižkov",
+      "fr": "tour de télévision de Žižkov",
+      "it": "Žižkov Television Tower",
+      "pl": "Wieża telewizyjna Žižkov"
+    },
+    "Q141444886": {
+      "en": "La Pigna",
+      "it": "La Pigna"
+    },
+    "Q1419675": {
+      "de": "Nieuwe Kerk",
+      "en": "Nieuwe Kerk",
+      "es": "Nieuwe Kerk",
+      "fr": "Nieuwe Kerk",
+      "it": "Nieuwe Kerk",
+      "pl": "Nieuwe Kerk"
+    },
+    "Q1441255": {
+      "de": "Kathedrale von Porto",
+      "en": "Porto Cathedral",
+      "es": "Catedral de Oporto",
+      "fr": "cathédrale de Porto",
+      "it": "cattedrale di Porto",
+      "pl": "Katedra w Porto"
+    },
+    "Q1451811": {
+      "de": "Frauenkirche",
+      "en": "Church of Our Lady",
+      "es": "Catedral de Nuestra Señora de Copenhague",
+      "fr": "cathédrale Notre-Dame de Copenhague",
+      "it": "Cattedrale di Nostra Signora",
+      "pl": "Katedra Marii Panny w Kopenhadze"
+    },
+    "Q1470414": {
+      "de": "Karmeliterkloster",
+      "en": "Carmo Convent",
+      "es": "Convento do Carmo",
+      "fr": "couvent des Carmes de Lisbonne",
+      "it": "convento do Carmo",
+      "pl": "Klasztor Karmelitów w Lizbonie"
+    },
+    "Q147478": {
+      "de": "Zappeion",
+      "en": "Zappeion",
+      "es": "Zappeion",
+      "fr": "Zappéion",
+      "it": "Zappeion",
+      "pl": "Zappeion"
+    },
+    "Q1491935": {
+      "de": "Königlichen Sankt-Hubertus-Galerien",
+      "en": "Royal Saint-Hubert Galleries",
+      "es": "Galerias Reales de San Huberto",
+      "fr": "galeries royales Saint-Hubert",
+      "it": "Gallerie Reali Saint-Hubert"
+    },
+    "Q1492": {
+      "de": "Barcelona",
+      "en": "Barcelona",
+      "es": "Barcelona",
+      "fr": "Barcelone",
+      "it": "Barcellona",
+      "lt": "Barselona",
+      "pl": "Barcelona"
+    },
+    "Q1495052": {
+      "de": "Bahnhof København H",
+      "en": "Copenhagen Central Station",
+      "es": "Estación Central de Copenhague",
+      "fr": "Copenhague-centrale",
+      "it": "stazione di Copenaghen Centrale",
+      "pl": "Københavns Hovedbanegård"
+    },
+    "Q1497616": {
+      "de": "Gediminas-Turm",
+      "en": "Gediminas' Tower",
+      "es": "Torre de Gediminas",
+      "fr": "tour de Gediminas",
+      "it": "Torre di Gediminas",
+      "lt": "Gedimino pilis",
+      "pl": "Baszta Giedymina"
+    },
+    "Q15124929": {
+      "de": "Platz der Opfer des Nationalsozialismus",
+      "en": "Place of the victims of National Socialism"
+    },
+    "Q151356": {
+      "de": "Berliner Fernsehturm",
+      "en": "Fernsehturm Berlin",
+      "es": "Torre de televisión de Berlin",
+      "fr": "Fernsehturm de Berlin",
+      "it": "torre della televisione di Berlino",
+      "pl": "Fernsehturm w Berlinie"
+    },
+    "Q151897": {
+      "de": "Reichstagsgebäude",
+      "en": "Reichstag",
+      "es": "Edificio del Reichstag",
+      "fr": "palais du Reichstag",
+      "it": "Palazzo del Reichstag",
+      "lt": "Reichstagas",
+      "pl": "Gmach parlamentu Rzeszy w Berlinie"
+    },
+    "Q1519964": {
+      "de": "Plaça Reial",
+      "en": "Royal Square",
+      "es": "Plaza Real",
+      "fr": "place Royale",
+      "it": "plaça Reial",
+      "pl": "Plaça Reial"
+    },
+    "Q1524": {
+      "de": "Athen",
+      "en": "Athens",
+      "es": "Atenas",
+      "fr": "Athènes",
+      "it": "Atene",
+      "lt": "Atėnai",
+      "pl": "Ateny"
+    },
+    "Q152979": {
+      "de": "Neues Rathaus",
+      "en": "New Town Hall",
+      "es": "Nuevo Ayuntamiento",
+      "fr": "nouvel hôtel de ville de Munich",
+      "it": "Municipio Nuovo",
+      "pl": "Nowy Ratusz w Monachium"
+    },
+    "Q154563": {
+      "de": "Berliner Dom",
+      "en": "Berlin Cathedral",
+      "es": "Catedral de Berlín",
+      "fr": "Berliner Dom",
+      "it": "duomo di Berlino",
+      "pl": "Katedra w Berlinie"
+    },
+    "Q1547268": {
+      "de": "Riddarhuset",
+      "en": "Swedish House of Nobility",
+      "es": "Riddarhuspalatset",
+      "fr": "Riddarhuset",
+      "it": "Riddarhuset",
+      "pl": "Dom Rycerstwa w Sztokholmie"
+    },
+    "Q1548430": {
+      "de": "Große Synagoge (Białystok)",
+      "en": "Great Synagogue, Białystok",
+      "fr": "grande synagogue de Białystok",
+      "lt": "Balstogės Didžioji sinagoga",
+      "pl": "Wielka Synagoga w Białymstoku"
+    },
+    "Q1548437": {
+      "de": "Große Synagoge Vilnius",
+      "en": "Great Synagogue of Vilna",
+      "es": "Gran Sinagoga de Vilna",
+      "fr": "Grande synagogue de Vilna",
+      "it": "sinagoga grande di Vilnius",
+      "lt": "Vilniaus Didžioji sinagoga",
+      "pl": "Stara Synagoga w Wilnie"
+    },
+    "Q1548456": {
+      "de": "Große Synagoge von Florenz",
+      "en": "Great Synagogue of Florence",
+      "es": "Gran Sinagoga de Florencia",
+      "fr": "Grande Synagogue de Florence",
+      "it": "sinagoga di Firenze",
+      "pl": "Wielka Synagoga we Florencji"
+    },
+    "Q1548485": {
+      "de": "Große Synagoge von Rom",
+      "en": "Great Synagogue of Rome",
+      "es": "Gran Sinagoga de Roma",
+      "fr": "Grande synagogue de Rome",
+      "it": "tempio Maggiore di Roma",
+      "pl": "Wielka Synagoga w Rzymie"
+    },
+    "Q1549939": {
+      "de": "Igreja de São Francisco",
+      "en": "Church of São Francisco",
+      "es": "iglesia de San Francisco",
+      "fr": "église Saint-François de Porto",
+      "it": "chiesa di San Francesco",
+      "pl": "Kościół św. Franciszka w Porto"
+    },
+    "Q1550015": {
+      "de": "Geburtskathedrale",
+      "en": "Nativity Cathedral, Riga",
+      "es": "Catedral de la Natividad de Riga",
+      "fr": "cathédrale de la Nativité de Riga",
+      "it": "cattedrale della Natività di Cristo",
+      "lt": "Rygos Kristaus Gimimo katedra-soboras",
+      "pl": "Sobór Narodzenia Pańskiego w Rydze"
+    },
+    "Q157003": {
+      "de": "Jüdisches Museum Berlin",
+      "en": "Jewish Museum Berlin",
+      "es": "Museo Judío de Berlín",
+      "fr": "musée juif de Berlin",
+      "it": "Museo Ebraico di Berlino",
+      "lt": "Žydų muziejus Berlyne",
+      "pl": "Muzeum Żydowskie w Berlinie"
+    },
+    "Q1586390": {
+      "de": "Lettisches Okkupationsmuseum",
+      "en": "Museum of the Occupation of Latvia",
+      "es": "Museo de la Ocupación de Letonia",
+      "fr": "Musée de l'occupation de la Lettonie",
+      "it": "Museo dell'occupazione della Lettonia",
+      "lt": "Latvijos okupacijos muziejus",
+      "pl": "Muzeum Okupacji Łotwy"
+    },
+    "Q1598945": {
+      "de": "Israelitische Töchterschule",
+      "en": "Israelitische Töchterschule"
+    },
+    "Q160700": {
+      "de": "Denkmal für die ermordeten Juden Europas",
+      "en": "Memorial to the Murdered Jews of Europe",
+      "es": "Monumento a los judíos de Europa asesinados",
+      "fr": "mémorial aux Juifs assassinés d'Europe",
+      "it": "Memoriale per gli ebrei assassinati d'Europa",
+      "pl": "Pomnik Pomordowanych Żydów Europy"
+    },
+    "Q1615464": {
+      "de": "Lettische Akademie der Wissenschaften",
+      "en": "Latvian Academy of Sciences",
+      "es": "Academia de Ciencias de Letonia",
+      "fr": "Académie des sciences de Lettonie",
+      "it": "Accademia lettone delle Scienze",
+      "lt": "Latvijos mokslų akademija",
+      "pl": "Łotewska Akademia Nauk"
+    },
+    "Q161751": {
+      "de": "Jüdisches Zentrum München",
+      "en": "Ohel Jakob synagogue",
+      "es": "Sinagoga Ohel Jakob",
+      "fr": "synagogue Ohel Jakob",
+      "it": "sinagoga Ohel Jakob",
+      "pl": "Synagoga Ohel Jakob w Monachium"
+    },
+    "Q162077": {
+      "de": "Glyptothek",
+      "en": "Glyptothek",
+      "es": "Gliptoteca de Múnich",
+      "fr": "Glyptothèque de Munich",
+      "it": "Gliptoteca",
+      "pl": "Gliptoteka monachijska"
+    },
+    "Q1629214": {
+      "de": "Begijnhof",
+      "en": "Begijnhof",
+      "es": "Begijnhof",
+      "fr": "Begijnhof",
+      "it": "Begijnhof"
+    },
+    "Q1633361": {
+      "de": "Kiasma",
+      "en": "Kiasma",
+      "es": "Kiasma",
+      "fr": "Kiasma",
+      "it": "Museo Kiasma",
+      "pl": "Kiasma"
+    },
+    "Q165366": {
+      "de": "Anne-Frank-Haus",
+      "en": "Anne Frank House",
+      "es": "Casa de Ana Frank",
+      "fr": "maison Anne Frank",
+      "it": "casa di Anne Frank",
+      "pl": "Dom Anny Frank"
+    },
+    "Q1658537": {
+      "de": "Iliou Melathron",
+      "en": "Iliou Melathron"
+    },
+    "Q167193": {
+      "de": "Frauenkirche, München",
+      "en": "Frauenkirche",
+      "es": "Catedral de Nuestra Señora de Múnich",
+      "fr": "cathédrale Notre-Dame de Munich",
+      "it": "Frauenkirche",
+      "pl": "Katedra Najświętszej Marii Panny w Monachium"
+    },
+    "Q167566": {
+      "de": "Kulturpalast",
+      "en": "Palace of Culture and Science",
+      "es": "Palacio de la Cultura y la Ciencia",
+      "fr": "palais de la culture et de la science",
+      "it": "Palazzo della Cultura e della Scienza",
+      "lt": "Kultūros ir mokslo rūmai",
+      "pl": "Pałac Kultury i Nauki"
+    },
+    "Q168001": {
+      "de": "Aufzug Santa Justa",
+      "en": "Santa Justa Lift",
+      "es": "Elevador de Santa Justa",
+      "fr": "ascenseur de Santa Justa",
+      "it": "Elevador de Santa Justa",
+      "pl": "Elevador de Santa Justa"
+    },
+    "Q169542": {
+      "de": "Hamburger Kunsthalle",
+      "en": "Hamburger Kunsthalle",
+      "es": "Kunsthalle de Hamburgo",
+      "fr": "Kunsthalle de Hambourg",
+      "it": "Hamburger Kunsthalle",
+      "lt": "Hamburgo dailės galerija",
+      "pl": "Kunsthalle w Hamburgu"
+    },
+    "Q170103": {
+      "de": "Gendarmenmarkt",
+      "en": "Gendarmenmarkt",
+      "es": "Gendarmenmarkt",
+      "fr": "Gendarmenmarkt",
+      "it": "Gendarmenmarkt",
+      "pl": "Gendarmenmarkt"
+    },
+    "Q171517": {
+      "de": "Königspalast Madrid",
+      "en": "Royal Palace of Madrid",
+      "es": "Palacio Real de Madrid",
+      "fr": "palais royal de Madrid",
+      "it": "Palazzo reale di Madrid",
+      "pl": "Pałac Królewski w Madrycie"
+    },
+    "Q17155": {
+      "de": "Kathedrale von Barcelona",
+      "en": "Cathedral of the Holy Cross and Saint Eulalia",
+      "es": "Catedral de Santa Eulalia de Barcelona",
+      "fr": "cathédrale Sainte-Eulalie de Barcelone",
+      "it": "cattedrale di Barcellona",
+      "pl": "Katedra św. Eulalii w Barcelonie"
+    },
+    "Q1716827": {
+      "de": "Jüdisches Museum Wien",
+      "en": "Jewish Museum Vienna",
+      "es": "Museo Judío de Viena"
+    },
+    "Q1726": {
+      "de": "München",
+      "en": "Munich",
+      "es": "Múnich",
+      "fr": "Munich",
+      "it": "Monaco di Baviera",
+      "lt": "Miunchenas",
+      "pl": "Monachium"
+    },
+    "Q172988": {
+      "de": "Markusdom",
+      "en": "St Mark's Basilica",
+      "es": "basílica de San Marcos",
+      "fr": "basilique Saint-Marc",
+      "it": "basilica di San Marco",
+      "lt": "Šv. Morkaus bazilika",
+      "pl": "Bazylika św. Marka w Wenecji"
+    },
+    "Q17347510": {
+      "de": "Museo Ebraico di Venezia",
+      "en": "Museo Ebraico di Venezia",
+      "fr": "Museo Ebraico di Venezia",
+      "it": "Museo Ebraico di Venezia"
+    },
+    "Q1741": {
+      "de": "Wien",
+      "en": "Vienna",
+      "es": "Viena",
+      "fr": "Vienne",
+      "it": "Vienna",
+      "lt": "Viena",
+      "pl": "Wiedeń"
+    },
+    "Q1748": {
+      "de": "Kopenhagen",
+      "en": "Copenhagen",
+      "es": "Copenhague",
+      "fr": "Copenhague",
+      "it": "Copenaghen",
+      "lt": "Kopenhaga",
+      "pl": "Kopenhaga"
+    },
+    "Q1754": {
+      "de": "Stockholm",
+      "en": "Stockholm",
+      "es": "Estocolmo",
+      "fr": "Stockholm",
+      "it": "Stoccolma",
+      "lt": "Stokholmas",
+      "pl": "Sztokholm"
+    },
+    "Q1757": {
+      "de": "Helsinki",
+      "en": "Helsinki",
+      "es": "Helsinki",
+      "fr": "Helsinki",
+      "it": "Helsinki",
+      "lt": "Helsinkis",
+      "pl": "Helsinki"
+    },
+    "Q1770": {
+      "de": "Tallinn",
+      "en": "Tallinn",
+      "es": "Tallin",
+      "fr": "Tallinn",
+      "it": "Tallinn",
+      "lt": "Talinas",
+      "pl": "Tallinn"
+    },
+    "Q1773": {
+      "de": "Riga",
+      "en": "Riga",
+      "es": "Riga",
+      "fr": "Riga",
+      "it": "Riga",
+      "lt": "Ryga",
+      "pl": "Ryga"
+    },
+    "Q178065": {
+      "de": "Centre Georges Pompidou",
+      "en": "Centre Georges Pompidou",
+      "es": "Centro Pompidou",
+      "fr": "Centre national d'art et de culture Georges-Pompidou",
+      "it": "Centro Georges Pompidou",
+      "lt": "Žoržo Pompidu centras",
+      "pl": "Centre Georges Pompidou"
+    },
+    "Q1781": {
+      "de": "Budapest",
+      "en": "Budapest",
+      "es": "Budapest",
+      "fr": "Budapest",
+      "it": "Budapest",
+      "lt": "Budapeštas",
+      "pl": "Budapeszt"
+    },
+    "Q1781522": {
+      "de": "Hjemmefrontmuseum",
+      "en": "Norway's Resistance Museum",
+      "es": "Museo de la Resistencia Noruega",
+      "fr": "musée de la Résistance norvégienne"
+    },
+    "Q180212": {
+      "de": "Forum Romanum",
+      "en": "Roman Forum",
+      "es": "Foro Romano",
+      "fr": "Forum Romain",
+      "it": "Foro Romano",
+      "lt": "Romos Forumas",
+      "pl": "Forum Romanum"
+    },
+    "Q1805938": {
+      "de": "Largo de São Domingos",
+      "en": "Largo de São Domingos"
+    },
+    "Q18068": {
+      "de": "Mailänder Dom",
+      "en": "Milan Cathedral",
+      "es": "Catedral de Milán",
+      "fr": "dôme de Milan",
+      "it": "Duomo di Milano",
+      "lt": "Milano katedra",
+      "pl": "Katedra w Mediolanie"
+    },
+    "Q1810907": {
+      "de": "Linnahall",
+      "en": "Linnahall",
+      "es": "Linnahall",
+      "fr": "Linnahall",
+      "it": "Linnahall",
+      "pl": "Linnahall"
+    },
+    "Q1826299": {
+      "en": "Chiesa Russa",
+      "fr": "église du Christ-Sauveur de Sanremo",
+      "it": "chiesa di Cristo Salvatore",
+      "pl": "Cerkiew Chrystusa Zbawiciela, św. Katarzyny i św. Serafina z Sarowa w San Remo"
+    },
+    "Q18288315": {
+      "en": "Forte di Santa Tecla",
+      "es": "fuerte de Santa Tecla",
+      "fr": "fort de Santa Tecla",
+      "it": "forte di Santa Tecla"
+    },
+    "Q18405651": {
+      "de": "Nationalgalerie Vilnius",
+      "en": "National Gallery of Art",
+      "fr": "Galerie nationale d'Art",
+      "lt": "Nacionalinė dailės galerija"
+    },
+    "Q1846204": {
+      "de": "Große Choral-Synagoge",
+      "en": "Riga Choral Synagogue",
+      "fr": "Grande synagogue chorale de Riga",
+      "it": "sinagoga grande corale di Riga",
+      "lt": "Rygos choralinė sinagoga",
+      "pl": "Synagoga Chóralna w Rydze"
+    },
+    "Q1846214": {
+      "de": "Peitav Synagoge",
+      "en": "Peitav Synagogue",
+      "es": "Sinagoga de Riga",
+      "fr": "synagogue de Riga",
+      "it": "sinagoga Peitav di Riga",
+      "lt": "Peitav sinagoga",
+      "pl": "Synagoga Miejska w Rydze"
+    },
+    "Q1849031": {
+      "de": "Palacio de Cibeles",
+      "en": "Cybele Palace",
+      "es": "Palacio de Cibeles",
+      "fr": "Palais des Cibeles",
+      "it": "Palazzo di Cibele"
+    },
+    "Q18523881": {
+      "de": "Rotermann-Viertel",
+      "en": "Rotermann Quarter",
+      "fr": "Quartier de Rotermann",
+      "pl": "Kwartał Rotermanna"
+    },
+    "Q1853707": {
+      "de": "Portugiesische Synagoge",
+      "en": "Portuguese Synagogue",
+      "es": "Sinagoga portuguesa de Ámsterdam",
+      "fr": "synagogue portugaise d'Amsterdam",
+      "it": "sinagoga portoghese di Amsterdam",
+      "pl": "Synagoga Portugalska w Amsterdamie"
+    },
+    "Q185382": {
+      "de": "Trevi-Brunnen",
+      "en": "Trevi Fountain",
+      "es": "Fontana di Trevi",
+      "fr": "fontaine de Trevi",
+      "it": "Fontana di Trevi",
+      "lt": "Trevi fontanas",
+      "pl": "Fontanna di Trevi"
+    },
+    "Q186097": {
+      "de": "Pulverturm",
+      "en": "Powder Tower",
+      "fr": "tour Poudrière de Riga",
+      "lt": "Parako bokštas",
+      "pl": "Baszta Prochowa w Rydze"
+    },
+    "Q18625817": {
+      "de": "Tallinna Kunstihoone",
+      "en": "Tallinn Art Hall",
+      "es": "Tallinna Kunstihoone",
+      "fr": "Tallinna Kunstihoone",
+      "it": "Tallinna Kunstihoone",
+      "pl": "Tallinna Kunstihoone"
+    },
+    "Q18659999": {
+      "de": "Zentralbibliothek Helsinki Oodi",
+      "en": "Helsinki Central Library Oodi",
+      "es": "Biblioteca central de Helsinki Oodi",
+      "fr": "bibliothèque centrale d'Helsinki Oodi",
+      "it": "Biblioteca centrale Oodi",
+      "pl": "Oodi"
+    },
+    "Q18695772": {
+      "de": "El Born. Museu d'Història de Barcelona",
+      "en": "El Born. Museu d'Història de Barcelona",
+      "es": "Born Centro de Cultura y Memoria",
+      "fr": "Centre culturel et mémoriel du Born"
+    },
+    "Q1871404": {
+      "de": "Teatro Ariston",
+      "en": "Teatro Ariston",
+      "es": "Teatro Ariston",
+      "fr": "théâtre Ariston",
+      "it": "Teatro Ariston",
+      "pl": "Teatr Ariston"
+    },
+    "Q187840": {
+      "de": "Opéra Garnier",
+      "en": "Palais Garnier",
+      "es": "Ópera Garnier",
+      "fr": "palais Garnier",
+      "it": "Opéra Garnier",
+      "lt": "Garnjė rūmai",
+      "pl": "Opéra Garnier"
+    },
+    "Q1881679": {
+      "de": "Hôtel Tassel",
+      "en": "Hôtel Tassel",
+      "es": "Casa Tassel",
+      "fr": "Hôtel Tassel"
+    },
+    "Q18820": {
+      "de": "Schloss Wawel",
+      "en": "Wawel Castle",
+      "es": "Castillo de Wawel",
+      "fr": "château du Wawel",
+      "it": "castello del Wawel",
+      "lt": "Karališkoji Vavelio pilis",
+      "pl": "Zamek Królewski na Wawelu"
+    },
+    "Q189883": {
+      "de": "Dogenpalast",
+      "en": "Doge's Palace",
+      "es": "Palacio Ducal de Venecia",
+      "fr": "palais des Doges",
+      "it": "Palazzo Ducale",
+      "pl": "Pałac Dożów"
+    },
+    "Q190670": {
+      "de": "Zentralmarkt Riga",
+      "en": "Riga Central Market",
+      "es": "Mercado central de Riga",
+      "fr": "marché central de Riga",
+      "lt": "Rygos centrinis turgus",
+      "pl": "Centrāltirgus"
+    },
+    "Q190804": {
+      "de": "Rijksmuseum",
+      "en": "Rijksmuseum",
+      "es": "Rijksmuseum",
+      "fr": "Rijksmuseum",
+      "it": "Rijksmuseum",
+      "lt": "Valstybinis muziejus",
+      "pl": "Rijksmuseum"
+    },
+    "Q191739": {
+      "de": "Kathedrale von Florenz",
+      "en": "Florence Cathedral",
+      "es": "Santa María del Fiore",
+      "fr": "cathédrale Santa Maria del Fiore",
+      "it": "Cattedrale di Santa Maria del Fiore",
+      "lt": "Santa Maria del Fiore",
+      "pl": "Katedra Santa Maria del Fiore"
+    },
+    "Q193193": {
+      "de": "Sainte-Chapelle",
+      "en": "Sainte Chapelle",
+      "es": "Sainte Chapelle",
+      "fr": "Sainte-Chapelle",
+      "it": "Sainte-Chapelle",
+      "lt": "Šventoji koplyčia",
+      "pl": "Sainte-Chapelle"
+    },
+    "Q193369": {
+      "de": "Prager Burg",
+      "en": "Prague Castle",
+      "es": "Castillo de Praga",
+      "fr": "château de Prague",
+      "it": "castello di Praga",
+      "lt": "Prahos pilis",
+      "pl": "Zamek Praski"
+    },
+    "Q19363322": {
+      "en": "Old Parliament House",
+      "es": "Antiguo Parlamento de Grecia",
+      "fr": "ancien parlement grec"
+    },
+    "Q1946061": {
+      "de": "Montelbaanstoren",
+      "en": "Montelbaanstoren",
+      "fr": "Montelbaanstoren",
+      "it": "Montelbaanstoren",
+      "pl": "Montelbaanstoren"
+    },
+    "Q195344": {
+      "de": "Große Markthalle",
+      "en": "Great Market Hall",
+      "es": "Mercado Central de Budapest",
+      "fr": "Halles centrales de Budapest",
+      "it": "Mercato centrale"
+    },
+    "Q1961427": {
+      "de": "NS-Dokumentationszentrum",
+      "en": "NS-Dokumentationszentrum",
+      "es": "Centro de documentación sobre la historia del nacionalsocialismo de Múnich",
+      "fr": "Centre de documentation sur l'histoire du national-socialisme",
+      "it": "NS-Dokumentationszentrum"
+    },
+    "Q19675": {
+      "de": "Louvre",
+      "en": "Louvre Museum",
+      "es": "Museo del Louvre",
+      "fr": "Musée du Louvre",
+      "it": "Museo del Louvre",
+      "lt": "Luvras",
+      "pl": "Luwr"
+    },
+    "Q1977280": {
+      "en": "Igreja de São Domingos",
+      "es": "Iglesia de Santo Domingo (Lisboa)",
+      "fr": "église Saint-Dominique de Lisbonne",
+      "pl": "Kościół de São Domingos w Lizbonie"
+    },
+    "Q19951120": {
+      "de": "Majolikahaus",
+      "en": "Majolikahaus",
+      "es": "Majolikahaus",
+      "fr": "Maison des majoliques",
+      "pl": "Dom Majolikowy"
+    },
+    "Q1995367": {
+      "de": "Horta-Museum",
+      "en": "Horta Museum",
+      "es": "Museo Horta",
+      "fr": "musée Horta",
+      "it": "Horta Museum"
+    },
+    "Q2002492": {
+      "de": "Notre-Dame du Sablon/Onze-Lieve-Vrouw ten Zavel",
+      "en": "Church of Our Lady of Victories at the Sablon",
+      "es": "iglesia de Nuestra Señora",
+      "fr": "église Notre-Dame du Sablon",
+      "it": "chiesa di Notre-Dame du Sablon",
+      "pl": "Kościół Notre-Dame du Sablon w Brukseli"
+    },
+    "Q2010247": {
+      "de": "Kopenhagener Rathaus",
+      "en": "Copenhagen City Hall",
+      "es": "Ayuntamiento de Copenhague",
+      "fr": "hôtel de ville de Copenhague",
+      "it": "municipio di Copenaghen",
+      "pl": "Ratusz w Kopenhadze"
+    },
+    "Q20196262": {
+      "de": "Humboldt Forum",
+      "en": "Humboldt Forum",
+      "es": "Humboldt Forum",
+      "fr": "forum Humboldt",
+      "it": "Humboldt Forum"
+    },
+    "Q2029084": {
+      "de": "Grüne Brücke",
+      "en": "Green Bridge",
+      "fr": "pont Vert",
+      "it": "Ponte Verde",
+      "lt": "Vilniaus žaliasis tiltas",
+      "pl": "Zielony Most"
+    },
+    "Q204298": {
+      "de": "Kulturhuset",
+      "en": "The House of Culture",
+      "es": "Kulturhuset (Estocolmo)",
+      "fr": "Kulturhuset",
+      "pl": "Kulturhuset w Sztokholmie"
+    },
+    "Q2044": {
+      "de": "Florenz",
+      "en": "Florence",
+      "es": "Florencia",
+      "fr": "Florence",
+      "it": "Firenze",
+      "lt": "Florencija",
+      "pl": "Florencja"
+    },
+    "Q204871": {
+      "de": "Karlsbrücke",
+      "en": "Charles Bridge",
+      "es": "puente Carlos",
+      "fr": "pont Charles",
+      "it": "ponte Carlo",
+      "lt": "Karolio tiltas",
+      "pl": "Most Karola w Pradze"
+    },
+    "Q2053935": {
+      "en": "St. Roch's Church in Białystok",
+      "es": "iglesia de San Roque",
+      "it": "Basilica di San Rocco",
+      "lt": "Balstogės Šv. Roko bažnyčia",
+      "pl": "bazylika św. Rocha w Białymstoku"
+    },
+    "Q206101": {
+      "de": "Schloss Rosenborg",
+      "en": "Rosenborg Castle",
+      "es": "Castillo de Rosenborg",
+      "fr": "château de Rosenborg",
+      "it": "castello di Rosenborg",
+      "lt": "Rozenborgo rūmai",
+      "pl": "Rosenborg"
+    },
+    "Q207870": {
+      "de": "Casa Milà",
+      "en": "Casa Milà",
+      "es": "Casa Milá",
+      "fr": "Casa Milà",
+      "it": "Casa Milà",
+      "pl": "Casa Milà"
+    },
+    "Q2078885": {
+      "de": "Scheepvaarthuis",
+      "en": "Scheepvaarthuis",
+      "fr": "Scheepvaarthuis",
+      "it": "Scheepvaarthuis"
+    },
+    "Q2084317": {
+      "de": "Fronleichnamsbasilika",
+      "en": "Corpus Christi Basilica",
+      "es": "basílica del Corpus Christi",
+      "it": "Basilica del Corpus Domini (Cracovia)",
+      "pl": "Bazylika Bożego Ciała w Krakowie"
+    },
+    "Q208633": {
+      "de": "Ponte Vecchio",
+      "en": "Ponte Vecchio",
+      "es": "Ponte Vecchio",
+      "fr": "ponte Vecchio",
+      "it": "Ponte Vecchio",
+      "lt": "Pontė Vekijo",
+      "pl": "Most Złotników"
+    },
+    "Q208811": {
+      "de": "Panathinaiko-Stadion",
+      "en": "Panathenaic Stadium",
+      "es": "Estadio Panathinaikó",
+      "fr": "stade panathénaïque",
+      "it": "stadio Panathinaiko",
+      "lt": "Panathinaiko stadionas",
+      "pl": "Panathinaiko"
+    },
+    "Q2092717": {
+      "de": "Edificio Telefónica",
+      "en": "Telefónica Building",
+      "es": "Edificio Telefónica",
+      "fr": "immeuble Telefónica",
+      "it": "Edificio Telefónica"
+    },
+    "Q209937": {
+      "de": "Wiener Staatsoper",
+      "en": "Vienna State Opera house",
+      "es": "Ópera Estatal de Viena",
+      "fr": "opéra d'État de Vienne",
+      "it": "Wiener Staatsoper",
+      "lt": "Vienos opera",
+      "pl": "Opera Wiedeńska"
+    },
+    "Q215429": {
+      "de": "Großer Markt",
+      "en": "Grand-Place",
+      "es": "Grand-Place",
+      "fr": "Grand-Place",
+      "it": "Grand-Place",
+      "lt": "Gran Plasas",
+      "pl": "Grand Place"
+    },
+    "Q216": {
+      "de": "Vilnius",
+      "en": "Vilnius",
+      "es": "Vilna",
+      "fr": "Vilnius",
+      "it": "Vilnius",
+      "lt": "Vilnius",
+      "pl": "Wilno"
+    },
+    "Q220": {
+      "de": "Rom",
+      "en": "Rome",
+      "es": "Roma",
+      "fr": "Rome",
+      "it": "Roma",
+      "lt": "Roma",
+      "pl": "Rzym"
+    },
+    "Q2206529": {
+      "de": "Hollandsche Schouwburg",
+      "en": "Hollandsche Schouwburg",
+      "es": "Hollandsche Schouwburg",
+      "fr": "Hollandsche Schouwburg",
+      "it": "Hollandsche Schouwburg"
+    },
+    "Q224494": {
+      "de": "Zürich Hauptbahnhof",
+      "en": "Zürich Hauptbahnhof",
+      "es": "Estación central de Zúrich",
+      "fr": "Zurich-centrale",
+      "it": "stazione di Zurigo Centrale",
+      "pl": "Zürich Hauptbahnhof"
+    },
+    "Q224961": {
+      "de": "Santa Maria Gloriosa dei Frari",
+      "en": "Santa Maria Gloriosa dei Frari",
+      "es": "basílica de Santa María dei Frari",
+      "fr": "basilique Sainte-Marie-Glorieuse-des-Frères de Venise",
+      "it": "Basilica di Santa Maria Gloriosa dei Frari",
+      "lt": "Santa Maria Gloriosa dei Frari",
+      "pl": "Santa Maria Gloriosa dei Frari"
+    },
+    "Q2304576": {
+      "de": "Synagoge von Tallinn",
+      "en": "Tallinn Synagogue",
+      "es": "Sinagoga de Tallin",
+      "fr": "synagogue de Tallinn",
+      "it": "sinagoga di Tallinn",
+      "pl": "Synagoga Beit Bella w Tallinnie"
+    },
+    "Q2334312": {
+      "de": "Gemeindehaus (Prag)",
+      "en": "Municipal House",
+      "es": "Casa municipal",
+      "fr": "maison municipale",
+      "it": "Casa municipale",
+      "lt": "Savivaldybės rūmai",
+      "pl": "Miejski Dom Reprezentacyjny w Pradze"
+    },
+    "Q23354": {
+      "de": "Castello Sforzesco",
+      "en": "Sforza Castle",
+      "es": "Castillo Sforzesco",
+      "fr": "château des Sforza",
+      "it": "Castello Sforzesco",
+      "lt": "Sforcų pilis",
+      "pl": "Castello Sforzesco"
+    },
+    "Q2375432": {
+      "de": "Synagoge Hohe Weide",
+      "en": "synagogue Hohe Weide",
+      "fr": "synagogue Hohe Weide"
+    },
+    "Q2376970": {
+      "de": "Branicki-Palast (Białystok)",
+      "en": "Branicki Palace",
+      "es": "Palacio Branicki",
+      "fr": "palais Branicki",
+      "it": "Palazzo Branicki",
+      "lt": "Balstogės Branickių rūmai",
+      "pl": "Pałac Branickich w Białymstoku"
+    },
+    "Q239": {
+      "de": "Brüssel",
+      "en": "Brussels",
+      "es": "Bruselas",
+      "fr": "Bruxelles",
+      "it": "Bruxelles",
+      "lt": "Briuselis",
+      "pl": "Bruksela"
+    },
+    "Q2447775": {
+      "de": "Große Synagoge von Europa",
+      "en": "Great Synagogue of Europe",
+      "es": "Gran Sinagoga de Europa",
+      "fr": "Grande synagogue d'Europe",
+      "it": "Grande Sinagoga d'Europa",
+      "pl": "Wielka Synagoga Europy"
+    },
+    "Q244816": {
+      "de": "Tanzendes Haus",
+      "en": "Dancing House",
+      "es": "Casa Danzante",
+      "fr": "maison dansante",
+      "it": "Casa danzante",
+      "lt": "Šokantis namas",
+      "pl": "Tańczący dom"
+    },
+    "Q244952": {
+      "de": "Santa Maria delle Grazie",
+      "en": "Santa Maria delle Grazie",
+      "es": "Santa Maria delle Grazie",
+      "fr": "église Santa Maria delle Grazie de Milan",
+      "it": "chiesa di Santa Maria delle Grazie",
+      "lt": "Santa Marija dele Gracijė",
+      "pl": "Santa Maria delle Grazie"
+    },
+    "Q2466999": {
+      "de": "De Waag",
+      "en": "Waag, Amsterdam",
+      "es": "Waag",
+      "fr": "Waag",
+      "it": "Waag"
+    },
+    "Q2501413": {
+      "de": "Bosco Verticale",
+      "en": "Bosco Verticale",
+      "es": "Bosco Verticale",
+      "fr": "giardino verticale",
+      "it": "Bosco Verticale",
+      "pl": "Bosco Verticale"
+    },
+    "Q250195": {
+      "de": "Pinakothek der Moderne",
+      "en": "Pinakothek der Moderne",
+      "es": "Pinakothek der Moderne",
+      "fr": "Pinakothek der Moderne",
+      "it": "Pinakothek der Moderne",
+      "pl": "Pinakothek der Moderne"
+    },
+    "Q2525507": {
+      "de": "Villa Necchi Campiglio",
+      "en": "Villa Necchi Campiglio",
+      "fr": "villa Necchi Campiglio",
+      "it": "Villa Necchi Campiglio"
+    },
+    "Q253663": {
+      "de": "Stadttempel",
+      "en": "Stadttempel",
+      "es": "Stadttempel",
+      "fr": "Stadttempel",
+      "it": "Stadttempel",
+      "pl": "Stadttempel"
+    },
+    "Q254294": {
+      "de": "Siegestor",
+      "en": "Siegestor",
+      "es": "Siegestor",
+      "fr": "Siegestor",
+      "it": "Siegestor",
+      "pl": "Siegestor"
+    },
+    "Q254476": {
+      "de": "Votivkirche",
+      "en": "Votive Church",
+      "es": "iglesia Votiva",
+      "fr": "église votive",
+      "it": "Votivkirche",
+      "pl": "Kościół Wotywny w Wiedniu"
+    },
+    "Q260660": {
+      "de": "Isartor",
+      "en": "Isartor",
+      "es": "Isartor",
+      "fr": "Isartor",
+      "it": "Isartor",
+      "pl": "Isartor"
+    },
+    "Q263924": {
+      "de": "Drassanes Reials de Barcelona",
+      "en": "Barcelona Royal Shipyard",
+      "es": "Atarazanas Reales de Barcelona",
+      "fr": "Drassanes",
+      "it": "Drassanes Reials de Barcelona"
+    },
+    "Q265129": {
+      "de": "Wiener Secessionsgebäude",
+      "en": "Secession Building",
+      "es": "Pabellón de la Secesión",
+      "fr": "palais de la Sécession",
+      "it": "Palazzo della Secessione",
+      "pl": "Pawilon Secesji"
+    },
+    "Q2687278": {
+      "de": "Alberta iela",
+      "en": "Alberta iela",
+      "es": "Alberta iela",
+      "fr": "Alberta iela",
+      "pl": "ulica Alberta w Rydze"
+    },
+    "Q2688028": {
+      "en": "Kungstornen",
+      "es": "Kungstornen",
+      "fr": "Kungstornen",
+      "pl": "Wieże Królewskie"
+    },
+    "Q269654": {
+      "de": "Kathedrale St. Michael und St. Gudula",
+      "en": "Cathedral of St. Michael and St. Gudula",
+      "es": "Catedral de San Miguel y Santa Gúdula de Bruselas",
+      "fr": "cathédrale Saints-Michel-et-Gudule",
+      "it": "concattedrale di San Michele e Santa Gudula",
+      "pl": "katedra Świętego Michała i Świętej Guduli"
+    },
+    "Q2699028": {
+      "en": "Sanremo Casino",
+      "es": "Casino de San Remo",
+      "it": "Casinò di Sanremo"
+    },
+    "Q270": {
+      "de": "Warschau",
+      "en": "Warsaw",
+      "es": "Varsovia",
+      "fr": "Varsovie",
+      "it": "Varsavia",
+      "lt": "Varšuva",
+      "pl": "Warszawa"
+    },
+    "Q2700618": {
+      "de": "Casa dos Bicos",
+      "en": "Casa dos Bicos",
+      "es": "Casa dos Bicos",
+      "fr": "Casa dos Bicos",
+      "it": "Casa dos Bicos",
+      "pl": "Casa dos Bicos"
+    },
+    "Q2711992": {
+      "en": "Plaza de la Villa",
+      "es": "plaza de la Villa",
+      "fr": "Plaza de la Villa",
+      "it": "plaza de la Villa",
+      "pl": "Plaza de la Villa"
+    },
+    "Q2712497": {
+      "de": "Altstadtmarktplatz Warschau",
+      "en": "Old Town Market Square in Warsaw",
+      "es": "Plaza del Mercado del centro histórico de Varsovia",
+      "fr": "place du Marché-de-la-Vieille-Ville",
+      "it": "Rynek Starego Miasta di Varsavia",
+      "pl": "Rynek Starego Miasta w Warszawie"
+    },
+    "Q271928": {
+      "de": "Palazzo Vecchio",
+      "en": "Palazzo Vecchio",
+      "es": "Palazzo Vecchio",
+      "fr": "palais de la Seigneurie",
+      "it": "Palazzo Vecchio",
+      "lt": "Vekjo rūmai",
+      "pl": "Pałac Vecchio"
+    },
+    "Q2744984": {
+      "de": "Eduskuntatalo",
+      "en": "Eduskuntatalo",
+      "es": "Eduskuntatalo",
+      "fr": "palais du Parlement de Finlande",
+      "it": "Eduskuntatalo",
+      "pl": "Eduskuntatalo"
+    },
+    "Q2801439": {
+      "de": "Sprinkenhof",
+      "en": "Sprinkenhof",
+      "pl": "Sprinkenhof"
+    },
+    "Q28035407": {
+      "de": "Canton Synagoge",
+      "en": "Canton Synagogue",
+      "es": "Sinagoga Scola Canton",
+      "fr": "Synagogue Canton",
+      "it": "scola Canton",
+      "pl": "Synagoga Canton w Wenecji"
+    },
+    "Q2807": {
+      "de": "Madrid",
+      "en": "Madrid",
+      "es": "Madrid",
+      "fr": "Madrid",
+      "it": "Madrid",
+      "lt": "Madridas",
+      "pl": "Madryt"
+    },
+    "Q282196": {
+      "de": "Drei Brüder",
+      "en": "Three Brothers",
+      "fr": "Trois Frères",
+      "it": "Tre Fratelli",
+      "lt": "Trys Broliai",
+      "pl": "Trzej Bracia"
+    },
+    "Q28485845": {
+      "de": "Börsenpalast",
+      "en": "Bourse Palace",
+      "es": "Palacio de la Bolsa",
+      "fr": "Palais de la Bourse",
+      "it": "Palazzo della Borsa"
+    },
+    "Q286522": {
+      "de": "Fabryka Emalia Oskara Schindlera",
+      "en": "Oskar Schindler's Enamel Factory",
+      "es": "Fábrica de Oskar Schindler",
+      "fr": "Deutsche Emailwarenfabrik",
+      "it": "Fabbrica di Schindler",
+      "pl": "Fabryka Emalia Oskara Schindlera"
+    },
+    "Q2915221": {
+      "de": "Nożyk-Synagoge",
+      "en": "Nożyk Synagogue",
+      "fr": "synagogue Nożyk",
+      "it": "sinagoga Nożyk di Varsavia",
+      "pl": "Synagoga im. Małżonków Nożyków w Warszawie"
+    },
+    "Q2916029": {
+      "de": "Hauptsynagoge",
+      "en": "Synagogue Shlomo ben Adret",
+      "es": "Sinagoga Shlomo ben Adret",
+      "pl": "Synagoga Główna w Barcelonie"
+    },
+    "Q29286": {
+      "de": "Palazzo Pitti",
+      "en": "Palazzo Pitti",
+      "es": "Palacio Pitti",
+      "fr": "palais Pitti",
+      "it": "Palazzo Pitti",
+      "lt": "Piti rūmai",
+      "pl": "Pałac Pitti"
+    },
+    "Q2942785": {
+      "de": "San Siro",
+      "en": "Cathedral of San Siro",
+      "fr": "cathédrale de San Remo",
+      "it": "concattedrale di San Siro"
+    },
+    "Q2981": {
+      "de": "Notre-Dame de Paris",
+      "en": "Notre-Dame de Paris",
+      "es": "Catedral de Notre-Dame de París",
+      "fr": "cathédrale Notre-Dame de Paris",
+      "it": "Notre-Dame di Parigi",
+      "lt": "Paryžiaus Dievo Motinos katedra",
+      "pl": "Katedra Notre-Dame w Paryżu"
+    },
+    "Q3048023": {
+      "de": "Stortorget",
+      "en": "Stortorget",
+      "es": "Stortorget",
+      "fr": "Stortorget",
+      "it": "Stortorget",
+      "pl": "Rynek w Sztokholmie"
+    },
+    "Q3113484": {
+      "de": "Synagoge",
+      "en": "Lisbon Synagogue",
+      "es": "Sinagoga Shaaré Tikva",
+      "fr": "synagogue de Lisbonne",
+      "it": "Sinagoga di Lisbona",
+      "pl": "Synagoga Portugalska Szaare Tikwa w Lizbonie"
+    },
+    "Q3129969": {
+      "en": "Government Palace",
+      "es": "Palacio de Gobierno (Finlandia)",
+      "fr": "palais du Conseil d'État",
+      "pl": "Pałac rządowy w Helsinkach"
+    },
+    "Q3136517": {
+      "de": "St.-Johanniskirche in Tallinn",
+      "en": "St. John's Church in Tallinn",
+      "es": "Iglesia de San Juan",
+      "fr": "église Saint-Jean de Tallinn",
+      "it": "chiesa di San Giovanni",
+      "pl": "Kościół św. Jana w Tallinie"
+    },
+    "Q31487": {
+      "de": "Krakau",
+      "en": "Kraków",
+      "es": "Cracovia",
+      "fr": "Cracovie",
+      "it": "Cracovia",
+      "lt": "Krokuva",
+      "pl": "Kraków"
+    },
+    "Q3176233": {
+      "de": "Rue des Rosiers",
+      "en": "rue des Rosiers",
+      "es": "Rue des Rosiers",
+      "fr": "rue des Rosiers"
+    },
+    "Q3208239": {
+      "de": "Café Majestic",
+      "en": "Café Majestic",
+      "es": "Café Majestic",
+      "fr": "café Majestic"
+    },
+    "Q320903": {
+      "de": "Jüdisches Museum München",
+      "en": "Jewish Museum Munich",
+      "es": "Museo Judío de Múnich",
+      "fr": "musée juif de Munich",
+      "it": "Museo ebraico di Monaco di Baviera"
+    },
+    "Q322183": {
+      "de": "Rigaer Schloss",
+      "en": "Riga Castle",
+      "es": "Castillo de Riga",
+      "fr": "château de Riga",
+      "it": "castello di Riga",
+      "lt": "Rygos pilis",
+      "pl": "Zamek w Rydze"
+    },
+    "Q326528": {
+      "de": "Børsen",
+      "en": "Børsen",
+      "es": "Børsen",
+      "fr": "Børsen",
+      "it": "Børsen",
+      "pl": "Børsen"
+    },
+    "Q32653910": {
+      "de": "Berliner Philharmonie",
+      "en": "Berliner Philharmonie",
+      "es": "Filarmónica de Berlín",
+      "fr": "Philharmonie de Berlin",
+      "it": "Philharmonie Berlin",
+      "pl": "Filharmonia Berlińska"
+    },
+    "Q32659772": {
+      "de": "Neue Nationalgalerie",
+      "en": "Neue Nationalgalerie",
+      "es": "Nueva Galería Nacional de Berlín",
+      "fr": "Neue Nationalgalerie",
+      "it": "Neue Nationalgalerie",
+      "pl": "Neue Nationalgalerie"
+    },
+    "Q327940": {
+      "de": "Palau de la Música Catalana",
+      "en": "Palau de la Música Catalana",
+      "es": "Palacio de la Música Catalana",
+      "fr": "palais de la musique catalane",
+      "it": "Palau de la Música Catalana",
+      "lt": "Katalonų muzikos rūmai",
+      "pl": "Pałac Muzyki Katalońskiej"
+    },
+    "Q3331436": {
+      "en": "Seimas Palace",
+      "es": "Palacio del Seimas",
+      "fr": "palais du Seimas",
+      "it": "Palazzo del Seimas",
+      "lt": "Seimo rūmai",
+      "pl": "Pałac Sejmowy"
+    },
+    "Q3333162": {
+      "de": "Mémorial des Martyrs de la Déportation",
+      "en": "Mémorial des Martyrs de la Déportation",
+      "es": "Memorial de los Martires de la Deportación",
+      "fr": "mémorial des Martyrs de la Déportation",
+      "it": "Mémorial des Martyrs de la Déportation",
+      "pl": "Pomnik Deportowanych w Paryżu"
+    },
+    "Q335277": {
+      "de": "Pont Neuf",
+      "en": "Pont Neuf",
+      "es": "puente Nuevo",
+      "fr": "pont Neuf",
+      "it": "Pont Neuf",
+      "pl": "Pont Neuf"
+    },
+    "Q337179": {
+      "de": "Freiheitsdenkmal",
+      "en": "Freedom Monument",
+      "es": "Monumento a la Libertad",
+      "fr": "monument de la Liberté",
+      "it": "Monumento alla Libertà",
+      "lt": "Laisvės paminklas",
+      "pl": "Pomnik Wolności w Rydze"
+    },
+    "Q3382248": {
+      "en": "Piazza Fontana",
+      "fr": "Piazza Fontana",
+      "it": "piazza Fontana"
+    },
+    "Q33962": {
+      "de": "Sanremo",
+      "en": "Sanremo",
+      "es": "San Remo",
+      "fr": "Sanremo",
+      "it": "Sanremo",
+      "lt": "Sanremas",
+      "pl": "Sanremo"
+    },
+    "Q3408689": {
+      "de": "Livraria Lello",
+      "en": "Livraria Lello",
+      "es": "Librería Lello",
+      "fr": "Librairie Lello et Irmão",
+      "it": "Libreria Lello e Irmão"
+    },
+    "Q3432853": {
+      "de": "Widerstandsmuseum",
+      "en": "Museum of Danish Resistance",
+      "fr": "Musée de la Résistance danoise",
+      "pl": "Muzeum Duńskiego Ruchu Oporu"
+    },
+    "Q3434214": {
+      "en": "Danish Architecture Centre"
+    },
+    "Q34921": {
+      "de": "Kapitolsplatz",
+      "en": "Piazza del Campidoglio",
+      "es": "Plaza del Campidoglio",
+      "fr": "Place du Capitole",
+      "it": "Piazza del Campidoglio"
+    },
+    "Q3502453": {
+      "de": "Alte Synagoge",
+      "en": "Old Synagogue in Kraków",
+      "fr": "ancienne synagogue",
+      "it": "Vecchia Sinagoga",
+      "pl": "Synagoga Stara w Krakowie"
+    },
+    "Q3618": {
+      "de": "Remuh-Synagoge",
+      "en": "Remuh Synagogue",
+      "es": "Sinagoga Remuh",
+      "fr": "synagogue Rem\"ou",
+      "it": "Sinagoga Remuh",
+      "pl": "Synagoga Remu"
+    },
+    "Q36433": {
+      "de": "Porto",
+      "en": "Porto",
+      "es": "Oporto",
+      "fr": "Porto",
+      "it": "Porto",
+      "lt": "Portas",
+      "pl": "Porto"
+    },
+    "Q3661254": {
+      "en": "Casa della Memoria",
+      "it": "casa della Memoria"
+    },
+    "Q3676981": {
+      "de": "Alter Jüdischer Friedhof",
+      "en": "Jewish monumental cemetery, Florence",
+      "fr": "cimetière juif monumental de Florence",
+      "it": "cimitero monumentale ebraico di Firenze"
+    },
+    "Q36833": {
+      "de": "Ungarische Staatsoper",
+      "en": "Hungarian State Opera House",
+      "es": "Ópera Nacional de Hungría",
+      "fr": "opéra d'État hongrois",
+      "it": "Teatro dell'Opera di Stato ungherese",
+      "pl": "Węgierska Opera Państwowa"
+    },
+    "Q372376": {
+      "de": "Haus des Terrors",
+      "en": "House of Terror Museum",
+      "es": "Casa del Terror",
+      "fr": "maison de la terreur",
+      "it": "Casa del terrore",
+      "pl": "Terror Háza"
+    },
+    "Q372717": {
+      "de": "Turm der Winde",
+      "en": "Tower of the Winds",
+      "es": "Torre de los Vientos",
+      "fr": "tour des Vents",
+      "it": "Torre dei venti",
+      "pl": "Wieża Wiatrów"
+    },
+    "Q373850": {
+      "de": "Rathaus von Oslo",
+      "en": "Oslo City Hall",
+      "es": "Ayuntamiento de Oslo",
+      "fr": "hôtel de ville d'Oslo",
+      "it": "Municipio di Oslo",
+      "pl": "Ratusz w Oslo"
+    },
+    "Q3756831": {
+      "de": "Call de Barcelona",
+      "en": "Jewish quarter of Barcelona",
+      "es": "Barrio judío de Barcelona"
+    },
+    "Q3819019": {
+      "de": "Augustus-Tempel",
+      "en": "Temple of Augustus in Barcelona",
+      "es": "Templo de Augusto",
+      "fr": "temple d'Auguste à Barcelone",
+      "it": "Tempio di Augusto (Barcellona)"
+    },
+    "Q3854475": {
+      "de": "Memoriale della Shoah",
+      "en": "Holocaust memorial in Milan, Italy",
+      "it": "Memoriale della Shoah"
+    },
+    "Q3894621": {
+      "de": "Rathaus Białystok",
+      "en": "Town hall in Białystok",
+      "lt": "Balstogės rotušė",
+      "pl": "Ratusz w Białymstoku"
+    },
+    "Q390730": {
+      "de": "Judenplatz",
+      "en": "Judenplatz",
+      "es": "Judenplatz",
+      "fr": "Judenplatz",
+      "pl": "Judenplatz"
+    },
+    "Q3949764": {
+      "en": "Madonna della Costa",
+      "it": "santuario della Madonna della Costa"
+    },
+    "Q395367": {
+      "de": "Agora",
+      "en": "Ancient Agora of Athens",
+      "es": "Ágora de Atenas",
+      "fr": "Agora d'Athènes",
+      "it": "Agorà di Atene",
+      "pl": "Agora ateńska"
+    },
+    "Q3961354": {
+      "de": "Synagoge",
+      "en": "Central Synagogue of Milan",
+      "es": "Sinagoga central de Milán",
+      "fr": "synagogue centrale de Milan",
+      "it": "Tempio Centrale Hechal David u-Mordechai"
+    },
+    "Q3987": {
+      "de": "Hamburger Rathaus",
+      "en": "Hamburg City Hall",
+      "es": "Ayuntamiento de Hamburgo",
+      "fr": "hôtel de ville de Hambourg",
+      "it": "municipio di Amburgo",
+      "pl": "Ratusz w Hamburgu"
+    },
+    "Q408847": {
+      "de": "Wiener Karlskirche",
+      "en": "Karlskirche",
+      "es": "iglesia de San Carlos Borromeo",
+      "fr": "église Saint-Charles-Borromée",
+      "it": "chiesa di San Carlo Borromeo",
+      "pl": "Kościół św. Karola Boromeusza w Wiedniu"
+    },
+    "Q421084": {
+      "de": "Akropolismuseum",
+      "en": "Acropolis Museum",
+      "es": "Museo de la Acrópolis",
+      "fr": "musée de l'Acropole d'Athènes",
+      "it": "Museo dell'Acropoli di Atene",
+      "lt": "Akropolio muziejus",
+      "pl": "Muzeum Akropolu w Atenach"
+    },
+    "Q421678": {
+      "de": "Altstädter Ring",
+      "en": "Old Town Square",
+      "es": "Plaza de la Ciudad Vieja",
+      "fr": "place de la Vieille-Ville",
+      "it": "piazza della Città Vecchia",
+      "lt": "Prahos Senamiesčio aikštė",
+      "pl": "Rynek Staromiejski"
+    },
+    "Q42414319": {
+      "de": "Nationaldenkmal für die jüdischen Märtyrer von Belgien",
+      "en": "National Memorial to the Jewish Martyrs of Belgium",
+      "fr": "Mémorial National aux Martyrs Juifs de Belgique"
+    },
+    "Q425622": {
+      "de": "Ehemalige Hauptkirche St. Nikolai",
+      "en": "St. Nicholas Church, Hamburg",
+      "es": "iglesia de San Nicolás",
+      "fr": "église Saint-Nicolas de Hambourg",
+      "it": "chiesa di San Nicola",
+      "pl": "Kościół Główny św. Mikołaja w Hamburgu"
+    },
+    "Q427163": {
+      "de": "Puerta del Sol",
+      "en": "Puerta del Sol",
+      "es": "Puerta del Sol",
+      "fr": "Puerta del Sol",
+      "it": "Puerta del Sol",
+      "lt": "Puerta del Sol",
+      "pl": "Puerta del Sol"
+    },
+    "Q429007": {
+      "de": "Warschauer Ghetto-Ehrenmal",
+      "en": "Monument to the Ghetto Heroes",
+      "es": "Monumento a los héroes del Gueto de Varsovia",
+      "fr": "monument aux héros du ghetto de Emmattal",
+      "it": "Monumento agli eroi del ghetto",
+      "lt": "Geto didvyrių paminklas",
+      "pl": "Pomnik Bohaterów Getta w Warszawie"
+    },
+    "Q429069": {
+      "de": "Museum der Geschichte der polnischen Juden",
+      "en": "Museum of the History of Polish Jews",
+      "es": "Museo POLIN de Historia de los Judíos Polacos",
+      "fr": "musée de l'Histoire des Juifs polonais",
+      "it": "Museo della storia degli ebrei polacchi",
+      "lt": "Lenkijos žydų istorijos muziejus",
+      "pl": "Muzeum Historii Żydów Polskich w Warszawie"
+    },
+    "Q431458": {
+      "de": "Bahnhof Lissabon Rossio",
+      "en": "Rossio railway station",
+      "es": "Estación de Rossio",
+      "fr": "Lisbonne-Le Rossio",
+      "it": "stazione di Lisbona Rossio",
+      "pl": "Estação Rossio"
+    },
+    "Q432290": {
+      "de": "Kathedrale von Lissabon",
+      "en": "Lisbon Cathedral",
+      "es": "Catedral de Lisboa",
+      "fr": "cathédrale Santa Maria Maior de Lisbonne",
+      "it": "cattedrale di Lisbona",
+      "lt": "Lisabonos katedra",
+      "pl": "Katedra Sé w Lizbonie"
+    },
+    "Q43280": {
+      "de": "Opernhaus Oslo",
+      "en": "Oslo Opera House",
+      "es": "Ópera de Oslo",
+      "fr": "opéra d'Oslo",
+      "it": "Teatro dell'Opera di Oslo",
+      "pl": "Opera w Oslo"
+    },
+    "Q4346882": {
+      "de": "Große Synagoge Kopenhagen",
+      "en": "Great Synagogue",
+      "es": "Gran Sinagoga de Copenhague",
+      "fr": "grande synagogue de Copenhague",
+      "it": "sinagoga grande di Copenaghen",
+      "pl": "Wielka Synagoga w Kopenhadze"
+    },
+    "Q438026": {
+      "de": "Alter Jüdischer Friedhof",
+      "en": "Old Jewish Cemetery",
+      "es": "Antiguo Cementerio Judío (Praga)",
+      "fr": "cimetière juif de Prague",
+      "it": "Vecchio cimitero ebraico di Praga",
+      "pl": "Stary Cmentarz Żydowski w Pradze"
+    },
+    "Q443107": {
+      "de": "Altneu-Synagoge",
+      "en": "Old New Synagogue",
+      "es": "Sinagoga Vieja-Nueva",
+      "fr": "synagogue Vieille-Nouvelle",
+      "it": "sinagoga Vecchia-Nuova",
+      "lt": "Senoji naujoji sinagoga",
+      "pl": "Synagoga Staronowa w Pradze"
+    },
+    "Q4568402": {
+      "en": "Royal Danish Playhouse",
+      "es": "Teatro Real Danés",
+      "fr": "Royal Danish Playhouse",
+      "it": "Royal Danish Playhouse"
+    },
+    "Q461371": {
+      "de": "Casa Batlló",
+      "en": "Casa Batlló",
+      "es": "Casa Batlló",
+      "fr": "Casa Batlló",
+      "it": "Casa Batlló",
+      "lt": "Batljo namas",
+      "pl": "Casa Batlló"
+    },
+    "Q46242": {
+      "de": "Hofburg",
+      "en": "Hofburg Palace",
+      "es": "Palacio Imperial de Hofburg",
+      "fr": "Hofburg",
+      "it": "Hofburg",
+      "lt": "Hofburgas",
+      "pl": "Hofburg"
+    },
+    "Q46313": {
+      "de": "Budaer Burg",
+      "en": "Buda Castle",
+      "es": "Castillo de Buda",
+      "fr": "palais de Budavár",
+      "it": "castello di Buda",
+      "lt": "Budos pilis",
+      "pl": "Zamek Królewski w Budapeszcie"
+    },
+    "Q463400": {
+      "de": "Piazza Navona",
+      "en": "Piazza Navona",
+      "es": "Plaza Navona",
+      "fr": "piazza Navona",
+      "it": "Piazza Navona",
+      "lt": "Navonos aikštė",
+      "pl": "Plac Navona"
+    },
+    "Q465250": {
+      "de": "Metropolis-Haus",
+      "en": "Metropolis Building",
+      "es": "Edificio Metrópolis",
+      "fr": "immeuble Metrópolis",
+      "it": "Edificio Metrópolis",
+      "pl": "Budynek Metrópolis"
+    },
+    "Q465534": {
+      "de": "Széchenyi-Kettenbrücke",
+      "en": "Széchenyi Chain Bridge",
+      "es": "puente de las Cadenas",
+      "fr": "Széchenyi Lánchíd",
+      "it": "Ponte delle Catene",
+      "pl": "most Łańcuchowy w Budapeszcie"
+    },
+    "Q473811": {
+      "de": "Schuhe am Donauufer",
+      "en": "Shoes on the Danube Bank",
+      "es": "Zapatos en la orilla del Danubio",
+      "fr": "Chaussures au bord du Danube",
+      "it": "Scarpe sulla riva del Danubio",
+      "pl": "Buty na brzegu Dunaju"
+    },
+    "Q473851": {
+      "de": "Nationalmonument",
+      "en": "National Monument on Dam Square",
+      "fr": "monument national sur la place du Dam",
+      "it": "Monumento nazionale"
+    },
+    "Q477089": {
+      "de": "Griechisches Parlament",
+      "en": "Hellenic Parliament",
+      "es": "Consejo de los Helenos",
+      "fr": "Parlement grec",
+      "it": "Parlamento ellenico",
+      "pl": "Parlament Grecji"
+    },
+    "Q477189": {
+      "de": "Wasserkirche",
+      "en": "Wasserkirche",
+      "fr": "Wasserkirche",
+      "it": "Wasserkirche",
+      "pl": "Wasserkirche"
+    },
+    "Q479218": {
+      "de": "Mémorial de la Shoah",
+      "en": "Mémorial de la Shoah",
+      "es": "Mémorial de la Shoah",
+      "fr": "mémorial de la Shoah",
+      "it": "Mémorial de la Shoah",
+      "pl": "Muzeum Pamięci Shoah w Paryżu"
+    },
+    "Q48435": {
+      "de": "Sagrada Família",
+      "en": "Basilica and Expiatory Church of the Holy Family",
+      "es": "Templo Expiatorio de la Sagrada Familia",
+      "fr": "Sagrada Família",
+      "it": "Sagrada Família",
+      "lt": "Barselonos Šv. Šeimynos bažnyčia",
+      "pl": "Sagrada Família"
+    },
+    "Q4889526": {
+      "en": "Bank of Spain headquarters",
+      "es": "Sede central del Banco de España",
+      "fr": "Banque d'Espagne (Madrid)"
+    },
+    "Q490": {
+      "de": "Mailand",
+      "en": "Milan",
+      "es": "Milán",
+      "fr": "Milan",
+      "it": "Milano",
+      "lt": "Milanas",
+      "pl": "Mediolan"
+    },
+    "Q490622": {
+      "de": "Sederholm-Haus",
+      "en": "Sederholm House",
+      "fr": "maison Sederholm",
+      "pl": "Dom Sederholma"
+    },
+    "Q493117": {
+      "de": "Fischerbastei",
+      "en": "Fisherman's Bastion",
+      "es": "Bastión de los Pescadores",
+      "fr": "bastion des pêcheurs",
+      "it": "Bastione dei Pescatori",
+      "pl": "Baszta Rybacka"
+    },
+    "Q493133": {
+      "de": "Matthiaskirche",
+      "en": "Matthias Church",
+      "es": "iglesia de Matías",
+      "fr": "église Notre-Dame-de-l'Assomption de Budavár",
+      "it": "chiesa di Mattia",
+      "pl": "Kościół Macieja w Budapeszcie"
+    },
+    "Q5047957": {
+      "de": "Casa do Infante",
+      "en": "Casa do Infante",
+      "fr": "Casa do Infante"
+    },
+    "Q506234": {
+      "de": "Monumento a Vittorio Emanuele II",
+      "en": "Altare della Patria",
+      "es": "Monumento a Víctor Manuel II",
+      "fr": "monument à Victor-Emmanuel II",
+      "it": "Vittoriano",
+      "lt": "Viktoro Emanuelio II paminklas",
+      "pl": "Ołtarz Ojczyzny w Rzymie"
+    },
+    "Q50719": {
+      "de": "Bahnhof Amsterdam Centraal",
+      "en": "Amsterdam Central station",
+      "es": "Estación Central de Ámsterdam",
+      "fr": "Amsterdam-centrale",
+      "it": "stazione di Amsterdam Centrale",
+      "pl": "Amsterdam Centraal"
+    },
+    "Q507282": {
+      "de": "Hospital de la Santa Creu i Sant Pau",
+      "en": "Hospital de Sant Pau",
+      "es": "Hospital de la Santa Cruz y San Pablo",
+      "fr": "hôpital de Sant Pau",
+      "it": "Hospital de la Santa Creu i Sant Pau",
+      "lt": "Šv. Pauliaus ligoninė",
+      "pl": "Szpital św. Pawła w Barcelonie"
+    },
+    "Q5101454": {
+      "en": "The Eagle Pharmacy Museum",
+      "it": "Eagle Pharmacy",
+      "pl": "Apteka Pod Orłem w Krakowie"
+    },
+    "Q51112": {
+      "de": "Galleria Vittorio Emanuele II",
+      "en": "Galleria Vittorio Emanuele II",
+      "es": "Galería Víctor Manuel II",
+      "fr": "Galeries Victor-Emmanuel II",
+      "it": "Galleria Vittorio Emanuele II",
+      "pl": "Galleria Vittorio Emanuele II"
+    },
+    "Q51175": {
+      "de": "Santa Maria Novella",
+      "en": "Basilica of Santa Maria Novella",
+      "es": "iglesia de Santa María Novella",
+      "fr": "basilique Santa Maria Novella",
+      "it": "basilica di Santa Maria Novella",
+      "lt": "Santa Maria Novella",
+      "pl": "Kościół Santa Maria Novella we Florencji"
+    },
+    "Q51252": {
+      "de": "Uffizien",
+      "en": "Uffizi Gallery",
+      "es": "Galería Uffizi",
+      "fr": "galerie des Offices",
+      "it": "Galleria degli Uffizi",
+      "lt": "Uficių galerija",
+      "pl": "Galeria Uffizi"
+    },
+    "Q5164150": {
+      "de": "Plac Konstytucji",
+      "en": "Constitution Square",
+      "es": "Plaza de la Constitución",
+      "fr": "place de la Constitution",
+      "pl": "Plac Konstytucji"
+    },
+    "Q517766": {
+      "de": "Maisel-Synagoge",
+      "en": "Maisel Synagogue",
+      "es": "Sinagoga Maisel",
+      "fr": "synagogue Maisel",
+      "it": "sinagoga Maisel",
+      "pl": "Synagoga Maisela w Pradze"
+    },
+    "Q522868": {
+      "de": "Budapest Nyugati pályaudvar",
+      "en": "Budapest-Nyugati railway station",
+      "es": "Estación Budapest-Nyugati",
+      "fr": "Budapest-Nyugati",
+      "it": "Nyugati pályaudvar",
+      "pl": "Dworzec Zachodni w Budapeszcie"
+    },
+    "Q52501": {
+      "de": "Ponte della Costituzione",
+      "en": "ponte della Costituzione",
+      "es": "puente de la Constitución",
+      "fr": "pont de la Constitution",
+      "it": "ponte della Costituzione",
+      "pl": "Ponte della Costituzione"
+    },
+    "Q52505": {
+      "de": "Rialtobrücke",
+      "en": "Rialto Bridge",
+      "es": "puente de Rialto",
+      "fr": "pont du Rialto",
+      "it": "ponte di Rialto",
+      "lt": "Rialto tiltas",
+      "pl": "Most Rialto"
+    },
+    "Q52508": {
+      "de": "Ponte degli Scalzi",
+      "en": "Ponte degli Scalzi",
+      "es": "puente de los Descalzos",
+      "fr": "pont des Déchaussés",
+      "it": "ponte degli Scalzi",
+      "pl": "Ponte degli Scalzi"
+    },
+    "Q52509": {
+      "de": "Ponte dell’Accademia",
+      "en": "Ponte dell'Accademia",
+      "es": "puente de la Academia",
+      "fr": "pont de l'Académie",
+      "it": "Ponte dell'Accademia",
+      "pl": "Ponte dell’Accademia"
+    },
+    "Q52517": {
+      "de": "Seufzerbrücke",
+      "en": "Bridge of Sighs",
+      "es": "puente de los Suspiros",
+      "fr": "pont des Soupirs",
+      "it": "ponte dei Sospiri",
+      "pl": "Most Westchnień"
+    },
+    "Q535443": {
+      "de": "Hauptkirche St. Petri",
+      "en": "St. Peter’s Church",
+      "es": "iglesia de San Pedro",
+      "fr": "église Saint-Pierre de Hambourg",
+      "it": "chiesa di San Pietro",
+      "pl": "Kościół Główny św. Piotra w Hamburgu"
+    },
+    "Q5401903": {
+      "de": "Gefängnis Patarei",
+      "en": "Patarei prison",
+      "es": "prisión Patarei",
+      "fr": "prison de Patarei",
+      "it": "prigione Patarei",
+      "pl": "Patarei"
+    },
+    "Q541933": {
+      "de": "Kauppatori",
+      "en": "Kauppatori",
+      "es": "Plaza del Mercado de Helsinki",
+      "fr": "place du Marché d'Helsinki",
+      "it": "Kauppatori",
+      "pl": "plac Targowy"
+    },
+    "Q542783": {
+      "de": "Chilehaus",
+      "en": "Chilehaus",
+      "es": "Chilehaus",
+      "fr": "Chilehaus",
+      "it": "Chilehaus",
+      "lt": "Čilihauzas",
+      "pl": "Chilehaus"
+    },
+    "Q545404": {
+      "de": "Tiberinsel",
+      "en": "Tiber Island",
+      "es": "Isla Tiberina",
+      "fr": "île Tibérine",
+      "it": "Isola Tiberina",
+      "lt": "Tibro sala",
+      "pl": "Wyspa Tyberyjska"
+    },
+    "Q5471": {
+      "de": "Teatro alla Scala",
+      "en": "La Scala",
+      "es": "La Scala",
+      "fr": "La Scala",
+      "it": "teatro alla Scala",
+      "lt": "La Scala",
+      "pl": "La Scala"
+    },
+    "Q54802080": {
+      "en": "Clérigos Tower and Church",
+      "es": "iglesia y Torre de los Clérigos",
+      "pl": "Igreja e Torre dos Clérigos"
+    },
+    "Q55348831": {
+      "de": "Villa Nobel",
+      "en": "Villa Nobel",
+      "fr": "villa Nobel",
+      "it": "Villa Nobel"
+    },
+    "Q555773": {
+      "de": "Lettische Nationaloper",
+      "en": "Latvian National Opera and Ballet",
+      "es": "Ópera nacional de Letonia",
+      "fr": "opéra national de Lettonie",
+      "it": "Opera Nazionale Lettone",
+      "lt": "Latvijos nacionalinė opera",
+      "pl": "Łotewska Opera Narodowa i Balet"
+    },
+    "Q55671697": {
+      "en": "Villa Ormond",
+      "fr": "Villa Ormond",
+      "it": "Villa Ormond"
+    },
+    "Q55672100": {
+      "en": "Palazzo Borea d'Olmo",
+      "it": "Palazzo Borea D’Olmo"
+    },
+    "Q565382": {
+      "de": "Nationaltheatret",
+      "en": "National Theatre Oslo",
+      "es": "Teatro nacional",
+      "fr": "Nationaltheatret",
+      "it": "Nationaltheatret",
+      "pl": "Teatr Narodowy w Oslo"
+    },
+    "Q568214": {
+      "de": "Alexander-Newski-Kathedrale",
+      "en": "Alexander Nevsky Cathedral",
+      "es": "Catedral de Alejandro Nevski de Tallin",
+      "fr": "cathédrale Alexandre-Nevski",
+      "it": "cattedrale di Aleksandr Nevskij",
+      "lt": "Talino Aleksandro Neviškio soboras",
+      "pl": "Sobór św. Aleksandra Newskiego"
+    },
+    "Q569083": {
+      "de": "Synagoge (Rumbach utca)",
+      "en": "Rumbach Street synagogue",
+      "fr": "synagogue de Rumbach utca",
+      "pl": "Synagoga Rumbach w Budapeszcie"
+    },
+    "Q572206": {
+      "de": "Manggha",
+      "en": "Manggha",
+      "fr": "musée d'art et technique du Japon Manggha",
+      "it": "Manggha",
+      "pl": "Muzeum Sztuki i Techniki Japońskiej „Manggha”"
+    },
+    "Q573881": {
+      "de": "Basilika San Lorenzo",
+      "en": "Basilica of San Lorenzo",
+      "es": "basílica de San Lorenzo de Florencia",
+      "fr": "basilique San Lorenzo",
+      "it": "basilica di San Lorenzo",
+      "lt": "Šv. Lauryno bazilika",
+      "pl": "Bazylika San Lorenzo"
+    },
+    "Q5786": {
+      "de": "Konstantinsbogen",
+      "en": "Arch of Constantine",
+      "es": "Arco de Constantino",
+      "fr": "arc de Constantin",
+      "it": "Arco di Costantino",
+      "pl": "Łuk Konstantyna Wielkiego"
+    },
+    "Q579250": {
+      "de": "Bahnhof Porto São Bento",
+      "en": "São Bento railway station",
+      "es": "Estación de Porto-São Bento",
+      "fr": "Porto-São Bento",
+      "it": "stazione di Porto São Bento",
+      "pl": "Porto-São Bento"
+    },
+    "Q585": {
+      "de": "Oslo",
+      "lt": "Oslas"
+    },
+    "Q5943": {
+      "de": "Stephansdom",
+      "en": "St. Stephen's Cathedral",
+      "es": "Catedral de San Esteban",
+      "fr": "cathédrale Saint-Étienne de Vienne",
+      "it": "cattedrale metropolitana di Santo Stefano",
+      "lt": "Šv. Stepono katedra",
+      "pl": "Katedra św. Szczepana w Wiedniu"
+    },
+    "Q5949": {
+      "de": "Veitsdom",
+      "en": "St. Vitus Cathedral",
+      "es": "Catedral de San Vito",
+      "fr": "cathédrale Saint-Guy de Prague",
+      "it": "cattedrale di San Vito",
+      "lt": "Šv. Vito katedra",
+      "pl": "Katedra świętego Wita"
+    },
+    "Q597": {
+      "de": "Lissabon",
+      "en": "Lisbon",
+      "es": "Lisboa",
+      "fr": "Lisbonne",
+      "it": "Lisbona",
+      "lt": "Lisabona",
+      "pl": "Lizbona"
+    },
+    "Q598951": {
+      "de": "Hohe Synagoge",
+      "en": "High Synagogue, Kraków",
+      "fr": "Haute Synagogue de Cracovie",
+      "it": "sinagoga Alta",
+      "pl": "Synagoga Wysoka w Krakowie"
+    },
+    "Q599118": {
+      "en": "Palau de la Generalitat",
+      "es": "Palau de la Generalitat",
+      "fr": "Palais de la généralité de Catalogne",
+      "it": "Palau de la Generalitat de Catalunya"
+    },
+    "Q599211": {
+      "de": "Pinkas-Synagoge",
+      "en": "Pinkas Synagogue",
+      "fr": "synagogue Pinkas",
+      "it": "Sinagoga Pinkas",
+      "pl": "Synagoga Pinkasa w Pradze"
+    },
+    "Q599272": {
+      "de": "Tuschinski-Theater",
+      "en": "Tuschinski Theatre",
+      "es": "Teatro Tuschinski",
+      "fr": "théâtre Tuschinski",
+      "it": "Tuschinski Theater"
+    },
+    "Q608346": {
+      "de": "Präsidentenpalais",
+      "en": "Presidential Palace",
+      "es": "Palacio Presidencial de Helsinki",
+      "fr": "palais présidentiel",
+      "it": "Palazzo presidenziale",
+      "pl": "Pałac Prezydencki w Helsinkach"
+    },
+    "Q613788": {
+      "de": "Nikolaikirche",
+      "en": "St. Nicholas' Church",
+      "es": "iglesia de San Nicolás (Tallin)",
+      "fr": "église Saint-Nicolas",
+      "it": "chiesa di San Nicola",
+      "lt": "Šv. Mikalojaus bažnyčia",
+      "pl": "Kościół św. Mikołaja w Tallinnie"
+    },
+    "Q6189888": {
+      "de": "Jüdisches Museum Oslo",
+      "en": "Jewish Museum in Oslo",
+      "es": "Museo judío de Oslo",
+      "fr": "musée juif d'Oslo"
+    },
+    "Q619484": {
+      "de": "Große Synagoge Stockholm",
+      "en": "Stockholm Synagogue",
+      "es": "Sinagoga de Estocolmo",
+      "fr": "synagogue de Stockholm",
+      "it": "sinagoga grande di Stoccolma",
+      "pl": "Wielka Synagoga w Sztokholmie"
+    },
+    "Q62259167": {
+      "de": "Scola Levantina",
+      "en": "Scola Levantina",
+      "es": "Sinagoga Scola Levantina",
+      "it": "scola Luzzatto",
+      "pl": "Synagoga Lewantyńska"
+    },
+    "Q623558": {
+      "de": "Oude Kerk",
+      "en": "Oude Kerk",
+      "es": "Oude Kerk",
+      "fr": "vieille église d'Amsterdam",
+      "it": "Oude Kerk",
+      "pl": "Oude Kerk"
+    },
+    "Q625590": {
+      "de": "Okkupationsmuseum",
+      "en": "Vabamu Museum of Occupations and Freedom",
+      "es": "Museo de las Ocupaciones",
+      "fr": "musée des Occupations",
+      "it": "Museo dell'occupazione dell'Estonia",
+      "pl": "Muzeum Okupacji"
+    },
+    "Q630304": {
+      "de": "Lasipalatsi",
+      "en": "Lasipalatsi",
+      "fr": "Lasipalatsi"
+    },
+    "Q633284": {
+      "de": "Umschlagplatz am Warschauer Ghetto",
+      "en": "Umschlagplatz in Warsaw ghetto",
+      "es": "Umschlagplatz",
+      "fr": "Umschlagplatz",
+      "pl": "Umschlagplatz w Warszawie"
+    },
+    "Q635307": {
+      "de": "Königlicher Palast",
+      "en": "Royal Palace of Brussels",
+      "es": "Palacio Real de Bruselas",
+      "fr": "palais royal de Bruxelles",
+      "it": "Palazzo reale di Bruxelles",
+      "pl": "Pałac Królewski w Brukseli"
+    },
+    "Q636780": {
+      "de": "Castelo de São Jorge",
+      "en": "Castle of Saint George",
+      "es": "Castillo de San Jorge de Lisboa",
+      "fr": "château de Saint-Georges",
+      "it": "castello di São Jorge",
+      "lt": "Šv. Jurgio pilis",
+      "pl": "Zamek św. Jerzego w Lizbonie"
+    },
+    "Q637590": {
+      "de": "Arco da Rua Augusta",
+      "en": "Rua Augusta Arch",
+      "es": "Arco de la Rua Augusta",
+      "fr": "arc de triomphe de la rue Augusta",
+      "it": "Arco da Rua Augusta",
+      "lt": "Auguštos gatvės arka",
+      "pl": "Arco da Rua Augusta"
+    },
+    "Q638519": {
+      "de": "Wawel-Kathedrale",
+      "en": "Wawel Cathedral",
+      "es": "Catedral de Wawel",
+      "fr": "cathédrale du Wawel",
+      "it": "cattedrale del Wawel",
+      "lt": "Vavelio katedra",
+      "pl": "Bazylika Archikatedralna św. Stanisława i św. Wacława w Krakowie"
+    },
+    "Q64": {
+      "de": "Berlin",
+      "en": "Berlin",
+      "es": "Berlín",
+      "fr": "Berlin",
+      "it": "Berlino",
+      "lt": "Berlynas",
+      "pl": "Berlin"
+    },
+    "Q640968": {
+      "de": "Hôtel de Ville",
+      "en": "Hôtel de Ville, Paris",
+      "es": "Ayuntamiento de París",
+      "fr": "hôtel de ville de Paris",
+      "it": "Hôtel de Ville di Parigi",
+      "pl": "Ratusz w Paryżu"
+    },
+    "Q641": {
+      "de": "Venedig",
+      "en": "Venice",
+      "es": "Venecia",
+      "fr": "Venise",
+      "it": "Venezia",
+      "lt": "Venecija",
+      "pl": "Wenecja"
+    },
+    "Q644464": {
+      "de": "Festung Akershus",
+      "en": "Akershus Fortress",
+      "es": "Fortaleza de Akershus",
+      "fr": "citadelle d'Akershus",
+      "it": "Fortezza di Akershus",
+      "lt": "Akershuso pilis",
+      "pl": "Twierdza Akershus"
+    },
+    "Q6456": {
+      "de": "Hamburg Hauptbahnhof",
+      "en": "Hamburg Hauptbahnhof",
+      "es": "Estación Central de Hamburgo",
+      "fr": "Hamburg Hbf",
+      "it": "stazione di Amburgo Centrale",
+      "pl": "Hamburg Hauptbahnhof"
+    },
+    "Q646140": {
+      "de": "Gellért Bäder",
+      "en": "Gellért Baths",
+      "es": "Balneario Gellért",
+      "fr": "thermes Gellért",
+      "it": "Bagni Gellért"
+    },
+    "Q648483": {
+      "de": "Rathaus Stockholm",
+      "en": "Stockholm City Hall",
+      "es": "Ayuntamiento de Estocolmo",
+      "fr": "hôtel de ville de Stockholm",
+      "it": "Municipio di Stoccolma",
+      "lt": "Stokholmo rotušė",
+      "pl": "Stadshuset"
+    },
+    "Q648754": {
+      "de": "Johanneskathedrale",
+      "en": "St. John's Archcathedral",
+      "es": "Catedral de San Juan de Varsovia",
+      "fr": "cathédrale Saint-Jean de Varsovie",
+      "it": "basilica Arcicattedrale di San Giovanni Battista",
+      "lt": "Varšuvos Šv. Jono Krikštytojo arkikatedra bazilika",
+      "pl": "Bazylika Archikatedralna św. Jana Chrzciciela w Warszawie"
+    },
+    "Q649030": {
+      "de": "Ghetto",
+      "en": "Venetian Ghetto",
+      "es": "Gueto de Venecia",
+      "fr": "Ghetto de Venise",
+      "it": "Ghetto di Venezia",
+      "pl": "getto weneckie"
+    },
+    "Q649426": {
+      "de": "Edificio España",
+      "en": "Edificio España",
+      "es": "Edificio España",
+      "fr": "Immeuble Espagne",
+      "it": "Edificio España",
+      "pl": "Edificio España"
+    },
+    "Q653773": {
+      "de": "Konserthuset",
+      "en": "Stockholm Concert Hall",
+      "es": "Sala de Conciertos de Estocolmo",
+      "fr": "maison des concerts de Stockholm",
+      "it": "Sala dei concerti di Stoccolma",
+      "lt": "Stokholmo koncertų salė",
+      "pl": "Konserthus w Sztokholmie"
+    },
+    "Q657118": {
+      "de": "Riddarholmkirche",
+      "en": "Riddarholm Church",
+      "es": "iglesia de Riddarholmen",
+      "fr": "église de Riddarholm",
+      "it": "chiesa di Riddarholmen",
+      "lt": "Riddarholmo bažnyčia",
+      "pl": "Kościół Riddarholmen w Sztokholmie"
+    },
+    "Q658192": {
+      "de": "Universität Vilnius",
+      "en": "Vilnius University",
+      "es": "Universidad de Vilna",
+      "fr": "université de Vilnius",
+      "it": "Università di Vilnius",
+      "lt": "Vilniaus universitetas",
+      "pl": "Uniwersytet Wileński"
+    },
+    "Q659138": {
+      "de": "Marcellustheater",
+      "en": "Theatre of Marcellus",
+      "es": "Teatro de Marcelo",
+      "fr": "théâtre de Marcellus",
+      "it": "Teatro di Marcello",
+      "pl": "Teatr Marcellusa"
+    },
+    "Q661881": {
+      "de": "Speicherstadt",
+      "en": "Speicherstadt",
+      "es": "Speicherstadt",
+      "fr": "Speicherstadt",
+      "it": "Speicherstadt",
+      "lt": "Špaiherštatas",
+      "pl": "Speicherstadt"
+    },
+    "Q670406": {
+      "de": "Opernhaus Zürich",
+      "en": "Zürich Opera House",
+      "es": "Teatro de ópera de Zúrich",
+      "fr": "opéra de Zurich",
+      "it": "Opernhaus Zürich"
+    },
+    "Q673223": {
+      "de": "Elbphilharmonie",
+      "en": "Elbphilharmonie",
+      "es": "Filarmónica del Elba",
+      "fr": "Elbphilharmonie",
+      "it": "Elbphilharmonie",
+      "pl": "Filharmonia nad Łabą w Hamburgu"
+    },
+    "Q673228": {
+      "de": "Bahnhof Zürich Stadelhofen",
+      "en": "Zürich Stadelhofen railway station",
+      "fr": "Zurich-Stadelhofen",
+      "it": "stazione di Zurigo Stadelhofen",
+      "pl": "Zürich Stadelhofen"
+    },
+    "Q674472": {
+      "de": "Hauptkirche St. Michaelis",
+      "en": "St. Michaelis Church, Hamburg",
+      "es": "iglesia de San Miguel",
+      "fr": "église Saint-Michel de Hambourg",
+      "it": "chiesa di San Michele",
+      "pl": "Kościół Główny św. Michała w Hamburgu"
+    },
+    "Q6756984": {
+      "de": "Jüdisches Museum Rom",
+      "en": "Jewish Museum of Rome",
+      "es": "Museo Judío de Roma",
+      "fr": "musée juif de Rome",
+      "it": "Museo Ebraico di Roma"
+    },
+    "Q679052": {
+      "de": "Nikolaikirche (Berlin)",
+      "en": "Nikolaikirche (Berlin)",
+      "fr": "église Saint-Nicolas",
+      "it": "chiesa di San Nicola",
+      "pl": "Kościół św. Mikołaja w Berlinie"
+    },
+    "Q683226": {
+      "de": "Karl-Marx-Allee",
+      "en": "Karl-Marx-Allee",
+      "es": "Karl-Marx-Allee",
+      "fr": "Karl-Marx Allee",
+      "it": "Karl-Marx-Allee",
+      "pl": "Karl-Marx-Allee"
+    },
+    "Q684827": {
+      "de": "Jüdisches Museum Stockholm",
+      "en": "Jewish Museum of Sweden"
+    },
+    "Q684948": {
+      "de": "Grossmünster",
+      "en": "Grossmünster",
+      "es": "Grossmünster",
+      "fr": "Grossmünster",
+      "it": "Grossmünster",
+      "pl": "Grossmünster"
+    },
+    "Q685038": {
+      "de": "Kunsthaus Zürich",
+      "en": "Kunsthaus Zürich",
+      "es": "Kunsthaus Zürich",
+      "fr": "Kunsthaus de Zurich",
+      "it": "Kunsthaus di Zurigo",
+      "pl": "Kunsthaus Zürich"
+    },
+    "Q686468": {
+      "de": "Wiener Rathaus",
+      "en": "Vienna City Hall",
+      "es": "Ayuntamiento de Viena",
+      "fr": "Rathaus",
+      "it": "Rathaus",
+      "pl": "Ratusz w Wiedniu"
+    },
+    "Q686548": {
+      "de": "Residenz München",
+      "en": "Munich Residence",
+      "es": "Residencia de Múnich",
+      "fr": "résidence de Munich",
+      "it": "Residenza di Monaco di Baviera",
+      "pl": "Rezydencja w Monachium"
+    },
+    "Q686629": {
+      "de": "Viktualienmarkt",
+      "en": "Viktualienmarkt",
+      "es": "Viktualienmarkt",
+      "fr": "Viktualienmarkt",
+      "it": "Viktualienmarkt",
+      "pl": "Viktualienmarkt"
+    },
+    "Q68689": {
+      "de": "Checkpoint Charlie",
+      "en": "Checkpoint Charlie",
+      "es": "Checkpoint Charlie",
+      "fr": "Checkpoint Charlie",
+      "it": "Checkpoint Charlie",
+      "pl": "Checkpoint Charlie"
+    },
+    "Q690687": {
+      "de": "St. Peter",
+      "en": "St. Peter",
+      "es": "iglesia de San Pedro",
+      "fr": "église Saint-Pierre",
+      "it": "chiesa di San Pietro",
+      "pl": "Sankt Peterkirche"
+    },
+    "Q690944": {
+      "de": "Fraumünster",
+      "en": "Fraumünster",
+      "es": "Fraumünster",
+      "fr": "Fraumünster",
+      "it": "Fraumünster",
+      "pl": "Fraumünster"
+    },
+    "Q691896": {
+      "de": "Landesmuseum Zürich",
+      "en": "National Museum Zurich",
+      "es": "Museo Nacional de Zúrich",
+      "fr": "Musée national de Zurich",
+      "it": "Museo nazionale Zurigo"
+    },
+    "Q693034": {
+      "de": "Warschau Hauptbahnhof",
+      "en": "Warsaw Central railway station",
+      "es": "Estación Warszawa Centralna",
+      "fr": "Varsovie-Centrale",
+      "it": "Stazione di Varsavia Centrale",
+      "lt": "Varšuvos centrinė geležinkelio stotis",
+      "pl": "Warszawa Centralna"
+    },
+    "Q694760": {
+      "de": "Looshaus",
+      "en": "Looshaus",
+      "es": "Looshaus",
+      "fr": "Looshaus",
+      "it": "Looshaus",
+      "pl": "Looshaus"
+    },
+    "Q697782": {
+      "de": "Haus der Kunst",
+      "en": "Haus der Kunst",
+      "es": "Haus der Kunst",
+      "fr": "Haus der Kunst",
+      "it": "Haus der Kunst",
+      "pl": "Haus der Kunst"
+    },
+    "Q702121": {
+      "de": "Parlamentsgebäude",
+      "en": "Austrian Parliament Building",
+      "es": "Asamblea Federal de Austria",
+      "fr": "bâtiment du Parlement autrichien",
+      "it": "Parlamento di Vienna",
+      "pl": "Parlament Austrii"
+    },
+    "Q702654": {
+      "de": "Ghetto Bialystok",
+      "en": "Białystok Ghetto",
+      "es": "Gueto de Białystok",
+      "fr": "Gheto de Białystok",
+      "it": "Ghetto di Białystok",
+      "lt": "Balstogės getas",
+      "pl": "Getto w Białymstoku"
+    },
+    "Q702726": {
+      "de": "Jüdisches Museum",
+      "en": "Jewish Museum",
+      "es": "Museo Histórico Judío",
+      "fr": "Musée historique juif",
+      "it": "Joods Historisch Museum"
+    },
+    "Q707645": {
+      "de": "St. Peter (München)",
+      "en": "St. Peter's Church, Munich",
+      "fr": "église Saint-Pierre de Munich",
+      "it": "chiesa di San Pietro",
+      "pl": "Kościół św. Piotra w Monachium"
+    },
+    "Q72": {
+      "de": "Zürich",
+      "en": "Zurich",
+      "es": "Zúrich",
+      "fr": "Zurich",
+      "it": "Zurigo",
+      "lt": "Ciurichas",
+      "pl": "Zurych"
+    },
+    "Q725839": {
+      "de": "Synagoge Kazinczy-Straße",
+      "en": "Kazinczy Street Synagogue",
+      "fr": "synagogue de Kazinczy utca"
+    },
+    "Q727": {
+      "de": "Amsterdam",
+      "en": "Amsterdam",
+      "es": "Ámsterdam",
+      "fr": "Amsterdam",
+      "it": "Amsterdam",
+      "lt": "Amsterdamas",
+      "pl": "Amsterdam"
+    },
+    "Q729370": {
+      "de": "Prager Rathausuhr",
+      "en": "Prague Astronomical Clock",
+      "es": "Reloj astronómico de Praga",
+      "fr": "horloge astronomique de Prague",
+      "it": "Orologio astronomico di Praga",
+      "lt": "Prahos astronominis laikrodis",
+      "pl": "Praski zegar astronomiczny"
+    },
+    "Q732697": {
+      "de": "Národní divadlo",
+      "en": "National Theatre",
+      "es": "Teatro Nacional de Praga",
+      "fr": "théâtre national",
+      "it": "Teatro Nazionale di Praga",
+      "pl": "Teatr Narodowy w Pradze"
+    },
+    "Q738015": {
+      "de": "Dom von Helsinki",
+      "en": "Helsinki Cathedral",
+      "es": "Catedral de Helsinki",
+      "fr": "cathédrale luthérienne d'Helsinki",
+      "it": "cattedrale di Helsinki",
+      "pl": "Katedra w Helsinkach"
+    },
+    "Q74474538": {
+      "en": "Vestígios da Judiaria do Porto (Hêkhal)"
+    },
+    "Q745748": {
+      "de": "Synagoge Olso",
+      "en": "Oslo Synagogue",
+      "es": "Sinagoga de Oslo",
+      "fr": "synagogue d'Oslo",
+      "it": "sinagoga di Oslo",
+      "pl": "Synagoga w Oslo"
+    },
+    "Q750403": {
+      "de": "Spanische Nationalbibliothek",
+      "en": "Biblioteca Nacional de España",
+      "es": "Biblioteca Nacional de España",
+      "fr": "bibliothèque nationale d'Espagne",
+      "it": "Biblioteca nazionale di Spagna",
+      "pl": "Hiszpańska Biblioteka Narodowa"
+    },
+    "Q750444": {
+      "de": "Stockholmer Schloss",
+      "en": "Stockholm Palace",
+      "es": "Palacio Real de Estocolmo",
+      "fr": "palais royal de Stockholm",
+      "it": "Palazzo Reale di Stoccolma",
+      "lt": "Karalių rūmai Stokholme",
+      "pl": "Zamek Królewski w Sztokholmie"
+    },
+    "Q751174": {
+      "de": "Bahnhof Praha hlavní nádraží",
+      "en": "Praha hlavní nádraží",
+      "es": "Praha hlavní nádraží",
+      "fr": "Prague-Centrale",
+      "it": "stazione di Praga Centrale",
+      "pl": "Praha hlavní nádraží"
+    },
+    "Q754194": {
+      "de": "Markusturm",
+      "en": "St Mark's Campanile",
+      "es": "Campanario de San Marcos",
+      "fr": "campanile de Saint-Marc",
+      "it": "Campanile di San Marco",
+      "pl": "Dzwonnica św. Marka w Wenecji"
+    },
+    "Q754397": {
+      "de": "Große Synagoge",
+      "en": "Dohány Street Synagogue",
+      "es": "Gran Sinagoga de Budapest",
+      "fr": "Grande synagogue de Budapest",
+      "it": "Grande Sinagoga di Budapest",
+      "pl": "Wielka Synagoga w Budapeszcie"
+    },
+    "Q755348": {
+      "de": "Athener Trilogie",
+      "en": "Athens trilogy",
+      "fr": "trilogie néoclassique"
+    },
+    "Q756098": {
+      "de": "Königliches Schloss Warschau",
+      "en": "Royal Castle in Warsaw",
+      "es": "Castillo Real de Varsovia",
+      "fr": "palais royal de Varsovie",
+      "it": "Castello Reale di Varsavia",
+      "lt": "Varšuvos karališkoji pilis",
+      "pl": "Zamek Królewski w Warszawie"
+    },
+    "Q761": {
+      "de": "Białystok",
+      "en": "Białystok",
+      "es": "Białystok",
+      "fr": "Białystok",
+      "it": "Białystok",
+      "lt": "Balstogė",
+      "pl": "Białystok"
+    },
+    "Q770631": {
+      "de": "Hauptmarkt",
+      "en": "Main Square",
+      "es": "Plaza del Mercado",
+      "fr": "place du marché principal de Cracovie",
+      "it": "Rynek Główny",
+      "pl": "Rynek Główny w Krakowie"
+    },
+    "Q7931195": {
+      "de": "Sportpalast Vilnius",
+      "en": "Vilnius Palace of Concerts and Sports",
+      "es": "Palacio de Conciertos y Deportes de Vilna",
+      "lt": "Vilniaus sporto rūmai",
+      "pl": "Pałac Sportu w Wilnie"
+    },
+    "Q800761": {
+      "de": "Bahnhof Firenze Santa Maria Novella",
+      "en": "Firenze Santa Maria Novella railway station",
+      "es": "Estación de Florencia Santa Maria Novella",
+      "fr": "Firenze Santa Maria Novella",
+      "it": "stazione di Firenze Santa Maria Novella",
+      "pl": "Firenze Santa Maria Novella"
+    },
+    "Q801193": {
+      "de": "Bahnhof Milano Centrale",
+      "en": "Milano Centrale railway station",
+      "es": "Estación Central de Milán",
+      "fr": "Milan-centrale",
+      "it": "stazione di Milano Centrale",
+      "pl": "Milano Centrale"
+    },
+    "Q801567": {
+      "de": "Bahnhof Venezia Santa Lucia",
+      "en": "Venezia Santa Lucia railway station",
+      "es": "Estación de Venecia Santa Lucia",
+      "fr": "Venezia Santa Lucia",
+      "it": "stazione di Venezia Santa Lucia",
+      "pl": "Venezia Santa Lucia"
+    },
+    "Q810080": {
+      "de": "San Lorenzo Maggiore",
+      "en": "Basilica of San Lorenzo",
+      "es": "Basílica de San Lorenzo (Milán)",
+      "fr": "basilique Saint-Laurent de Milan",
+      "it": "basilica di San Lorenzo",
+      "pl": "bazylika św. Wawrzyńca w Mediolanie"
+    },
+    "Q819081": {
+      "de": "Topographie des Terrors",
+      "en": "Topography of Terror",
+      "es": "Topografía del terror",
+      "fr": "Topographie des Terrors",
+      "it": "Topographie des Terrors",
+      "pl": "Topografia Terroru"
+    },
+    "Q822301": {
+      "de": "Propyläen",
+      "en": "Propylaea",
+      "es": "Propileos (Múnich)",
+      "fr": "propylée",
+      "it": "Propyläen",
+      "pl": "Propyleje"
+    },
+    "Q82425": {
+      "de": "Brandenburger Tor",
+      "en": "Brandenburg Gate",
+      "es": "Puerta de Brandeburgo",
+      "fr": "porte de Brandebourg",
+      "it": "Porta di Brandeburgo",
+      "lt": "Brandenburgo vartai",
+      "pl": "Brama Brandenburska"
+    },
+    "Q828307": {
+      "de": "Verzetsmuseum Amsterdam",
+      "en": "Dutch Resistance Museum",
+      "es": "Verzetsmuseum",
+      "fr": "musée de la résistance d'Amsterdam",
+      "it": "Museo della Resistenza",
+      "pl": "Verzetsmuseum Amsterdam"
+    },
+    "Q838297": {
+      "de": "Königliche Oper Kopenhagen",
+      "en": "Copenhagen Opera House",
+      "es": "Ópera de Copenhague",
+      "fr": "opéra de Copenhague",
+      "it": "Teatro dell'Opera di Copenaghen",
+      "lt": "Kopenhagos operos teatras"
+    },
+    "Q844926": {
+      "de": "Munch-Museum Oslo",
+      "en": "Munch Museum",
+      "es": "Museo Munch",
+      "fr": "musée Munch",
+      "it": "Museo Munch",
+      "pl": "Munch-museet"
+    },
+    "Q848072": {
+      "de": "Spanische Treppe",
+      "en": "Spanish Steps",
+      "es": "Escalinata de la plaza de España",
+      "fr": "escalier de la Trinité-des-Monts",
+      "it": "Scalinata di Trinità dei Monti",
+      "pl": "Schody Hiszpańskie"
+    },
+    "Q849711": {
+      "de": "Almudena-Kathedrale",
+      "en": "Almudena Cathedral",
+      "es": "catedral de la Almudena",
+      "fr": "cathédrale de l'Almudena",
+      "it": "cattedrale dell'Almudena",
+      "pl": "Catedral de la Almudena"
+    },
+    "Q849957": {
+      "de": "Concertgebouw",
+      "en": "Concertgebouw",
+      "es": "Concertgebouw",
+      "fr": "Concertgebouw",
+      "it": "Concertgebouw",
+      "pl": "Concertgebouw"
+    },
+    "Q850537": {
+      "de": "Justizpalast von Brüssel",
+      "en": "Palace of Justice of Brussels",
+      "es": "Palacio de Justicia de Bruselas",
+      "fr": "Palais de justice de Bruxelles",
+      "it": "Palazzo di Giustizia di Bruxelles"
+    },
+    "Q851200": {
+      "de": "Alte Börse",
+      "en": "Beurs van Berlage",
+      "es": "Beurs van Berlage",
+      "fr": "bourse d'Amsterdam",
+      "it": "Borsa di Amsterdam"
+    },
+    "Q854317": {
+      "de": "Gresham-palota",
+      "en": "Gresham Palace",
+      "es": "Palacio Gresham",
+      "fr": "palais Gresham",
+      "it": "Palazzo Gresham"
+    },
+    "Q859010": {
+      "de": "Tallinner Schloss",
+      "en": "Toompea Castle",
+      "es": "Castillo de Toompea",
+      "fr": "château de Toompea",
+      "it": "castello di Toompea",
+      "lt": "Tompėjos pilis",
+      "pl": "zamek Toompea"
+    },
+    "Q860166": {
+      "de": "Institut du Monde Arabe",
+      "en": "Arab World Institute",
+      "es": "Instituto del Mundo Árabe",
+      "fr": "Institut du monde arabe",
+      "it": "Istituto del Mondo Arabo",
+      "pl": "Institut du monde arabe"
+    },
+    "Q860816": {
+      "de": "Orsanmichele",
+      "en": "Orsanmichele",
+      "es": "iglesia de Orsanmichele",
+      "fr": "église d'Orsanmichele",
+      "it": "chiesa di Orsanmichele",
+      "pl": "Orsanmichele"
+    },
+    "Q863932": {
+      "de": "Königliches Schloss Oslo",
+      "en": "Royal Palace, Oslo",
+      "es": "Palacio Real de Oslo",
+      "fr": "palais royal d'Oslo",
+      "it": "Palazzo reale di Oslo",
+      "pl": "Pałac Królewski w Oslo"
+    },
+    "Q869983": {
+      "de": "Mahnmal für die österreichischen jüdischen Opfer der Schoah",
+      "en": "Judenplatz Holocaust Memorial",
+      "es": "Monumento a las víctimas del holocausto de Judenplatz",
+      "fr": "mémorial de la Shoah",
+      "it": "Monumento alle vittime ebraiche austriache della Shoah"
+    },
+    "Q872947": {
+      "de": "Dänisches Jüdisches Museum",
+      "en": "Danish Jewish Museum"
+    },
+    "Q894009": {
+      "de": "Bornplatzsynagoge",
+      "en": "Bornplatz Synagogue"
+    },
+    "Q90": {
+      "de": "Paris",
+      "en": "Paris",
+      "es": "París",
+      "fr": "Paris",
+      "it": "Parigi",
+      "lt": "Paryžius",
+      "pl": "Paryż"
+    },
+    "Q904057": {
+      "de": "Tallinner Rathaus",
+      "en": "Tallinn Town Hall",
+      "es": "Ayuntamiento de Tallin",
+      "fr": "hôtel de ville de Tallinn",
+      "it": "municipio di Tallinn",
+      "lt": "Talino rotušė",
+      "pl": "Ratusz w Tallinnie"
+    },
+    "Q9060949": {
+      "en": "Plaça de Sant Felip Neri",
+      "es": "Plaza de San Felipe Neri",
+      "fr": "place de Saint-Philippe-Néri",
+      "it": "piazza San Filippo Neri"
+    },
+    "Q907964": {
+      "de": "Palazzo Grassi",
+      "en": "Palazzo Grassi",
+      "es": "Palacio Grassi",
+      "fr": "palais Grassi",
+      "it": "Palazzo Grassi",
+      "pl": "Palazzo Grassi"
+    },
+    "Q908802": {
+      "de": "Santa Maria del Mar",
+      "en": "Basilica of Our Lady of the Sea",
+      "es": "basílica de Santa María del Mar",
+      "fr": "église Sainte-Marie-de-la-Mer de Barcelone",
+      "it": "basilica di Santa Maria del Mar",
+      "pl": "Kościół Santa Maria del Mar w Barcelonie"
+    },
+    "Q911047": {
+      "de": "Palazzo Medici Riccardi",
+      "en": "Palazzo Medici Riccardi",
+      "es": "Palacio Medici Riccardi",
+      "fr": "palais Medici-Riccardi",
+      "it": "Palazzo Medici Riccardi",
+      "pl": "Pałac Medyceuszy"
+    },
+    "Q914562": {
+      "de": "Kiek in de Kök",
+      "en": "Kiek in de Kök",
+      "es": "Kiek in de Kök (Tallin)",
+      "fr": "Kiek in de Kök",
+      "it": "Kiek in de Kök",
+      "lt": "Kiek in de Kok",
+      "pl": "Kiek in de Kök"
+    },
+    "Q9167749": {
+      "de": "Kathedrale von Białystok",
+      "en": "Białystok Cathedral",
+      "es": "Catedral Basílica de la Asunción de la Virgen María",
+      "fr": "cathédrale de l'Assomption",
+      "it": "cattedrale di Białystok",
+      "lt": "Balstogės Marijos Dangun Žengimo arkikatedra bazilika",
+      "pl": "Bazylika Archikatedralna Wniebowzięcia Najświętszej Maryi Panny w Białymstoku"
+    },
+    "Q919596": {
+      "de": "Collegium Maius",
+      "en": "Collegium Maius",
+      "es": "Collegium Maius",
+      "fr": "Collegium Maius",
+      "it": "Collegium Maius",
+      "pl": "Collegium Maius Uniwersytetu Jagiellońskiego"
+    },
+    "Q920809": {
+      "de": "Pirelli-Hochhaus",
+      "en": "Pirelli Tower",
+      "es": "Torre Pirelli",
+      "fr": "Tour Pirelli",
+      "it": "Grattacielo Pirelli",
+      "pl": "Pirelli Tower"
+    },
+    "Q923702": {
+      "de": "Palazzo Rucellai",
+      "en": "Palazzo Rucellai",
+      "es": "Palacio Rucellai",
+      "fr": "palais Rucellai",
+      "it": "Palazzo Rucellai",
+      "pl": "Pałac Rucellai"
+    },
+    "Q9315546": {
+      "de": "Rathaus Zürich",
+      "en": "Zürich Town Hall",
+      "fr": "Mairie de Zurich",
+      "pl": "Ratusz w Zurychu"
+    },
+    "Q9324457": {
+      "en": "Rynek Kościuszki in Białystok",
+      "pl": "Rynek Kościuszki w Białymstoku"
+    },
+    "Q9339035": {
+      "en": "The Orthodox Cathedral of Saint Nicolas",
+      "es": "Catedral Ortodoxa de San Nicolás, Białystok",
+      "lt": "Balstogės Šv. Nikolajaus soboras",
+      "pl": "Sobór św. Mikołaja w Białymstoku"
+    },
+    "Q937212": {
+      "de": "Tor der Morgenröte",
+      "en": "Gate of Dawn",
+      "es": "Puerta del Alba",
+      "fr": "porte de l'Aurore",
+      "it": "porta dell'Aurora",
+      "lt": "Aušros vartai",
+      "pl": "Ostra Brama w Wilnie"
+    },
+    "Q937290": {
+      "de": "St. Anna",
+      "en": "Church of St. Anne, Vilnius",
+      "es": "iglesia de Santa Ana",
+      "fr": "église Sainte-Anne de Vilnius",
+      "it": "chiesa di Sant'Anna",
+      "lt": "Vilniaus Šv. Onos bažnyčia",
+      "pl": "Kościół św. Anny w Wilnie"
+    },
+    "Q940733": {
+      "de": "Christiansborg",
+      "en": "Christiansborg Palace",
+      "es": "Palacio de Christiansborg",
+      "fr": "Palais de Christiansborg",
+      "it": "Palazzo di Christiansborg",
+      "lt": "Kristianborgo rūmai",
+      "pl": "Christiansborg"
+    },
+    "Q941120": {
+      "de": "Nobel-Friedenszentrum",
+      "en": "Nobel Peace Center",
+      "es": "Centro Nobel",
+      "fr": "centre Nobel de la paix",
+      "it": "Centro Nobel per la pace"
+    },
+    "Q943946": {
+      "de": "Nyhavn",
+      "en": "Nyhavn",
+      "es": "Nyhavn",
+      "fr": "Nyhavn",
+      "it": "Nyhavn",
+      "pl": "Nyhavn"
+    },
+    "Q958585": {
+      "de": "Sigismundssäule",
+      "en": "Sigismund's Column",
+      "es": "Columna de Segismundo",
+      "fr": "colonne de Sigismond",
+      "it": "Colonna di Sigismondo",
+      "pl": "Kolumna Zygmunta III Wazy"
+    },
+    "Q9672205": {
+      "de": "Cadeia da Relação",
+      "en": "Cadeia da Relação",
+      "es": "Cadeia da Relação",
+      "fr": "Cadeia da Relação",
+      "it": "Cadeia da Relação"
+    },
+    "Q977732": {
+      "de": "Musée d’art et d’histoire du Judaïsme",
+      "en": "Musée d'Art et d'Histoire du Judaïsme",
+      "es": "Museo de Arte y de Historia del Judaísmo",
+      "fr": "musée d'art et d'histoire du judaïsme",
+      "it": "Museo di Arte e Storia del Giudaismo"
+    },
+    "Q990003": {
+      "de": "Spanische Synagoge",
+      "en": "Spanish Synagogue",
+      "es": "Sinagoga Española (Praga)",
+      "fr": "synagogue espagnole",
+      "it": "sinagoga spagnola",
+      "pl": "Synagoga Hiszpańska w Pradze"
+    },
+    "Q99309": {
+      "de": "Pantheon",
+      "en": "Pantheon",
+      "es": "Panteón de Agripa",
+      "fr": "Panthéon",
+      "it": "Pantheon",
+      "lt": "Panteonas",
+      "pl": "Panteon w Rzymie"
+    },
+    "Q99636": {
+      "de": "Ascensor da Glória",
+      "en": "Ascensor da Glória",
+      "es": "Elevador de la Gloria",
+      "fr": "funiculaire de Glória",
+      "it": "funicolare della Glória",
+      "pl": "Elevador da Glória"
+    },
+    "Q999002": {
+      "de": "Praça do Comércio",
+      "en": "Praça do Comércio",
+      "es": "Praça do Comércio",
+      "fr": "praça do Comércio",
+      "it": "Praça do Comércio",
+      "lt": "Rinkos aikštė (Lisabona)",
+      "pl": "Praça do Comércio"
+    }
+  }
+}

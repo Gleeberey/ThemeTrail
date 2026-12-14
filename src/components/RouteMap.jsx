@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import L from 'leaflet'
+import { useTranslation } from 'react-i18next'
 import {
   MapContainer,
   Marker,
@@ -13,6 +14,7 @@ import 'leaflet/dist/leaflet.css'
 import './RouteMap.css'
 
 import { getBounds, truncateText } from '../utils/routeMap'
+import DescriptionText from './DescriptionText'
 import ImageAttribution from './ImageAttribution'
 
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
@@ -44,10 +46,13 @@ function createNumberIcon(number, selected) {
   return icon
 }
 
-function labelMarker(marker, place) {
+function labelMarker(marker, place, t) {
   marker
     ?.getElement()
-    ?.setAttribute('aria-label', `Точка ${place.number}: ${place.name}`)
+    ?.setAttribute(
+      'aria-label',
+      t('map.marker', { number: place.number, name: place.name }),
+    )
 }
 
 /** Fits the map to all stops and the drawn line whenever they change. */
@@ -89,6 +94,8 @@ function SelectionSync({ places, selectedId, markerRefs }) {
 }
 
 function PlacePopup({ place }) {
+  const { t } = useTranslation()
+
   return (
     <div className="route-popup">
       <strong className="route-popup-title">
@@ -106,10 +113,10 @@ function PlacePopup({ place }) {
         />
       )}
       <ImageAttribution attribution={place.imageAttribution} />
-      <p>{truncateText(place.description)}</p>
+      <DescriptionText item={place} text={truncateText(place.description)} />
       {place.sourceUrl && (
         <a href={place.sourceUrl} target="_blank" rel="noopener noreferrer">
-          Источник
+          {t('common.source')}
         </a>
       )}
     </div>
@@ -126,6 +133,7 @@ function PlacePopup({ place }) {
  * @param {(id: number | null) => void} props.onSelect
  */
 function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
+  const { t } = useTranslation()
   const markerRefs = useRef(new Map())
   const selectedRef = useRef(selectedId)
   const reducedMotion = prefersReducedMotion()
@@ -142,7 +150,7 @@ function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
   // marker `add` handler below labels them, this effect keeps labels current.
   useEffect(() => {
     for (const place of places) {
-      labelMarker(markerRefs.current.get(place.id), place)
+      labelMarker(markerRefs.current.get(place.id), place, t)
     }
   })
 
@@ -156,11 +164,7 @@ function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
   )
 
   return (
-    <div
-      className="route-map"
-      role="region"
-      aria-label="Интерактивная карта маршрута"
-    >
+    <div className="route-map" role="region" aria-label={t('map.label')}>
       <MapContainer
         center={[places[0].latitude, places[0].longitude]}
         zoom={14}
@@ -222,7 +226,7 @@ function RouteMap({ places, line, footLinks = [], selectedId, onSelect }) {
               else markerRefs.current.delete(place.id)
             }}
             eventHandlers={{
-              add: (event) => labelMarker(event.target, place),
+              add: (event) => labelMarker(event.target, place, t),
               click: () => onSelect(place.id),
               popupclose: () => {
                 if (selectedRef.current === place.id) onSelect(null)

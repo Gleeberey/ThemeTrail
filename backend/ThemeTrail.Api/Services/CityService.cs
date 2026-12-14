@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ThemeTrail.Api.Data;
 using ThemeTrail.Api.DTOs;
+using ThemeTrail.Api.Localization;
 
 namespace ThemeTrail.Api.Services;
 
@@ -13,15 +14,18 @@ public interface ICityService
 public class CityService : ICityService
 {
     private readonly ThemeTrailDbContext _context;
+    private readonly string _language;
 
-    public CityService(ThemeTrailDbContext context)
+    public CityService(ThemeTrailDbContext context, IContentLanguage? language = null)
     {
         _context = context;
+        _language = (language ?? FixedContentLanguage.Base).Code;
     }
 
     public async Task<IReadOnlyList<CityDto>> GetCitiesAsync(
         CancellationToken cancellationToken)
     {
+        var language = _language;
         return await _context.Cities
             .AsNoTracking()
             .OrderBy(city => city.Name)
@@ -30,7 +34,8 @@ public class CityService : ICityService
                 city.Name,
                 city.CountryCode,
                 city.NameRu,
-                city.Description,
+                city.Translations.Where(t => t.Locale == language).Select(t => t.Description).FirstOrDefault()
+                    ?? city.Description,
                 city.Latitude,
                 city.Longitude,
                 city.ImageUrl,
@@ -40,7 +45,12 @@ public class CityService : ICityService
                         city.ImageAuthor,
                         city.ImageLicense,
                         city.ImageLicenseUrl,
-                        city.ImageSourceUrl)))
+                        city.ImageSourceUrl),
+                city.Translations.Where(t => t.Locale == language).Select(t => t.Name).FirstOrDefault()
+                    ?? (language == ContentLanguages.Base ? city.NameRu ?? city.Name : city.Name),
+                city.Translations.Any(t => t.Locale == language && t.Description != null)
+                    ? language
+                    : ContentLanguages.Base))
             .ToListAsync(cancellationToken);
     }
 }

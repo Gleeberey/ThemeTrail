@@ -1,6 +1,10 @@
+import { useTranslation } from 'react-i18next'
+
 import '../App.css'
 
 function AboutPage() {
+  const { t } = useTranslation()
+
   return (
     <div className="app">
       <main className="container" id="main" tabIndex={-1}>
@@ -8,19 +12,15 @@ function AboutPage() {
           <div className="hero-content">
             <span className="eyebrow">
               <i />
-              ABOUT
+              {t('about.eyebrow')}
             </span>
 
-            <h1>About ThemeTrail</h1>
+            <h1>{t('about.title')}</h1>
 
-            <p>
-              ThemeTrail is a web application for thematic walking routes. It
-              helps travellers discover a city through structured routes based
-              on their interests.
-            </p>
+            <p>{t('about.text')}</p>
 
             <a href="/" className="hero-button">
-              Back to ThemeTrail
+              {t('about.back')}
             </a>
           </div>
         </section>

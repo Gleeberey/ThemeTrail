@@ -1,18 +1,21 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import Icon from './Icon'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
 
 function CitySelect() {
+  const { t, i18n } = useTranslation()
   const cities = useRoutePreferencesStore((state) => state.cities)
   const cityId = useRoutePreferencesStore((state) => state.cityId)
   const status = useRoutePreferencesStore((state) => state.citiesStatus)
   const setCityId = useRoutePreferencesStore((state) => state.setCityId)
   const loadCities = useRoutePreferencesStore((state) => state.loadCities)
 
+  // The header is always mounted: it reloads the city names for a new language.
   useEffect(() => {
     loadCities()
-  }, [loadCities])
+  }, [loadCities, i18n.language])
 
   if (status === 'error') {
     return (
@@ -21,7 +24,7 @@ function CitySelect() {
         className="city-pill city-pill-retry"
         onClick={() => loadCities({ force: true })}
       >
-        Не удалось загрузить города. Повторить
+        {t('city.loadFailed')}
       </button>
     )
   }
@@ -31,7 +34,7 @@ function CitySelect() {
       <Icon name="pin" />
 
       <label htmlFor="citySelect" className="visually-hidden">
-        Город
+        {t('city.label')}
       </label>
 
       <select
@@ -41,11 +44,11 @@ function CitySelect() {
         disabled={cities.length === 0}
         onChange={(event) => setCityId(Number(event.target.value))}
       >
-        {cities.length === 0 && <option value="">Загрузка...</option>}
+        {cities.length === 0 && <option value="">{t('city.loading')}</option>}
 
         {cities.map((city) => (
           <option key={city.id} value={city.id}>
-            {city.name}
+            {city.displayName ?? city.name}
           </option>
         ))}
       </select>
