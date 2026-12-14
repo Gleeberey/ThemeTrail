@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Navigazione principale",
     "routes": "Percorsi",
-    "themes": "Percorsi tematici"
+    "themes": "Percorsi tematici",
+    "favorites": "Preferiti"
   },
   "city": {
     "label": "Città",
@@ -126,7 +127,9 @@
     "notFound": "Percorsi non trovati.",
     "noMatch": "Nessun percorso corrisponde alla tua ricerca.",
     "empty": "Nessun percorso trovato per ora.",
-    "listLabel": "Percorsi"
+    "listLabel": "Percorsi",
+    "onlyFavorites": "Solo preferiti",
+    "noFavorites": "In questa città non hai ancora percorsi preferiti."
   },
   "route": {
     "label": "PERCORSO TEMATICO",
@@ -243,5 +246,31 @@
     "nearestCity": "Città più vicina",
     "nearestCityResult": "Città più vicina: {{city}}",
     "nearestCityFar": "La città più vicina nel catalogo è {{city}} (a {{distance}} da te)"
+  },
+  "favorites": {
+    "label": "SALVATO SU QUESTO DISPOSITIVO",
+    "title": "Preferiti",
+    "count_one": "{{count}} percorso preferito",
+    "count_few": "{{count}} percorsi preferiti",
+    "count_many": "{{count}} percorsi preferiti",
+    "count_other": "{{count}} percorsi preferiti",
+    "clearAll": "Svuota tutto",
+    "clearConfirm_one": "Rimuovere {{count}} percorso dai preferiti?",
+    "clearConfirm_few": "Rimuovere tutti i {{count}} percorsi dai preferiti?",
+    "clearConfirm_many": "Rimuovere tutti i {{count}} percorsi dai preferiti?",
+    "clearConfirm_other": "Rimuovere tutti i {{count}} percorsi dai preferiti?",
+    "clearYes": "Sì, svuota tutto",
+    "clearNo": "Annulla",
+    "cleared": "Preferiti svuotati",
+    "empty": "Non hai ancora percorsi preferiti. Tocca il cuore su un percorso per salvarlo qui.",
+    "browse": "Sfoglia i percorsi",
+    "listLabel": "Percorsi preferiti",
+    "add": "Aggiungi «{{title}}» ai preferiti",
+    "remove": "Rimuovi «{{title}}» dai preferiti",
+    "added": "«{{title}}» aggiunto ai preferiti",
+    "removed": "«{{title}}» rimosso dai preferiti",
+    "unavailable": "Questo percorso non è più disponibile",
+    "removeUnavailable": "Rimuovi dai preferiti",
+    "removedUnavailable": "Percorso non disponibile rimosso dai preferiti"
   }
 }

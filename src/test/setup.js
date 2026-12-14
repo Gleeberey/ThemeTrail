@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll } from 'vitest'
 
 import i18n from '../i18n'
 import { server } from '../mocks/server'
+import { useFavoritesStore } from '../store/favoritesStore'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
 
 // Any request without a handler fails the test instead of hitting a network.
@@ -18,6 +19,8 @@ afterEach(() => {
   server.resetHandlers()
   if (i18n.language !== 'ru') void i18n.changeLanguage('ru')
   useRoutePreferencesStore.setState(useRoutePreferencesStore.getInitialState())
+  window.localStorage.clear()
+  useFavoritesStore.setState({ routeIds: [] })
 })
 
 afterAll(() => server.close())

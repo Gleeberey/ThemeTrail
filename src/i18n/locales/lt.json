@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Pagrindinė naršymo juosta",
     "routes": "Maršrutai",
-    "themes": "Teminiai maršrutai"
+    "themes": "Teminiai maršrutai",
+    "favorites": "Mėgstamiausi"
   },
   "city": {
     "label": "Miestas",
@@ -126,7 +127,9 @@
     "notFound": "Maršrutų nerasta.",
     "noMatch": "Pagal jūsų užklausą maršrutų nerasta.",
     "empty": "Maršrutų kol kas nerasta.",
-    "listLabel": "Maršrutai"
+    "listLabel": "Maršrutai",
+    "onlyFavorites": "Tik mėgstamiausi",
+    "noFavorites": "Šiame mieste dar nėra mėgstamiausių maršrutų."
   },
   "route": {
     "label": "TEMINIS MARŠRUTAS",
@@ -243,5 +246,31 @@
     "nearestCity": "Artimiausias miestas",
     "nearestCityResult": "Artimiausias miestas: {{city}}",
     "nearestCityFar": "Artimiausias miestas kataloge yra {{city}} ({{distance}} nuo jūsų)"
+  },
+  "favorites": {
+    "label": "IŠSAUGOTA ŠIAME ĮRENGINYJE",
+    "title": "Mėgstamiausi",
+    "count_one": "{{count}} mėgstamiausias maršrutas",
+    "count_few": "{{count}} mėgstamiausi maršrutai",
+    "count_many": "{{count}} mėgstamiausio maršruto",
+    "count_other": "{{count}} mėgstamiausių maršrutų",
+    "clearAll": "Išvalyti viską",
+    "clearConfirm_one": "Pašalinti {{count}} maršrutą iš mėgstamiausių?",
+    "clearConfirm_few": "Pašalinti {{count}} maršrutus iš mėgstamiausių?",
+    "clearConfirm_many": "Pašalinti {{count}} maršruto iš mėgstamiausių?",
+    "clearConfirm_other": "Pašalinti {{count}} maršrutų iš mėgstamiausių?",
+    "clearYes": "Taip, išvalyti",
+    "clearNo": "Atšaukti",
+    "cleared": "Mėgstamiausi išvalyti",
+    "empty": "Mėgstamiausių maršrutų dar nėra. Spustelėkite maršruto širdelę, kad jį išsaugotumėte.",
+    "browse": "Naršyti maršrutus",
+    "listLabel": "Mėgstamiausi maršrutai",
+    "add": "Pridėti „{{title}}“ prie mėgstamiausių",
+    "remove": "Pašalinti „{{title}}“ iš mėgstamiausių",
+    "added": "„{{title}}“ pridėtas prie mėgstamiausių",
+    "removed": "„{{title}}“ pašalintas iš mėgstamiausių",
+    "unavailable": "Šis maršrutas nebepasiekiamas",
+    "removeUnavailable": "Pašalinti iš mėgstamiausių",
+    "removedUnavailable": "Nepasiekiamas maršrutas pašalintas iš mėgstamiausių"
   }
 }

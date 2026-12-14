@@ -28,7 +28,8 @@
   "header": {
     "navLabel": "Navegación principal",
     "routes": "Rutas",
-    "themes": "Rutas temáticas"
+    "themes": "Rutas temáticas",
+    "favorites": "Favoritos"
   },
   "city": {
     "label": "Ciudad",
@@ -126,7 +127,9 @@
     "notFound": "No se encontraron rutas.",
     "noMatch": "No se encontraron rutas para tu búsqueda.",
     "empty": "Todavía no se han encontrado rutas.",
-    "listLabel": "Rutas"
+    "listLabel": "Rutas",
+    "onlyFavorites": "Solo favoritos",
+    "noFavorites": "Aún no tienes rutas favoritas en esta ciudad."
   },
   "route": {
     "label": "RUTA TEMÁTICA",
@@ -243,5 +246,31 @@
     "nearestCity": "Ciudad más cercana",
     "nearestCityResult": "Ciudad más cercana: {{city}}",
     "nearestCityFar": "La ciudad más cercana del catálogo es {{city}} (a {{distance}} de ti)"
+  },
+  "favorites": {
+    "label": "GUARDADO EN ESTE DISPOSITIVO",
+    "title": "Favoritos",
+    "count_one": "{{count}} ruta favorita",
+    "count_few": "{{count}} rutas favoritas",
+    "count_many": "{{count}} rutas favoritas",
+    "count_other": "{{count}} rutas favoritas",
+    "clearAll": "Borrar todo",
+    "clearConfirm_one": "¿Quitar {{count}} ruta de favoritos?",
+    "clearConfirm_few": "¿Quitar las {{count}} rutas de favoritos?",
+    "clearConfirm_many": "¿Quitar las {{count}} rutas de favoritos?",
+    "clearConfirm_other": "¿Quitar las {{count}} rutas de favoritos?",
+    "clearYes": "Sí, borrar todo",
+    "clearNo": "Cancelar",
+    "cleared": "Favoritos borrados",
+    "empty": "Aún no tienes favoritos. Pulsa el corazón de una ruta para guardarla aquí.",
+    "browse": "Ver rutas",
+    "listLabel": "Rutas favoritas",
+    "add": "Añadir «{{title}}» a favoritos",
+    "remove": "Quitar «{{title}}» de favoritos",
+    "added": "«{{title}}» añadida a favoritos",
+    "removed": "«{{title}}» quitada de favoritos",
+    "unavailable": "Esta ruta ya no está disponible",
+    "removeUnavailable": "Quitar de favoritos",
+    "removedUnavailable": "Ruta no disponible quitada de favoritos"
   }
 }

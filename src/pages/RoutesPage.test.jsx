@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import { routes as allRoutes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
+import { useFavoritesStore } from '../store/favoritesStore'
 import RoutesPage from './RoutesPage'
 
 // The catalogue opens with the first city (Vilnius) selected.
@@ -162,5 +163,37 @@ describe('RoutesPage', () => {
     expect(
       screen.getByRole('button', { name: 'Повторить' }),
     ).toBeInTheDocument()
+  })
+
+  it('filters to favorites, mirrors it in the URL and toggles favorites from cards', async () => {
+    const user = userEvent.setup()
+    useFavoritesStore.setState({ routeIds: [routes[1].id] })
+    renderCatalog()
+    await screen.findByRole('list', { name: 'Маршруты' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Только избранное' }))
+
+    await waitFor(() => expect(titles()).toEqual([routes[1].title]))
+    expect(screen.getByTestId('search')).toHaveTextContent('favorites=1')
+
+    await user.click(
+      screen.getByRole('button', {
+        name: `Убрать «${routes[1].title}» из избранного`,
+      }),
+    )
+    expect(
+      await screen.findByText('В этом городе пока нет избранных маршрутов.'),
+    ).toBeInTheDocument()
+  })
+
+  it('opens with the favorites filter from the URL', async () => {
+    useFavoritesStore.setState({ routeIds: [routes[0].id] })
+    renderCatalog('/routes?favorites=1')
+
+    await screen.findByRole('list', { name: 'Маршруты' })
+    expect(titles()).toEqual([routes[0].title])
+    expect(
+      screen.getByRole('checkbox', { name: 'Только избранное' }),
+    ).toBeChecked()
   })
 })
