@@ -38,6 +38,7 @@ public static class RoutingExtensions
             http.DefaultRequestHeaders.UserAgent.ParseAdd("ThemeTrail/1.0 (diploma project; +https://github.com/Gleeberey/ThemeTrail)");
         });
 
+        services.AddScoped<IPlaceLocationReader, PlaceLocationReader>();
         services.AddScoped<IDirectionsService, DirectionsService>();
         return services;
     }
