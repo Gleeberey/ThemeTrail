@@ -14,6 +14,12 @@ import { useRoutePreferencesStore } from '../store/routePreferencesStore'
 import FavoriteButton from '../components/FavoriteButton'
 import RouteCard from '../components/RouteCard'
 import { useFavoritesStore } from '../store/favoritesStore'
+import {
+  DISTANCE_RANGES,
+  DURATION_RANGES,
+  filterRoutesByRanges,
+  findRange,
+} from '../utils/routeFilters'
 
 const SEARCH_DEBOUNCE_MS = 300
 const SORT_VALUES = ['id', 'title', 'title-desc']
@@ -30,6 +36,13 @@ function RoutesPage() {
   const sortParam = searchParams.get('sort')
   const sortOrder = SORT_VALUES.includes(sortParam) ? sortParam : 'id'
   const onlyFavorites = searchParams.get('favorites') === '1'
+  // Unknown values in a hand-edited URL mean "any".
+  const distance = findRange(DISTANCE_RANGES, searchParams.get('distance'))
+    ? searchParams.get('distance')
+    : ''
+  const duration = findRange(DURATION_RANGES, searchParams.get('duration'))
+    ? searchParams.get('duration')
+    : ''
   const favoriteIds = useFavoritesStore((state) => state.routeIds)
 
   // The input updates immediately; the URL (and the request) follows later.
@@ -52,6 +65,17 @@ function RoutesPage() {
       },
       { replace: true },
     )
+  }
+
+  function resetFilters() {
+    setSearchInput('')
+    updateParams({
+      q: '',
+      theme: '',
+      distance: '',
+      duration: '',
+      favorites: '',
+    })
   }
 
   const commitSearch = useEffectEvent((value) => updateParams({ q: value }))
@@ -85,10 +109,16 @@ function RoutesPage() {
         ),
   )
 
-  const routes = onlyFavorites
-    ? routesQuery.data?.filter((route) => favoriteIds.includes(route.id))
+  const routes = routesQuery.data
+    ? filterRoutesByRanges(
+        onlyFavorites
+          ? routesQuery.data.filter((route) => favoriteIds.includes(route.id))
+          : routesQuery.data,
+        { distance, duration },
+      )
     : routesQuery.data
-  const hasFilters = Boolean(urlSearch || themeId)
+  const hasFilters = Boolean(urlSearch || themeId || distance || duration)
+  const hasAnyFilter = hasFilters || onlyFavorites
   const isLoading =
     routesQuery.isLoading ||
     (cityId === null && citiesStatus !== 'error' && citiesStatus !== 'loaded')
@@ -123,7 +153,18 @@ function RoutesPage() {
             onFavoritesChange={(value) =>
               updateParams({ favorites: value ? '1' : '' })
             }
+            distance={distance}
+            onDistanceChange={(value) => updateParams({ distance: value })}
+            duration={duration}
+            onDurationChange={(value) => updateParams({ duration: value })}
+            onReset={hasAnyFilter ? resetFilters : undefined}
           />
+
+          <p className="route-count" role="status">
+            {!isLoading && !routesQuery.error && routes?.length > 0
+              ? t('routes.found', { count: routes.length })
+              : ''}
+          </p>
 
           {isLoading && <LoadingState>{t('routes.loading')}</LoadingState>}
 

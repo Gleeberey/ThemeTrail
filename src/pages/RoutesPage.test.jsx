@@ -196,4 +196,55 @@ describe('RoutesPage', () => {
       screen.getByRole('checkbox', { name: 'Только избранное' }),
     ).toBeChecked()
   })
+
+  describe('distance and duration filters', () => {
+    it('filters by distance, mirrors it in the URL and announces the count', async () => {
+      const user = userEvent.setup()
+      renderCatalog()
+      await screen.findByRole('list', { name: 'Маршруты' })
+      expect(screen.getByText('Найдено 3 маршрута')).toBeInTheDocument()
+
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '2-4')
+
+      await waitFor(() => expect(titles()).toEqual([routes[1].title]))
+      expect(screen.getByTestId('search')).toHaveTextContent('?distance=2-4')
+      expect(screen.getByText('Найден 1 маршрут')).toBeInTheDocument()
+    })
+
+    it('combines distance, duration and theme; routes without values only match "any"', async () => {
+      const user = userEvent.setup()
+      renderCatalog('/routes?distance=0-2&duration=0-45')
+
+      expect(
+        await screen.findByText(/Ничего не найдено|не найден/i),
+      ).toBeInTheDocument()
+
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '')
+      await user.selectOptions(screen.getByLabelText('Длительность'), '90-')
+      await waitFor(() => expect(titles()).toEqual([routes[2].title]))
+
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '4-6')
+      await waitFor(() => expect(titles()).toEqual([routes[2].title]))
+      await user.selectOptions(screen.getByLabelText('Расстояние'), '2-4')
+      await waitFor(() =>
+        expect(screen.queryByRole('list', { name: 'Маршруты' })).toBeNull(),
+      )
+    })
+
+    it('ignores unknown URL values and resets every filter', async () => {
+      const user = userEvent.setup()
+      renderCatalog('/routes?distance=zzz&duration=45-90&q=')
+      await waitFor(() => expect(titles()).toEqual([routes[1].title]))
+      expect(screen.getByLabelText('Расстояние')).toHaveValue('')
+
+      await user.click(screen.getByRole('button', { name: 'Сбросить фильтры' }))
+
+      await waitFor(() => expect(titles()).toHaveLength(3))
+      expect(screen.getByTestId('search')).toHaveTextContent(/^$/)
+      expect(screen.getByLabelText('Поиск маршрута')).toHaveFocus()
+      expect(
+        screen.queryByRole('button', { name: 'Сбросить фильтры' }),
+      ).toBeNull()
+    })
+  })
 })

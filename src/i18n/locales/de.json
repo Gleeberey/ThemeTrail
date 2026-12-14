@@ -130,7 +130,27 @@
     "empty": "Noch keine Routen gefunden.",
     "listLabel": "Routen",
     "onlyFavorites": "Nur Favoriten",
-    "noFavorites": "In dieser Stadt gibt es noch keine favorisierten Routen."
+    "noFavorites": "In dieser Stadt gibt es noch keine favorisierten Routen.",
+    "distance": "Entfernung",
+    "duration": "Dauer",
+    "anyDistance": "Beliebig",
+    "anyDuration": "Beliebig",
+    "distanceOptions": {
+      "upTo2": "bis 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "über 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "bis 45 Min.",
+      "from45to90": "45–90 Min.",
+      "over90": "über 90 Min."
+    },
+    "reset": "Filter zurücksetzen",
+    "found_one": "{{count}} Route gefunden",
+    "found_few": "{{count}} Routen gefunden",
+    "found_many": "{{count}} Routen gefunden",
+    "found_other": "{{count}} Routen gefunden"
   },
   "route": {
     "label": "THEMENROUTE",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Interaktive Routenkarte",
-    "marker": "Punkt {{number}}: {{name}}"
+    "marker": "Punkt {{number}}: {{name}}",
+    "fullscreen": "Vollbild",
+    "exitFullscreen": "Vollbild beenden"
   },
   "travelMode": {
     "label": "Fortbewegungsart",
@@ -328,8 +350,6 @@
     "saved": "Route „{{name}}“ gespeichert.",
     "storageNote": "Gespeicherte Routen liegen nur in diesem Browser.",
     "copyLink": "Link kopieren",
-    "copied": "Link kopiert.",
-    "copyFallback": "Automatisches Kopieren war nicht möglich. Kopieren Sie den Link manuell:",
     "myRoutes": "Meine Routen",
     "myRoutesEmpty": "Sie haben noch keine gespeicherten Routen.",
     "unknownCity": "Andere Stadt",
@@ -346,5 +366,16 @@
     "deleted": "Route „{{name}}“ gelöscht.",
     "renamed": "Route umbenannt in „{{name}}“.",
     "opened": "Route „{{name}}“ geöffnet."
+  },
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "share": {
+    "button": "Teilen",
+    "copied": "Link kopiert.",
+    "copyFallback": "Automatisches Kopieren war nicht möglich. Kopieren Sie den Link manuell:"
+  },
+  "gpx": {
+    "download": "GPX herunterladen"
   }
 }

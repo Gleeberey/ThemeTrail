@@ -130,7 +130,27 @@
     "empty": "No routes found yet.",
     "listLabel": "Routes",
     "onlyFavorites": "Only favorites",
-    "noFavorites": "None of the routes in this city are in your favorites yet."
+    "noFavorites": "None of the routes in this city are in your favorites yet.",
+    "distance": "Distance",
+    "duration": "Duration",
+    "anyDistance": "Any",
+    "anyDuration": "Any",
+    "distanceOptions": {
+      "upTo2": "up to 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "over 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "up to 45 min",
+      "from45to90": "45–90 min",
+      "over90": "over 90 min"
+    },
+    "reset": "Reset filters",
+    "found_one": "{{count}} route found",
+    "found_few": "{{count}} routes found",
+    "found_many": "{{count}} routes found",
+    "found_other": "{{count}} routes found"
   },
   "route": {
     "label": "THEMED ROUTE",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Interactive route map",
-    "marker": "Point {{number}}: {{name}}"
+    "marker": "Point {{number}}: {{name}}",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen"
   },
   "travelMode": {
     "label": "Mode of travel",
@@ -328,8 +350,6 @@
     "saved": "Route “{{name}}” saved.",
     "storageNote": "Saved routes are stored in this browser only.",
     "copyLink": "Copy link",
-    "copied": "Link copied.",
-    "copyFallback": "Could not copy automatically. Copy the link manually:",
     "myRoutes": "My routes",
     "myRoutesEmpty": "You have no saved routes yet.",
     "unknownCity": "Another city",
@@ -346,5 +366,16 @@
     "deleted": "Route “{{name}}” deleted.",
     "renamed": "Route renamed to “{{name}}”.",
     "opened": "Route “{{name}}” opened."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "share": {
+    "button": "Share",
+    "copied": "Link copied.",
+    "copyFallback": "Could not copy automatically. Copy the link manually:"
+  },
+  "gpx": {
+    "download": "Download GPX"
   }
 }

@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import '../App.css'
 import DescriptionText from '../components/DescriptionText'
+import GpxButton from '../components/GpxButton'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import ShareControl from '../components/ShareControl'
 import RoutePlaceItem from '../components/RoutePlaceItem'
 import FavoriteButton from '../components/FavoriteButton'
 import GeolocationMessage from '../components/GeolocationMessage'
@@ -23,6 +25,7 @@ import {
 } from '../utils/routeMap'
 import { NEAR_ROUTE_METERS, nearestPlace } from '../utils/geo'
 import { buildBuilderPath } from '../utils/builder'
+import { OSRM_ATTRIBUTION } from '../utils/gpx'
 import { normalizeTravelMode } from '../utils/travelModes'
 
 import WeatherWidget from '../components/WeatherWidget'
@@ -162,6 +165,20 @@ function RoutePage() {
   const distance = formatDistance(view.distanceMeters)
   const duration = formatDuration(view.durationMinutes)
 
+  // The GPX track is the line drawn on the map: computed directions or the
+  // stored walking path. An approximate straight line is never exported.
+  const gpxTrack = line.kind === 'path' ? line.positions : []
+  const gpxAttribution =
+    view.status === 'computed'
+      ? directions.attribution || OSRM_ATTRIBUTION
+      : route?.path?.attribution
+  const gpxDescription = [
+    t(`route.modeName.${mode}`),
+    gpxTrack.length > 0 ? gpxAttribution : null,
+  ]
+    .filter(Boolean)
+    .join('. ')
+
   const changeMode = (next) => {
     setModeState((state) => ({ ...state, mode: next }))
     setSearchParams(
@@ -222,6 +239,20 @@ function RoutePage() {
                     <span>{pluralizePlaces(t, places.length)}</span>
                     {distance && <span>{distance}</span>}
                     {duration && <span>{duration}</span>}
+                  </div>
+
+                  <div className="route-actions">
+                    <ShareControl
+                      url={window.location.href}
+                      title={route.title}
+                    />
+                    <GpxButton
+                      name={route.title}
+                      mode={mode}
+                      description={gpxDescription}
+                      places={mappablePlaces}
+                      track={gpxTrack}
+                    />
                   </div>
                 </div>
 

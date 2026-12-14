@@ -158,9 +158,12 @@ describe('BuilderPage', () => {
     renderBuilder()
 
     await addPlaces(user, 1)
-    await user.click(await addButton(1))
+    const added = await screen.findByRole('button', {
+      name: `Добавлено: ${name(1)}`,
+    })
+    await user.click(added)
     expect(stopNames()).toHaveLength(1)
-    expect(await addButton(1)).toHaveAttribute('aria-disabled', 'true')
+    expect(added).toHaveAttribute('aria-disabled', 'true')
 
     await addPlaces(user, ...vilnius.slice(1).map((p) => p.id))
     expect(stopNames()).toHaveLength(12)

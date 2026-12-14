@@ -4,9 +4,11 @@ import '../App.css'
 
 import ErrorState from '../components/ErrorState'
 import Footer from '../components/Footer'
+import GpxButton from '../components/GpxButton'
 import Header from '../components/Header'
 import LoadingState from '../components/LoadingState'
 import SavedRoutes from '../components/SavedRoutes'
+import ShareControl from '../components/ShareControl'
 import TravelModeSwitch from '../components/TravelModeSwitch'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
@@ -29,6 +31,7 @@ import {
   hasCoordinates,
   sanitizePathCoordinates,
 } from '../utils/routeMap'
+import { OSRM_ATTRIBUTION } from '../utils/gpx'
 import { normalizeTravelMode } from '../utils/travelModes'
 
 // Leaflet and its CSS are loaded only when the first stop is added.
@@ -88,7 +91,6 @@ function BuilderPage() {
   const [selectedId, setSelectedId] = useState(null)
   const [name, setName] = useState('')
   const [nameError, setNameError] = useState('')
-  const [showLink, setShowLink] = useState(false)
   const foreignChecked = useRef(false)
   const pendingFocus = useRef(null)
   const searchRef = useRef(null)
@@ -335,17 +337,10 @@ function BuilderPage() {
 
   const shareUrl = `${window.location.origin}${buildBuilderPath(stopIds, mode)}`
 
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(shareUrl)
-      setShowLink(false)
-      setFeedback(t('builder.copied'))
-    } catch {
-      // No clipboard access (insecure context, permissions): show the link.
-      setShowLink(true)
-      setFeedback('')
-    }
-  }
+  const gpxName = name.trim() || t('builder.title')
+  const gpxDescription = computed
+    ? `${modeName}. ${directions.attribution || OSRM_ATTRIBUTION}`
+    : modeName
 
   const showPlacesError = !placesQuery.isLoading && placesQuery.error
 
@@ -542,9 +537,11 @@ function BuilderPage() {
                             className="builder-button"
                             disabled={!usable}
                             aria-disabled={added || isFull ? 'true' : undefined}
-                            aria-label={t('builder.addAria', {
-                              name: place.name,
-                            })}
+                            aria-label={
+                              added
+                                ? `${t('builder.added')}: ${place.name}`
+                                : t('builder.addAria', { name: place.name })
+                            }
                             onClick={() => addPlace(place)}
                           >
                             {added ? t('builder.added') : t('builder.add')}
@@ -681,29 +678,23 @@ function BuilderPage() {
               </form>
 
               <div className="builder-share">
-                <button
-                  type="button"
+                <ShareControl
+                  url={shareUrl}
+                  title={t('builder.title')}
+                  label={t('builder.copyLink')}
                   className="builder-button builder-button-quiet"
+                  useNativeShare={false}
                   disabled={stops.length === 0}
-                  onClick={copyLink}
-                >
-                  {t('builder.copyLink')}
-                </button>
-                {showLink && stops.length > 0 && (
-                  <div className="builder-link-fallback">
-                    <label htmlFor="builder-link" className="builder-label">
-                      {t('builder.copyFallback')}
-                    </label>
-                    <input
-                      id="builder-link"
-                      type="text"
-                      className="builder-input"
-                      readOnly
-                      value={shareUrl}
-                      onFocus={(event) => event.target.select()}
-                    />
-                  </div>
-                )}
+                  onStatus={setFeedback}
+                />
+                <GpxButton
+                  name={gpxName}
+                  mode={mode}
+                  description={gpxDescription}
+                  places={stops}
+                  track={computed ? line.positions : []}
+                  className="builder-button builder-button-quiet"
+                />
               </div>
 
               {feedback && (

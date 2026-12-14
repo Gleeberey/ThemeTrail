@@ -2053,3 +2053,114 @@ main:focus {
     height: 22px;
   }
 }
+
+/* ROUTE ACTIONS, SHARE, GPX, CATALOGUE FILTERS, SKIP LINK */
+.route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.action-button {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.action-button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.action-button:focus-visible,
+.route-filters-reset:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.share-status {
+  font-size: 12px;
+  color: var(--primary);
+}
+
+.share-fallback {
+  flex-basis: 100%;
+  width: 100%;
+}
+
+.builder-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.route-filters-reset {
+  align-self: end;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-count {
+  margin: 0 0 16px;
+  min-height: 1.2em;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.route-filters:has(#routeDistance) {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.route-filters:has(#routeDistance) .route-filter-field:first-child {
+  grid-column: 1 / -1;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .action-button,
+  .builder-button {
+    min-height: 44px;
+  }
+
+  .route-actions .action-button {
+    flex: 1 1 auto;
+  }
+}

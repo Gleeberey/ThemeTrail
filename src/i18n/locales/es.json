@@ -130,7 +130,27 @@
     "empty": "Todavía no se han encontrado rutas.",
     "listLabel": "Rutas",
     "onlyFavorites": "Solo favoritos",
-    "noFavorites": "Aún no tienes rutas favoritas en esta ciudad."
+    "noFavorites": "Aún no tienes rutas favoritas en esta ciudad.",
+    "distance": "Distancia",
+    "duration": "Duración",
+    "anyDistance": "Cualquiera",
+    "anyDuration": "Cualquiera",
+    "distanceOptions": {
+      "upTo2": "hasta 2 km",
+      "from2to4": "2–4 km",
+      "from4to6": "4–6 km",
+      "over6": "más de 6 km"
+    },
+    "durationOptions": {
+      "upTo45": "hasta 45 min",
+      "from45to90": "45–90 min",
+      "over90": "más de 90 min"
+    },
+    "reset": "Restablecer filtros",
+    "found_one": "{{count}} ruta encontrada",
+    "found_few": "{{count}} rutas encontradas",
+    "found_many": "{{count}} rutas encontradas",
+    "found_other": "{{count}} rutas encontradas"
   },
   "route": {
     "label": "RUTA TEMÁTICA",
@@ -162,7 +182,9 @@
   },
   "map": {
     "label": "Mapa interactivo de la ruta",
-    "marker": "Punto {{number}}: {{name}}"
+    "marker": "Punto {{number}}: {{name}}",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa"
   },
   "travelMode": {
     "label": "Modo de desplazamiento",
@@ -328,8 +350,6 @@
     "saved": "Ruta «{{name}}» guardada.",
     "storageNote": "Las rutas guardadas se conservan solo en este navegador.",
     "copyLink": "Copiar enlace",
-    "copied": "Enlace copiado.",
-    "copyFallback": "No se pudo copiar automáticamente. Copia el enlace manualmente:",
     "myRoutes": "Mis rutas",
     "myRoutesEmpty": "Todavía no tienes rutas guardadas.",
     "unknownCity": "Otra ciudad",
@@ -346,5 +366,16 @@
     "deleted": "Ruta «{{name}}» eliminada.",
     "renamed": "Ruta renombrada a «{{name}}».",
     "opened": "Ruta «{{name}}» abierta."
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "share": {
+    "button": "Compartir",
+    "copied": "Enlace copiado.",
+    "copyFallback": "No se pudo copiar automáticamente. Copia el enlace manualmente:"
+  },
+  "gpx": {
+    "download": "Descargar GPX"
   }
 }
