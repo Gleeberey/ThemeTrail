@@ -12,16 +12,17 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 | --- | --- |
 | Catalogue | 30 European cities, 85 thematic routes, 418 curated places, 235.0 km of precomputed walking paths |
 | Weather | Current conditions and hourly forecast per city from Open-Meteo, cached in Redis for 15 minutes |
+| Travel modes | Walking, cycling and driving directions on demand (FOSSGIS OSRM foot, bike and car profiles), cached in Redis for 24 hours |
 | Frontend | React SPA connected to the real REST API (the mock API is opt-in for development and tests only) |
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 557 backend tests (unit + Testcontainers integration), 122 Vitest tests, 21 Playwright tests, Postman suite, k6 load test |
-| Code coverage | Backend: 94.2 % lines, 87.8 % branches · Frontend: 96.1 % lines, 89.8 % branches (CI gate: 80 %) |
+| Automated tests | 646 backend tests (unit + Testcontainers integration), 136 Vitest tests, 22 Playwright tests, Postman suite, k6 load test |
+| Code coverage | Backend: 94.5 % lines, 88.4 % branches · Frontend: 96.1 % lines, 90.4 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
 | Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
 
-Figures were measured on December 9, 2026 (see [Software Testing](#software-testing)).
+Figures were measured on December 14, 2026 (see [Software Testing](#software-testing)).
 
 ## Implemented Features
 
@@ -31,6 +32,9 @@ Figures were measured on December 9, 2026 (see [Software Testing](#software-test
   walking hint, in the city's own time zone.
 - Interactive map (Leaflet + OpenStreetMap) with numbered markers in visiting order, popups, list ↔ map
   synchronisation and real walking paths.
+- Travel mode switch on the route page (walking, cycling, driving): the route, distance, time and the leg
+  to the next stop are recomputed for the chosen mode; places that a bike or car cannot reach are marked
+  "finish on foot". The mode is kept in the URL (`?mode=driving`).
 - Route recommendations ranked by the selected themes, available time and walking preference.
 - Place cards with photographs from Wikimedia Commons, each with author, licence and source link.
 - Loading, empty and error states; a global error boundary; accessible markup (WCAG 2.1 AA checks with axe-core).
@@ -113,6 +117,7 @@ Layered ASP.NET Core API (controllers → services → EF Core) in [`backend/The
 | `GET /api/places`, `GET /api/places/{id}` | Places |
 | `POST /api/routes/recommendations` | Ranked route recommendations |
 | `GET /api/weather?cityId=` | Current weather and hourly forecast of a city (Open-Meteo, cached) |
+| `GET /api/routes/{id}/directions?mode=` | Route through the stops for `walking` (default), `cycling` or `driving` (FOSSGIS OSRM, cached) |
 | `POST /api/admin/catalog/{cityId}/refresh` | Asynchronous catalogue refresh (requires `X-Admin-Key`, rate-limited) |
 | `GET /health/live`, `GET /health/ready` | Liveness and readiness |
 
@@ -146,9 +151,21 @@ The route page shows a Leaflet map with OpenStreetMap tiles:
 - Popups with place details, kept in sync with the place list.
 - The walking path of the route.
 
-Walking paths are computed once during import with the FOSSGIS OSRM foot profile and stored in the database,
-so the running site does not depend on a routing service. A route without a computed path is drawn as a dashed
-line labelled as approximate.
+Walking paths are computed once during import with the FOSSGIS OSRM foot profile and stored in the database.
+The travel mode switch asks the API for directions of the chosen mode, which uses the matching FOSSGIS
+server and profile (`routed-foot`, `routed-bike`, `routed-car`):
+
+- **Respecting the provider:** one request per second per API instance (a shared gate), a valid User-Agent,
+  visible attribution and a 24-hour Redis cache per route and mode, so repeated views cause no new requests.
+- **Failures:** an 8-second timeout. When the provider is unavailable, walking falls back to the stored path,
+  and cycling and driving show only the stops with an explanation. A straight line is never drawn for them.
+- **Places without access:** when the nearest point of the bike or car network is more than 50 m from a
+  place (for example in a pedestrian zone), the stop is marked "finish on foot". The map shows a dashed
+  straight link from that access point. The access point comes from the routing data; no parking or traffic
+  information is invented.
+- **Durations** are the routing profile's estimates and do not include live traffic.
+
+A route without a computed path and without directions is drawn as a dashed line labelled as approximate.
 
 Map data © OpenStreetMap contributors (ODbL). Photographs are from Wikimedia Commons, with individual licences
 shown in the UI. Place data comes from Wikidata (CC0).
@@ -198,7 +215,8 @@ Read-through caching decorators wrap the catalogue services. They are enabled on
 
 - **Keys** are versioned per city (`tt:v1:{scope}:g{generation}:{name}`). `CatalogUpdated` increments the
   city's generation counter, which invalidates its cached entries without scanning keys.
-- **Limits:** a 10-minute TTL (15 minutes for weather) and a 250 ms command timeout.
+- **Limits:** a 10-minute TTL (15 minutes for weather, 24 hours for directions; directions are stored per
+  route and travel mode in the city's scope) and a 250 ms command timeout.
 - **Failure handling:** if Redis is unavailable, the API serves data from PostgreSQL and readiness reports
   `Degraded` with HTTP 200.
 - **Metrics:** hits, misses, errors and invalidations.
@@ -246,13 +264,13 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 
 | Suite | Tool | Location | Last result |
 | --- | --- | --- | --- |
-| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 190 passed |
-| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 143 passed |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 265 passed |
+| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 157 passed |
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
 | Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 169 passed |
 | SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
-| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 122 passed |
-| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 15 desktop + 6 mobile/tablet passed |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 136 passed |
+| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 16 desktop + 6 mobile/tablet passed |
 | API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 24 requests, 107 assertions passed |
 | Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis (Dec 7, ten-city catalogue) |
 
@@ -274,8 +292,8 @@ Docker must be running for the backend integration tests (Testcontainers).
 
 | Component | Lines | Branches | Tool |
 | --- | --- | --- | --- |
-| Backend (all projects, merged) | 94.2 % | 87.8 % | Coverlet + ReportGenerator |
-| Frontend | 96.1 % | 89.8 % | Vitest (v8) |
+| Backend (all projects, merged) | 94.5 % | 88.4 % | Coverlet + ReportGenerator |
+| Frontend | 96.1 % | 90.4 % | Vitest (v8) |
 
 CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
 `backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
@@ -328,6 +346,8 @@ To develop the frontend without a backend, set `VITE_USE_MOCK_API=true`.
 
 - **Catalogue data:** some place addresses and Russian descriptions are still being verified against sources.
 - **Weather:** the forecast depends on the free Open-Meteo service; when it is unavailable the widget says so.
+- **Directions:** cycling and driving routes depend on the free FOSSGIS OSRM servers (light use only, one
+  request per second). Durations do not include traffic. The "finish on foot" distance is a straight line.
 - **Interface language:** Russian only.
 - **Microservices:** two services only (API and enrichment); there is no dedicated API gateway.
 - **Static analysis:** CodeQL is used instead of SonarQube.
