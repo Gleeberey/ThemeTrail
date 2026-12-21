@@ -57,7 +57,9 @@
 .route-popup-image {
   display: block;
   width: 100%;
-  max-height: 120px;
+  /* Fixed height: the card keeps its size when the photo loads, so the
+     position computed when it opens stays right. */
+  height: 120px;
   margin-top: 8px;
   object-fit: cover;
   border-radius: 8px;
@@ -72,6 +74,15 @@
 /* MAP FULLSCREEN, ROUTE ACTIONS, SKIP LINK */
 .route-map {
   position: relative;
+  /* Lets the place card size itself to the map height (cqh units). */
+  container-type: size;
+}
+
+/* A place card never grows taller than the map minus the bands kept free for the
+   full-screen button and the marker; longer text scrolls inside the card. */
+.route-map .leaflet-popup-content {
+  max-height: max(120px, calc(100cqh - 170px));
+  overflow-y: auto;
 }
 
 .map-fullscreen-toggle {
