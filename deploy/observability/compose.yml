@@ -1,7 +1,15 @@
 # Observability overlay: OpenTelemetry Collector, Prometheus, Alertmanager,
 # Loki (logs), Tempo (traces), Grafana and node-exporter.
 #   docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d
-# UIs are bound to 127.0.0.1 only (use an SSH tunnel on a server).
+# UIs are bound to 127.0.0.1 only (use an SSH tunnel on a server), for example:
+#   ssh -L 3000:127.0.0.1:3000 <user>@<server>   then open http://localhost:3000
+
+# Bounded Docker logs, as in docker-compose.yml (anchors do not cross files).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
 
 services:
   api:
@@ -29,6 +37,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 256M }
+    logging: *logging
     networks: [observability]
 
   prometheus:
@@ -44,6 +53,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 512M }
+    logging: *logging
     networks: [observability]
 
   alertmanager:
@@ -56,6 +66,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.2', memory: 64M }
+    logging: *logging
     networks: [observability]
 
   node-exporter:
@@ -64,6 +75,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.2', memory: 64M }
+    logging: *logging
     networks: [observability]
 
   loki:
@@ -76,6 +88,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 384M }
+    logging: *logging
     networks: [observability]
 
   tempo:
@@ -88,6 +101,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 384M }
+    logging: *logging
     networks: [observability]
 
   grafana:
@@ -106,6 +120,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 256M }
+    logging: *logging
     networks: [observability]
 
 volumes:
