@@ -183,6 +183,11 @@ jobs:
           export WEATHER_TIMEOUT_SECONDS=1
           docker compose up -d --no-build --wait --wait-timeout 300
           curl -fsS http://localhost:8088/health/ready
+          # A fresh volume records every migration it ran at initdb; the migrate job then has nothing to apply.
+          test "$(docker compose exec -T db psql -U themetrail_admin -d themetrail -XAtc 'SELECT count(*) FROM schema_migrations')" -eq "$(ls database/migrations/[0-9][0-9][0-9]_*.sql | grep -vc _tests)"
+          docker compose run --rm -T migrate | grep "Migrations: 0 applied"
+          # Backup script: the dump must restore into a scratch database.
+          COMPOSE_PROJECT=themetrail BACKUP_DIR="$RUNNER_TEMP/backups" sh deploy/scripts/backup-db.sh
           # The importer must have loaded every city of the committed catalogue.
           test "$(curl -fsS http://localhost:8088/api/cities | jq length)" -eq "$(jq '.cities | length' data/enriched/catalog.json)"
           curl -fsS -o /dev/null http://localhost:8088/
@@ -251,13 +256,21 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           envs: TAG
+          # Full stack: application, CI-built images and the observability overlay (Grafana,
+          # Prometheus and Alertmanager stay on 127.0.0.1; reach them through an SSH tunnel).
+          # The database is backed up (and the dump restore-checked) before every release;
+          # the migrate job then applies any new migration before the importer and the API start.
+          # Rollback: set IMAGE_TAG in .env to the previous sha-<commit> tag and run the same
+          # pull/up commands (migrations are additive and are not rolled back).
           script: |
             set -e
             cd /opt/themetrail
             git fetch --quiet origin main && git reset --quiet --hard origin/main
             grep -q "^IMAGE_TAG=" .env && sed -i "s|^IMAGE_TAG=.*|IMAGE_TAG=$TAG|" .env || echo "IMAGE_TAG=$TAG" >> .env
-            docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml pull
-            docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --wait
+            sh deploy/scripts/backup-db.sh
+            COMPOSE="docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml -f deploy/observability/compose.yml"
+            $COMPOSE pull
+            $COMPOSE up -d --wait
         env:
           TAG: ${{ needs.images.outputs.tag }}
       - name: Verify public URL
