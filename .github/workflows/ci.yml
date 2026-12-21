@@ -185,7 +185,7 @@ jobs:
           curl -fsS http://localhost:8088/health/ready
           # A fresh volume records every migration it ran at initdb; the migrate job then has nothing to apply.
           test "$(docker compose exec -T db psql -U themetrail_admin -d themetrail -XAtc 'SELECT count(*) FROM schema_migrations')" -eq "$(ls database/migrations/[0-9][0-9][0-9]_*.sql | grep -vc _tests)"
-          docker compose run --rm -T migrate | grep -q "Migrations: 0 applied"
+          docker compose run --rm -T migrate | grep "Migrations: 0 applied"
           # Backup script: the dump must restore into a scratch database.
           COMPOSE_PROJECT=themetrail BACKUP_DIR="$RUNNER_TEMP/backups" sh deploy/scripts/backup-db.sh
           # The importer must have loaded every city of the committed catalogue.
