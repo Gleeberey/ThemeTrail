@@ -6,6 +6,13 @@
 
 name: themetrail
 
+# Bounded Docker logs for every service (json-file rotation: at most 3 x 10 MB each).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
 services:
   db:
     image: postgres:17-alpine
@@ -41,6 +48,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '1.0', memory: 512M }
+    logging: *logging
     networks: [backend]
 
   # One-shot job: applies database migrations that the volume does not have yet
@@ -64,6 +72,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.25', memory: 64M }
+    logging: *logging
     networks: [backend]
 
   # One-shot job: upserts the curated catalog (idempotent, never deletes) with the
@@ -86,6 +95,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 256M }
+    logging: *logging
     networks: [backend]
 
   api:
@@ -117,6 +127,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '1.0', memory: 384M }
+    logging: *logging
     networks: [backend, frontend]
 
   web:
@@ -139,6 +150,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 128M }
+    logging: *logging
     networks: [frontend]
 
   # Catalogue cache (ephemeral by design: no persistence, bounded memory, LRU).
@@ -166,6 +178,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.25', memory: 96M }
+    logging: *logging
     networks: [backend]
 
   # Message broker between the API and the enrichment service.
@@ -188,6 +201,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 384M }
+    logging: *logging
     networks: [backend]
 
   # Catalogue enrichment worker: consumes refresh commands, re-fetches Wikidata,
@@ -215,6 +229,7 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 256M }
+    logging: *logging
     networks: [backend]
 
 volumes:
