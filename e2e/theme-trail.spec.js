@@ -97,6 +97,37 @@ test.describe('ThemeTrail catalogue and recommendations (mock API)', () => {
   })
 })
 
+// Regression: a place card must open fully inside the map and stay clear of the
+// full-screen button (it used to be cut off at the top, mostly in car mode).
+async function expectPopupInsideMap(page) {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const map = document
+            .querySelector('.leaflet-container')
+            .getBoundingClientRect()
+          const popup = document
+            .querySelector('.leaflet-popup')
+            ?.getBoundingClientRect()
+          const button = document
+            .querySelector('.map-fullscreen-toggle')
+            .getBoundingClientRect()
+          if (!popup) return 'no popup'
+          if (popup.top < map.top) return 'cut off at the top'
+          if (popup.bottom > map.bottom) return 'cut off at the bottom'
+          const overlaps =
+            popup.left < button.right &&
+            popup.right > button.left &&
+            popup.top < button.bottom &&
+            popup.bottom > button.top
+          return overlaps ? 'under the full-screen button' : 'ok'
+        }),
+      { timeout: 5000 },
+    )
+    .toBe('ok')
+}
+
 test.describe('ThemeTrail route map (mock API)', () => {
   test.beforeEach(async ({ page }) => {
     // Keep the test hermetic: never request real OpenStreetMap tiles.
@@ -158,6 +189,20 @@ test.describe('ThemeTrail route map (mock API)', () => {
       'aria-current',
       'true',
     )
+  })
+
+  test('place cards open fully inside the map in walking and car mode', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    for (const mode of ['Пешком', 'Авто']) {
+      await page.getByRole('radio', { name: mode }).check()
+      for (const stop of ['1. Кафедральный собор', '2. Башня Гедимина']) {
+        await page.getByRole('button', { name: stop }).click()
+        await expectPopupInsideMap(page)
+      }
+    }
   })
 
   test('shows the user location and the nearest stop after an explicit click', async ({

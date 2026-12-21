@@ -114,14 +114,31 @@ function SelectionSync({ places, selectedId, markerRefs }) {
     const zoom = Math.max(map.getZoom(), 15)
     if (prefersReducedMotion()) {
       map.setView(target, zoom, { animate: false })
-    } else {
-      map.flyTo(target, zoom, { duration: 0.6 })
+      marker.openPopup()
+      return undefined
     }
+
+    map.flyTo(target, zoom, { duration: 0.6 })
     marker.openPopup()
+    // The card opens while the map is still flying, so its auto-pan is undone when
+    // the flight centres the marker. A flight always ends with zoomend (an auto-pan
+    // does not): place the card again then, so it fits inside the map.
+    const settle = () => {
+      if (marker.isPopupOpen()) marker.getPopup()?.update()
+    }
+    map.once('zoomend', settle)
+    return () => {
+      map.off('zoomend', settle)
+    }
   }, [map, places, selectedId, markerRefs])
 
   return null
 }
+
+// Space kept free around an open place card when the map pans to show it: the top
+// band holds the full-screen button, the bottom band keeps the marker visible.
+const POPUP_PADDING_TOP_LEFT = [16, 64]
+const POPUP_PADDING_BOTTOM_RIGHT = [16, 48]
 
 function PlacePopup({ place }) {
   const { t } = useTranslation()
@@ -308,7 +325,12 @@ function RouteMap({
               },
             }}
           >
-            <Popup maxWidth={260} minWidth={200}>
+            <Popup
+              maxWidth={260}
+              minWidth={200}
+              autoPanPaddingTopLeft={POPUP_PADDING_TOP_LEFT}
+              autoPanPaddingBottomRight={POPUP_PADDING_BOTTOM_RIGHT}
+            >
               <PlacePopup place={place} />
             </Popup>
           </Marker>

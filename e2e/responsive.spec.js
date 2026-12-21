@@ -11,6 +11,37 @@ async function expectNoHorizontalOverflow(page) {
   expect(scrollWidth).toBeLessThanOrEqual(innerWidth)
 }
 
+// Regression: a place card must open fully inside the map and stay clear of the
+// full-screen button (it used to be cut off at the top, mostly in car mode).
+async function expectPopupInsideMap(page) {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const map = document
+            .querySelector('.leaflet-container')
+            .getBoundingClientRect()
+          const popup = document
+            .querySelector('.leaflet-popup')
+            ?.getBoundingClientRect()
+          const button = document
+            .querySelector('.map-fullscreen-toggle')
+            .getBoundingClientRect()
+          if (!popup) return 'no popup'
+          if (popup.top < map.top) return 'cut off at the top'
+          if (popup.bottom > map.bottom) return 'cut off at the bottom'
+          const overlaps =
+            popup.left < button.right &&
+            popup.right > button.left &&
+            popup.top < button.bottom &&
+            popup.bottom > button.top
+          return overlaps ? 'under the full-screen button' : 'ok'
+        }),
+      { timeout: 5000 },
+    )
+    .toBe('ok')
+}
+
 test.describe('Responsive layout', () => {
   test.beforeEach(async ({ page }) => {
     await page.route('**/*.tile.openstreetmap.org/**', (route) =>
@@ -67,6 +98,20 @@ test.describe('Responsive layout', () => {
 
     await page.getByRole('button', { name: '2. Башня Гедимина' }).tap()
     await expect(page.locator('.leaflet-popup')).toContainText('Башня Гедимина')
+  })
+
+  test('place cards open fully inside the map in walking and car mode', async ({
+    page,
+  }) => {
+    await page.goto('/routes/1')
+    await expect(page.locator('.route-marker')).toHaveCount(4)
+    for (const mode of ['Пешком', 'Авто']) {
+      await page.getByRole('radio', { name: mode }).check()
+      for (const stop of ['1. Кафедральный собор', '2. Башня Гедимина']) {
+        await page.getByRole('button', { name: stop }).tap()
+        await expectPopupInsideMap(page)
+      }
+    }
   })
 
   for (const width of [360, 412]) {
