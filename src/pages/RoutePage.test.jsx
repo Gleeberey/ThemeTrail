@@ -106,7 +106,9 @@ describe('RoutePage', () => {
 
     const list = await screen.findByRole('list')
     await within(list).findAllByRole('heading', { level: 3 })
-    const checked = within(list).getAllByText('Данные проверены 9 декабря 2026 г.')
+    const checked = within(list).getAllByText(
+      'Данные проверены 9 декабря 2026 г.',
+    )
     expect(checked).toHaveLength(3)
     expect(checked[0]).toHaveAttribute(
       'datetime',

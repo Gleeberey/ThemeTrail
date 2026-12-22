@@ -17,7 +17,9 @@ export function useFormatters() {
       if (!iso) return null
       const value = new Date(iso)
       if (Number.isNaN(value.getTime())) return null
-      return new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(value)
+      return new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(
+        value,
+      )
     },
   }
 }
