@@ -117,6 +117,18 @@ describe('RoutePage', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(4)
   })
 
+  it('keeps the heading order: a hidden h2 names the list of stops', async () => {
+    renderRoutePage('/routes/1')
+
+    const list = await screen.findByRole('list', { name: 'Места маршрута' })
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Места маршрута' }),
+    ).toHaveClass('visually-hidden')
+    expect(
+      within(list).getAllByRole('heading', { level: 3 }).length,
+    ).toBeGreaterThan(0)
+  })
+
   it('tolerates additional fields in the route payload', async () => {
     server.use(
       http.get('*/api/routes/:id', () =>
