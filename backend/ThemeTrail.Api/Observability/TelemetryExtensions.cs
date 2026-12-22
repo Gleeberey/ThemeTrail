@@ -1,6 +1,7 @@
 using Npgsql;
 using ThemeTrail.Api.Caching;
 using ThemeTrail.Api.Messaging;
+using ThemeTrail.Api.Routing;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
@@ -38,7 +39,8 @@ public static class TelemetryExtensions
                 .AddAspNetCoreInstrumentation(options =>
                     // Health probes run every few seconds and would drown real traffic.
                     options.Filter = context => !context.Request.Path.StartsWithSegments("/health"))
-                .AddHttpClientInstrumentation()
+                .AddHttpClientInstrumentation(options =>
+                    options.EnrichWithHttpRequestMessage = RedactPlanningUrl)
                 .AddSource(MessagingTelemetry.SourceName)
                 .AddNpgsql())
             .WithMetrics(metrics => metrics
@@ -54,5 +56,20 @@ public static class TelemetryExtensions
             .UseOtlpExporter();
 
         return builder;
+    }
+
+    /// <summary>
+    /// The route planner's requests contain the user's start point in the URL path: keep only scheme, host and
+    /// the service name in the span.
+    /// </summary>
+    public static void RedactPlanningUrl(System.Diagnostics.Activity activity, HttpRequestMessage request)
+    {
+        if (!request.Options.TryGetValue(OsrmPlanningClient.RedactUrl, out var redact) || !redact) return;
+        var uri = request.RequestUri;
+        var safe = uri is null ? "redacted" : $"{uri.Scheme}://{uri.Authority}/{OsrmPlanningClient.TablePath.Split('/')[0]}/[redacted]";
+        activity.SetTag("url.full", safe);
+        activity.SetTag("http.url", safe);
+        activity.SetTag("url.path", null);
+        activity.SetTag("url.query", null);
     }
 }

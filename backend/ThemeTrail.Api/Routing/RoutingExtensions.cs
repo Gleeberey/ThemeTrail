@@ -38,8 +38,31 @@ public static class RoutingExtensions
             http.DefaultRequestHeaders.UserAgent.ParseAdd("ThemeTrail/1.0 (diploma project; +https://github.com/Gleeberey/ThemeTrail)");
         });
 
+        services.AddOptions<PlanningOptions>()
+            .Bind(configuration.GetSection(PlanningOptions.SectionName))
+            .Validate(o => o.MinutesPerStop is >= 0 and <= 60, "Planning:MinutesPerStop must be between 0 and 60.")
+            .Validate(o => o.MaxStops is >= 1 and <= 12, "Planning:MaxStops must be between 1 and 12.")
+            .Validate(o => o.MaxStartDistanceMeters is >= 100 and <= 100_000,
+                "Planning:MaxStartDistanceMeters must be between 100 and 100000.")
+            .Validate(o => o.SpareTimeNoticeMinutes is >= 1 and <= 180,
+                "Planning:SpareTimeNoticeMinutes must be between 1 and 180.")
+            .Validate(o => o.EstimateDetourFactor is >= 1 and <= 3 && o.EstimateMetersPerMinute is > 0 and <= 200,
+                "Planning estimate factors are out of range.")
+            .ValidateOnStart();
+
+        // The planner's requests carry the user's start point: no request logs, and the trace spans drop the URL path.
+        services.AddHttpClient<ITravelPlanningProvider, OsrmPlanningClient>((provider, http) =>
+            {
+                var options = provider.GetRequiredService<IOptions<RoutingOptions>>().Value;
+                http.BaseAddress = new Uri(options.BaseUrl.EndsWith('/') ? options.BaseUrl : options.BaseUrl + "/");
+                http.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("ThemeTrail/1.0 (diploma project; +https://github.com/Gleeberey/ThemeTrail)");
+            })
+            .RemoveAllLoggers();
+
         services.AddScoped<IPlaceLocationReader, PlaceLocationReader>();
         services.AddScoped<IDirectionsService, DirectionsService>();
+        services.AddScoped<IRoutePlanService, RoutePlanService>();
         return services;
     }
 }
