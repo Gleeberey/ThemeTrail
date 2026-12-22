@@ -76,6 +76,8 @@ public partial class ThemeTrailDbContext : DbContext
 
             entity.HasIndex(e => e.WikidataId, "uq_place_wikidata_id").IsUnique();
 
+            entity.Property(e => e.DataCheckedAt).HasColumnName("data_checked_at");
+
             entity.Property(e => e.Id)
                 .UseIdentityAlwaysColumn()
                 .HasColumnName("id");

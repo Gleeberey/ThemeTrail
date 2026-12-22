@@ -7,7 +7,9 @@ const defaultPreferences = {
   // Theme slug of the route shown on the home page (history | architecture | heritage).
   selectedThemeSlug: 'history',
   duration: 120,
-  startPoint: '',
+  // Start of a planned walk: { kind: 'place' | 'location' | 'map', latitude,
+  // longitude, placeId? } or null. Kept in memory only, never persisted.
+  startPoint: null,
 }
 
 export const useRoutePreferencesStore = create((set, get) => ({

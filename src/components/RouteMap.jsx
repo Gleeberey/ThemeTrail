@@ -38,6 +38,13 @@ const userIcon = L.divIcon({
   iconAnchor: [10, 10],
 })
 
+const startIcon = L.divIcon({
+  className: 'start-marker',
+  html: '<span></span>',
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+})
+
 const iconCache = new Map()
 
 // Cached so that react-leaflet only swaps the icon of markers whose state changed.
@@ -177,6 +184,8 @@ function PlacePopup({ place }) {
  * @param {{ placeId: number, positions: number[][], meters: number }[]} [props.footLinks]
  *   Straight "finish on foot" links from the network to a place.
  * @param {{ lat: number, lon: number, accuracy: number } | null} [props.userPosition]
+ * @param {{ latitude: number, longitude: number } | null} [props.start]
+ *   Start of a planned walk, drawn as its own marker.
  * @param {number | null} props.selectedId
  * @param {(id: number | null) => void} props.onSelect
  */
@@ -185,6 +194,7 @@ function RouteMap({
   line,
   footLinks = [],
   userPosition = null,
+  start = null,
   selectedId,
   onSelect,
 }) {
@@ -236,8 +246,9 @@ function RouteMap({
       ...(line.kind === 'path' ? line.positions : []),
       ...footLinks.flatMap((link) => link.positions),
       ...(userNearby ? [[userPosition.lat, userPosition.lon]] : []),
+      ...(start ? [[start.latitude, start.longitude]] : []),
     ],
-    [places, line, footLinks, userNearby, userPosition],
+    [places, line, footLinks, userNearby, userPosition, start],
   )
 
   return (
@@ -335,6 +346,23 @@ function RouteMap({
             </Popup>
           </Marker>
         ))}
+
+        {start && (
+          <Marker
+            position={[start.latitude, start.longitude]}
+            icon={startIcon}
+            title={t('planner.startMarker')}
+            keyboard={false}
+            zIndexOffset={900}
+            eventHandlers={{
+              add: (event) => {
+                const element = event.target.getElement()
+                element?.setAttribute('role', 'img')
+                element?.setAttribute('aria-label', t('planner.startMarker'))
+              },
+            }}
+          />
+        )}
 
         {userPosition && (
           <>

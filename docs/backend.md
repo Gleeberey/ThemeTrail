@@ -202,6 +202,7 @@ The following eight business endpoints have been manually verified. Request and 
 | GET    | `/api/places`                 | Retrieve places; optional `cityId` filter |
 | GET    | `/api/places/{id}`            | Retrieve a place by ID                   |
 | POST   | `/api/routes/recommendations` | Generate ranked route recommendations    |
+| POST   | `/api/routes/plan`            | Plan a walk from a start point within a time budget (section 7.3) |
 
 The OpenAPI specification and the interactive Scalar UI are available only in the Development environment; see section 11. Two operational endpoints, `/health/live` and `/health/ready`, are described in section 9.4.
 
@@ -382,6 +383,17 @@ If a preference does not match any available route, the remaining routes retain 
 Ranking is implemented in the separate RankRoutes method, allowing the algorithm to be unit tested without a database connection. City filtering occurs in PostgreSQL; ranking and limiting occur in application memory. The current solution is suitable for the small pilot dataset but may require optimization as the catalog grows.
 
 The recommendation endpoint uses POST to accept a structured JSON request; it does not persist preferences or modify database records. Recommendations are deterministic, not machine-learning based.
+
+### 7.3. Walk Planner
+
+`POST /api/routes/plan` accepts `{ cityId, themeId, start: { latitude, longitude }, durationMinutes }` with a budget of 60 to 180 minutes. The candidates are the places of the city's routes of that theme that have coordinates.
+
+1. A start farther than 10 km from every candidate returns 422 with `reason: "start-too-far"` and `distanceMeters`; a theme without places returns 404 with `reason: "no-places"`.
+2. `RoutePlanner` (pure, unit tested) chooses and orders the places on walking times estimated from coordinates (straight line ×1.3 at 80 m/min, the importer's factors): the nearest unvisited place while walking plus 10 minutes per place fits the budget, then 2-opt; repeated until nothing changes, at most 6 places, ties broken by place id, so the same request gives the same walk.
+3. One FOSSGIS OSRM foot `route` request through the start and the places gives the real walking times, legs and line. If the real walking time differs from the estimate by more than 10 %, the estimate is scaled and the plan is made again; while the real total exceeds the budget by more than 10 minutes, the last place is dropped. If no single place fits, 422 with `reason: "budget-too-short"` and `neededMinutes` is returned.
+4. If OSRM is unavailable, the estimated plan is returned with `approximate: true` and no line.
+
+The OSRM `table` service was tested first, but it answered in 7–9 s on the public servers, longer than the 8 s timeout; `route` answers in about 0.1 s. Requests go through the shared 1 request per second gate. The response contains `walkingMinutes`, `stopMinutes`, `totalMinutes`, `budgetMinutes`, `notice` (`time-left` when 30 or more minutes are left, `places-left` when fewer places than possible fit) and the stops with their legs. The start coordinates are not stored, not logged (the planning HTTP client has no request logging and the planner logs no coordinates), removed from trace URLs, and never part of a cache key; the planning settings are in the `Planning` configuration section.
 
 ## 8. Input Validation and HTTP Responses
 
