@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Options;
-using ThemeTrail.Api.Caching;
 using ThemeTrail.Api.DTOs;
 using ThemeTrail.Api.Routing;
 
@@ -16,7 +15,7 @@ public enum RoutePlanStatus
 /// <summary>
 /// Result of a planning request. For <see cref="RoutePlanStatus.StartTooFar"/>, <see cref="DistanceMeters"/> is
 /// the straight line to the nearest place; for <see cref="RoutePlanStatus.BudgetTooShort"/>,
-/// <see cref="NeededMinutes"/> is the time the shortest one-place walk needs.
+/// <see cref="NeededMinutes"/> is the estimated time of the shortest one-place walk.
 /// </summary>
 public sealed record RoutePlanResult(
     RoutePlanStatus Status, RoutePlanDto? Plan = null, int? DistanceMeters = null, int? NeededMinutes = null);
@@ -26,24 +25,26 @@ public interface IRoutePlanService
     Task<RoutePlanResult> PlanAsync(RoutePlanRequestDto request, CancellationToken cancellationToken);
 }
 
-/// <summary>Walking matrix between the candidate places of a city and theme (cached without the start point).</summary>
-public sealed record PlaceMatrix(int[] PlaceIds, double?[][] Seconds, double?[][] Meters);
-
 /// <summary>
-/// Plans a walk from a start point: the candidates are the places of the city's routes of the chosen theme, the
-/// walking times come from the OSRM foot matrix (one request per plan; the matrix between the places is cached
-/// per city and theme, the start point never is), and <see cref="RoutePlanner"/> chooses and orders the stops.
+/// Plans a walk from a start point. The candidates are the places of the city's routes of the chosen theme
+/// (read from the cached catalog).
+/// <list type="number">
+///   <item><see cref="RoutePlanner"/> chooses and orders the places on walking times estimated from coordinates.</item>
+///   <item>The real walking route through them comes from the OSRM foot profile; its times are reported.</item>
+///   <item>When the real walking time differs from the estimate by more than 10 %, the estimate is scaled by that
+///   ratio and the plan is made once more.</item>
+///   <item>While the real total exceeds the budget by more than the tolerance, the last place is dropped.</item>
+/// </list>
+/// When the routing provider fails, the estimate is returned and marked approximate. The start point is not
+/// stored, logged, traced or cached; at most four provider requests are made per plan.
 /// </summary>
 public sealed class RoutePlanService(
     IRouteService routes,
     ITravelPlanningProvider provider,
-    ICatalogCache cache,
     IOptions<PlanningOptions> planningOptions,
-    IOptions<RoutingOptions> routingOptions,
     ILogger<RoutePlanService> logger) : IRoutePlanService
 {
-    public static string MatrixCacheName(int themeId, IEnumerable<int> placeIds) =>
-        $"plan-matrix:walking:theme:{themeId}:{string.Join('-', placeIds)}";
+    private const double RecalibrationThreshold = 0.10;
 
     public async Task<RoutePlanResult> PlanAsync(RoutePlanRequestDto request, CancellationToken cancellationToken)
     {
@@ -69,61 +70,71 @@ public sealed class RoutePlanService(
         if (nearest > options.MaxStartDistanceMeters)
             return new RoutePlanResult(RoutePlanStatus.StartTooFar, DistanceMeters: (int)Math.Round(nearest));
 
-        var (matrix, approximate) = await GetMatrixAsync(request, candidates, points, cancellationToken);
-        var order = RoutePlanner.Plan(matrix.Seconds, request.DurationMinutes, options.MinutesPerStop, options.MaxStops);
-
+        var estimate = RoutePlanner.EstimateMatrix(points, options.EstimateDetourFactor, options.EstimateMetersPerMinute);
+        var order = Plan(estimate.Seconds, request.DurationMinutes);
         if (order.Count == 0)
         {
-            var shortest = Enumerable.Range(1, candidates.Count)
-                .Select(i => matrix.Seconds[0][i])
-                .Where(s => s is not null)
-                .DefaultIfEmpty(null)
-                .Min();
+            var shortest = Enumerable.Range(1, candidates.Count).Min(i => estimate.Seconds[0][i]!.Value);
             return new RoutePlanResult(RoutePlanStatus.BudgetTooShort,
-                NeededMinutes: shortest is { } s ? (int)Math.Ceiling(s / 60) + options.MinutesPerStop : null);
+                NeededMinutes: (int)Math.Ceiling(shortest / 60) + options.MinutesPerStop);
         }
 
+        ProviderRoute? route = null;
+        try
+        {
+            route = await RouteAsync(points, order, cancellationToken);
+
+            var estimated = RoutePlanner.WalkingSeconds(estimate.Seconds, order) ?? 0;
+            var ratio = estimated > 0 ? route.DurationSeconds / estimated : 1;
+            if (Math.Abs(ratio - 1) > RecalibrationThreshold)
+            {
+                var calibrated = Plan(Scale(estimate.Seconds, ratio), request.DurationMinutes);
+                if (calibrated.Count > 0 && !calibrated.SequenceEqual(order))
+                {
+                    route = await RouteAsync(points, calibrated, cancellationToken);
+                    order = calibrated;
+                }
+            }
+
+            while (order.Count > 1 && TotalMinutes(route.DurationSeconds, order.Count) >
+                   request.DurationMinutes + options.OverBudgetToleranceMinutes)
+            {
+                order = order.Take(order.Count - 1).ToList();
+                route = await RouteAsync(points, order, cancellationToken);
+            }
+        }
+        catch (Exception ex) when (ex is RoutingUnavailableException or NoRouteFoundException)
+        {
+            // Keep the order chosen on the estimate and say that the times are approximate.
+            logger.LogWarning("Walking route for the planned walk unavailable, using the estimate: {ErrorType}",
+                ex.GetType().Name);
+            route = null;
+        }
+
+        // Even the nearest place does not fit by the real walking time.
+        if (route is not null &&
+            TotalMinutes(route.DurationSeconds, order.Count) > request.DurationMinutes + options.OverBudgetToleranceMinutes)
+        {
+            return new RoutePlanResult(RoutePlanStatus.BudgetTooShort,
+                NeededMinutes: TotalMinutes(route.DurationSeconds, order.Count));
+        }
+
+        var approximate = route is null;
         var stops = order
             .Select((index, i) =>
             {
                 var previous = i == 0 ? 0 : order[i - 1];
-                return new PlannedStopDto(
-                    i + 1,
-                    candidates[index - 1],
-                    (int)Math.Round(matrix.Seconds[previous][index] ?? 0),
-                    (int)Math.Round(matrix.Meters[previous][index] ?? 0));
+                var seconds = route?.Legs[i].DurationSeconds ?? estimate.Seconds[previous][index]!.Value;
+                var meters = route?.Legs[i].DistanceMeters ?? estimate.Meters[previous][index]!.Value;
+                return new PlannedStopDto(i + 1, candidates[index - 1], (int)Math.Round(seconds), (int)Math.Round(meters));
             })
             .ToList();
 
-        var walkingSeconds = RoutePlanner.WalkingSeconds(matrix.Seconds, order) ?? 0;
-        var distanceMeters = stops.Sum(s => s.DistanceMetersFromPrevious);
-        IReadOnlyList<double[]> coordinates = [];
-
-        if (!approximate)
-        {
-            try
-            {
-                var route = await provider.GetWalkingRouteAsync(
-                    [start, .. order.Select(i => points[i])], cancellationToken);
-                coordinates = route.Coordinates;
-                walkingSeconds = route.DurationSeconds;
-                distanceMeters = (int)Math.Round(route.DistanceMeters);
-                stops = stops
-                    .Select((stop, i) => stop with
-                    {
-                        WalkingSecondsFromPrevious = (int)Math.Round(route.Legs[i].DurationSeconds),
-                        DistanceMetersFromPrevious = (int)Math.Round(route.Legs[i].DistanceMeters),
-                    })
-                    .ToList();
-            }
-            catch (Exception ex) when (ex is RoutingUnavailableException or NoRouteFoundException)
-            {
-                // The plan stands on the matrix times; the map shows the stops without a line.
-                logger.LogWarning("Planned walk line unavailable: {ErrorType}", ex.GetType().Name);
-            }
-        }
-
-        var walkingMinutes = (int)Math.Ceiling(walkingSeconds / 60 - 1e-9);
+        var walkingSeconds = route?.DurationSeconds ?? RoutePlanner.WalkingSeconds(estimate.Seconds, order)!.Value;
+        var distanceMeters = route is null
+            ? stops.Sum(s => s.DistanceMetersFromPrevious)
+            : (int)Math.Round(route.DistanceMeters);
+        var walkingMinutes = WalkingMinutes(walkingSeconds);
         var stopMinutes = order.Count * options.MinutesPerStop;
         var totalMinutes = walkingMinutes + stopMinutes;
         string? notice = order.Count < Math.Min(candidates.Count, options.MaxStops)
@@ -136,56 +147,21 @@ public sealed class RoutePlanService(
 
         return new RoutePlanResult(RoutePlanStatus.Planned, new RoutePlanDto(
             request.CityId, request.ThemeId, request.DurationMinutes, walkingMinutes, stopMinutes, totalMinutes,
-            options.MinutesPerStop, distanceMeters, approximate, notice, candidates.Count, stops, coordinates,
-            OsrmRoutingClient.ProviderName, OsrmRoutingClient.Attribution));
+            options.MinutesPerStop, distanceMeters, approximate, notice, candidates.Count, stops,
+            route?.Coordinates ?? [], OsrmRoutingClient.ProviderName, OsrmRoutingClient.Attribution));
+
+        IReadOnlyList<int> Plan(double?[][] seconds, int budget) =>
+            RoutePlanner.Plan(seconds, budget, options.MinutesPerStop, options.MaxStops);
+
+        int TotalMinutes(double seconds, int count) => WalkingMinutes(seconds) + count * options.MinutesPerStop;
     }
 
-    /// <summary>
-    /// Full walking matrix (start + places). One provider request: the whole table when the matrix between the
-    /// places is not cached yet (its place part is then cached), otherwise only the start row. Falls back to an
-    /// estimate from coordinates when the provider fails.
-    /// </summary>
-    private async Task<(TravelMatrix Matrix, bool Approximate)> GetMatrixAsync(
-        RoutePlanRequestDto request, IReadOnlyList<RoutePlaceDto> candidates, List<RoutingStop> points,
-        CancellationToken cancellationToken)
-    {
-        var ids = candidates.Select(p => p.Id).ToArray();
-        var scope = CacheScopes.City(request.CityId);
-        var name = MatrixCacheName(request.ThemeId, ids);
+    private static int WalkingMinutes(double seconds) => (int)Math.Ceiling(seconds / 60 - 1e-9);
 
-        try
-        {
-            TravelMatrix? full = null;
-            var places = await cache.GetOrCreateAsync(scope, name, async ct =>
-            {
-                full = await provider.GetWalkingMatrixAsync(points, firstRowOnly: false, ct);
-                return new PlaceMatrix(ids, Sub(full.Seconds), Sub(full.Meters));
-            }, cancellationToken, routingOptions.Value.CacheTtl);
+    private Task<ProviderRoute> RouteAsync(
+        List<RoutingStop> points, IReadOnlyList<int> order, CancellationToken cancellationToken) =>
+        provider.GetWalkingRouteAsync([points[0], .. order.Select(i => points[i])], cancellationToken);
 
-            if (full is not null) return (full, false);
-
-            var startRow = await provider.GetWalkingMatrixAsync(points, firstRowOnly: true, cancellationToken);
-            return (Combine(startRow, places!), false);
-        }
-        catch (RoutingUnavailableException ex)
-        {
-            logger.LogWarning("Walking matrix unavailable, using an estimate: {Reason}", ex.Message);
-            var options = planningOptions.Value;
-            return (RoutePlanner.EstimateMatrix(points, options.EstimateDetourFactor, options.EstimateMetersPerMinute), true);
-        }
-    }
-
-    /// <summary>The place part of a full matrix (without row and column 0, the start).</summary>
-    private static double?[][] Sub(double?[][] matrix) => matrix.Skip(1).Select(row => row.Skip(1).ToArray()).ToArray();
-
-    /// <summary>
-    /// Full matrix from the start row and the cached place matrix. The times back to the start are never needed
-    /// (the walk is open), so column 0 below the first row is left empty.
-    /// </summary>
-    private static TravelMatrix Combine(TravelMatrix startRow, PlaceMatrix places)
-    {
-        double?[][] Build(double?[] first, double?[][] rest) =>
-            [first, .. rest.Select(row => (double?[])[null, .. row])];
-        return new TravelMatrix(Build(startRow.Seconds[0], places.Seconds), Build(startRow.Meters[0], places.Meters));
-    }
+    private static double?[][] Scale(double?[][] seconds, double ratio) =>
+        seconds.Select(row => row.Select(v => v * ratio).ToArray()).ToArray();
 }

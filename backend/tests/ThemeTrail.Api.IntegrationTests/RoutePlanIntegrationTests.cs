@@ -116,7 +116,7 @@ public class RoutePlanIntegrationTests(TestEnvironment env, InfraFixture infra) 
         new { cityId, themeId, durationMinutes = minutes, start = new { latitude = lat, longitude = lon } };
 
     [Fact]
-    public async Task Plan_ReturnsPlacesOfTheTheme_WithinTheBudget_AndCachesOnlyThePlaceMatrix()
+    public async Task Plan_ReturnsPlacesOfTheTheme_WithinTheBudget_AndNothingWithTheStartIsCached()
     {
         await infra.FlushRedisAsync();
         var provider = new FakeOsrmPlanning();
@@ -135,20 +135,32 @@ public class RoutePlanIntegrationTests(TestEnvironment env, InfraFixture infra) 
             plan.GetProperty("totalMinutes").GetInt32());
         Assert.Equal(10, plan.GetProperty("minutesPerStop").GetInt32());
         Assert.False(plan.GetProperty("approximate").GetBoolean());
-        Assert.True(plan.GetProperty("coordinates").GetArrayLength() >= 2);
+        Assert.Equal(stops.GetArrayLength() + 1, plan.GetProperty("coordinates").GetArrayLength());
         Assert.True(plan.GetProperty("candidateCount").GetInt32() >= places);
         Assert.False(string.IsNullOrEmpty(stops[0].GetProperty("place").GetProperty("name").GetString()));
 
-        // A second start: the place matrix comes from Redis, only the start row is asked.
-        provider.Paths.Clear();
-        var second = await client.PostAsJsonAsync("/api/routes/plan", Body(cityId, themeId, lat + 0.001, lon, 180));
-        Assert.Equal(HttpStatusCode.OK, second.StatusCode);
-        Assert.Contains(provider.Paths, p => p.Contains("/table/") && p.Contains("sources=0"));
-        Assert.DoesNotContain(provider.Paths, p => p.Contains("/table/") && !p.Contains("sources=0"));
+        // One walking route request from the start, through the planned stops.
+        var path = Assert.Single(provider.Paths);
+        Assert.StartsWith("/routed-foot/route/v1/foot/", path);
+        Assert.Contains(lon.ToString("0.######", CultureInfo.InvariantCulture), path);
 
         var keys = await infra.RedisKeysAsync();
-        Assert.Contains(keys, k => k.Contains("plan-matrix:walking:theme:"));
+        Assert.DoesNotContain(keys, k => k.Contains("plan"));
         Assert.DoesNotContain(keys, k => k.Contains(lat.ToString("0.000", CultureInfo.InvariantCulture)));
+    }
+
+    [Fact]
+    public async Task Plan_SameRequestTwice_GivesTheSameWalk()
+    {
+        await using var factory = Factory(new FakeOsrmPlanning());
+        using var client = factory.CreateClient();
+        var (cityId, themeId, lat, lon, _) = await FirstRoute(client);
+
+        var first = await Json(await client.PostAsJsonAsync("/api/routes/plan", Body(cityId, themeId, lat, lon, 90)));
+        var second = await Json(await client.PostAsJsonAsync("/api/routes/plan", Body(cityId, themeId, lat, lon, 90)));
+
+        Assert.Equal(first.GetProperty("stops").GetRawText(), second.GetProperty("stops").GetRawText());
+        Assert.Equal(first.GetProperty("totalMinutes").GetInt32(), second.GetProperty("totalMinutes").GetInt32());
     }
 
     [Fact]

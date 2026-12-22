@@ -46,6 +46,8 @@ public static class RoutingExtensions
                 "Planning:MaxStartDistanceMeters must be between 100 and 100000.")
             .Validate(o => o.SpareTimeNoticeMinutes is >= 1 and <= 180,
                 "Planning:SpareTimeNoticeMinutes must be between 1 and 180.")
+            .Validate(o => o.OverBudgetToleranceMinutes is >= 0 and <= 60,
+                "Planning:OverBudgetToleranceMinutes must be between 0 and 60.")
             .Validate(o => o.EstimateDetourFactor is >= 1 and <= 3 && o.EstimateMetersPerMinute is > 0 and <= 200,
                 "Planning estimate factors are out of range.")
             .ValidateOnStart();

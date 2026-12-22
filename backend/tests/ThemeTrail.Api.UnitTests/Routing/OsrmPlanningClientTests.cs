@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Net;
 using System.Text;
-using System.Text.Json;
 using Microsoft.Extensions.Options;
 using ThemeTrail.Api.Observability;
 using ThemeTrail.Api.Routing;
@@ -11,11 +10,6 @@ namespace ThemeTrail.Api.UnitTests.Routing;
 
 public class OsrmPlanningClientTests
 {
-    private const string Table = """
-        {"code":"Ok","durations":[[0,596.1,null],[596.1,0,1300.9],[741.2,1300.9,0]],
-         "distances":[[0,798.5,null],[798.5,0,1679.4],[926.7,1679.4,0]]}
-        """;
-
     private sealed class Handler(HttpStatusCode status, string body) : HttpMessageHandler
     {
         public HttpRequestMessage? Last { get; private set; }
@@ -40,58 +34,48 @@ public class OsrmPlanningClientTests
     private static readonly RoutingStop[] Points = [new(54.686178, 25.287302), new(54.686791, 25.290817), new(54.68134, 25.279312)];
 
     [Fact]
-    public void BuildTableUri_UsesTheFootTable_LonLatOrder_AndOneSourceRowWhenAsked()
+    public async Task GetWalkingRoute_UsesTheFootProfile_AndParsesTheRoute()
     {
-        Assert.Equal(
-            "routed-foot/table/v1/foot/25.287302,54.686178;25.290817,54.686791;25.279312,54.68134?annotations=duration,distance",
-            OsrmPlanningClient.BuildTableUri(Points, firstRowOnly: false));
-        Assert.EndsWith("?annotations=duration,distance&sources=0", OsrmPlanningClient.BuildTableUri(Points, firstRowOnly: true));
+        var (client, handler, _) = Create(HttpStatusCode.OK, OsrmSamples.Route(3));
+
+        var route = await client.GetWalkingRouteAsync(Points, CancellationToken.None);
+
+        Assert.Equal(2, route.Legs.Count);
+        Assert.StartsWith("/routed-foot/route/v1/foot/25.287302,54.686178;", handler.Last!.RequestUri!.AbsolutePath);
     }
 
     [Fact]
-    public void ParseTable_ReadsDurationsAndDistances_NullMeansUnreachable()
+    public async Task GetWalkingRoute_MarksTheRequestForRedaction_AndLogsNoCoordinates()
     {
-        var matrix = OsrmPlanningClient.ParseTable(JsonDocument.Parse(Table).RootElement, 3, 3);
+        var (client, handler, logger) = Create(HttpStatusCode.OK, OsrmSamples.Route(3));
 
-        Assert.Equal(596.1, matrix.Seconds[0][1]);
-        Assert.Null(matrix.Seconds[0][2]);
-        Assert.Equal(1679.4, matrix.Meters[1][2]);
-    }
+        await client.GetWalkingRouteAsync(Points, CancellationToken.None);
 
-    [Theory]
-    [InlineData("""{"code":"InvalidQuery"}""")]
-    [InlineData("""{"code":"Ok","durations":[[0,1]],"distances":[[0,1]]}""")]
-    [InlineData("""{"code":"Ok","durations":[[0,-1],[1,0]],"distances":[[0,1],[1,0]]}""")]
-    [InlineData("""{"code":"Ok","distances":[[0,1],[1,0]]}""")]
-    public void ParseTable_UnusablePayload_IsReportedAsUnavailable(string json)
-    {
-        Assert.Throws<RoutingUnavailableException>(() =>
-            OsrmPlanningClient.ParseTable(JsonDocument.Parse(json).RootElement, 2, 2));
-    }
-
-    [Fact]
-    public async Task GetWalkingMatrix_MarksTheRequestForRedaction_AndLogsNoCoordinates()
-    {
-        var (client, handler, logger) = Create(HttpStatusCode.OK, Table);
-
-        var matrix = await client.GetWalkingMatrixAsync(Points, firstRowOnly: false, CancellationToken.None);
-
-        Assert.Equal(3, matrix.Seconds.Length);
         Assert.True(handler.Last!.Options.TryGetValue(OsrmPlanningClient.RedactUrl, out var redact) && redact);
-        Assert.DoesNotContain(logger.Entries, e => e.Message.Contains("54.68"));
+        Assert.Empty(logger.Entries);
     }
 
     [Theory]
     [InlineData(HttpStatusCode.TooManyRequests, """{"message":"slow down"}""")]
     [InlineData(HttpStatusCode.BadGateway, "<html>bad gateway</html>")]
-    public async Task GetWalkingMatrix_ProviderError_IsUnavailable_AndTheLogHasNoCoordinates(HttpStatusCode status, string body)
+    [InlineData(HttpStatusCode.OK, "<html>proxy page</html>")]
+    public async Task GetWalkingRoute_ProviderError_IsUnavailable_AndTheLogHasNoCoordinates(HttpStatusCode status, string body)
     {
         var (client, _, logger) = Create(status, body);
 
         await Assert.ThrowsAsync<RoutingUnavailableException>(() =>
-            client.GetWalkingMatrixAsync(Points, firstRowOnly: true, CancellationToken.None));
+            client.GetWalkingRouteAsync(Points, CancellationToken.None));
         Assert.NotEmpty(logger.Entries);
         Assert.DoesNotContain(logger.Entries, e => e.Message.Contains("54.68") || e.Message.Contains("25.28"));
+    }
+
+    [Fact]
+    public async Task GetWalkingRoute_UnusableRoute_IsUnavailable()
+    {
+        var (client, _, _) = Create(HttpStatusCode.OK, OsrmSamples.Route(3, legs: 1));
+
+        await Assert.ThrowsAsync<RoutingUnavailableException>(() =>
+            client.GetWalkingRouteAsync(Points, CancellationToken.None));
     }
 
     [Fact]
@@ -103,23 +87,20 @@ public class OsrmPlanningClientTests
     }
 
     [Fact]
-    public async Task GetWalkingRoute_ParsesTheRoute()
+    public async Task GetWalkingRoute_NeedsTwoPoints()
     {
-        var (client, handler, _) = Create(HttpStatusCode.OK, OsrmSamples.Route(3));
+        var (client, _, _) = Create(HttpStatusCode.OK, OsrmSamples.Route(2));
 
-        var route = await client.GetWalkingRouteAsync(Points, CancellationToken.None);
-
-        Assert.Equal(2, route.Legs.Count);
-        Assert.StartsWith("/routed-foot/route/v1/foot/", handler.Last!.RequestUri!.AbsolutePath);
+        await Assert.ThrowsAsync<ArgumentException>(() => client.GetWalkingRouteAsync([Points[0]], CancellationToken.None));
     }
 
     [Fact]
     public void RedactPlanningUrl_RemovesTheCoordinatesFromTheSpan_OnlyForMarkedRequests()
     {
         using var activity = new Activity("test");
-        var uri = "https://routing.example/routed-foot/table/v1/foot/25.287302,54.686178;25.29,54.68";
+        var uri = "https://routing.example/routed-foot/route/v1/foot/25.287302,54.686178;25.29,54.68";
         activity.SetTag("url.full", uri);
-        activity.SetTag("url.path", "/routed-foot/table/v1/foot/25.287302,54.686178;25.29,54.68");
+        activity.SetTag("url.path", "/routed-foot/route/v1/foot/25.287302,54.686178;25.29,54.68");
 
         var plain = new HttpRequestMessage(HttpMethod.Get, uri);
         TelemetryExtensions.RedactPlanningUrl(activity, plain);

@@ -23,9 +23,15 @@ public sealed class PlanningOptions
     /// </summary>
     public int SpareTimeNoticeMinutes { get; set; } = 30;
 
-    /// <summary>Detour factor of the estimate used when the routing provider is unavailable.</summary>
+    /// <summary>
+    /// A planned walk may exceed the budget by at most this many minutes; beyond it the last place is dropped
+    /// (<c>Planning:OverBudgetToleranceMinutes</c>).
+    /// </summary>
+    public int OverBudgetToleranceMinutes { get; set; } = 10;
+
+    /// <summary>Detour factor of the estimate from coordinates (streets are longer than the straight line).</summary>
     public double EstimateDetourFactor { get; set; } = 1.3;
 
-    /// <summary>Walking speed of the estimate used when the routing provider is unavailable.</summary>
+    /// <summary>Walking speed of the estimate from coordinates, in meters per minute.</summary>
     public double EstimateMetersPerMinute { get; set; } = 80;
 }

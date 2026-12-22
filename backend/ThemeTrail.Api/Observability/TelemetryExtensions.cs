@@ -66,7 +66,7 @@ public static class TelemetryExtensions
     {
         if (!request.Options.TryGetValue(OsrmPlanningClient.RedactUrl, out var redact) || !redact) return;
         var uri = request.RequestUri;
-        var safe = uri is null ? "redacted" : $"{uri.Scheme}://{uri.Authority}/{OsrmPlanningClient.TablePath.Split('/')[0]}/[redacted]";
+        var safe = uri is null ? "redacted" : $"{uri.Scheme}://{uri.Authority}/{OsrmPlanningClient.RedactedPath}";
         activity.SetTag("url.full", safe);
         activity.SetTag("http.url", safe);
         activity.SetTag("url.path", null);
