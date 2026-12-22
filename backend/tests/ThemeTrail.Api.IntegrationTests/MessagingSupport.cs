@@ -38,6 +38,13 @@ public sealed class InfraFixture : IAsyncLifetime
         await mux.GetServer(mux.GetEndPoints()[0]).FlushAllDatabasesAsync();
     }
 
+    /// <summary>All keys currently in Redis.</summary>
+    public async Task<IReadOnlyList<string>> RedisKeysAsync()
+    {
+        await using var mux = await ConnectionMultiplexer.ConnectAsync($"{RedisConnectionString},allowAdmin=true");
+        return mux.GetServer(mux.GetEndPoints()[0]).Keys(pattern: "*").Select(k => k.ToString()).ToList();
+    }
+
     /// <summary>Removes leftovers of earlier tests from the API queues.</summary>
     public async Task ResetApiQueuesAsync()
     {

@@ -167,6 +167,7 @@ All four entity identifiers are `INTEGER GENERATED ALWAYS AS IDENTITY` primary k
 | image_license | VARCHAR(100) | Nullable      | License short name, for example CC BY-SA 4.0 (migration 001) |
 | image_license_url | TEXT   | Nullable        | Link to the license text (migration 001) |
 | image_source_url | TEXT    | Nullable        | Commons description page of the image (migration 001) |
+| data_checked_at | TIMESTAMPTZ | Nullable, CHECK | When the importer fetched the place's data from Wikidata and Commons (the catalog's `fetchedAtUtc`); NULL when unknown (migration 007) |
 
 - `fk_place_city`: references `cities(id)`, ON DELETE RESTRICT.
 - `uq_place`: UNIQUE (`city_id`, `name`, `address`).
@@ -175,6 +176,7 @@ All four entity identifiers are `INTEGER GENERATED ALWAYS AS IDENTITY` primary k
 - `chk_coordinates_pair`: both coordinates must be present or both NULL.
 - `chk_place_wikidata_id` (migration 001): QID has the form `Q` followed by digits; `uq_place_wikidata_id`: UNIQUE (`wikidata_id`), several NULLs are allowed for legacy rows.
 - `chk_place_image_attribution` (migration 001): a licensed image must have an image URL and a source page.
+- `chk_place_data_checked_at` (migration 007): the date, when present, is not earlier than 2000-01-01.
 
 ### 5.5. `route_places`
 

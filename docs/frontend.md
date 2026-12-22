@@ -224,7 +224,7 @@ Pages:
 
 - `RoutesPage` (`/routes`): theme filter, debounced (300 ms) title search and sort (`id`, `title`, `title-desc`) are synced to the URL (`?theme=&q=&sort=`) and sent to `GET /api/routes`.
 - `RoutePage` (`/routes/:routeId`): `GET /api/routes/{id}`, places ordered by `visitOrder`, loading / error / not-found states, accessible place dialog.
-- `RoutePlannerForm` (home page): after validating the start point and duration it sends `POST /api/routes/recommendations` with `{ cityId, preferredThemeIds, limit: 5 }`. The theme chosen in the theme selector goes first, extra ticked themes follow in list order. The result list (rank, title, link to the route), loading, empty and error states are shown. Start point and duration are saved to the store but are not part of the API request yet.
+- `RoutePlannerForm` (home page): the start point is a catalogue place, the browser position (requested only on the "Determine my location" click) or a point clicked on a small map (`StartPointMap`). With a theme and 60–180 minutes it sends `POST /api/routes/plan` with `{ cityId, themeId, start: { latitude, longitude }, durationMinutes }`. `PlannedWalk` shows walking time, total time and the budget separately, notices (approximate times, spare time, unused places), the ordered stops starting from the start point, the map, "Open in builder", sharing and GPX. The start point is not added to the builder or share link. Problem Details with `reason` (`start-too-far`, `budget-too-short`, `no-places`) are shown as messages next to the form.
 
 ## API Data and Error Handling
 
@@ -296,7 +296,7 @@ The walking route configuration form is implemented in:
 src/components/RoutePlannerForm.jsx
 ```
 
-It contains controlled inputs (start point, duration, extra themes), client-side validation with error messages, a saved-parameters message, and the recommendations request with loading, empty, error and result states. A 400 Problem Details response is shown as Russian messages per field (for example `PreferredThemeIds` → "Выберите от 1 до 10 разных тем для рекомендаций."). The submit button is disabled until cities and themes are loaded. Preferences are stored in the Zustand store.
+It contains controlled inputs (start point kind and value, theme, duration), client-side validation (a start point is required), and the planning request with loading, error and result states. Messages are translated into all 8 interface languages. The start point is kept in the Zustand store for the current session only and is reset when the city changes.
 
 ## Search and Sorting
 

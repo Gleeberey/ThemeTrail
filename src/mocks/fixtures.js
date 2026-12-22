@@ -31,10 +31,17 @@ export const cities = [
   },
 ]
 
+// Theme names as the API returns them (themes are shared by all cities).
+const THEME_NAMES = {
+  history: 'История',
+  architecture: 'Архитектура',
+  heritage: 'Наследие и память',
+}
+
 export const themes = prototypeThemes.map((theme, index) => ({
   id: index + 1,
   slug: theme.id,
-  name: theme.title,
+  name: THEME_NAMES[theme.id] ?? theme.title,
   description: theme.subtitle,
   icon: theme.icon,
 }))
@@ -100,6 +107,8 @@ export const routes = prototypeThemes.map((theme, index) => ({
     visitOrder: placeIndex + 1,
     sourceUrl: 'https://www.openstreetmap.org/',
     wikidataId: null,
+    // Mock fetch date for most places; the last one has none, like a place the importer does not manage.
+    dataCheckedAt: placeIndex < 3 ? '2026-12-09T15:41:58.332911+00:00' : null,
     imageAttribution:
       placeIndex < 2
         ? sampleAttribution(`Mock Author ${placeIndex + 1}`)

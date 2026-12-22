@@ -86,7 +86,8 @@ public class RouteService : IRouteService
                             routePlace.Place.ImageSourceUrl),
                     routePlace.Place.Translations.Any(t => t.Locale == language && t.Description != null)
                         ? language
-                        : ContentLanguages.Base))
+                        : ContentLanguages.Base,
+                    routePlace.Place.DataCheckedAt))
                 .ToList(),
             null,
             route.Translations.Any(t => t.Locale == language) ? language : ContentLanguages.Base));

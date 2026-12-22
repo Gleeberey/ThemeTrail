@@ -126,12 +126,13 @@ describe('routePreferencesStore', () => {
   it('updates and resets the walking preferences', () => {
     store().setSelectedThemeSlug('heritage')
     store().setDuration(90)
-    store().setStartPoint('Hotel Vilnia')
+    const start = { kind: 'map', latitude: 54.6872, longitude: 25.2797 }
+    store().setStartPoint(start)
 
     expect(store()).toMatchObject({
       selectedThemeSlug: 'heritage',
       duration: 90,
-      startPoint: 'Hotel Vilnia',
+      startPoint: start,
     })
 
     store().resetPreferences()
@@ -139,7 +140,7 @@ describe('routePreferencesStore', () => {
     expect(store()).toMatchObject({
       selectedThemeSlug: 'history',
       duration: 120,
-      startPoint: '',
+      startPoint: null,
     })
   })
 })

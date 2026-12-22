@@ -53,6 +53,9 @@ export class ApiError extends Error {
     this.errors = details.errors ?? {}
     this.traceId = details.traceId
     this.correlationId = details.correlationId
+    // Machine-readable cause of some 404/422 answers (for example "start-too-far").
+    this.reason = details.reason
+    this.problem = details
   }
 }
 

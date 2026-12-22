@@ -62,9 +62,15 @@ test.describe('Responsive layout', () => {
     await expect(page.locator('.places-grid h3')).toHaveCount(2)
     await expectNoHorizontalOverflow(page)
 
-    await page.getByLabel('Стартовая точка').fill('Hotel Vilnia')
-    await page.getByRole('button', { name: /Применить параметры/i }).click()
-    await expect(page.locator('.form-success')).toBeVisible()
+    await page
+      .getByLabel('Место, откуда начать')
+      .selectOption({ label: 'Рижский замок' })
+    await page.getByRole('button', { name: /Рассчитать прогулку/i }).click()
+    await expect(
+      page.getByRole('heading', { name: 'Ваша прогулка' }),
+    ).toBeVisible()
+    await expect(page.locator('.planned-walk .leaflet-container')).toBeVisible()
+    await expectNoHorizontalOverflow(page)
   })
 
   test('catalogue cards stack in one column', async ({ page }) => {

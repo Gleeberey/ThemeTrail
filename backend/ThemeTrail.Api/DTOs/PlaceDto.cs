@@ -14,5 +14,6 @@ public record PlaceDto(
     string? SourceUrl,
     string? WikidataId,
     ImageAttributionDto? ImageAttribution,
-    string ContentLocale = "ru"
+    string ContentLocale = "ru",
+    DateTimeOffset? DataCheckedAt = null
 );

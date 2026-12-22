@@ -40,14 +40,27 @@ Figures were measured on December 14, 2026 (see [Software Testing](#software-tes
   to the next stop are recomputed for the chosen mode; places that a bike or car cannot reach are marked
   "finish on foot". The mode is kept in the URL (`?mode=driving`).
 - "Show my location" on route pages (nearest stop with its straight-line distance) and "Nearest city" on the home
-  page. The position is requested only on an explicit action and never leaves the browser.
+  page. The position is requested only on an explicit action and is used only in the browser.
+- Walk planner on the home page (`POST /api/routes/plan`): choose a start point (a catalogue place, "my location"
+  on an explicit click, or a point clicked on the map), a theme and 60 to 180 minutes. The API picks places of
+  that theme in the city and orders them: nearest unvisited place while the time allows, then 2-opt, at most
+  6 places, deterministic. The total is walking time plus 10 minutes per place; walking time, total and the
+  budget are shown separately, and the result exceeds the budget by at most 10 minutes. The order is chosen on
+  times estimated from coordinates (straight line ×1.3 at 80 m/min); walking times and the line then come from
+  one FOSSGIS OSRM foot route (if it is unavailable, the estimate is shown and marked approximate). A start too
+  far from the city, a budget too short or a theme without places get a clear message, and a lot of spare time
+  or unused places get a suggestion. The result opens in the builder, can be shared and exported as GPX; the
+  start point is not part of the link. The start coordinates are sent only in the request body and are not
+  stored, logged, traced or used in cache keys.
 - Favourite routes kept in the browser (localStorage), with a /favorites page and an "Only favorites" filter.
 - Custom route builder (/builder): pick 2 to 12 places of a city, order them, see the computed route for the chosen
   travel mode, share the link and save routes in the browser. Backed by `GET /api/places/directions?ids=&mode=`.
 - Full-screen maps, distance and duration filters in the catalogue, sharing (Web Share API or copied link) and
   GPX 1.1 export with the stops as waypoints and only a computed or stored path as the track.
-- Route recommendations ranked by the selected themes, available time and walking preference.
-- Place cards with photographs from Wikimedia Commons, each with author, licence and source link.
+- Route recommendations (`POST /api/routes/recommendations`): the city's ready-made routes ranked by the order of
+  the preferred themes.
+- Place cards with photographs from Wikimedia Commons, each with author, licence and source link, and the date the
+  place's data was last checked against its sources (the importer's real fetch time; nothing is shown if unknown).
 - Loading, empty and error states; a global error boundary; accessible markup (WCAG 2.1 AA checks with axe-core).
 - Responsive layout for phone, tablet and desktop.
 - Operator endpoint that refreshes a city's catalogue asynchronously through the enrichment service.
@@ -58,7 +71,7 @@ Figures were measured on December 14, 2026 (see [Software Testing](#software-tes
 | --- | --- |
 | Frontend | React 19, Vite, React Router, Zustand, Leaflet / react-leaflet, CSS |
 | Backend | C#, ASP.NET Core Web API (.NET 10), EF Core 10 (Database First), Npgsql, OpenAPI + Scalar |
-| Data | PostgreSQL 17, SQL / PL/pgSQL; Wikidata, Wikimedia Commons, OpenStreetMap, FOSSGIS OSRM (import time only); Open-Meteo (weather) |
+| Data | PostgreSQL 17, SQL / PL/pgSQL; Wikidata, Wikimedia Commons, OpenStreetMap, FOSSGIS OSRM (routes and the walk planner); Open-Meteo (weather) |
 | Messaging and caching | RabbitMQ 4.4, Redis 7.4 |
 | Observability | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Alertmanager, node-exporter |
 | Containers | Docker, Docker Compose, Caddy (web server and reverse proxy) |
@@ -108,7 +121,8 @@ idempotent: a second run changes nothing, and adding a city does not touch the e
 PostgreSQL 17 schema in third normal form: `cities` (with a city profile: description, coordinates, photo
 and its attribution, added by migration 005), `themes`, `routes`, `places` (including image licence and source
 columns), `route_places`, `processed_message` for idempotent message handling, and the translation tables
-`city_translations`, `theme_translations`, `route_translations` and `place_translations` (migration 006). The database has primary and foreign
+`city_translations`, `theme_translations`, `route_translations` and `place_translations` (migration 006), and
+`places.data_checked_at`, the time the importer fetched a place's data (migration 007). The database has primary and foreign
 keys, UNIQUE and CHECK constraints, indexes, integrity triggers, views and an administrative procedure.
 
 Two least-privilege roles are used: `themetrail_app` for the API (read access) and `themetrail_importer` for
@@ -127,7 +141,8 @@ Layered ASP.NET Core API (controllers → services → EF Core) in [`backend/The
 | `GET /api/themes`, `GET /api/themes/{slug}` | Themes |
 | `GET /api/routes`, `GET /api/routes/{id}` | Routes (filter by `cityId`, `themeId`, `search`, `sort`); route details with places and walking path |
 | `GET /api/places`, `GET /api/places/{id}` | Places |
-| `POST /api/routes/recommendations` | Ranked route recommendations |
+| `POST /api/routes/recommendations` | Ready-made routes of a city ranked by the preferred themes |
+| `POST /api/routes/plan` | Walk from a start point within 60–180 minutes; 404/422 Problem Details with `reason` `no-places`, `start-too-far` or `budget-too-short` |
 | `GET /api/weather?cityId=` | Current weather and hourly forecast of a city (Open-Meteo, cached) |
 | `GET /api/places/directions?ids=&mode=` | Route through 2 to 12 places of one city in the given order (FOSSGIS OSRM, cached) |
 | `GET /api/routes/{id}/directions?mode=` | Route through the stops for `walking` (default), `cycling` or `driving` (FOSSGIS OSRM, cached) |

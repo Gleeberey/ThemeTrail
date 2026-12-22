@@ -1,47 +1,94 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 
 import ErrorState from './ErrorState'
+import GeolocationMessage from './GeolocationMessage'
 import LoadingState from './LoadingState'
+import PlannedWalk from './PlannedWalk'
 import { useApiQuery } from '../hooks/useApiQuery'
+import { useFormatters } from '../hooks/useFormatters'
+import { useGeolocation } from '../hooks/useGeolocation'
 import { isAbortError } from '../services/apiClient'
-import { getRecommendations, getThemes } from '../services/routeService'
+import { getPlaces, getThemes, planRoute } from '../services/routeService'
 import { useRoutePreferencesStore } from '../store/routePreferencesStore'
-import { getLocalizedCityForms, pluralizePlaces } from '../utils/cityNames'
+import { hasCoordinates } from '../utils/routeMap'
+
+// Leaflet loads only when the user chooses to pick the start on the map.
+const StartPointMap = lazy(() => import('./StartPointMap'))
+
+const DURATIONS = [60, 90, 120, 150, 180]
+const START_KINDS = ['place', 'location', 'map']
+const NO_PLACES = []
+// Problem Details reasons of POST /api/routes/plan that have their own message.
+const PLAN_REASONS = ['start-too-far', 'budget-too-short', 'no-places']
+
+/** Message of a planning error with a known reason, or null. */
+function reasonMessage(error, t, formatDistance) {
+  if (!PLAN_REASONS.includes(error?.reason)) return null
+  if (error.reason === 'start-too-far') {
+    return t('planner.errors.startTooFar', {
+      distance:
+        formatDistance(error.problem?.distanceMeters) ??
+        t('units.kilometers', { value: 10 }),
+    })
+  }
+  if (error.reason === 'budget-too-short') {
+    const needed = error.problem?.neededMinutes
+    return needed
+      ? t('planner.errors.budgetTooShortNeeded', { minutes: needed })
+      : t('planner.errors.budgetTooShort')
+  }
+  return t('planner.errors.noPlaces')
+}
 
 function RoutePlannerForm() {
-  const { t, i18n } = useTranslation()
-  const language = i18n.resolvedLanguage ?? i18n.language
+  const { t } = useTranslation()
+  const { distance: formatDistance } = useFormatters()
   const duration = useRoutePreferencesStore((state) => state.duration)
   const startPoint = useRoutePreferencesStore((state) => state.startPoint)
   const cityId = useRoutePreferencesStore((state) => state.cityId)
+  const cities = useRoutePreferencesStore((state) => state.cities)
+  const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
   const selectedThemeSlug = useRoutePreferencesStore(
     (state) => state.selectedThemeSlug,
+  )
+  const setSelectedThemeSlug = useRoutePreferencesStore(
+    (state) => state.setSelectedThemeSlug,
   )
   const setDuration = useRoutePreferencesStore((state) => state.setDuration)
   const setStartPoint = useRoutePreferencesStore((state) => state.setStartPoint)
   const loadCities = useRoutePreferencesStore((state) => state.loadCities)
 
+  const [startKind, setStartKind] = useState(
+    () => useRoutePreferencesStore.getState().startPoint?.kind ?? 'place',
+  )
   const [errors, setErrors] = useState({})
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  // Slugs of additional themes the user ticked besides the selected one.
-  const [extraSlugs, setExtraSlugs] = useState([])
   // idle | loading | success | error
   const [status, setStatus] = useState('idle')
-  const [recommendations, setRecommendations] = useState([])
+  const [plan, setPlan] = useState(null)
+  const [plannedStart, setPlannedStart] = useState(null)
   const [requestError, setRequestError] = useState(null)
   const controllerRef = useRef(null)
+  const geo = useGeolocation()
 
   const themesQuery = useApiQuery('planner-themes', (signal) =>
     getThemes({ signal }),
   )
-  const apiThemes = themesQuery.data ?? []
-  const citiesStatus = useRoutePreferencesStore((state) => state.citiesStatus)
-  // The theme chosen on the home page leads the recommendation request.
-  const primarySlug = selectedThemeSlug
+  const themes = themesQuery.data ?? []
+  const theme = themes.find((item) => item.slug === selectedThemeSlug)
 
-  // Wait for the reference data, unless loading it already failed.
+  const placesQuery = useApiQuery(`planner-places:${cityId}`, (signal) =>
+    cityId == null ? Promise.resolve(NO_PLACES) : getPlaces(cityId, { signal }),
+  )
+  const places = (placesQuery.data ?? NO_PLACES).filter(hasCoordinates)
+  const city = cities.find((item) => item.id === cityId)
+  const cityCenter =
+    city?.latitude != null && city?.longitude != null
+      ? [city.latitude, city.longitude]
+      : places[0]
+        ? [places[0].latitude, places[0].longitude]
+        : null
+
   const isPreparing =
     themesQuery.isLoading ||
     (cityId === null && citiesStatus !== 'error' && citiesStatus !== 'loaded')
@@ -54,26 +101,62 @@ function RoutePlannerForm() {
   useEffect(() => () => controllerRef.current?.abort(), [])
 
   function resetResult() {
-    setIsSubmitted(false)
+    controllerRef.current?.abort()
     setStatus('idle')
+    setPlan(null)
   }
 
-  async function requestRecommendations() {
-    const primary = apiThemes.find((theme) => theme.slug === primarySlug)
-    const preferredThemeIds = [
-      ...(primary ? [primary.id] : []),
-      ...apiThemes
-        .filter(
-          (theme) =>
-            theme.slug !== primarySlug && extraSlugs.includes(theme.slug),
-        )
-        .map((theme) => theme.id),
-    ]
+  // A start belongs to one city: another city in the header clears it.
+  const startCityRef = useRef(cityId)
+  useEffect(() => {
+    if (startCityRef.current === cityId) return
+    startCityRef.current = cityId
+    controllerRef.current?.abort()
+    setStartPoint(null)
+    setStatus('idle')
+    setPlan(null)
+  }, [cityId, setStartPoint])
 
+  // A new location fix becomes the start while "my location" is chosen.
+  useEffect(() => {
+    if (startKind === 'location' && geo.position) {
+      setStartPoint({
+        kind: 'location',
+        latitude: geo.position.lat,
+        longitude: geo.position.lon,
+        accuracy: geo.position.accuracy,
+      })
+    }
+  }, [geo.position, startKind, setStartPoint])
+
+  function chooseKind(kind) {
+    setStartKind(kind)
+    setStartPoint(null)
+    setErrors({})
+    resetResult()
+    if (kind !== 'location') geo.clear()
+  }
+
+  function choosePlace(placeId) {
+    const place = places.find((item) => item.id === Number(placeId))
+    setStartPoint(
+      place
+        ? {
+            kind: 'place',
+            placeId: place.id,
+            latitude: place.latitude,
+            longitude: place.longitude,
+          }
+        : null,
+    )
+    resetResult()
+  }
+
+  async function requestPlan() {
     controllerRef.current?.abort()
 
-    if (cityId === null || !primary) {
-      // Cities or themes failed to load, so there is nothing to ask about.
+    if (cityId === null || !theme) {
+      // Cities or themes failed to load, so there is nothing to plan.
       setRequestError({ status: 0 })
       setStatus('error')
       return
@@ -81,23 +164,24 @@ function RoutePlannerForm() {
 
     const controller = new AbortController()
     controllerRef.current = controller
+    const start = {
+      latitude: startPoint.latitude,
+      longitude: startPoint.longitude,
+    }
 
     setStatus('loading')
     setRequestError(null)
 
     try {
-      const result = await getRecommendations(
-        { cityId, preferredThemeIds },
+      const result = await planRoute(
+        { cityId, themeId: theme.id, durationMinutes: duration, start },
         { signal: controller.signal },
       )
-
-      setRecommendations(result)
+      setPlan(result)
+      setPlannedStart(start)
       setStatus('success')
     } catch (error) {
-      if (isAbortError(error) || controller.signal.aborted) {
-        return
-      }
-
+      if (isAbortError(error) || controller.signal.aborted) return
       setRequestError(error)
       setStatus('error')
     }
@@ -107,35 +191,19 @@ function RoutePlannerForm() {
     event.preventDefault()
 
     const newErrors = {}
-
-    if (!startPoint.trim()) {
-      newErrors.startPoint = t('planner.startPointRequired')
-    } else if (startPoint.trim().length < 3) {
-      newErrors.startPoint = t('planner.startPointShort')
+    if (!startPoint) {
+      newErrors.startPoint = t(`planner.startRequired.${startKind}`)
     }
-
     if (duration < 60 || duration > 180) {
       newErrors.duration = t('planner.durationRange')
     }
-
     setErrors(newErrors)
 
-    if (Object.keys(newErrors).length === 0) {
-      setIsSubmitted(true)
-      requestRecommendations()
-    } else {
-      setIsSubmitted(false)
-    }
+    if (Object.keys(newErrors).length === 0) requestPlan()
   }
 
-  function toggleExtraTheme(slug) {
-    setExtraSlugs((current) =>
-      current.includes(slug)
-        ? current.filter((item) => item !== slug)
-        : [...current, slug],
-    )
-    resetResult()
-  }
+  const reason =
+    status === 'error' && reasonMessage(requestError, t, formatDistance)
 
   return (
     <section className="planner-section">
@@ -148,24 +216,114 @@ function RoutePlannerForm() {
         <span className="section-number">{t('planner.number')}</span>
       </div>
 
-      <form className="planner-form" onSubmit={handleSubmit}>
-        <div className="planner-field">
-          <label htmlFor="startPoint">{t('planner.startPoint')}</label>
+      <form className="planner-form" onSubmit={handleSubmit} noValidate>
+        <fieldset className="planner-field planner-start">
+          <legend>{t('planner.startPoint')}</legend>
 
-          <input
-            id="startPoint"
-            type="text"
-            value={startPoint}
-            placeholder={t('planner.startPointPlaceholder')}
-            onChange={(event) => {
-              setStartPoint(event.target.value)
-              resetResult()
-            }}
-          />
+          <div className="planner-start-kinds">
+            {START_KINDS.map((kind) => (
+              <label key={kind} className="planner-checkbox">
+                <input
+                  type="radio"
+                  name="startKind"
+                  value={kind}
+                  checked={startKind === kind}
+                  onChange={() => chooseKind(kind)}
+                />
+                {t(`planner.startKinds.${kind}`)}
+              </label>
+            ))}
+          </div>
+
+          {startKind === 'place' && (
+            <>
+              <label htmlFor="startPlace">{t('planner.startPlace')}</label>
+              <select
+                id="startPlace"
+                value={startPoint?.placeId ?? ''}
+                aria-invalid={errors.startPoint ? 'true' : undefined}
+                onChange={(event) => choosePlace(event.target.value)}
+              >
+                <option value="">{t('planner.startPlacePlaceholder')}</option>
+                {places.map((place) => (
+                  <option key={place.id} value={place.id}>
+                    {place.name}
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
+
+          {startKind === 'location' && (
+            <div className="planner-start-location">
+              <button
+                type="button"
+                className="locate-button"
+                onClick={geo.locate}
+                disabled={geo.status === 'locating'}
+              >
+                {t('planner.useMyLocation')}
+              </button>
+              <GeolocationMessage status={geo.status} />
+              {startPoint?.kind === 'location' && (
+                <span className="route-map-note" role="status">
+                  {t('planner.locationSet', {
+                    accuracy: Math.round(startPoint.accuracy ?? 0),
+                  })}
+                </span>
+              )}
+            </div>
+          )}
+
+          {startKind === 'map' && cityCenter && (
+            <>
+              <span className="route-map-note">{t('planner.mapHint')}</span>
+              <Suspense
+                fallback={<LoadingState>{t('route.loadingMap')}</LoadingState>}
+              >
+                <StartPointMap
+                  key={cityId}
+                  center={cityCenter}
+                  value={startPoint?.kind === 'map' ? startPoint : null}
+                  onPick={(point) => {
+                    setStartPoint({ kind: 'map', ...point })
+                    resetResult()
+                  }}
+                />
+              </Suspense>
+              {startPoint?.kind === 'map' && (
+                <span className="route-map-note" role="status">
+                  {t('planner.mapPointSet')}
+                </span>
+              )}
+            </>
+          )}
+
+          <span className="route-map-note">{t('planner.privacy')}</span>
 
           {errors.startPoint && (
-            <span className="form-error">{errors.startPoint}</span>
+            <span className="form-error" role="alert">
+              {errors.startPoint}
+            </span>
           )}
+        </fieldset>
+
+        <div className="planner-field">
+          <label htmlFor="planTheme">{t('planner.theme')}</label>
+          <select
+            id="planTheme"
+            value={theme?.slug ?? ''}
+            onChange={(event) => {
+              setSelectedThemeSlug(event.target.value)
+              resetResult()
+            }}
+          >
+            {themes.map((item) => (
+              <option key={item.id} value={item.slug}>
+                {item.name}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="planner-field">
@@ -179,36 +337,17 @@ function RoutePlannerForm() {
               resetResult()
             }}
           >
-            <option value={60}>{t('planner.durations.60')}</option>
-            <option value={90}>{t('planner.durations.90')}</option>
-            <option value={120}>{t('planner.durations.120')}</option>
-            <option value={150}>{t('planner.durations.150')}</option>
-            <option value={180}>{t('planner.durations.180')}</option>
+            {DURATIONS.map((minutes) => (
+              <option key={minutes} value={minutes}>
+                {t(`planner.durations.${minutes}`)}
+              </option>
+            ))}
           </select>
 
           {errors.duration && (
             <span className="form-error">{errors.duration}</span>
           )}
         </div>
-
-        {apiThemes.length > 1 && (
-          <fieldset className="planner-field planner-themes">
-            <legend>{t('planner.extraThemes')}</legend>
-
-            {apiThemes
-              .filter((theme) => theme.slug !== primarySlug)
-              .map((theme) => (
-                <label key={theme.id} className="planner-checkbox">
-                  <input
-                    type="checkbox"
-                    checked={extraSlugs.includes(theme.slug)}
-                    onChange={() => toggleExtraTheme(theme.slug)}
-                  />
-                  {theme.name}
-                </label>
-              ))}
-          </fieldset>
-        )}
 
         <button
           type="submit"
@@ -219,49 +358,26 @@ function RoutePlannerForm() {
         </button>
       </form>
 
-      {isSubmitted && (
-        <div className="form-success" aria-live="polite">
-          {t('planner.saved', { startPoint, duration })}
-        </div>
-      )}
-
       {status === 'loading' && (
         <LoadingState>{t('planner.loading')}</LoadingState>
       )}
 
-      {status === 'error' && requestError && (
-        <ErrorState error={requestError} onRetry={requestRecommendations} />
-      )}
-
-      {status === 'success' && recommendations.length === 0 && (
-        <div className="empty-state" role="status">
-          {t('planner.empty')}
+      {reason && (
+        <div className="empty-state" role="alert">
+          {reason}
         </div>
       )}
 
-      {status === 'success' && recommendations.length > 0 && (
-        <div className="planner-results">
-          <h3>{t('planner.results')}</h3>
+      {status === 'error' && requestError && !reason && (
+        <ErrorState error={requestError} onRetry={requestPlan} />
+      )}
 
-          <ol aria-label={t('planner.resultsLabel')}>
-            {recommendations.map(({ preferenceRank, route }) => (
-              <li key={route.id}>
-                <Link to={`/routes/${route.id}`}>
-                  {preferenceRank}. {route.title}
-                </Link>
-                <span>
-                  {' '}
-                  {t('planner.resultMeta', {
-                    city:
-                      getLocalizedCityForms({ name: route.cityName }, language)
-                        ?.nominative ?? route.cityName,
-                    places: pluralizePlaces(t, route.places.length),
-                  })}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
+      {status === 'success' && plan && (
+        <PlannedWalk
+          plan={plan}
+          start={plannedStart}
+          themeName={theme?.name ?? ''}
+        />
       )}
     </section>
   )

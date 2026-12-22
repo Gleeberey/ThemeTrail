@@ -165,6 +165,141 @@ export const handlers = [
     return HttpResponse.json(sortRoutes(filtered, sort))
   }),
 
+  // Demo planner: the same nearest-first choice as the API, on estimated times
+  // (straight line x 1.3 at 80 m/min), so the answer is marked approximate.
+  http.post('*/api/routes/plan', async ({ request }) => {
+    await delay(MOCK_DELAY)
+
+    const { cityId, themeId, durationMinutes, start } = await request.json()
+    if (
+      !Number.isInteger(durationMinutes) ||
+      durationMinutes < 60 ||
+      durationMinutes > 180 ||
+      typeof start?.latitude !== 'number' ||
+      typeof start?.longitude !== 'number'
+    ) {
+      return problem(400, 'One or more validation errors occurred.', {
+        DurationMinutes: [
+          'The field DurationMinutes must be between 60 and 180.',
+        ],
+      })
+    }
+
+    const seen = new Set()
+    const candidates = routes
+      .filter((route) => route.cityId === cityId && route.themeId === themeId)
+      .flatMap((route) => route.places)
+      .filter((p) => p.latitude != null && p.longitude != null)
+      .filter((p) => !seen.has(p.id) && seen.add(p.id))
+      .sort((a, b) => a.id - b.id)
+    if (candidates.length === 0) {
+      return HttpResponse.json(
+        {
+          ...problemDetails(404, 'The city has no places of this theme.'),
+          reason: 'no-places',
+        },
+        {
+          status: 404,
+          headers: { 'Content-Type': 'application/problem+json' },
+        },
+      )
+    }
+
+    const startPoint = [start.latitude, start.longitude]
+    const nearest = Math.min(
+      ...candidates.map((p) =>
+        distanceMeters(startPoint, [p.latitude, p.longitude]),
+      ),
+    )
+    if (nearest > 10000) {
+      return HttpResponse.json(
+        {
+          ...problemDetails(422, 'The start is too far from the places.'),
+          reason: 'start-too-far',
+          distanceMeters: Math.round(nearest),
+        },
+        {
+          status: 422,
+          headers: { 'Content-Type': 'application/problem+json' },
+        },
+      )
+    }
+
+    const metersBetween = (a, b) => distanceMeters(a, b) * 1.3
+    const stops = []
+    let current = startPoint
+    let walkingSeconds = 0
+    const left = [...candidates]
+    while (left.length > 0 && stops.length < 6) {
+      left.sort(
+        (a, b) =>
+          metersBetween(current, [a.latitude, a.longitude]) -
+            metersBetween(current, [b.latitude, b.longitude]) || a.id - b.id,
+      )
+      const next = left[0]
+      const meters = metersBetween(current, [next.latitude, next.longitude])
+      const seconds = (meters / 80) * 60
+      if (
+        (walkingSeconds + seconds) / 60 + (stops.length + 1) * 10 >
+        durationMinutes
+      ) {
+        break
+      }
+      walkingSeconds += seconds
+      stops.push({
+        order: stops.length + 1,
+        place: next,
+        walkingSecondsFromPrevious: Math.round(seconds),
+        distanceMetersFromPrevious: Math.round(meters),
+      })
+      current = [next.latitude, next.longitude]
+      left.shift()
+    }
+
+    if (stops.length === 0) {
+      return HttpResponse.json(
+        {
+          ...problemDetails(422, 'No place fits the budget.'),
+          reason: 'budget-too-short',
+        },
+        {
+          status: 422,
+          headers: { 'Content-Type': 'application/problem+json' },
+        },
+      )
+    }
+
+    const walkingMinutes = Math.ceil(walkingSeconds / 60)
+    const stopMinutes = stops.length * 10
+    const totalMinutes = walkingMinutes + stopMinutes
+    return HttpResponse.json({
+      cityId,
+      themeId,
+      budgetMinutes: durationMinutes,
+      walkingMinutes,
+      stopMinutes,
+      totalMinutes,
+      minutesPerStop: 10,
+      distanceMeters: stops.reduce(
+        (sum, s) => sum + s.distanceMetersFromPrevious,
+        0,
+      ),
+      approximate: true,
+      notice:
+        stops.length < Math.min(candidates.length, 6)
+          ? 'places-left'
+          : durationMinutes - totalMinutes >= 30
+            ? 'time-left'
+            : null,
+      candidateCount: candidates.length,
+      stops,
+      coordinates: [],
+      provider: 'FOSSGIS OSRM',
+      attribution:
+        'Routing © FOSSGIS / OSRM, data © OpenStreetMap contributors',
+    })
+  }),
+
   // Registered before /api/routes/:id so "recommendations" is not an id.
   http.post('*/api/routes/recommendations', async ({ request }) => {
     await delay(MOCK_DELAY)

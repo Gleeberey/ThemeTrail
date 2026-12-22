@@ -18,13 +18,14 @@ public sealed class ImporterDatabase : IAsyncLifetime
 
     private static readonly string[] Migrations =
         ["migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql", "migrations/003_route_walking_path.sql",
-         "migrations/005_city_profile.sql", "migrations/006_content_translations.sql"];
+         "migrations/005_city_profile.sql", "migrations/006_content_translations.sql",
+         "migrations/007_place_data_checked.sql"];
 
     private static readonly string[] MigrationTests =
         [
             "migrations/001_multi_city_enrichment_tests.sql", "migrations/002_importer_role_tests.sql",
             "migrations/003_route_walking_path_tests.sql", "migrations/005_city_profile_tests.sql",
-            "migrations/006_content_translations_tests.sql",
+            "migrations/006_content_translations_tests.sql", "migrations/007_place_data_checked_tests.sql",
         ];
 
     private readonly PostgreSqlContainer _container =
@@ -126,6 +127,17 @@ public class ImporterDatabaseTests(ImporterDatabase db)
         Assert.Contains(db.Notices, n => n.Contains("All 6 importer role tests passed"));
         Assert.Contains(db.Notices, n => n.Contains("All 8 walking path tests passed"));
         Assert.Contains(db.Notices, n => n.Contains("All 8 city profile tests passed"));
+        Assert.Contains(db.Notices, n => n.Contains("PASS: Test 4 - Impossible date rejected"));
+    }
+
+    [Fact]
+    public async Task FirstImport_StoresTheRealFetchTimeAsTheDataCheckedDate_AndLeavesUnmanagedPlacesEmpty()
+    {
+        var fetched = CatalogImporter.DataCheckedAt(db.Catalog).ToString("yyyy-MM-dd HH:mm:ss.ffffff");
+        Assert.Equal(PlaceCount, await db.Count(
+            $"SELECT COUNT(*) FROM places WHERE data_checked_at = TIMESTAMPTZ '{fetched}+00'"));
+        Assert.Equal(0, await db.Count(
+            "SELECT COUNT(*) FROM places WHERE wikidata_id IS NULL AND data_checked_at IS NOT NULL"));
     }
 
     [Fact]

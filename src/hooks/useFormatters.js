@@ -12,5 +12,14 @@ export function useFormatters() {
     language,
     distance: (meters) => formatDistance(meters, t, language),
     duration: (minutes) => formatDuration(minutes, t, language),
+    /** Calendar date of an ISO timestamp in the interface language; null when absent or invalid. */
+    date: (iso) => {
+      if (!iso) return null
+      const value = new Date(iso)
+      if (Number.isNaN(value.getTime())) return null
+      return new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(
+        value,
+      )
+    },
   }
 }

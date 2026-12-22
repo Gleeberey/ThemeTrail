@@ -61,7 +61,8 @@ public class PlaceService : IPlaceService
                     place.ImageSourceUrl),
             place.Translations.Any(t => t.Locale == language && t.Description != null)
                 ? language
-                : ContentLanguages.Base));
+                : ContentLanguages.Base,
+            place.DataCheckedAt));
     }
 
     public async Task<IReadOnlyList<PlaceDto>> GetPlacesAsync(
