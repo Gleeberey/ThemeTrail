@@ -34,7 +34,7 @@ function PlaceCard({ place, index }) {
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   const closeButtonRef = useRef(null)
-  const cardRef = useRef(null)
+  const openButtonRef = useRef(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -49,12 +49,12 @@ function PlaceCard({ place, index }) {
     document.body.style.overflow = 'hidden'
     closeButtonRef.current?.focus()
 
-    const card = cardRef.current
+    const opener = openButtonRef.current
 
     return () => {
       document.removeEventListener('keydown', handleEscape)
       document.body.style.overflow = ''
-      card?.focus()
+      opener?.focus()
     }
   }, [isOpen])
 
@@ -71,24 +71,25 @@ function PlaceCard({ place, index }) {
           <Icon name="arrow" />
         </div>
 
+        {/* The whole card opens the dialog on click; keyboard and screen
+            readers use the real button in the heading. */}
         <article
-          ref={cardRef}
           className="place-card place-card-clickable"
           onClick={() => setIsOpen(true)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault()
-              setIsOpen(true)
-            }
-          }}
-          role="button"
-          aria-haspopup="dialog"
-          tabIndex={0}
         >
           <PlaceImage place={place} className="place-image" lazy />
 
           <div className="place-content">
-            <h3>{place.name}</h3>
+            <h3>
+              <button
+                ref={openButtonRef}
+                type="button"
+                className="place-card-open"
+                aria-haspopup="dialog"
+              >
+                {place.name}
+              </button>
+            </h3>
 
             <DescriptionText item={place} text={place.description} />
 

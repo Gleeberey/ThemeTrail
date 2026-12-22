@@ -366,9 +366,13 @@ function RoutePage() {
                     />
                   </div>
 
+                  {/* Keeps the heading order h1 > h2 > h3 for the stops. */}
+                  <h2 id="route-stops-title" className="visually-hidden">
+                    {t('route.stopsLabel')}
+                  </h2>
                   <ol
                     className="route-stops"
-                    aria-label={t('route.stopsLabel')}
+                    aria-labelledby="route-stops-title"
                   >
                     {places.map((place) => (
                       <RoutePlaceItem
