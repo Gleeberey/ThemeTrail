@@ -35,7 +35,7 @@ public class RoutePlannerTests
         var order = RoutePlanner.Plan(Line, budget, minutesPerStop: 10, maxStops: 6);
 
         Assert.True(order.Count >= minimumExpected);
-        var total = RoutePlanner.WalkingSeconds(Line, order)!.Value / 60 + order.Count * 10;
+        var total = RoutePlanner.WalkingSeconds(Line, order)!.Value / 60 + order.Count * 10.0;
         Assert.True(total <= budget, $"total {total} exceeds {budget}");
     }
 

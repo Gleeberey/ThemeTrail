@@ -30,7 +30,7 @@ public sealed class FakeOsrmPlanning : HttpMessageHandler
             .Split(';')
             .Select(pair => pair.Split(',').Select(v => double.Parse(v, CultureInfo.InvariantCulture)).ToArray())
             .ToList();
-        var json = uri.AbsolutePath.Contains("/table/") ? Table(points, uri.Query.Contains("sources=0")) : Route(points);
+        var json = Route(points);
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = new StringContent(json, Encoding.UTF8, "application/json"),
@@ -38,17 +38,6 @@ public sealed class FakeOsrmPlanning : HttpMessageHandler
     }
 
     private static double Meters(double[] a, double[] b) => RoutePlanner.HaversineMeters(a[1], a[0], b[1], b[0]) * 1.3;
-
-    private static string Table(List<double[]> points, bool firstRowOnly)
-    {
-        var rows = firstRowOnly ? points.Take(1) : points;
-        return JsonSerializer.Serialize(new
-        {
-            code = "Ok",
-            durations = rows.Select(a => points.Select(b => Meters(a, b) / 80 * 60).ToArray()).ToArray(),
-            distances = rows.Select(a => points.Select(b => Meters(a, b)).ToArray()).ToArray(),
-        });
-    }
 
     private static string Route(List<double[]> points)
     {

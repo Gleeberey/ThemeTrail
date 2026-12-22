@@ -102,11 +102,11 @@ public class OsrmPlanningClientTests
         activity.SetTag("url.full", uri);
         activity.SetTag("url.path", "/routed-foot/route/v1/foot/25.287302,54.686178;25.29,54.68");
 
-        var plain = new HttpRequestMessage(HttpMethod.Get, uri);
+        using var plain = new HttpRequestMessage(HttpMethod.Get, uri);
         TelemetryExtensions.RedactPlanningUrl(activity, plain);
         Assert.Equal(uri, activity.GetTagItem("url.full"));
 
-        var marked = new HttpRequestMessage(HttpMethod.Get, uri);
+        using var marked = new HttpRequestMessage(HttpMethod.Get, uri);
         marked.Options.Set(OsrmPlanningClient.RedactUrl, true);
         TelemetryExtensions.RedactPlanningUrl(activity, marked);
         Assert.Equal("https://routing.example/routed-foot/[redacted]", activity.GetTagItem("url.full"));

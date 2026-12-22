@@ -84,7 +84,7 @@ public class RoutePlanServiceTests
         Assert.Equal(4, plan.CandidateCount);
         Assert.InRange(plan.Stops.Sum(s => s.DistanceMetersFromPrevious) - plan.DistanceMeters, -4, 4);
         await f.Provider.Received(1).GetWalkingRouteAsync(
-            Arg.Is<IReadOnlyList<RoutingStop>>(p => p.Count == 5 && p[0].Latitude == 54.6850), Arg.Any<CancellationToken>());
+            Arg.Is<IReadOnlyList<RoutingStop>>(p => p.Count == 5 && Math.Abs(p[0].Latitude - 54.6850) < 1e-9), Arg.Any<CancellationToken>());
     }
 
     [Fact]
