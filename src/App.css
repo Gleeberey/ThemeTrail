@@ -764,9 +764,24 @@ svg {
   cursor: pointer;
 }
 
-.place-card-clickable:focus {
+.place-card-clickable:focus-within {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
+}
+
+/* Looks like the heading text; the card itself shows the focus ring. */
+.place-card-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.place-card-open:focus {
+  outline: none;
 }
 
 /* PLACE MODAL */
@@ -1179,7 +1194,7 @@ main:focus {
 .logo:focus-visible,
 .theme-card:focus-visible,
 .hero-button:focus-visible,
-.place-card-clickable:focus-visible,
+.place-card-clickable:has(.place-card-open:focus-visible),
 .city-select:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;

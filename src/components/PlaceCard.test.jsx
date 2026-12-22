@@ -46,6 +46,25 @@ describe('PlaceCard', () => {
     ).toBeInTheDocument()
   })
 
+  it('uses a real button in the heading instead of a button role on the card', () => {
+    const { container } = renderCard()
+
+    const heading = screen.getByRole('heading', { level: 3, name: place.name })
+    const button = within(heading).getByRole('button', { name: place.name })
+    expect(button).toHaveAttribute('type', 'button')
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(container.querySelector('article')).not.toHaveAttribute('role')
+  })
+
+  it('opens the dialog when the card is clicked outside the button', async () => {
+    const user = userEvent.setup()
+    const { container } = renderCard()
+
+    await user.click(container.querySelector('.place-address'))
+
+    expect(screen.getByRole('dialog', { name: place.name })).toBeInTheDocument()
+  })
+
   it('opens a modal dialog on click, focuses the close button and locks scrolling', async () => {
     const user = userEvent.setup()
     renderCard()
