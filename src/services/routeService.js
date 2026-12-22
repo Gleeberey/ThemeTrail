@@ -157,6 +157,30 @@ export function getWeather(cityId, { signal } = {}) {
 }
 
 /**
+ * Plans a walk from a start point within a time budget (POST, so the start is
+ * not part of any URL). Rejects with an ApiError: 400 invalid input, 404
+ * (reason no-places), 422 (reason start-too-far or budget-too-short).
+ * @param {{ cityId: number, themeId: number, durationMinutes: number,
+ *   start: { latitude: number, longitude: number } }} request
+ * @param {RequestOptions} [options]
+ */
+export function planRoute(
+  { cityId, themeId, durationMinutes, start },
+  { signal } = {},
+) {
+  return apiRequest('/api/routes/plan', {
+    method: 'POST',
+    body: {
+      cityId,
+      themeId,
+      durationMinutes,
+      start: { latitude: start.latitude, longitude: start.longitude },
+    },
+    signal,
+  })
+}
+
+/**
  * @param {{ cityId: number, preferredThemeIds: number[], limit?: number }} request
  * @param {RequestOptions} [options]
  * @returns {Promise<Recommendation[]>}

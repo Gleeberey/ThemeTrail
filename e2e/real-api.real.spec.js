@@ -83,16 +83,24 @@ test.describe('ThemeTrail against the real API', () => {
     expect(seenHeadings.size).toBe(cityIds.length)
   })
 
-  test('planner returns real recommendations', async ({ page }) => {
+  test('planner returns a real planned walk within the time budget', async ({
+    page,
+  }) => {
     await page.goto('/')
-    await page.getByLabel('Стартовая точка').fill('Hotel Vilnia')
-    await page.getByRole('button', { name: /Применить параметры/i }).click()
+    const start = page.getByLabel('Место, откуда начать')
+    await expect(start.locator('option').nth(1)).toBeAttached()
+    await start.selectOption({ index: 1 })
+    await page.getByLabel('Время на прогулку').selectOption('120')
+    const response = page.waitForResponse((r) =>
+      r.url().endsWith('/api/routes/plan'),
+    )
+    await page.getByRole('button', { name: /Рассчитать прогулку/i }).click()
 
+    const plan = await (await response).json()
+    expect(plan.stops.length).toBeGreaterThan(0)
+    expect(plan.totalMinutes).toBeLessThanOrEqual(120 + 10)
     await expect(
-      page
-        .getByRole('list', { name: 'Рекомендации' })
-        .getByRole('link')
-        .first(),
+      page.getByRole('heading', { name: 'Ваша прогулка' }),
     ).toBeVisible()
   })
 })

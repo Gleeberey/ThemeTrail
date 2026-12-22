@@ -15,24 +15,30 @@ test.describe('ThemeTrail user flows', () => {
     )
   })
 
-  test('user can configure walking route parameters', async ({ page }) => {
+  test('user can mark the start on the map, for example a hotel, and plan a walk', async ({
+    page,
+  }) => {
+    await page.route('**/tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ status: 204 }),
+    )
     await page.goto('/')
 
-    await page.getByLabel('Стартовая точка').fill('Hotel Vilnia')
+    await page.getByLabel('Точка на карте').check()
+    const map = page.locator('.start-point-map .leaflet-container')
+    await expect(map).toBeVisible()
+    await map.click({ position: { x: 120, y: 120 } })
+    await expect(
+      page.getByText('Точка старта отмечена на карте.'),
+    ).toBeVisible()
+    await expect(page.locator('.start-point-map .start-marker')).toHaveCount(1)
 
-    await page.getByLabel('Продолжительность').selectOption('90')
+    await page.getByLabel('Время на прогулку').selectOption('60')
+    await page.getByRole('button', { name: /Рассчитать прогулку/i }).click()
 
-    await page
-      .getByRole('button', {
-        name: /Применить параметры/i,
-      })
-      .click()
-
-    const successMessage = page.locator('.form-success')
-
-    await expect(successMessage).toBeVisible()
-    await expect(successMessage).toContainText('Hotel Vilnia')
-    await expect(successMessage).toContainText('90 минут')
+    await expect(
+      page.getByRole('heading', { name: 'Ваша прогулка' }),
+    ).toBeVisible()
+    await expect(page.locator('.planned-walk-summary')).toContainText(/из 1 ч/)
   })
 })
 
@@ -73,27 +79,38 @@ test.describe('ThemeTrail catalogue and recommendations (mock API)', () => {
     await expect(page.getByText('Маршрут не найден.')).toBeVisible()
   })
 
-  test('planner submits to the recommendations endpoint and lists results', async ({
+  test('planner sends the start in a POST body and shows the planned walk', async ({
     page,
   }) => {
     await page.goto('/')
 
-    await page.getByLabel('Стартовая точка').fill('Hotel Vilnia')
+    await page
+      .getByLabel('Место, откуда начать')
+      .selectOption({ label: 'Кафедральный собор' })
+    await page.getByLabel('Время на прогулку').selectOption('90')
     const request = page.waitForRequest(
-      (r) =>
-        r.url().endsWith('/api/routes/recommendations') &&
-        r.method() === 'POST',
+      (r) => r.url().endsWith('/api/routes/plan') && r.method() === 'POST',
     )
-    await page.getByRole('button', { name: /Применить параметры/i }).click()
+    await page.getByRole('button', { name: /Рассчитать прогулку/i }).click()
 
-    expect((await request).postDataJSON()).toEqual({
-      cityId: 1,
-      preferredThemeIds: [1],
-      limit: 5,
-    })
+    const body = (await request).postDataJSON()
+    expect(body).toMatchObject({ cityId: 1, themeId: 1, durationMinutes: 90 })
+    expect(typeof body.start.latitude).toBe('number')
+    expect((await request).url()).not.toMatch(/54\.|25\./)
+
     await expect(
-      page.getByRole('list', { name: 'Рекомендации' }).getByRole('link'),
-    ).toHaveText(/1\. Исторический Вильнюс/)
+      page.getByRole('heading', { name: 'Ваша прогулка' }),
+    ).toBeVisible()
+    const stops = page
+      .getByRole('list', { name: 'Порядок посещения' })
+      .getByRole('listitem')
+    await expect(stops.first()).toContainText('Старт')
+    await expect(stops.nth(1)).toContainText('Кафедральный собор')
+    await expect(page.getByText(/время приблизительное/)).toBeVisible()
+    await expect(page.locator('.start-marker')).toHaveCount(1)
+    await expect(
+      page.getByRole('link', { name: 'Открыть в конструкторе' }),
+    ).toHaveAttribute('href', /^\/builder\?places=[\d,]+&mode=walking$/)
   })
 })
 
@@ -310,19 +327,26 @@ test.describe('Home page follows the city selected in the header (mock API)', ()
     await expect(page.locator('.route-marker')).toHaveCount(2)
   })
 
-  test('recommendations use the selected city', async ({ page }) => {
+  test('the planner uses the selected city', async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('Город').selectOption({ label: 'Riga' })
     await expect(page.locator('.route-header h2')).toContainText('Риг')
 
-    await page.getByLabel('Стартовая точка').fill('Ратушная площадь')
-    await page.getByRole('button', { name: /Применить параметры/i }).click()
+    await page
+      .getByLabel('Место, откуда начать')
+      .selectOption({ label: 'Рижский замок' })
+    const request = page.waitForRequest((r) =>
+      r.url().endsWith('/api/routes/plan'),
+    )
+    await page.getByRole('button', { name: /Рассчитать прогулку/i }).click()
 
-    const first = page
-      .getByRole('list', { name: 'Рекомендации' })
-      .getByRole('listitem')
-      .first()
-    await expect(first).toContainText('Рига')
+    expect((await request).postDataJSON().cityId).toBe(2)
+    await expect(
+      page
+        .getByRole('list', { name: 'Порядок посещения' })
+        .getByRole('listitem')
+        .nth(1),
+    ).toContainText('Рижский замок')
   })
 })
 

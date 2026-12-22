@@ -31,10 +31,17 @@ export const cities = [
   },
 ]
 
+// Theme names as the API returns them (themes are shared by all cities).
+const THEME_NAMES = {
+  history: 'История',
+  architecture: 'Архитектура',
+  heritage: 'Наследие и память',
+}
+
 export const themes = prototypeThemes.map((theme, index) => ({
   id: index + 1,
   slug: theme.id,
-  name: theme.title,
+  name: THEME_NAMES[theme.id] ?? theme.title,
   description: theme.subtitle,
   icon: theme.icon,
 }))

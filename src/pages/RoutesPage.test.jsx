@@ -4,7 +4,7 @@ import { HttpResponse, http } from 'msw'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
-import { routes as allRoutes } from '../mocks/fixtures'
+import { routes as allRoutes, themes } from '../mocks/fixtures'
 import { server } from '../mocks/server'
 import { useFavoritesStore } from '../store/favoritesStore'
 import RoutesPage from './RoutesPage'
@@ -77,7 +77,7 @@ describe('RoutesPage', () => {
     const user = userEvent.setup()
     const requests = renderCatalog()
     await screen.findByRole('list', { name: 'Маршруты' })
-    await screen.findByRole('option', { name: routes[2].title })
+    await screen.findByRole('option', { name: themes[2].name })
 
     await user.selectOptions(screen.getByLabelText('Тема'), '3')
 

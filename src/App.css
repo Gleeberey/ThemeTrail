@@ -964,22 +964,6 @@ svg {
   outline-offset: 2px;
 }
 
-.planner-themes {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  border: 0;
-  padding: 0;
-}
-
-.planner-themes legend {
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
 .planner-field label.planner-checkbox {
   display: inline-flex;
   align-items: center;
@@ -994,6 +978,84 @@ svg {
 
 .planner-results {
   margin-top: 18px;
+}
+
+.planner-start {
+  grid-column: 1 / -1;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.planner-start legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.planner-start-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.planner-start-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.start-point-map {
+  height: 280px;
+}
+
+.planned-walk-summary {
+  margin: 8px 0 4px;
+}
+
+.planned-walk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 20px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.planned-walk-stops {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.planned-walk-stops li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.planned-walk-stops li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.planned-walk-stops .link-button {
+  text-align: left;
+  font-weight: 600;
+}
+
+.planned-walk-actions {
+  margin-top: 16px;
+}
+
+@media (max-width: 750px) {
+  .planned-walk-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 .planner-results ol {
@@ -1607,6 +1669,17 @@ main:focus {
 .link-button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.start-marker span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 4px;
+  background: #a0662f;
+  box-shadow: 0 0 0 2px #a0662f;
 }
 
 .user-marker span {
