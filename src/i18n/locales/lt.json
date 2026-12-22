@@ -7,6 +7,7 @@
     "authorUnknown": "autorius nenurodytas",
     "photoSource": "nuotraukos šaltinis",
     "source": "Šaltinis",
+    "dataChecked": "Duomenys patikrinti {{date}}",
     "noCoordinates": "nėra koordinačių",
     "places_one": "{{count}} vieta",
     "places_few": "{{count}} vietos",

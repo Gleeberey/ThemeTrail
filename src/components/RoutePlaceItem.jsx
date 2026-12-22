@@ -14,7 +14,8 @@ const RoutePlaceItem = forwardRef(function RoutePlaceItem(
   { place, leg, stop, mode, selected, onSelect },
   ref,
 ) {
-  const { t, distance, duration } = useFormatters()
+  const { t, distance, duration, date } = useFormatters()
+  const checked = date(place.dataCheckedAt)
   const onMap = hasCoordinates(place)
   const legDistance = leg
     ? (distance(leg.distanceMeters) ?? t('units.meters', { value: 0 }))
@@ -108,6 +109,14 @@ const RoutePlaceItem = forwardRef(function RoutePlaceItem(
           >
             {t('common.source')}
           </a>
+        )}
+
+        {checked && (
+          <p className="route-stop-checked">
+            <time dateTime={place.dataCheckedAt}>
+              {t('common.dataChecked', { date: checked })}
+            </time>
+          </p>
         )}
       </div>
     </li>

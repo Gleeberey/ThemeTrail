@@ -7,6 +7,7 @@
     "authorUnknown": "autor nieznany",
     "photoSource": "źródło zdjęcia",
     "source": "Źródło",
+    "dataChecked": "Dane sprawdzone {{date}}",
     "noCoordinates": "brak współrzędnych",
     "places_one": "{{count}} miejsce",
     "places_few": "{{count}} miejsca",

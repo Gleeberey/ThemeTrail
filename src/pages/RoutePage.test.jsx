@@ -101,6 +101,20 @@ describe('RoutePage', () => {
     expect(names).toEqual(['Первое', 'Второе', 'Третье'])
   })
 
+  it('shows when the data of each place was last checked, and nothing where the date is unknown', async () => {
+    renderRoutePage('/routes/1')
+
+    const list = await screen.findByRole('list')
+    await within(list).findAllByRole('heading', { level: 3 })
+    const checked = within(list).getAllByText('Данные проверены 9 декабря 2026 г.')
+    expect(checked).toHaveLength(3)
+    expect(checked[0]).toHaveAttribute(
+      'datetime',
+      '2026-12-09T15:41:58.332911+00:00',
+    )
+    expect(within(list).getAllByRole('listitem')).toHaveLength(4)
+  })
+
   it('tolerates additional fields in the route payload', async () => {
     server.use(
       http.get('*/api/routes/:id', () =>

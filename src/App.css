@@ -1451,6 +1451,12 @@ main:focus {
   font-size: 12px;
 }
 
+.route-stop-checked {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
 @media (min-width: 900px) {
   .route-layout {
     grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);

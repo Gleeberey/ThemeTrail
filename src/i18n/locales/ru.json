@@ -7,6 +7,7 @@
     "authorUnknown": "автор не указан",
     "photoSource": "источник фото",
     "source": "Источник",
+    "dataChecked": "Данные проверены {{date}}",
     "noCoordinates": "нет координат",
     "places_one": "{{count}} место",
     "places_few": "{{count}} места",
