@@ -1,3 +1,4 @@
+using ThemeTrail.DataImporter.Importing;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
@@ -374,6 +375,22 @@ public class PlacesTests(TestEnvironment env) : ApiTestBase(env)
         var vilnius = await Json(await Client.GetAsync("/api/places?cityId=1"));
         Assert.Equal(16, vilnius.GetArrayLength());  // 15 catalog places + the legacy wedding palace
         Assert.Empty(Ids(j).Intersect(Ids(vilnius)));
+    }
+
+    [Fact]
+    public async Task Places_CarryTheRealDataCheckedDate_AndNullWhereItIsUnknown()
+    {
+        var expected = CatalogImporter.DataCheckedAt(Env.Catalog);
+        var vilnius = await Json(await Client.GetAsync("/api/places?cityId=1"));
+        var dates = vilnius.EnumerateArray().Select(p => p.GetProperty("dataCheckedAt")).ToList();
+
+        // 15 catalog places were fetched at the catalog's time; the legacy wedding palace has no known date.
+        Assert.Equal(15, dates.Count(d => d.ValueKind == JsonValueKind.String && d.GetDateTimeOffset() == expected));
+        Assert.Equal(1, dates.Count(d => d.ValueKind == JsonValueKind.Null));
+
+        var route = await Json(await Client.GetAsync("/api/routes/1"));
+        Assert.All(route.GetProperty("places").EnumerateArray(),
+            p => Assert.Equal(expected, p.GetProperty("dataCheckedAt").GetDateTimeOffset()));
     }
 
     [Fact]

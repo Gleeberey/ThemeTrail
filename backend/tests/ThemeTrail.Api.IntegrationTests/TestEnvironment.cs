@@ -27,7 +27,7 @@ public sealed class TestEnvironment : IAsyncLifetime
         "access_control.sql", "views.sql", "procedures.sql",
         "migrations/001_multi_city_enrichment.sql", "migrations/002_importer_role.sql",
         "migrations/003_route_walking_path.sql", "migrations/005_city_profile.sql",
-        "migrations/006_content_translations.sql"
+        "migrations/006_content_translations.sql", "migrations/007_place_data_checked.sql"
     ];
 
     public const int CityCount = 30;

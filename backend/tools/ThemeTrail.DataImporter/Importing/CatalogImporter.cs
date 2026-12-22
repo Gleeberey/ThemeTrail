@@ -34,7 +34,7 @@ public sealed class CatalogImporter
     private sealed record PlaceRow(
         string Name, string Description, string Address, decimal? Latitude, decimal? Longitude,
         string? ImageUrl, string? ImageAlt, string? SourceUrl, string? WikidataId, string? ImageAuthor,
-        string? ImageLicense, string? ImageLicenseUrl, string? ImageSourceUrl);
+        string? ImageLicense, string? ImageLicenseUrl, string? ImageSourceUrl, DateTimeOffset? DataCheckedAt);
 
     /// <param name="beforeCommit">
     /// Optional work that runs inside the import transaction just before it is committed (the enrichment
@@ -62,7 +62,7 @@ public sealed class CatalogImporter
             var cityId = await UpsertCityAsync(connection, tx, city, report, ct);
             cityIds[cityId] = city.Name;
             foreach (var route in city.Routes)
-                await UpsertRouteAsync(connection, tx, cityId, city, route, report, log, ct);
+                await UpsertRouteAsync(connection, tx, cityId, city, route, DataCheckedAt(catalog), report, log, ct);
         }
 
         await ReportLegacyAsync(connection, tx, cityIds, report, ct);
@@ -151,14 +151,14 @@ public sealed class CatalogImporter
 
     private static async Task UpsertRouteAsync(
         NpgsqlConnection c, NpgsqlTransaction tx, int cityId, CatalogCity city, CatalogRoute route,
-        ImportReport report, TextWriter log, CancellationToken ct)
+        DateTimeOffset dataCheckedAt, ImportReport report, TextWriter log, CancellationToken ct)
     {
         var themeId = await Scalar(c, tx, "SELECT id FROM themes WHERE slug = @s", ct, ("s", route.Theme)) as int?
             ?? throw new InvalidOperationException($"Theme '{route.Theme}' does not exist; apply migration 001 first.");
 
         var placeIds = new List<int>();
         foreach (var place in route.Places)
-            placeIds.Add(await UpsertPlaceAsync(c, tx, cityId, city, place, report, ct));
+            placeIds.Add(await UpsertPlaceAsync(c, tx, cityId, city, place, dataCheckedAt, report, ct));
 
         var routeId = await UpsertRouteRowAsync(c, tx, cityId, themeId, route, report, ct);
         await SyncRoutePlacesAsync(c, tx, routeId, $"{city.Name}/{route.Slug}", placeIds, report, ct);
@@ -245,11 +245,11 @@ public sealed class CatalogImporter
 
     private static async Task<int> UpsertPlaceAsync(
         NpgsqlConnection c, NpgsqlTransaction tx, int cityId, CatalogCity city, CatalogPlace place,
-        ImportReport report, CancellationToken ct)
+        DateTimeOffset dataCheckedAt, ImportReport report, CancellationToken ct)
     {
         const string columns =
             @"id, city_id, name, description, address, latitude, longitude, image_url, image_alt, source_url,
-              wikidata_id, image_author, image_license, image_license_url, image_source_url";
+              wikidata_id, image_author, image_license, image_license_url, image_source_url, data_checked_at";
 
         var (id, existingCity, existing) = await FindPlaceAsync(c, tx,
             $"SELECT {columns} FROM places WHERE wikidata_id = @q", ct, ("q", place.WikidataId));
@@ -277,7 +277,8 @@ public sealed class CatalogImporter
             image is null ? existing?.ImageAuthor : image.Author,
             image is null ? existing?.ImageLicense : image.License,
             image is null ? existing?.ImageLicenseUrl : image.LicenseUrl,
-            image is null ? existing?.ImageSourceUrl : image.SourcePageUrl);
+            image is null ? existing?.ImageSourceUrl : image.SourcePageUrl,
+            dataCheckedAt);
 
         var parameters = new (string, object?)[]
         {
@@ -285,7 +286,7 @@ public sealed class CatalogImporter
             ("lat", desired.Latitude), ("lon", desired.Longitude), ("img", desired.ImageUrl),
             ("alt", desired.ImageAlt), ("src", desired.SourceUrl), ("qid", desired.WikidataId),
             ("auth", desired.ImageAuthor), ("lic", desired.ImageLicense), ("licurl", desired.ImageLicenseUrl),
-            ("isrc", desired.ImageSourceUrl),
+            ("isrc", desired.ImageSourceUrl), ("checked", desired.DataCheckedAt),
         };
 
         if (id is null)
@@ -294,8 +295,9 @@ public sealed class CatalogImporter
             return (int)(await Scalar(c, tx,
                 @"INSERT INTO places (city_id, name, description, address, latitude, longitude, image_url, image_alt,
                                       source_url, wikidata_id, image_author, image_license, image_license_url,
-                                      image_source_url)
-                  VALUES (@city, @name, @desc, @addr, @lat, @lon, @img, @alt, @src, @qid, @auth, @lic, @licurl, @isrc)
+                                      image_source_url, data_checked_at)
+                  VALUES (@city, @name, @desc, @addr, @lat, @lon, @img, @alt, @src, @qid, @auth, @lic, @licurl, @isrc,
+                          @checked)
                   RETURNING id", ct, parameters))!;
         }
 
@@ -310,9 +312,19 @@ public sealed class CatalogImporter
             @"UPDATE places SET name = @name, description = @desc, address = @addr, latitude = @lat,
                      longitude = @lon, image_url = @img, image_alt = @alt, source_url = @src,
                      wikidata_id = @qid, image_author = @auth, image_license = @lic,
-                     image_license_url = @licurl, image_source_url = @isrc
+                     image_license_url = @licurl, image_source_url = @isrc, data_checked_at = @checked
               WHERE id = @id", ct, parameters.Append(("id", id.Value)).ToArray());
         return id.Value;
+    }
+
+    /// <summary>
+    /// The catalog's fetch time, the moment its data was read from Wikidata and Commons, at the microsecond
+    /// precision of PostgreSQL (so that an unchanged import compares equal).
+    /// </summary>
+    public static DateTimeOffset DataCheckedAt(Catalog catalog)
+    {
+        var utc = catalog.FetchedAtUtc.ToUniversalTime();
+        return new DateTimeOffset(utc.Ticks - utc.Ticks % 10, TimeSpan.Zero);
     }
 
     private static async Task<(int? Id, int CityId, PlaceRow? Row)> FindPlaceAsync(
@@ -323,7 +335,8 @@ public sealed class CatalogImporter
         if (!await r.ReadAsync(ct)) return (null, 0, null);
         var row = new PlaceRow(
             r.GetString(2), r.GetString(3), r.GetString(4), Dec(r, 5), Dec(r, 6), Str(r, 7), Str(r, 8),
-            Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14));
+            Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14),
+            r.IsDBNull(15) ? null : r.GetFieldValue<DateTimeOffset>(15));
         return (r.GetInt32(0), r.GetInt32(1), row);
     }
 

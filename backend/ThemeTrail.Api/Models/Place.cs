@@ -35,6 +35,9 @@ public partial class Place
 
     public string? ImageSourceUrl { get; set; }
 
+    /// <summary>When the importer last fetched this place's data from its sources; null when unknown.</summary>
+    public DateTimeOffset? DataCheckedAt { get; set; }
+
     public virtual City City { get; set; } = null!;
 
     public virtual ICollection<RoutePlace> RoutePlaces { get; set; } = new List<RoutePlace>();
