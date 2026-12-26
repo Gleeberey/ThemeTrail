@@ -409,5 +409,8 @@
   },
   "gpx": {
     "download": "Download GPX"
+  },
+  "offline": {
+    "notice": "You are offline. Pages and routes you opened before are still available; weather, the walk planner and new data will return with the connection."
   }
 }

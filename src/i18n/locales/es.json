@@ -409,5 +409,8 @@
   },
   "gpx": {
     "download": "Descargar GPX"
+  },
+  "offline": {
+    "notice": "Sin conexión a internet. Las páginas y rutas abiertas antes siguen disponibles; el tiempo, el planificador de paseos y los datos nuevos volverán con la conexión."
   }
 }

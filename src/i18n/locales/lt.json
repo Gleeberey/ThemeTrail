@@ -409,5 +409,8 @@
   },
   "gpx": {
     "download": "Atsisiųsti GPX"
+  },
+  "offline": {
+    "notice": "Nėra interneto ryšio. Anksčiau atidaryti puslapiai ir maršrutai pasiekiami, o orai, pasivaikščiojimo planuoklis ir nauji duomenys grįš atsiradus ryšiui."
   }
 }

@@ -409,5 +409,8 @@
   },
   "gpx": {
     "download": "Scarica GPX"
+  },
+  "offline": {
+    "notice": "Nessuna connessione a internet. Le pagine e i percorsi aperti in precedenza restano disponibili; meteo, pianificatore della passeggiata e nuovi dati torneranno con la connessione."
   }
 }
