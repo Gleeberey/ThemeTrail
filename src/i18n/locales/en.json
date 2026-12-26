@@ -105,7 +105,7 @@
     "mapHint": "Tap the map to mark the start, for example your hotel.",
     "mapLabel": "Map for choosing the start point",
     "mapPointSet": "The start point is marked on the map.",
-    "privacy": "The start coordinates are sent to the ThemeTrail server only to plan this walk: they are not stored and never appear in logs or links.",
+    "privacy": "The start coordinates are sent to the ThemeTrail server and to the public OSRM routing service (FOSSGIS) only to plan this walk. ThemeTrail does not store them or put them in logs or links.",
     "startRequired": {
       "place": "Choose a place to start the walk from.",
       "location": "Press “Find my location” or choose another way.",

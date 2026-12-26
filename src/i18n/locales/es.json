@@ -105,7 +105,7 @@
     "mapHint": "Toca el mapa para marcar la salida, por ejemplo tu hotel.",
     "mapLabel": "Mapa para elegir el punto de partida",
     "mapPointSet": "El punto de partida está marcado en el mapa.",
-    "privacy": "Las coordenadas de salida se envían al servidor de ThemeTrail solo para planificar este paseo: no se guardan ni aparecen en registros ni enlaces.",
+    "privacy": "Las coordenadas de salida se envían al servidor de ThemeTrail y al servicio público de rutas OSRM (FOSSGIS) solo para planificar este paseo. ThemeTrail no las guarda ni las incluye en registros ni enlaces.",
     "startRequired": {
       "place": "Elige el lugar desde el que empezar el paseo.",
       "location": "Pulsa «Determinar mi ubicación» o elige otra forma.",
