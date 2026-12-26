@@ -105,7 +105,7 @@
     "mapHint": "Touchez la carte pour marquer le départ, par exemple votre hôtel.",
     "mapLabel": "Carte pour choisir le point de départ",
     "mapPointSet": "Le point de départ est marqué sur la carte.",
-    "privacy": "Les coordonnées de départ sont envoyées au serveur ThemeTrail uniquement pour planifier cette promenade : elles ne sont pas enregistrées et n'apparaissent ni dans les journaux ni dans les liens.",
+    "privacy": "Les coordonnées de départ sont envoyées au serveur ThemeTrail et au service public d'itinéraires OSRM (FOSSGIS) uniquement pour planifier cette promenade. ThemeTrail ne les enregistre pas et ne les met ni dans les journaux ni dans les liens.",
     "startRequired": {
       "place": "Choisissez le lieu de départ de la promenade.",
       "location": "Appuyez sur « Trouver ma position » ou choisissez une autre méthode.",

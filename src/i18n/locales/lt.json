@@ -105,7 +105,7 @@
     "mapHint": "Spustelėkite žemėlapį ir pažymėkite pradžią, pavyzdžiui, savo viešbutį.",
     "mapLabel": "Žemėlapis pradžios taškui pasirinkti",
     "mapPointSet": "Pradžios taškas pažymėtas žemėlapyje.",
-    "privacy": "Pradžios koordinatės siunčiamos į ThemeTrail serverį tik šiam pasivaikščiojimui suplanuoti: jos neišsaugomos ir nepatenka į žurnalus ar nuorodas.",
+    "privacy": "Pradžios koordinatės siunčiamos į ThemeTrail serverį ir viešąją OSRM maršrutų paslaugą (FOSSGIS) tik šiam pasivaikščiojimui suplanuoti. ThemeTrail jų neišsaugo ir neįrašo į žurnalus ar nuorodas.",
     "startRequired": {
       "place": "Pasirinkite vietą, nuo kurios pradėti pasivaikščiojimą.",
       "location": "Paspauskite „Nustatyti mano buvimo vietą“ arba pasirinkite kitą būdą.",

@@ -105,7 +105,7 @@
     "mapHint": "Tippen Sie auf die Karte, um den Start zu markieren, zum Beispiel Ihr Hotel.",
     "mapLabel": "Karte zur Wahl des Startpunkts",
     "mapPointSet": "Der Startpunkt ist auf der Karte markiert.",
-    "privacy": "Die Startkoordinaten werden nur zur Planung dieses Spaziergangs an den ThemeTrail-Server gesendet: Sie werden nicht gespeichert und erscheinen weder in Protokollen noch in Links.",
+    "privacy": "Die Startkoordinaten werden nur zur Planung dieses Spaziergangs an den ThemeTrail-Server und an den öffentlichen Routendienst OSRM (FOSSGIS) gesendet. ThemeTrail speichert sie nicht und schreibt sie weder in Protokolle noch in Links.",
     "startRequired": {
       "place": "Wählen Sie den Ort, an dem der Spaziergang beginnt.",
       "location": "Tippen Sie auf „Meinen Standort bestimmen“ oder wählen Sie einen anderen Weg.",

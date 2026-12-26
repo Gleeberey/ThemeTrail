@@ -105,7 +105,7 @@
     "mapHint": "Kliknij mapę, aby zaznaczyć start, na przykład swój hotel.",
     "mapLabel": "Mapa do wyboru punktu startowego",
     "mapPointSet": "Punkt startowy jest zaznaczony na mapie.",
-    "privacy": "Współrzędne startu są wysyłane na serwer ThemeTrail tylko w celu zaplanowania tego spaceru: nie są zapisywane i nie trafiają do logów ani linków.",
+    "privacy": "Współrzędne startu są wysyłane na serwer ThemeTrail i do publicznej usługi tras OSRM (FOSSGIS) tylko w celu zaplanowania tego spaceru. ThemeTrail ich nie zapisuje i nie umieszcza w logach ani linkach.",
     "startRequired": {
       "place": "Wybierz miejsce, od którego zacznie się spacer.",
       "location": "Naciśnij „Ustal moją lokalizację” albo wybierz inny sposób.",

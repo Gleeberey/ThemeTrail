@@ -6,6 +6,8 @@ descriptions, licensed photographs, an interactive map and a real pedestrian pat
 
 The project is the diploma project of Hleb Hramiaka at the European Humanities University (EHU).
 
+**Live site: https://themetrail.duckdns.org**
+
 ## Current Status
 
 | Area | Status |
@@ -18,12 +20,12 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 741 backend tests (unit + Testcontainers integration), 287 Vitest tests, 36 Playwright tests, Postman suite, k6 load test |
-| Code coverage | Backend: 95.7 % lines, 89.9 % branches · Frontend: 97.7 % lines, 91.2 % branches (CI gate: 80 %) |
-| CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test; deployment job prepared |
-| Production deployment | **Not yet deployed.** The deployment pipeline is prepared and disabled until a server is available |
+| Automated tests | 790 backend tests (unit + Testcontainers integration), 296 Vitest tests, 39 Playwright tests, Postman suite, k6 load test |
+| Code coverage | Backend: 95.8 % lines, 90.0 % branches · Frontend: 96.8 % lines, 90.5 % branches (CI gate: 80 %) |
+| CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test, automatic deployment from `main` |
+| Production deployment | **Live** at https://themetrail.duckdns.org (HTTPS). Every push to `main` deploys automatically after the checks pass |
 
-Figures were measured on December 14, 2026 (see [Software Testing](#software-testing)).
+Test figures come from the CI run of December 26, 2026 (see [Software Testing](#software-testing)).
 
 ## Implemented Features
 
@@ -50,8 +52,9 @@ Figures were measured on December 14, 2026 (see [Software Testing](#software-tes
   one FOSSGIS OSRM foot route (if it is unavailable, the estimate is shown and marked approximate). A start too
   far from the city, a budget too short or a theme without places get a clear message, and a lot of spare time
   or unused places get a suggestion. The result opens in the builder, can be shared and exported as GPX; the
-  start point is not part of the link. The start coordinates are sent only in the request body and are not
-  stored, logged, traced or used in cache keys.
+  start point is not part of the link. The start coordinates are sent only in the request body, to the
+  ThemeTrail API and from there to the public FOSSGIS OSRM service that builds the walking route. ThemeTrail
+  does not store them, log them, trace them or use them in cache keys.
 - Favourite routes kept in the browser (localStorage), with a /favorites page and an "Only favorites" filter.
 - Custom route builder (/builder): pick 2 to 12 places of a city, order them, see the computed route for the chosen
   travel mode, share the link and save routes in the browser. Backed by `GET /api/places/directions?ids=&mode=`.
@@ -325,13 +328,13 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 
 | Suite | Tool | Location | Last result |
 | --- | --- | --- | --- |
-| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 313 passed |
-| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 185 passed |
+| API unit tests | xUnit, NSubstitute | [`backend/tests/ThemeTrail.Api.UnitTests`](backend/tests/ThemeTrail.Api.UnitTests) | 350 passed |
+| API integration tests (PostgreSQL, Redis and RabbitMQ in containers) | xUnit, Testcontainers | [`backend/tests/ThemeTrail.Api.IntegrationTests`](backend/tests/ThemeTrail.Api.IntegrationTests) | 196 passed |
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
-| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 188 passed |
+| Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 189 passed |
 | SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
-| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 287 passed |
-| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 26 desktop + 10 mobile/tablet passed |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 296 passed |
+| End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 27 desktop + 12 mobile/tablet passed; 5 more run against the real API on demand |
 | API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 24 requests, 107 assertions passed |
 | Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis (Dec 7, ten-city catalogue) |
 
@@ -353,8 +356,8 @@ Docker must be running for the backend integration tests (Testcontainers).
 
 | Component | Lines | Branches | Tool |
 | --- | --- | --- | --- |
-| Backend (all projects, merged) | 95.7 % | 89.9 % | Coverlet + ReportGenerator |
-| Frontend | 97.7 % | 91.2 % | Vitest (v8) |
+| Backend (all projects, merged) | 95.8 % | 90.0 % | Coverlet + ReportGenerator |
+| Frontend | 96.8 % | 90.5 % | Vitest (v8) |
 
 CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
 `backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
@@ -376,8 +379,9 @@ runs: [GitHub Actions](https://github.com/Gleeberey/ThemeTrail/actions)
    - Builds the API, web, importer and enrichment images.
    - Runs a Compose smoke test of the whole stack: health, catalogue, admin endpoint and the Postman suite.
    - Pushes to GHCR from `main` and `develop`.
-5. **Deploy to production:** deploys over SSH with an immutable image tag, followed by a health check.
-   This job is disabled until a server exists.
+5. **Deploy to production:** runs on every push to `main` once the images and CodeQL pass. Over SSH it
+   backs up the database (with a restore check), pulls the images with the new immutable tag, restarts the
+   stack and then checks `https://themetrail.duckdns.org/health/ready`.
 
 ## Local Installation and Running
 
@@ -419,12 +423,19 @@ To develop the frontend without a backend, set `VITE_USE_MOCK_API=true`.
 
 ## Production Deployment Status
 
-ThemeTrail is **not publicly deployed yet**. Already prepared:
+ThemeTrail is **live at https://themetrail.duckdns.org**.
 
-- The production Compose overlay.
-- Automatic HTTPS through Caddy, enabled by setting a domain in `SITE_ADDRESS`.
-- GHCR image publishing.
-- The SSH deployment job.
-
-Still to be done once a server is available: the public URL, HTTPS, the first continuous-deployment run and
-production monitoring.
+- **Server:** a VPS with 4 vCPU and 8 GB RAM, Ubuntu 24.04.
+  - Login with SSH keys only; password login is off.
+  - The firewall (ufw) allows only ports 22, 80 and 443.
+  - fail2ban and automatic security updates are on.
+- **Stack:** `docker-compose.yml` + `deploy/docker-compose.prod.yml` + `deploy/observability/compose.yml`
+  in `/opt/themetrail`, with the CI images from GHCR (`sha-<commit>` tags). Secrets are kept in the
+  server's `.env`.
+- **HTTPS:** Caddy gets and renews the Let's Encrypt certificate itself; HTTP redirects to HTTPS.
+- **Backups:** [`deploy/scripts/backup-db.sh`](deploy/scripts/backup-db.sh) runs every night by cron. Each dump
+  is checked by restoring it into a scratch database; dumps are kept for 14 days.
+- **Monitoring:** Grafana, Prometheus and Alertmanager listen only on `127.0.0.1` of the server. Open them
+  through an SSH tunnel, for example `ssh -L 3000:127.0.0.1:3000 deploy@<server>`, then http://localhost:3000.
+- **Rollback:** set `IMAGE_TAG` in the server's `.env` to an earlier `sha-<commit>` tag and run the same
+  `docker compose ... pull` and `up -d --wait`. Migrations only add things and are not rolled back.
