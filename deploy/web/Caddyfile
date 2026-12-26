@@ -17,6 +17,13 @@
 
 	handle {
 		root * /srv
+		# Everything outside /assets (HTML for every app route, the service worker,
+		# its registration and the manifest) is revalidated on every visit, so a
+		# new release reaches installed apps. Hashed /assets files never change.
+		@revalidate not path /assets/*
+		header @revalidate Cache-Control "no-cache"
+		@manifest path /manifest.webmanifest
+		header @manifest Content-Type "application/manifest+json"
 		@assets path /assets/*
 		header @assets Cache-Control "public, max-age=31536000, immutable"
 		try_files {path} /index.html

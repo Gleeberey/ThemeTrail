@@ -8,6 +8,7 @@ import RoutePage from './pages/RoutePage'
 import FavoritesPage from './pages/FavoritesPage'
 import BuilderPage from './pages/BuilderPage'
 import AboutPage from './pages/AboutPage'
+import OfflineNotice from './components/OfflineNotice'
 
 // Moves keyboard/screen-reader focus to the page content after navigation.
 function useFocusOnNavigation() {
@@ -49,6 +50,7 @@ function App() {
   return (
     <>
       <SkipLink />
+      <OfflineNotice />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/routes" element={<RoutesPage />} />

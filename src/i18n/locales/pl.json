@@ -409,5 +409,8 @@
   },
   "gpx": {
     "download": "Pobierz GPX"
+  },
+  "offline": {
+    "notice": "Brak połączenia z internetem. Wcześniej otwarte strony i trasy są dostępne, a pogoda, planer spaceru i nowe dane wrócą po przywróceniu połączenia."
   }
 }
