@@ -56,6 +56,13 @@ Test figures come from the CI run of December 26, 2026 (see [Software Testing](#
   ThemeTrail API and from there to the public FOSSGIS OSRM service that builds the walking route. ThemeTrail
   does not store them, log them, trace them or use them in cache keys.
 - Favourite routes kept in the browser (localStorage), with a /favorites page and an "Only favorites" filter.
+- Installable app with offline reading (PWA, `vite-plugin-pwa` / Workbox). It can be added to the home screen
+  and opens in its own window. Without a connection the app still opens, and pages and routes opened before stay
+  readable: catalogue answers are cached network-first for 14 days, Commons photos and the map tiles that were on
+  screen are cached too (no tile prefetching, as the OSM tile policy asks). Weather, directions, the walk planner
+  and admin calls are never cached. A notice tells the user when they are offline. New releases reach installed
+  apps automatically; building with `PWA_SELF_DESTROY=true` ships a worker that removes itself and its caches
+  (kill switch).
 - Custom route builder (/builder): pick 2 to 12 places of a city, order them, see the computed route for the chosen
   travel mode, share the link and save routes in the browser. Backed by `GET /api/places/directions?ids=&mode=`.
 - Full-screen maps, distance and duration filters in the catalogue, sharing (Web Share API or copied link) and
