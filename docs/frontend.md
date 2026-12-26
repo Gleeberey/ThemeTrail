@@ -253,6 +253,29 @@ See `.env.example`. In development the Vite server proxies `/api` and `/health` 
 
 **Mock mode**: `VITE_USE_MOCK_API=true npm run dev` (PowerShell: `$env:VITE_USE_MOCK_API='true'; npm run dev`). Handlers and fixtures in `src/mocks/` follow the real contract (DTO shapes, Problem Details, `POST /api/routes/recommendations`, sort values) and are built from the prototype content. The mock code is a dynamically imported chunk that is only emitted when `VITE_USE_MOCK_API=true`; `vite build` without it contains no MSW code and the build removes `mockServiceWorker.js` from `dist/` (verified by searching `dist/` for `setupWorker` and `mockServiceWorker`).
 
+## Installable App and Offline Reading
+
+- **Plugin:** `vite-plugin-pwa` (Workbox `generateSW`) in `vite.config.js`. It writes `manifest.webmanifest`
+  (name, colours, 192, 512 and maskable icons), `sw.js` and `registerSW.js`. The worker updates itself
+  (`autoUpdate`, `skipWaiting`, `clientsClaim`) and deletes outdated caches.
+- **What is cached:**
+  - the app shell (HTML, JS, CSS, icons) is precached; every app route falls back to `index.html`;
+  - catalogue answers (`/api/cities`, `/api/themes`, `/api/routes…`, `/api/places…`) are cached network-first
+    with a 5 s timeout, 300 entries, 14 days. The rule is `src/pwa/cacheRules.js`; it is self-contained because
+    Workbox copies its source into the worker;
+  - Commons photos (150 entries, 30 days) and OpenStreetMap tiles that were on screen (400 entries, 7 days) are
+    cached cache-first. Tiles are never prefetched.
+- **Never cached:** weather, directions, the walk planner, recommendations, admin calls and `/health`.
+- **Offline notice:** `OfflineNotice` follows the browser's `online` and `offline` events and explains what
+  still works.
+- **Disabled with mocks:** the worker is off in `npm run dev` and in mock builds, because MSW uses its own worker
+  on the same scope.
+- **Kill switch:** a build with `PWA_SELF_DESTROY=true` ships a worker that unregisters itself and clears its
+  caches on every device.
+- **Server headers:** Caddy sends `Cache-Control: no-cache` for everything outside `/assets/`, so installed apps
+  see a new release at once, and serves the manifest as `application/manifest+json`. The CI smoke test checks
+  both.
+
 ## Loading and Error States
 
 The route catalogue and route details pages contain explicit UI states for asynchronous operations.
