@@ -21,7 +21,7 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
 | Automated tests | 790 backend tests (unit + Testcontainers integration), 315 Vitest tests, 39 Playwright tests, Postman suite, k6 load test |
-| Code coverage | Backend: 95.8 % lines, 90.0 % branches · Frontend: 96.8 % lines, 90.5 % branches (CI gate: 80 %) |
+| Code coverage | Backend: 95.8 % lines, 90.0 % branches · Frontend: 96.8 % lines, 90.6 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test, automatic deployment from `main` |
 | Production deployment | **Live** at https://themetrail.duckdns.org (HTTPS). Every push to `main` deploys automatically after the checks pass |
 
@@ -364,7 +364,7 @@ Docker must be running for the backend integration tests (Testcontainers).
 | Component | Lines | Branches | Tool |
 | --- | --- | --- | --- |
 | Backend (all projects, merged) | 95.8 % | 90.0 % | Coverlet + ReportGenerator |
-| Frontend | 96.8 % | 90.5 % | Vitest (v8) |
+| Frontend | 96.8 % | 90.6 % | Vitest (v8) |
 
 CI fails if line or branch coverage drops below 80 %. HTML coverage reports are published as the
 `backend-coverage` and `frontend-coverage` artifacts of every pipeline run.
