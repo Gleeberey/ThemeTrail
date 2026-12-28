@@ -20,7 +20,7 @@ The project is the diploma project of Hleb Hramiaka at the European Humanities U
 | Backend | ASP.NET Core (.NET 10) REST API, EF Core 10, PostgreSQL 17, Redis cache, RabbitMQ messaging |
 | Microservices | API + Catalog Enrichment Service, communicating asynchronously through RabbitMQ |
 | Observability | OpenTelemetry → Prometheus, Tempo, Loki, Grafana; Alertmanager with 11 alert rules |
-| Automated tests | 790 backend tests (unit + Testcontainers integration), 296 Vitest tests, 39 Playwright tests, Postman suite, k6 load test |
+| Automated tests | 790 backend tests (unit + Testcontainers integration), 315 Vitest tests, 39 Playwright tests, Postman suite, k6 load test |
 | Code coverage | Backend: 95.8 % lines, 90.0 % branches · Frontend: 96.8 % lines, 90.5 % branches (CI gate: 80 %) |
 | CI/CD | GitHub Actions: quality gates, CodeQL, four container images, Compose smoke test, automatic deployment from `main` |
 | Production deployment | **Live** at https://themetrail.duckdns.org (HTTPS). Every push to `main` deploys automatically after the checks pass |
@@ -340,7 +340,7 @@ docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d -
 | Enrichment service tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.EnrichmentService.Tests`](backend/tests/ThemeTrail.EnrichmentService.Tests) | 55 passed |
 | Data importer tests | xUnit, Testcontainers | [`backend/tests/ThemeTrail.DataImporter.Tests`](backend/tests/ThemeTrail.DataImporter.Tests) | 189 passed |
 | SQL tests | PL/pgSQL scripts | [`database/`](database), [`database/migrations/`](database/migrations) | run inside the integration fixture |
-| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 296 passed |
+| Frontend unit and component tests | Vitest, React Testing Library | `src/**/*.test.{js,jsx}` | 315 passed |
 | End-to-end, accessibility and responsive tests | Playwright, axe-core | [`e2e/`](e2e) | 27 desktop + 12 mobile/tablet passed; 5 more run against the real API on demand |
 | API black-box tests | Postman / Newman | [`tests/api/`](tests/api) | 24 requests, 107 assertions passed |
 | Load test | k6 | [`tests/load/`](tests/load) | 50 VUs, 0 errors; p95 3.65 ms with Redis and 89.6 ms without Redis (Dec 7, ten-city catalogue) |
